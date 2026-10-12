@@ -121,4 +121,54 @@ async def async_context_preserving_spawn(
 __all__ = [
     "GreenletMetrics",
     "async_context_preserving_spawn",
+    "batch_in_greenlet",
 ]
+
+
+async def batch_in_greenlet(
+    *fns: Callable[..., _T],
+) -> list[_T]:
+    """Run multiple sync callables in a single greenlet context.
+
+    Compared to calling :func:`async_context_preserving_spawn` once per
+    callable, this avoids N-1 greenlet context switches and keeps the
+    sync call sequence atomic from the caller's perspective.
+
+    Use this for hot paths where several sync operations always run
+    together (e.g. ``commit()`` then ``close()`` on an async connection).
+
+    :param \\*fns: Zero-argument sync callables. Each is invoked in
+        order; its return value is collected into the result list.
+        Exceptions propagate immediately and abort the batch.
+    :returns: List of return values, one per input callable, in order.
+    :raises BaseException: Whatever the first failing callable raises;
+        remaining callables are not invoked.
+
+    >>> async def run():
+    ...     a, b = await batch_in_greenlet(lambda: 1 + 1, lambda: 2 + 2)
+    ...     return a, b
+    >>> asyncio.run(run())
+    (2, 4)
+    """
+    metrics = GreenletMetrics.instance()
+    metrics.spawn_count += 1
+
+    def _runner() -> list[_T]:
+        results: list[_T] = []
+        for fn in fns:
+            results.append(fn())
+        return results
+
+    task = asyncio.current_task()
+    try:
+        return await greenlet_spawn(_runner)
+    except BaseException as exc:
+        metrics.exception_count += 1
+        if task is not None and not hasattr(exc, "__pybatis_async_task__"):
+            try:
+                exc.__pybatis_async_task__ = task.get_name()  # type: ignore[attr-defined]
+            except Exception:
+                pass
+        raise
+    finally:
+        metrics.context_switch_count += 1

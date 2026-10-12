@@ -18,6 +18,7 @@ import pytest
 from pybatis.ext.asyncio._greenlet_helpers import (
     GreenletMetrics,
     async_context_preserving_spawn,
+    batch_in_greenlet,
 )
 
 
@@ -133,3 +134,66 @@ class TestMetrics:
         a = GreenletMetrics.instance()
         b = GreenletMetrics.instance()
         assert a is b
+
+
+@pytest.mark.asyncio
+class TestBatchInGreenlet:
+    """batch_in_greenlet runs multiple sync callables in one greenlet."""
+
+    async def test_returns_results_in_order(self):
+        a, b, c = await batch_in_greenlet(
+            lambda: 1,
+            lambda: "two",
+            lambda: [3, 3],
+        )
+        assert a == 1
+        assert b == "two"
+        assert c == [3, 3]
+
+    async def test_empty_batch_returns_empty_list(self):
+        result = await batch_in_greenlet()
+        assert result == []
+
+    async def test_single_callable(self):
+        (result,) = await batch_in_greenlet(lambda: 42)
+        assert result == 42
+
+    async def test_exception_aborts_batch(self):
+        call_log: list[int] = []
+
+        def s1():
+            call_log.append(1)
+            return "one"
+
+        def s2():
+            call_log.append(2)
+            raise RuntimeError("batch abort")
+
+        def s3():
+            call_log.append(3)
+            return "three"
+
+        with pytest.raises(RuntimeError, match="batch abort"):
+            await batch_in_greenlet(s1, s2, s3)
+        assert call_log == [1, 2]
+        # s3 must not have run.
+
+    async def test_exception_attaches_task_name(self):
+        async def runner():
+            try:
+                await batch_in_greenlet(_sync_raise)
+            except ValueError as e:
+                return e
+            return None
+
+        task = asyncio.create_task(runner(), name="pybatis-batch-test")
+        exc = await task
+        assert exc is not None
+        assert getattr(exc, "__pybatis_async_task__", None) == "pybatis-batch-test"
+
+    async def test_metrics_single_spawn_for_batch(self):
+        """N callables should produce exactly 1 spawn event (not N)."""
+        before = GreenletMetrics.instance().spawn_count
+        await batch_in_greenlet(lambda: 1, lambda: 2, lambda: 3)
+        after = GreenletMetrics.instance().spawn_count
+        assert after - before == 1

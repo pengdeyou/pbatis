@@ -4,6 +4,36 @@
 #
 # This module is part of PyBatis and is released under
 # the MIT License: https://www.opensource.org/licenses/mit-license.php
+"""Asyncio integration for PyBatis.
+
+The ``__all__`` list below declares the curated public surface.
+Internal helpers (e.g. ``_greenlet_helpers``) are imported here for
+side-effects only.
+"""
+
+from __future__ import annotations
+
+# Curated public API.
+__all__ = [
+    "async_engine_from_config",
+    "AsyncConnection",
+    "AsyncEngine",
+    "AsyncTransaction",
+    "create_async_engine",
+    "create_async_pool_from_url",
+    "AsyncMappingResult",
+    "AsyncResult",
+    "AsyncScalarResult",
+    "AsyncTupleResult",
+    "async_scoped_session",
+    "async_object_session",
+    "async_session",
+    "async_sessionmaker",
+    "AsyncAttrs",
+    "AsyncSession",
+    "AsyncSessionTransaction",
+    "close_all_sessions",
+]
 
 from .engine import async_engine_from_config as async_engine_from_config
 from .engine import AsyncConnection as AsyncConnection
@@ -23,6 +53,12 @@ from .session import AsyncAttrs as AsyncAttrs
 from .session import AsyncSession as AsyncSession
 from .session import AsyncSessionTransaction as AsyncSessionTransaction
 from .session import close_all_sessions as close_all_sessions
+
+# PyBatis-owned wrapper around util.concurrency.greenlet_spawn. Imported
+# for side-effects so all 21+ greenlet_spawn call sites in engine.py
+# automatically pick it up via the import alias at the top of engine.py.
+from . import _greenlet_helpers as _greenlet_helpers
+
 from ...util import concurrency
 
 concurrency._concurrency_shim._initialize()

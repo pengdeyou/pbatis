@@ -15,52 +15,53 @@ PyBatis
    :alt: License
 
 
-PyBatis is a community-maintained fork of `PyBatis <https://www.pybatis.org/>`_,
-the Python SQL Toolkit and Object Relational Mapper. PyBatis preserves the mature,
-industrial-strength Core and ORM of upstream PyBatis and evolves independently
-under a new package name.
+PyBatis is an independent Python SQL toolkit and Object Relational Mapper,
+maintained as a fork of a mature, industrial-strength ORM 2.x project and
+shipped under the ``pybatis`` package name.
 
 
-About This Fork
----------------
+About This Project
+------------------
 
-PyBatis is forked from upstream PyBatis and re-released as an independently
-versioned package.
+PyBatis preserves the design and implementation of the source ORM 2.x
+project (originally authored by Michael Bayer), then evolves independently
+under the ``pybatis`` package name. Versioning was reset to ``1.0.0`` at
+fork time so PyBatis versions no longer track the source project's
+release numbers.
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - Upstream
-     - https://gitee.com/pybatis/pybatis
+   * - Source project
+     - ORM 2.x (forked at the 2.1.5 release)
    * - Original author
      - Michael Bayer (``mike_mp@zzzcomputing.com``)
    * - Fork maintainer
      - pengdeyou (``82176754@qq.com``)
    * - License
-     - MIT (preserved from upstream)
+     - MIT (preserved from the source project)
    * - Package name
      - ``pybatis`` on PyPI
 
-All credit for the underlying library design, architecture, and most of the
-implementation belongs to the PyBatis team and its many contributors over
-the years. The PyBatis fork is released under the same MIT license. See the
-``LICENSE`` file for the full text and the ``AUTHORS`` file for the complete
-attribution list.
+All credit for the underlying library design, architecture, and most of
+the implementation belongs to the original ORM 2.x team and its many
+contributors over the years. The ``AUTHORS`` file lists the foundational
+contributors in alphabetical order; see ``LICENSE`` for the full MIT
+text.
 
 .. note::
 
-   PyBatis targets feature parity with upstream at the moment of fork. New
-   development is expected to be limited in the near term; please prefer
-   upstream for the most actively maintained codebase unless you specifically
-   need PyBatis.
+   PyBatis targets feature parity with the source project at the moment
+   of fork (release 2.1.5). New development focuses on the Tier A
+   modules documented in ``ARCHITECTURE.md``. For the most actively
+   maintained upstream codebase, consider the source ORM 2.x project.
 
 
 Major Features
 --------------
 
-PyBatis provides the same industrial-strength feature set as upstream
-PyBatis:
+PyBatis provides an industrial-strength Core and ORM, including:
 
 * **A full-featured ORM** built on the identity map, unit of work, and
   data mapper patterns. Domain models are constructed and manipulated
@@ -153,11 +154,15 @@ complete extras matrix.
 Documentation
 -------------
 
-PyBatis-specific documentation is being assembled. Until it is published,
-the upstream PyBatis documentation is fully applicable to PyBatis:
+Project documentation lives alongside the source:
 
-* Upstream PyBatis docs: https://docs.pybatis.org
-* PyBatis docs (TBD): https://www.pybatis.org/docs/
+* ``ARCHITECTURE.md`` — design decisions, module tiering policy,
+  asyncio strategy, and operational conventions.
+* ``CONTRIBUTING.md`` — how to file issues, submit patches, run the
+  test suite, and follow the project's coding standards.
+* ``CHANGES.rst`` — release notes for every PyBatis version.
+* ``doc/build/`` — vendored API reference; will be slimmed to a curated
+  subset in a future release.
 
 
 Getting Help / Bug Reporting
@@ -165,7 +170,7 @@ Getting Help / Bug Reporting
 
 * PyBatis issues: https://gitee.com/pybatis/pybatis/issues
 * PyBatis discussions: https://gitee.com/pybatis/pybatis/issues
-* Upstream PyBatis community: https://www.pybatis.org/support.html
+* Maintainer: pengdeyou <82176754@qq.com>
 
 
 Development

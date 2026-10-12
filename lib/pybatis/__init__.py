@@ -4,12 +4,120 @@
 #
 # This module is part of PyBatis and is released under
 # the MIT License: https://www.opensource.org/licenses/mit-license.php
+"""PyBatis — Python SQL Toolkit and Object Relational Mapper.
+
+This module is the canonical import surface for PyBatis. The
+``__all__`` list below declares the curated public API; everything
+re-exported further down (via ``from .X import Y``) is available for
+fine-grained imports but is not considered part of the supported
+surface.
+
+Curated quick-start::
+
+    from pybatis import (
+        create_engine, Column, Integer, String,
+        Table, MetaData, ForeignKey,
+        select, insert, update, delete,
+        Session, sessionmaker,
+        relationship,
+    )
+
+See ARCHITECTURE.md for the project's module tiering policy.
+"""
 
 from __future__ import annotations
 
 from typing import Any
 
 from . import util as _util
+
+# Curated public API.  `from pybatis import *` will only import these
+# symbols.  Anything else is accessible via explicit ``from pybatis.X
+# import Y`` but is not advertised as part of the supported surface.
+__all__ = [
+    # ---- Engine & Connection ----
+    "create_engine",
+    "create_async_engine",
+    "engine_from_config",
+    "Engine",
+    "AsyncEngine",
+    "URL",
+    "make_url",
+    "Connection",
+    "AsyncConnection",
+    # ---- Session ----
+    "Session",
+    "AsyncSession",
+    "sessionmaker",
+    "async_sessionmaker",
+    "async_scoped_session",
+    "close_all_sessions",
+    # ---- Result ----
+    "Result",
+    "Row",
+    "ScalarResult",
+    "CursorResult",
+    "MappingResult",
+    "AsyncResult",
+    "AsyncScalarResult",
+    "AsyncMappingResult",
+    # ---- Schema ----
+    "MetaData",
+    "Table",
+    "Column",
+    "ForeignKey",
+    "Index",
+    "Sequence",
+    "Computed",
+    "Identity",
+    "DefaultClause",
+    "FetchedValue",
+    "CheckConstraint",
+    "UniqueConstraint",
+    "PrimaryKeyConstraint",
+    # ---- Types ----
+    "Integer", "BigInteger", "SmallInteger",
+    "String", "Text", "Unicode", "UnicodeText",
+    "Float", "Numeric", "Double",
+    "Boolean",
+    "Date", "Time", "DateTime", "Interval",
+    "JSON", "LargeBinary",
+    "Enum", "PickleType",
+    "TypeDecorator", "UserDefinedType",
+    "ARRAY",
+    # ---- SQL expression ----
+    "select", "insert", "update", "delete",
+    "and_", "or_", "not_",
+    "func", "case", "cast", "type_coerce", "try_cast",
+    "text", "literal", "literal_column", "bindparam",
+    "union", "union_all", "intersect", "intersect_all",
+    "except_", "except_all",
+    "asc", "desc",
+    "nulls_first", "nulls_last",
+    "true", "false", "null",
+    "tuple_", "all_", "any_",
+    "column", "table",
+    "over", "within_group", "filter",
+    "quoted_name",
+    # ---- ORM Declarative ----
+    "relationship", "backref", "back_populates",
+    "deferred", "column_property",
+    "comparable_property",
+    "Mapped", "mapped_column",
+    "declarative_base", "as_declarative",
+    "object_mapper", "class_mapper",
+    # ---- Pool ----
+    "Pool", "QueuePool", "NullPool", "StaticPool", "AssertionPool",
+    "AsyncAdaptedQueuePool",
+    # ---- Inspection ----
+    "inspect",
+    # ---- Submodules (also public) ----
+    "exc", "event", "util",
+    "orm", "sql", "schema", "types",
+    "engine", "pool", "dialects", "ext", "testing",
+    # ---- Version ----
+    "__version__",
+]
 from .engine import AdaptedConnection as AdaptedConnection
 from .engine import BaseRow as BaseRow
 from .engine import BindTyping as BindTyping
