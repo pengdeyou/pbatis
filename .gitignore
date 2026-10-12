@@ -48,3 +48,6 @@ test/test_schema.db
 /lib/**/*.cpp
 # cython annotated output
 /lib/**/*.html
+
+# WorkBuddy local tool state (per-session memory, not part of the project)
+/.workbuddy/
