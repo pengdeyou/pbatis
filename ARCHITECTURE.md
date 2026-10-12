@@ -15,7 +15,7 @@ it without rediscovering the rationale.
 | 包名 | `pbatis` |
 | 版本起点 | 1.0.0 (2026-10-12)，独立版本号，不再跟随上游 |
 | 协议 | MIT |
-| 远程仓库 | https://gitee.com/pbatis/PBatis |
+| 远程仓库 | https://gitee.com/pbatis/pbatis |
 | 维护者 | pengdeyou <82176754@qq.com> |
 
 **继承**：1.0.0 的所有可运行代码来自 fork 自上游 ORM 2.x 工具包，仅品牌重命名，未做逻辑修改。

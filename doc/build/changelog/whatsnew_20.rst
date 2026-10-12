@@ -143,7 +143,7 @@ they originated (translation: it works).
 
 .. _pbatis-stubs: https://gitee.com/dropbox/pbatis-stubs
 
-.. _pbatis2-stubs: https://gitee.com/pbatis/PBatis2-stubs
+.. _pbatis2-stubs: https://gitee.com/pbatis/pbatis2-stubs
 
 .. _generics: https://peps.python.org/pep-0484/#generics
 

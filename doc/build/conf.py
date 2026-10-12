@@ -110,8 +110,8 @@ changelog_inner_tag_sort = [
 changelog_render_ticket = "https://www.pbatis.org/trac/ticket/%s"
 
 changelog_render_pullreq = {
-    "default": "https://gitee.com/pbatis/PBatis/pull/%s",
-    "github": "https://gitee.com/pbatis/PBatis/pull/%s",
+    "default": "https://gitee.com/pbatis/pbatis/pull/%s",
+    "github": "https://gitee.com/pbatis/pbatis/pull/%s",
 }
 
 changelog_render_changeset = "https://www.pbatis.org/trac/changeset/%s"

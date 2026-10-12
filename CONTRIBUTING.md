@@ -33,7 +33,7 @@ conventions.
 ## 4. 开发环境
 
 ```bash
-git clone https://gitee.com/pbatis/PBatis
+git clone https://gitee.com/pbatis/pbatis
 cd pbatis
 pip install -e ".[tests-sqlite,asyncio]"
 ```
@@ -86,5 +86,5 @@ pytest ...
 | 项 | 值 |
 |---|---|
 | 维护者 | pengdeyou <82176754@qq.com> |
-| Issue | https://gitee.com/pbatis/PBatis/issues |
-| 远程 | https://gitee.com/pbatis/PBatis |
+| Issue | https://gitee.com/pbatis/pbatis/issues |
+| 远程 | https://gitee.com/pbatis/pbatis |

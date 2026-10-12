@@ -2025,7 +2025,7 @@ class BulkDMLReturningInhTest:
                 result = s.scalars(stmt, upsert_data)
         elif insert_strategy.bulk_w_embedded_bindparam:
             # test related to #9583, specific user case in
-            # https://gitee.com/pbatis/PBatis/discussions/9581#discussioncomment-5504077  # noqa: E501
+            # https://gitee.com/pbatis/pbatis/discussions/9581#discussioncomment-5504077  # noqa: E501
             stmt = stmt.values(
                 y=select(bindparam("qq1", type_=Integer)).scalar_subquery()
             )

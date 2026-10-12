@@ -884,7 +884,7 @@ class AsyncEngineTest(EngineFixture):
         all the other arguments passed to ``.connect()``.  This functionality
         is not currently used, however was decided that the creator should
         internally work this way for improved flexibility; see
-        https://gitee.com/pbatis/PBatis/issues/8215#issuecomment-1181791539.
+        https://gitee.com/pbatis/pbatis/issues/8215#issuecomment-1181791539.
         That contract is tested here.
 
         """  # noqa: E501

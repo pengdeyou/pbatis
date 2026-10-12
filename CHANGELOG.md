@@ -44,5 +44,5 @@
 - 测试套件 100% 保留
 - 仅修改项目元数据（pyproject.toml、README、setup.py）不动库逻辑
 
-[1.0.1]: https://gitee.com/pbatis/PBatis/compare/v1.0.0...v1.0.1
-[1.0.0]: https://gitee.com/pbatis/PBatis/releases/tag/v1.0.0
+[1.0.1]: https://gitee.com/pbatis/pbatis/compare/v1.0.0...v1.0.1
+[1.0.0]: https://gitee.com/pbatis/pbatis/releases/tag/v1.0.0

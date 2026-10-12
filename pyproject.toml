@@ -43,9 +43,9 @@ version = "1.1.0"
 Homepage = "https://www.pbatis.org"
 Documentation = "https://docs.pbatis.org"
 Changelog = "https://docs.pbatis.org/latest/changelog/index.html"
-"Source Code" = "https://gitee.com/pbatis/PBatis"
-"Issue Tracker" = "https://gitee.com/pbatis/PBatis/issues"
-Discussions = "https://gitee.com/pbatis/PBatis/issues"
+"Source Code" = "https://gitee.com/pbatis/pbatis"
+"Issue Tracker" = "https://gitee.com/pbatis/pbatis/issues"
+Discussions = "https://gitee.com/pbatis/pbatis/issues"
 
 [project.optional-dependencies]
 asyncio = ["greenlet>=1"]

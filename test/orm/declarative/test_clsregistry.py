@@ -607,7 +607,7 @@ class ClsRegistryTest(fixtures.TestBase):
         cls.metadata.
 
         See https://bugs.launchpad.net/nova/+bug/2154165,
-        https://gitee.com/pbatis/PBatis/discussions/8619
+        https://gitee.com/pbatis/pbatis/discussions/8619
         """
 
         use_backref = bool(relationship_style.backref)

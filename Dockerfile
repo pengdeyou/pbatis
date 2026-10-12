@@ -42,5 +42,5 @@ CMD ["python", "-c", "import pbatis; print('PBatis', pbatis.__version__)"]
 # 元数据
 LABEL org.opencontainers.image.title="PBatis"
 LABEL org.opencontainers.image.description="Python 数据库工具与对象关系映射（ORM）框架"
-LABEL org.opencontainers.image.source="https://gitee.com/pbatis/PBatis"
+LABEL org.opencontainers.image.source="https://gitee.com/pbatis/pbatis"
 LABEL org.opencontainers.image.licenses="MIT"

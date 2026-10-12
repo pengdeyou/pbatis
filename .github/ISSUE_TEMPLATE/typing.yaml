@@ -8,7 +8,7 @@ body:
   - type: markdown
     attributes:
       value: "PyBatis v2 introduced typing support on most common public apis, but the work to fully type
-all the pubic api is still in progress. Check https://gitee.com/pbatis/PBatis/issues/6810 for progress
+all the pubic api is still in progress. Check https://gitee.com/pbatis/pbatis/issues/6810 for progress
 
 Currently the PyBatis team is targeting mypy support, with best effort support for other type checkers.
 "
@@ -27,12 +27,12 @@ Currently the PyBatis team is targeting mypy support, with best effort support f
     attributes:
       label: Verify if the api is typed
       description: "Some modules in PyBatis v2 are not yet fully typed.
-      Check https://gitee.com/pbatis/PBatis/issues/6810 for the progress on the missing ones.
+      Check https://gitee.com/pbatis/pbatis/issues/6810 for the progress on the missing ones.
 
       If the api you are using is part of these module please comment on that issue instead of opening a new issue.
       "
       options:
-        - label: The api is not in a module listed in [#6810](https://gitee.com/pbatis/PBatis/issues/6810) so it should pass type checking
+        - label: The api is not in a module listed in [#6810](https://gitee.com/pbatis/pbatis/issues/6810) so it should pass type checking
           required: true
 
   - type: textarea
@@ -48,7 +48,7 @@ Currently the PyBatis team is targeting mypy support, with best effort support f
       description: "
 Provide your [Minimal, Complete, and Verifiable](https://stackoverflow.com/help/mcve) example here.
 If you need help creating one, you can model yours after the MCV code shared in one of our previous
-[well written bug reports](https://gitee.com/pbatis/PBatis/issues?q=is%3Aissue+label%3A%22great+mcve%22)"
+[well written bug reports](https://gitee.com/pbatis/pbatis/issues?q=is%3Aissue+label%3A%22great+mcve%22)"
       placeholder: "# Insert code here (text area already python formatted)"
       render: python
     validations:

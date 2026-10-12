@@ -146,7 +146,7 @@ a prepared statement is prepared::
 
    https://gitee.com/MagicStack/asyncpg/issues/837
 
-   https://gitee.com/pbatis/PBatis/issues/6467
+   https://gitee.com/pbatis/pbatis/issues/6467
 
 .. warning:: When using PGBouncer, to prevent a buildup of useless prepared statements in
    your application, it's important to use the :class:`.NullPool` pool
