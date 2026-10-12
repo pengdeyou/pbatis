@@ -37,20 +37,14 @@ from . import util as _util
 __all__ = [
     # ---- Engine & Connection ----
     "create_engine",
-    "create_async_engine",
     "engine_from_config",
     "Engine",
-    "AsyncEngine",
     "URL",
     "make_url",
     "Connection",
-    "AsyncConnection",
     # ---- Session ----
     "Session",
-    "AsyncSession",
     "sessionmaker",
-    "async_sessionmaker",
-    "async_scoped_session",
     "close_all_sessions",
     # ---- Result ----
     "Result",
@@ -99,13 +93,9 @@ __all__ = [
     "column", "table",
     "over", "within_group", "filter",
     "quoted_name",
-    # ---- ORM Declarative ----
-    "relationship", "backref", "back_populates",
-    "deferred", "column_property",
-    "comparable_property",
-    "Mapped", "mapped_column",
-    "declarative_base", "as_declarative",
-    "object_mapper", "class_mapper",
+    # ---- ORM Declarative (also re-exported here for ergonomic imports) ----
+    "relationship", "backref", "deferred", "column_property",
+    "composite", "mapped_column", "synonym",
     # ---- Pool ----
     "Pool", "QueuePool", "NullPool", "StaticPool", "AssertionPool",
     "AsyncAdaptedQueuePool",
@@ -392,6 +382,20 @@ from .types import UUID as UUID
 from .types import Uuid as Uuid
 from .types import VARBINARY as VARBINARY
 from .types import VARCHAR as VARCHAR
+
+# ORM declarative ergonomics. The vendored upstream tree does not
+# re-export these at the top level; PyBatis does, so users can write
+# `from pybatis import relationship` without having to remember the
+# submodule path.  Only symbols that actually live in ``pybatis.orm``
+# are re-exported here; for the rest, use the explicit submodule
+# import (e.g. ``from pybatis.orm import class_mapper``).
+from .orm import relationship as relationship
+from .orm import backref as backref
+from .orm import deferred as deferred
+from .orm import column_property as column_property
+from .orm import composite as composite
+from .orm import mapped_column as mapped_column
+from .orm import synonym as synonym
 
 __version__ = "1.0.0"
 

@@ -33,6 +33,10 @@ __all__ = [
     "AsyncSession",
     "AsyncSessionTransaction",
     "close_all_sessions",
+    # PyBatis-owned async helpers
+    "GreenletMetrics",
+    "async_context_preserving_spawn",
+    "batch_in_greenlet",
 ]
 
 from .engine import async_engine_from_config as async_engine_from_config
@@ -54,10 +58,20 @@ from .session import AsyncSession as AsyncSession
 from .session import AsyncSessionTransaction as AsyncSessionTransaction
 from .session import close_all_sessions as close_all_sessions
 
-# PyBatis-owned wrapper around util.concurrency.greenlet_spawn. Imported
-# for side-effects so all 21+ greenlet_spawn call sites in engine.py
-# automatically pick it up via the import alias at the top of engine.py.
-from . import _greenlet_helpers as _greenlet_helpers
+# PyBatis-owned helpers (see _greenlet_helpers.py for details).  These
+# are public API: the underscore prefix on the module name is just to
+# mark the implementation file as internal; the symbols themselves are
+# re-exported here so users can ``from pybatis.ext.asyncio import
+# batch_in_greenlet`` without reaching into the private module.
+from ._greenlet_helpers import (
+    GreenletMetrics as GreenletMetrics,
+)
+from ._greenlet_helpers import (
+    async_context_preserving_spawn as async_context_preserving_spawn,
+)
+from ._greenlet_helpers import (
+    batch_in_greenlet as batch_in_greenlet,
+)
 
 from ...util import concurrency
 
