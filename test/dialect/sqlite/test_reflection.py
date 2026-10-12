@@ -1,29 +1,29 @@
 """SQLite-specific tests."""
 
-from pybatis import CheckConstraint
-from pybatis import Column
-from pybatis import DDL
-from pybatis import event
-from pybatis import exc
-from pybatis import Index
-from pybatis import inspect
-from pybatis import MetaData
-from pybatis import PrimaryKeyConstraint
-from pybatis import Table
-from pybatis import testing
-from pybatis import types as sqltypes
-from pybatis import UniqueConstraint
-from pybatis.dialects.sqlite import base as sqlite
-from pybatis.sql.elements import quoted_name
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.types import Integer
-from pybatis.types import String
+from pbatis import CheckConstraint
+from pbatis import Column
+from pbatis import DDL
+from pbatis import event
+from pbatis import exc
+from pbatis import Index
+from pbatis import inspect
+from pbatis import MetaData
+from pbatis import PrimaryKeyConstraint
+from pbatis import Table
+from pbatis import testing
+from pbatis import types as sqltypes
+from pbatis import UniqueConstraint
+from pbatis.dialects.sqlite import base as sqlite
+from pbatis.sql.elements import quoted_name
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.types import Integer
+from pbatis.types import String
 
 
 def exec_sql(engine, sql, *args, **kwargs):
@@ -1445,7 +1445,7 @@ class TypeReflectionTest(fixtures.TestBase):
             is_(type(final_type), expected_type)
 
     def _test_round_trip(self, fixture, warnings=False):
-        from pybatis import inspect
+        from pbatis import inspect
 
         for from_, to_ in self._fixture_as_string(fixture):
             with testing.db.begin() as conn:

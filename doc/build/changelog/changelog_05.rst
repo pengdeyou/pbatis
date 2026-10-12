@@ -407,7 +407,7 @@
         :tags: orm
         :tickets: 
 
-      Added AttributeExtension to pybatis.orm.__all__
+      Added AttributeExtension to pbatis.orm.__all__
 
     .. change::
         :tags: orm
@@ -430,7 +430,7 @@
       Added enable_assertions(False) to Query which disables
       the usual assertions for expected state - used
       by Query subclasses to engineer custom state..  See
-      https://www.pybatis.org/trac/wiki/UsageRecipes/PreFilteredQuery
+      https://www.pbatis.org/trac/wiki/UsageRecipes/PreFilteredQuery
       for an example.
 
     .. change::
@@ -590,7 +590,7 @@
       Call session.add() if you'd like a free-standing object to be
       part of your session.  Otherwise, a DIY version of
       Session.mapper is now documented at
-      https://www.pybatis.org/trac/wiki/UsageRecipes/SessionAwareMapper
+      https://www.pbatis.org/trac/wiki/UsageRecipes/SessionAwareMapper
       The method will remain deprecated throughout 0.6.
 
     .. change::
@@ -671,8 +671,8 @@
         :tags: orm
         :tickets: 1463
 
-      pybatis.orm.join and pybatis.orm.outerjoin are now
-      added to __all__ in pybatis.orm.*.
+      pbatis.orm.join and pbatis.orm.outerjoin are now
+      added to __all__ in pbatis.orm.*.
 
     .. change::
         :tags: orm
@@ -963,7 +963,7 @@
         :tags: sql
         :tickets: 
 
-      ``pybatis.extract()`` is now dialect sensitive and can
+      ``pbatis.extract()`` is now dialect sensitive and can
       extract components of timestamps idiomatically across the
       supported databases, including SQLite.
 
@@ -1160,7 +1160,7 @@
         :tickets: 
 
       Added an attribute helper method ``set_committed_value`` in
-      pybatis.orm.attributes.  Given an object, attribute name,
+      pbatis.orm.attributes.  Given an object, attribute name,
       and value, will set the value on the object as part of its
       "committed" state, i.e. state that is understood to have
       been loaded from the database.   Helps with the creation of
@@ -1248,7 +1248,7 @@
         :tickets: 1327
 
       Added PGUuid and PGBit types to
-      pybatis.databases.postgres.
+      pbatis.databases.postgres.
 
     .. change::
         :tags: postgresql
@@ -1985,7 +1985,7 @@
         :tags: sql
         :tickets: 
 
-      pybatis.sql.expression.Function is now a public class.  It
+      pbatis.sql.expression.Function is now a public class.  It
       can be subclassed to provide user-defined SQL functions in an
       imperative style, including with pre-established behaviors.
       The postgis.py example illustrates one usage of this.
@@ -2003,7 +2003,7 @@
         :tags: sql
         :tickets: 1215
 
-      Fixed the import weirdness in pybatis.sql to not export
+      Fixed the import weirdness in pbatis.sql to not export
       __names__.
 
     .. change::
@@ -2508,7 +2508,7 @@
         :tags: ext
         :tickets: 
 
-      Added a new extension pybatis.ext.serializer.  Provides
+      Added a new extension pbatis.ext.serializer.  Provides
       Serializer/Deserializer "classes" which mirror
       Pickle/Unpickle, as well as dumps() and loads(). This
       serializer implements an "external object" pickler which keeps
@@ -3523,7 +3523,7 @@
       
       To get the old behavior globally:
       
-           from pybatis.databases.sqlite import DateTimeMixin
+           from pbatis.databases.sqlite import DateTimeMixin
            DateTimeMixin.__legacy_microseconds__ = True
       
       To get the behavior on individual DateTime types:
@@ -3611,30 +3611,30 @@
         :tags: 
         :tickets: 
 
-      pybatis.exceptions has been renamed to pybatis.exc.  The
+      pbatis.exceptions has been renamed to pbatis.exc.  The
       module may be imported under either name.
 
     .. change::
         :tags: 
         :tickets: 
 
-      ORM-related exceptions are now defined in pybatis.orm.exc.
+      ORM-related exceptions are now defined in pbatis.orm.exc.
       ConcurrentModificationError, FlushError, and
       UnmappedColumnError compatibility aliases are installed in
-      pybatis.exc during the import of pybatis.orm.
+      pbatis.exc during the import of pbatis.orm.
 
     .. change::
         :tags: 
         :tickets: 
 
-      pybatis.logging has been renamed to pybatis.log.
+      pbatis.logging has been renamed to pbatis.log.
 
     .. change::
         :tags: 
         :tickets: 
 
-      The transitional pybatis.log.SADeprecationWarning alias for
-      the warning's definition in pybatis.exc has been removed.
+      The transitional pbatis.log.SADeprecationWarning alias for
+      the warning's definition in pbatis.exc has been removed.
 
     .. change::
         :tags: 

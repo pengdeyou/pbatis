@@ -8,10 +8,10 @@ import os
 
 from dogpile.cache.region import make_region
 
-from pybatis import create_engine
-from pybatis.ext.declarative import declarative_base
-from pybatis.orm import scoped_session
-from pybatis.orm import sessionmaker
+from pbatis import create_engine
+from pbatis.ext.declarative import declarative_base
+from pbatis.orm import scoped_session
+from pbatis.orm import sessionmaker
 from . import caching_query
 
 # dogpile cache regions.  A home base for cache configurations.

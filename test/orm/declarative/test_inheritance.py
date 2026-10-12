@@ -1,37 +1,37 @@
 import contextlib
 
-import pybatis as sa
-from pybatis import ForeignKey
-from pybatis import Identity
-from pybatis import Integer
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import class_mapper
-from pybatis.orm import close_all_sessions
-from pybatis.orm import column_property
-from pybatis.orm import configure_mappers
-from pybatis.orm import declared_attr
-from pybatis.orm import deferred
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import with_polymorphic
-from pybatis.orm.decl_api import registry
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_true
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import ForeignKey
+from pbatis import Identity
+from pbatis import Integer
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import class_mapper
+from pbatis.orm import close_all_sessions
+from pbatis.orm import column_property
+from pbatis.orm import configure_mappers
+from pbatis.orm import declared_attr
+from pbatis.orm import deferred
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import with_polymorphic
+from pbatis.orm.decl_api import registry
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_true
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 Base = None
 
@@ -387,7 +387,7 @@ class DeclarativeInheritanceTest(
             id = Column(Integer, ForeignKey(Person.id), primary_key=True)
             __mapper_args__ = {"polymorphic_identity": "manager"}
 
-        from pybatis import inspect
+        from pbatis import inspect
 
         assert inspect(Manager).inherits is inspect(Person)
 
@@ -420,7 +420,7 @@ class DeclarativeInheritanceTest(
             id = Column(Integer, ForeignKey(Person.id), primary_key=True)
             __mapper_args__ = {"polymorphic_identity": "manager"}
 
-        from pybatis import inspect
+        from pbatis import inspect
 
         assert inspect(Manager).inherits is inspect(Person)
 

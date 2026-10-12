@@ -363,7 +363,7 @@ class DDL(ExecutableDDLElement):
 
     Examples::
 
-      from pybatis import event, DDL
+      from pbatis import event, DDL
 
       tbl = Table("users", metadata, Column("uid", Integer))
       event.listen(tbl, "before_create", DDL("DROP TRIGGER users_trigger"))
@@ -619,7 +619,7 @@ class _TableViaSelect(TableCreateDDL, ExecutableDDLElement):
         new.table = table
         return new
 
-    @util.preload_module("pybatis.sql.schema")
+    @util.preload_module("pbatis.sql.schema")
     def _gen_table(self) -> None:
         MetaData = util.preloaded.sql_schema.MetaData
         Column = util.preloaded.sql_schema.Column
@@ -664,8 +664,8 @@ class CreateTableAs(DialectKWArgs, _TableViaSelect):
     the :attr:`.CreateTableAs.table` attribute provides a :class:`.Table`
     object with which to generate new queries::
 
-        from pybatis import CreateTableAs
-        from pybatis import select
+        from pbatis import CreateTableAs
+        from pbatis import select
 
         # instantiate CreateTableAs given a select() and optional MetaData
         cas = CreateTableAs(
@@ -774,8 +774,8 @@ class CreateView(DialectKWArgs, _TableViaSelect):
     object with which to generate new queries::
 
 
-        from pybatis import select
-        from pybatis.sql.ddl import CreateView
+        from pbatis import select
+        from pbatis.sql.ddl import CreateView
 
         # instantiate CreateView given a select() and optional MetaData
         create_view = CreateView(
@@ -939,15 +939,15 @@ class CreateColumn(BaseDDLElement):
 
     This is provided to support custom column DDL within the generation
     of CREATE TABLE statements, by using the
-    compiler extension documented in :ref:`pybatis.ext.compiler_toplevel`
+    compiler extension documented in :ref:`pbatis.ext.compiler_toplevel`
     to extend :class:`.CreateColumn`.
 
     Typical integration is to examine the incoming :class:`_schema.Column`
     object, and to redirect compilation if a particular flag or condition
     is found::
 
-        from pybatis import schema
-        from pybatis.ext.compiler import compiles
+        from pbatis import schema
+        from pbatis.ext.compiler import compiles
 
 
         @compiles(schema.CreateColumn)
@@ -977,8 +977,8 @@ class CreateColumn(BaseDDLElement):
     The above construct can be applied to a :class:`_schema.Table`
     as follows::
 
-        from pybatis import Table, Metadata, Column, Integer, String
-        from pybatis import schema
+        from pbatis import Table, Metadata, Column, Integer, String
+        from pbatis import schema
 
         metadata = MetaData()
 
@@ -1019,7 +1019,7 @@ class CreateColumn(BaseDDLElement):
     triggered rule.  A conditional compilation rule could skip this name only
     on PostgreSQL::
 
-        from pybatis.schema import CreateColumn
+        from pbatis.schema import CreateColumn
 
 
         @compiles(CreateColumn, "postgresql")
@@ -1718,7 +1718,7 @@ class SchemaDropper(InvokeDropDDLBase, _SchemaTableReflector):
             # traverse client side defaults which may refer to server-side
             # sequences. noting that some of these client side defaults may
             # also be set up as server side defaults
-            # (see https://docs.pybatis.org/en/
+            # (see https://docs.pbatis.org/en/
             # latest/core/defaults.html
             # #associating-a-sequence-as-the-server-side-
             # default), so have to be dropped after the table is dropped.
@@ -1825,7 +1825,7 @@ def sort_tables(
     ]
 
 
-@util.preload_module("pybatis.sql.schema")
+@util.preload_module("pbatis.sql.schema")
 def sort_tables_and_constraints(
     tables, filter_fn=None, extra_dependencies=None, _warn_for_cycles=False
 ):

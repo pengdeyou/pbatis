@@ -21,7 +21,7 @@ Date and Time Types
 SQLite does not have built-in DATE, TIME, or DATETIME types, and pysqlite does
 not provide out of the box functionality for translating values between Python
 `datetime` objects and a SQLite-supported format. PyBatis's own
-:class:`~pybatis.types.DateTime` and related types provide date formatting
+:class:`~pbatis.types.DateTime` and related types provide date formatting
 and parsing functionality when SQLite is used. The implementation classes are
 :class:`_sqlite.DATETIME`, :class:`_sqlite.DATE` and :class:`_sqlite.TIME`.
 These types represent dates and times as ISO formatted strings, which also
@@ -106,8 +106,8 @@ only using :meth:`.TypeEngine.with_variant`::
 Another is to use a subclass of :class:`.BigInteger` that overrides its DDL
 name to be ``INTEGER`` when compiled against SQLite::
 
-    from pybatis import BigInteger
-    from pybatis.ext.compiler import compiles
+    from pbatis import BigInteger
+    from pbatis.ext.compiler import compiles
 
 
     class SLBigInteger(BigInteger):
@@ -132,7 +132,7 @@ name to be ``INTEGER`` when compiled against SQLite::
 
     :meth:`.TypeEngine.with_variant`
 
-    :ref:`pybatis.ext.compiler_toplevel`
+    :ref:`pbatis.ext.compiler_toplevel`
 
     `Datatypes In SQLite Version 3 <https://sqlite.org/datatype3.html>`_
 
@@ -220,7 +220,7 @@ BEGIN.
   the most straightforward approach is to set the attribute to its recommended value
   of ``False`` at the connect level using :paramref:`_sa.create_engine.connect_args``::
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     engine = create_engine(
         "sqlite:///myfile.db", connect_args={"autocommit": False}
@@ -228,7 +228,7 @@ BEGIN.
 
   This parameter is also passed through when using the aiosqlite driver::
 
-    from pybatis.ext.asyncio import create_async_engine
+    from pbatis.ext.asyncio import create_async_engine
 
     engine = create_async_engine(
         "sqlite+aiosqlite:///myfile.db", connect_args={"autocommit": False}
@@ -238,7 +238,7 @@ BEGIN.
   event hook, however this will only work for sqlite3, as aiosqlite does not yet expose this
   attribute on its ``Connection`` object::
 
-    from pybatis import create_engine, event
+    from pbatis import create_engine, event
 
     engine = create_engine("sqlite:///myfile.db")
 
@@ -258,7 +258,7 @@ BEGIN.
   ``Connection.isolation_level`` attribute to ``None``::
 
 
-    from pybatis import create_engine, event
+    from pbatis import create_engine, event
 
     engine = create_engine("sqlite:///myfile.db")
 
@@ -277,8 +277,8 @@ BEGIN.
   When using the asyncio variant ``aiosqlite``, refer to ``engine.sync_engine``
   as in the example below::
 
-    from pybatis import create_engine, event
-    from pybatis.ext.asyncio import create_async_engine
+    from pbatis import create_engine, event
+    from pbatis.ext.asyncio import create_async_engine
 
     engine = create_async_engine("sqlite+aiosqlite:///myfile.db")
 
@@ -385,13 +385,13 @@ Constraint checking on SQLite has three prerequisites:
   or SQLITE_OMIT_TRIGGER symbols enabled.
 * The ``PRAGMA foreign_keys = ON`` statement must be emitted on all
   connections before use -- including the initial call to
-  :meth:`pybatis.schema.MetaData.create_all`.
+  :meth:`pbatis.schema.MetaData.create_all`.
 
 PyBatis allows for the ``PRAGMA`` statement to be emitted automatically for
 new connections through the usage of events::
 
-    from pybatis.engine import Engine
-    from pybatis import event
+    from pbatis.engine import Engine
+    from pbatis import event
 
 
     @event.listens_for(Engine, "connect")
@@ -580,7 +580,7 @@ and :meth:`_sqlite.Insert.on_conflict_do_nothing`:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.dialects.sqlite import insert
+    >>> from pbatis.dialects.sqlite import insert
 
     >>> insert_stmt = insert(my_table).values(
     ...     id="some_existing_id", data="inserted value"
@@ -919,7 +919,7 @@ to the original statement, so the PyBatis dialect has no choice but
 to filter these out::
 
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     eng = create_engine("sqlite://")
     conn = eng.connect()
@@ -1179,7 +1179,7 @@ class DATETIME(_DateTimeMixin, sqltypes.DateTime):
     ``storage_format`` and ``regexp`` parameters, such as::
 
         import re
-        from pybatis.dialects.sqlite import DATETIME
+        from pbatis.dialects.sqlite import DATETIME
 
         dt = DATETIME(
             storage_format=(
@@ -1300,7 +1300,7 @@ class DATE(_DateTimeMixin, sqltypes.Date):
     ``storage_format`` and ``regexp`` parameters, such as::
 
         import re
-        from pybatis.dialects.sqlite import DATE
+        from pbatis.dialects.sqlite import DATE
 
         d = DATE(
             storage_format="%(month)02d/%(day)02d/%(year)04d",
@@ -1379,7 +1379,7 @@ class TIME(_DateTimeMixin, sqltypes.Time):
     ``storage_format`` and ``regexp`` parameters, such as::
 
         import re
-        from pybatis.dialects.sqlite import TIME
+        from pbatis.dialects.sqlite import TIME
 
         t = TIME(
             storage_format="%(hour)02d-%(minute)02d-%(second)02d-%(microsecond)06d",
@@ -2302,7 +2302,7 @@ class SQLiteDialect(default.DefaultDialect):
                 self.dbapi.sqlite_version_info
                 >= (3, 7, 11)
             )
-            # see https://www.pybatis.org/trac/ticket/2568
+            # see https://www.pbatis.org/trac/ticket/2568
             # as well as https://www.sqlite.org/src/info/600482d161
             self._broken_fk_pragma_quotes = self.dbapi.sqlite_version_info < (
                 3,

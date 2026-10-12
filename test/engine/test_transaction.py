@@ -1,29 +1,29 @@
-from pybatis import event
-from pybatis import exc
-from pybatis import func
-from pybatis import INT
-from pybatis import MetaData
-from pybatis import pool as _pool
-from pybatis import select
-from pybatis import testing
-from pybatis import util
-from pybatis import VARCHAR
-from pybatis.engine import base
-from pybatis.engine import characteristics
-from pybatis.engine import default
-from pybatis.engine import url
-from pybatis.pool import AsyncAdaptedQueuePool
-from pybatis.pool import QueuePool
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import mock
-from pybatis.testing import ne_
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.engines import testing_engine
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import event
+from pbatis import exc
+from pbatis import func
+from pbatis import INT
+from pbatis import MetaData
+from pbatis import pool as _pool
+from pbatis import select
+from pbatis import testing
+from pbatis import util
+from pbatis import VARCHAR
+from pbatis.engine import base
+from pbatis.engine import characteristics
+from pbatis.engine import default
+from pbatis.engine import url
+from pbatis.pool import AsyncAdaptedQueuePool
+from pbatis.pool import QueuePool
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import mock
+from pbatis.testing import ne_
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.engines import testing_engine
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class TransactionTest(fixtures.TablesTest):
@@ -1146,7 +1146,7 @@ class AutoRollbackTest(fixtures.TestBase):
 
 
 class IsolationLevelTest(fixtures.TestBase):
-    """see also pybatis/testing/suite/test_dialect.py::IsolationLevelTest
+    """see also pbatis/testing/suite/test_dialect.py::IsolationLevelTest
 
     this suite has sparse_backend so won't take place
     for every dbdriver under a nox run.   the suite test should cover

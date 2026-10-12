@@ -36,7 +36,7 @@ Support Definitions
 ^^^^^^^^^^^^^^^^^^^
 
     .. Fully tested in CI
-    ..     **Fully tested in CI** indicates a version that is tested in the pybatis
+    ..     **Fully tested in CI** indicates a version that is tested in the pbatis
     ..     CI system and passes all the tests in the test suite.
 
 .. glossary::
@@ -62,51 +62,51 @@ Currently maintained external dialect projects for PyBatis include:
 +------------------------------------------------+---------------------------------------+
 | Database                                       | Dialect                               |
 +================================================+=======================================+
-| Actian Data Platform, Vector, Actian X, Ingres | pybatis-ingres_                    |
+| Actian Data Platform, Vector, Actian X, Ingres | pbatis-ingres_                    |
 +------------------------------------------------+---------------------------------------+
 | Amazon Athena                                  | pyathena_                             |
 +------------------------------------------------+---------------------------------------+
-| Amazon Aurora DSQL                             | aurora-dsql-pybatis_               |
+| Amazon Aurora DSQL                             | aurora-dsql-pbatis_               |
 +------------------------------------------------+---------------------------------------+
 | Amazon DynamoDB                                | pydynamodb_                           |
 +------------------------------------------------+---------------------------------------+
-| Amazon Redshift (via psycopg2)                 | pybatis-redshift_                  |
+| Amazon Redshift (via psycopg2)                 | pbatis-redshift_                  |
 +------------------------------------------------+---------------------------------------+
-| Apache Drill                                   | pybatis-drill_                     |
+| Apache Drill                                   | pbatis-drill_                     |
 +------------------------------------------------+---------------------------------------+
 | Apache Druid                                   | pydruid_                              |
 +------------------------------------------------+---------------------------------------+
 | Apache Hive and Presto                         | PyHive_                               |
 +------------------------------------------------+---------------------------------------+
-| Apache Solr                                    | pybatis-solr_                      |
+| Apache Solr                                    | pbatis-solr_                      |
 +------------------------------------------------+---------------------------------------+
-| Clickhouse                                     | clickhouse-pybatis_                |
+| Clickhouse                                     | clickhouse-pbatis_                |
 +------------------------------------------------+---------------------------------------+
-| CockroachDB                                    | pybatis-cockroachdb_               |
+| CockroachDB                                    | pbatis-cockroachdb_               |
 +------------------------------------------------+---------------------------------------+
-| CrateDB                                        | pybatis-cratedb_                   |
+| CrateDB                                        | pbatis-cratedb_                   |
 +------------------------------------------------+---------------------------------------+
-| Databend                                       | databend-pybatis_                  |
+| Databend                                       | databend-pbatis_                  |
 +------------------------------------------------+---------------------------------------+
 | Databricks                                     | databricks_                           |
 +------------------------------------------------+---------------------------------------+
-| Denodo                                         | denodo-pybatis_                    |
+| Denodo                                         | denodo-pbatis_                    |
 +------------------------------------------------+---------------------------------------+
-| EXASolution                                    | pybatis_exasol_                    |
+| EXASolution                                    | pbatis_exasol_                    |
 +------------------------------------------------+---------------------------------------+
 | Elasticsearch (readonly)                       | elasticsearch-dbapi_                  |
 +------------------------------------------------+---------------------------------------+
-| Firebird                                       | pybatis-firebird_                  |
+| Firebird                                       | pbatis-firebird_                  |
 +------------------------------------------------+---------------------------------------+
-| Firebolt                                       | firebolt-pybatis_                  |
+| Firebolt                                       | firebolt-pbatis_                  |
 +------------------------------------------------+---------------------------------------+
-| Google BigQuery                                | pybatis-bigquery_                  |
+| Google BigQuery                                | pbatis-bigquery_                  |
 +------------------------------------------------+---------------------------------------+
 | Google Sheets                                  | gsheets_                              |
 +------------------------------------------------+---------------------------------------+
-| Greenplum                                      | pybatis-greenplum_                 |
+| Greenplum                                      | pbatis-greenplum_                 |
 +------------------------------------------------+---------------------------------------+
-| HyperSQL (hsqldb)                              | pybatis-hsqldb_                    |
+| HyperSQL (hsqldb)                              | pbatis-hsqldb_                    |
 +------------------------------------------------+---------------------------------------+
 | IBM DB2 and Informix                           | ibm-db-sa_                            |
 +------------------------------------------------+---------------------------------------+
@@ -114,86 +114,86 @@ Currently maintained external dialect projects for PyBatis include:
 +------------------------------------------------+---------------------------------------+
 | Impala                                         | impyla_                               |
 +------------------------------------------------+---------------------------------------+
-| Kinetica                                       | pybatis-kinetica_                  |
+| Kinetica                                       | pbatis-kinetica_                  |
 +------------------------------------------------+---------------------------------------+
-| Microsoft Access (via pyodbc)                  | pybatis-access_                    |
+| Microsoft Access (via pyodbc)                  | pbatis-access_                    |
 +------------------------------------------------+---------------------------------------+
-| Microsoft SQL Server (via python-tds)          | pybatis-pytds_                     |
+| Microsoft SQL Server (via python-tds)          | pbatis-pytds_                     |
 +------------------------------------------------+---------------------------------------+
-| Microsoft SQL Server (via turbodbc)            | pybatis-turbodbc_                  |
+| Microsoft SQL Server (via turbodbc)            | pbatis-turbodbc_                  |
 +------------------------------------------------+---------------------------------------+
-| Mimer SQL                                      | pybatis-mimer_                     |
+| Mimer SQL                                      | pbatis-mimer_                     |
 +------------------------------------------------+---------------------------------------+
-| MonetDB                                        | pybatis-monetdb_                   |
+| MonetDB                                        | pbatis-monetdb_                   |
 +------------------------------------------------+---------------------------------------+
 | MongoDB                                        | pymongosql_                           |
 +------------------------------------------------+---------------------------------------+
-| OceanBase                                      | oceanbase-pybatis_                 |
+| OceanBase                                      | oceanbase-pbatis_                 |
 +------------------------------------------------+---------------------------------------+
-| OpenGauss                                      | openGauss-pybatis_                 |
+| OpenGauss                                      | openGauss-pbatis_                 |
 +------------------------------------------------+---------------------------------------+
-| Rockset                                        | rockset-pybatis_                   |
+| Rockset                                        | rockset-pbatis_                   |
 +------------------------------------------------+---------------------------------------+
-| SAP ASE (fork of former Sybase dialect)        | pybatis-sybase_                    |
+| SAP ASE (fork of former Sybase dialect)        | pbatis-sybase_                    |
 +------------------------------------------------+---------------------------------------+
-| SAP HANA                                       | pybatis-hana_                      |
+| SAP HANA                                       | pbatis-hana_                      |
 +------------------------------------------------+---------------------------------------+
-| SAP Sybase SQL Anywhere                        | pybatis-sqlany_                    |
+| SAP Sybase SQL Anywhere                        | pbatis-sqlany_                    |
 +------------------------------------------------+---------------------------------------+
-| Snowflake                                      | snowflake-pybatis_                 |
+| Snowflake                                      | snowflake-pbatis_                 |
 +------------------------------------------------+---------------------------------------+
-| Teradata Vantage                               | teradatapybatis_                   |
+| Teradata Vantage                               | teradatapbatis_                   |
 +------------------------------------------------+---------------------------------------+
-| TiDB                                           | pybatis-tidb_                      |
+| TiDB                                           | pbatis-tidb_                      |
 +------------------------------------------------+---------------------------------------+
-| YDB                                            | ydb-pybatis_                       |
+| YDB                                            | ydb-pbatis_                       |
 +------------------------------------------------+---------------------------------------+
-| YugabyteDB                                     | pybatis-yugabytedb_                |
+| YugabyteDB                                     | pbatis-yugabytedb_                |
 +------------------------------------------------+---------------------------------------+
 
 .. [1] Supports version 1.3.x only at the moment.
 
-.. _openGauss-pybatis: https://pypi.org/project/opengauss-pybatis
-.. _rockset-pybatis: https://pypi.org/project/rockset-pybatis
-.. _pybatis-ingres: https://gitee.com/ActianCorp/pybatis-ingres
+.. _openGauss-pbatis: https://pypi.org/project/opengauss-pbatis
+.. _rockset-pbatis: https://pypi.org/project/rockset-pbatis
+.. _pbatis-ingres: https://gitee.com/ActianCorp/pbatis-ingres
 .. _nzalchemy: https://pypi.org/project/nzalchemy/
 .. _ibm-db-sa: https://pypi.org/project/ibm-db-sa/
-.. _PyHive: https://gitee.com/dropbox/PyHive#pybatis
-.. _teradatapybatis: https://pypi.org/project/teradatapybatis/
-.. _pybatis-bigquery: https://pypi.org/project/pybatis-bigquery/
-.. _pybatis-redshift: https://pypi.org/project/pybatis-redshift
-.. _pybatis-drill: https://gitee.com/JohnOmernik/pybatis-drill
-.. _pybatis-hana: https://gitee.com/SAP/pybatis-hana
-.. _pybatis-solr: https://gitee.com/aadel/pybatis-solr
-.. _pybatis_exasol: https://gitee.com/blue-yonder/pybatis_exasol
-.. _pybatis-sqlany: https://gitee.com/sqlanywhere/pybatis-sqlany
-.. _pybatis-mimer: https://pypi.org/project/pybatis-mimer
-.. _pybatis-monetdb: https://gitee.com/MonetDB/pybatis-monetdb
-.. _snowflake-pybatis: https://gitee.com/snowflakedb/snowflake-pybatis
-.. _pybatis-pytds: https://pypi.org/project/pybatis-pytds/
-.. _pybatis-cratedb: https://gitee.com/crate/pybatis-cratedb
-.. _pybatis-access: https://pypi.org/project/pybatis-access/
+.. _PyHive: https://gitee.com/dropbox/PyHive#pbatis
+.. _teradatapbatis: https://pypi.org/project/teradatapbatis/
+.. _pbatis-bigquery: https://pypi.org/project/pbatis-bigquery/
+.. _pbatis-redshift: https://pypi.org/project/pbatis-redshift
+.. _pbatis-drill: https://gitee.com/JohnOmernik/pbatis-drill
+.. _pbatis-hana: https://gitee.com/SAP/pbatis-hana
+.. _pbatis-solr: https://gitee.com/aadel/pbatis-solr
+.. _pbatis_exasol: https://gitee.com/blue-yonder/pbatis_exasol
+.. _pbatis-sqlany: https://gitee.com/sqlanywhere/pbatis-sqlany
+.. _pbatis-mimer: https://pypi.org/project/pbatis-mimer
+.. _pbatis-monetdb: https://gitee.com/MonetDB/pbatis-monetdb
+.. _snowflake-pbatis: https://gitee.com/snowflakedb/snowflake-pbatis
+.. _pbatis-pytds: https://pypi.org/project/pbatis-pytds/
+.. _pbatis-cratedb: https://gitee.com/crate/pbatis-cratedb
+.. _pbatis-access: https://pypi.org/project/pbatis-access/
 .. _elasticsearch-dbapi: https://gitee.com/preset-io/elasticsearch-dbapi/
 .. _pydruid: https://gitee.com/druid-io/pydruid
 .. _gsheets: https://gitee.com/betodealmeida/gsheets-db-api
-.. _pybatis-firebird: https://gitee.com/pauldex/pybatis-firebird
-.. _pybatis-cockroachdb: https://gitee.com/cockroachdb/pybatis-cockroachdb
-.. _pybatis-turbodbc: https://pypi.org/project/pybatis-turbodbc/
-.. _pybatis-sybase: https://pypi.org/project/pybatis-sybase/
-.. _firebolt-pybatis: https://pypi.org/project/firebolt-pybatis/
+.. _pbatis-firebird: https://gitee.com/pauldex/pbatis-firebird
+.. _pbatis-cockroachdb: https://gitee.com/cockroachdb/pbatis-cockroachdb
+.. _pbatis-turbodbc: https://pypi.org/project/pbatis-turbodbc/
+.. _pbatis-sybase: https://pypi.org/project/pbatis-sybase/
+.. _firebolt-pbatis: https://pypi.org/project/firebolt-pbatis/
 .. _pyathena: https://gitee.com/laughingman7743/PyAthena/
-.. _pybatis-yugabytedb: https://pypi.org/project/pybatis-yugabytedb/
+.. _pbatis-yugabytedb: https://pypi.org/project/pbatis-yugabytedb/
 .. _impyla: https://pypi.org/project/impyla/
-.. _databend-pybatis: https://gitee.com/datafuselabs/databend-pybatis
-.. _pybatis-greenplum: https://gitee.com/PlaidCloud/pybatis-greenplum
-.. _pybatis-hsqldb: https://pypi.org/project/pybatis-hsqldb/
-.. _databricks: https://docs.databricks.com/en/dev-tools/pybatis.html
-.. _clickhouse-pybatis: https://pypi.org/project/clickhouse-pybatis/
-.. _oceanbase-pybatis: https://gitee.com/oceanbase/ecology-plugins/tree/main/oceanbase-pybatis-plugin
-.. _pybatis-kinetica: https://gitee.com/kineticadb/pybatis-kinetica/
-.. _pybatis-tidb: https://gitee.com/pingcap/pybatis-tidb
-.. _ydb-pybatis: https://gitee.com/ydb-platform/ydb-pybatis/
-.. _denodo-pybatis: https://pypi.org/project/denodo-pybatis/
-.. _aurora-dsql-pybatis: https://pypi.org/project/aurora-dsql-pybatis/
+.. _databend-pbatis: https://gitee.com/datafuselabs/databend-pbatis
+.. _pbatis-greenplum: https://gitee.com/PlaidCloud/pbatis-greenplum
+.. _pbatis-hsqldb: https://pypi.org/project/pbatis-hsqldb/
+.. _databricks: https://docs.databricks.com/en/dev-tools/pbatis.html
+.. _clickhouse-pbatis: https://pypi.org/project/clickhouse-pbatis/
+.. _oceanbase-pbatis: https://gitee.com/oceanbase/ecology-plugins/tree/main/oceanbase-pbatis-plugin
+.. _pbatis-kinetica: https://gitee.com/kineticadb/pbatis-kinetica/
+.. _pbatis-tidb: https://gitee.com/pingcap/pbatis-tidb
+.. _ydb-pbatis: https://gitee.com/ydb-platform/ydb-pbatis/
+.. _denodo-pbatis: https://pypi.org/project/denodo-pbatis/
+.. _aurora-dsql-pbatis: https://pypi.org/project/aurora-dsql-pbatis/
 .. _pydynamodb: https://pypi.org/project/pydynamodb/
 .. _pymongosql: https://pypi.org/project/pymongosql/

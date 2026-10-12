@@ -21,7 +21,7 @@ of the database.
 Creating an engine is just a matter of issuing a single call,
 :func:`_sa.create_engine()`::
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     engine = create_engine("postgresql+psycopg2://scott:tiger@localhost:5432/mydatabase")
 
@@ -105,7 +105,7 @@ The encoding for the above password can be generated using
 
 The URL may then be passed as a string to :func:`_sa.create_engine`::
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     engine = create_engine("postgresql+pg8000://dbuser:kx%40jj5%2Fg@pghost10/appdb")
 
@@ -133,7 +133,7 @@ The :class:`.URL` object is created using the :meth:`_engine.URL.create()`
 constructor method, passing all fields individually.   Special characters
 such as those within passwords may be passed without any modification::
 
-    from pybatis import URL
+    from pbatis import URL
 
     url_object = URL.create(
         "postgresql+pg8000",
@@ -146,7 +146,7 @@ such as those within passwords may be passed without any modification::
 The constructed :class:`.URL` object may then be passed directly to
 :func:`_sa.create_engine` in place of a string argument::
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     engine = create_engine(url_object)
 
@@ -274,17 +274,17 @@ documentation.
 Engine Creation API
 ===================
 
-.. autofunction:: pybatis.create_engine
+.. autofunction:: pbatis.create_engine
 
-.. autofunction:: pybatis.engine_from_config
+.. autofunction:: pbatis.engine_from_config
 
-.. autofunction:: pybatis.create_mock_engine
+.. autofunction:: pbatis.create_mock_engine
 
-.. autofunction:: pybatis.engine.make_url
+.. autofunction:: pbatis.engine.make_url
 
-.. autofunction:: pybatis.create_pool_from_url
+.. autofunction:: pbatis.create_pool_from_url
 
-.. autoclass:: pybatis.engine.URL
+.. autoclass:: pbatis.engine.URL
     :members:
 
 Pooling
@@ -354,7 +354,7 @@ supported at this level.
   for a given URL may be performed using the :meth:`.Dialect.create_connect_args`
   method directly as follows::
 
-    >>> from pybatis import create_engine
+    >>> from pbatis import create_engine
     >>> engine = create_engine(
     ...     "mysql+pymysql://some_user:some_pass@some_host/test?charset=utf8mb4"
     ... )
@@ -406,7 +406,7 @@ customize how the DBAPI ``connect()`` function itself is called using the
 ``*args, **kwargs`` that the dialect would send to ``connect()``. These
 collections can then be modified in place to alter how they are used::
 
-    from pybatis import event
+    from pbatis import event
 
     engine = create_engine("postgresql+psycopg2://user:pass@hostname/dbname")
 
@@ -426,7 +426,7 @@ insert an authentication token that might change over the lifespan of an
 ``get_authentication_token()`` and passed to the DBAPI in  a ``token``
 parameter, this could be implemented as::
 
-    from pybatis import event
+    from pbatis import event
 
     engine = create_engine("postgresql+psycopg2://user@hostname/dbname")
 
@@ -450,7 +450,7 @@ as for setting special flags or running certain commands, the
 hook is called for every new connection created, before it is used by
 PyBatis::
 
-    from pybatis import event
+    from pbatis import event
 
     engine = create_engine("postgresql+psycopg2://user:pass@hostname/dbname")
 
@@ -468,7 +468,7 @@ Finally, the :meth:`.DialectEvents.do_connect` event hook can also allow us to t
 over the connection process entirely by establishing the connection
 and returning it::
 
-    from pybatis import event
+    from pbatis import event
 
     engine = create_engine("postgresql+psycopg2://user:pass@hostname/dbname")
 
@@ -501,27 +501,27 @@ for the purposes of local development; these parameters ultimately interact
 with the regular Python loggers described below.
 
 This section assumes familiarity with the above linked logging module. All
-logging performed by PyBatis exists underneath the ``pybatis``
-namespace, as used by ``logging.getLogger('pybatis')``. When logging has
+logging performed by PyBatis exists underneath the ``pbatis``
+namespace, as used by ``logging.getLogger('pbatis')``. When logging has
 been configured (i.e. such as via ``logging.basicConfig()``), the general
 namespace of SA loggers that can be turned on is as follows:
 
-* ``pybatis.engine`` - controls SQL echoing.  Set to ``logging.INFO`` for
+* ``pbatis.engine`` - controls SQL echoing.  Set to ``logging.INFO`` for
   SQL query output, ``logging.DEBUG`` for query + result set output.  These
   settings are equivalent to ``echo=True`` and ``echo="debug"`` on
   :paramref:`_sa.create_engine.echo`, respectively.
 
-* ``pybatis.pool`` - controls connection pool logging.  Set to
+* ``pbatis.pool`` - controls connection pool logging.  Set to
   ``logging.INFO`` to log connection invalidation and recycle events; set to
   ``logging.DEBUG`` to additionally log all pool checkins and checkouts.
   These settings are equivalent to ``echo_pool=True`` and ``echo_pool="debug"``
   on :paramref:`_sa.create_engine.echo_pool`, respectively.
 
-* ``pybatis.dialects`` - controls custom logging for SQL dialects, to the
+* ``pbatis.dialects`` - controls custom logging for SQL dialects, to the
   extent that logging is used within specific dialects, which is generally
   minimal.
 
-* ``pybatis.orm`` - controls logging of various ORM functions to the extent
+* ``pbatis.orm`` - controls logging of various ORM functions to the extent
   that logging is used within the ORM, which is generally minimal.  Set to
   ``logging.INFO`` to log some top-level information on mapper configurations.
 
@@ -531,10 +531,10 @@ For example, to log SQL queries using Python logging instead of the
     import logging
 
     logging.basicConfig()
-    logging.getLogger("pybatis.engine").setLevel(logging.INFO)
+    logging.getLogger("pbatis.engine").setLevel(logging.INFO)
 
 By default, the log level is set to ``logging.WARNING`` within the entire
-``pybatis`` namespace so that no log operations occur, even within an
+``pbatis`` namespace so that no log operations occur, even within an
 application that has logging enabled otherwise.
 
 .. note::
@@ -558,25 +558,25 @@ As mentioned previously, the :paramref:`_sa.create_engine.echo` and :paramref:`_
 parameters are a shortcut to immediate logging to ``sys.stdout``::
 
 
-    >>> from pybatis import create_engine, text
+    >>> from pbatis import create_engine, text
     >>> e = create_engine("sqlite://", echo=True, echo_pool="debug")
     >>> with e.connect() as conn:
     ...     print(conn.scalar(text("select 'hi'")))
-    2020-10-24 12:54:57,701 DEBUG pybatis.pool.impl.SingletonThreadPool Created new connection <sqlite3.Connection object at 0x7f287819ac60>
-    2020-10-24 12:54:57,701 DEBUG pybatis.pool.impl.SingletonThreadPool Connection <sqlite3.Connection object at 0x7f287819ac60> checked out from pool
-    2020-10-24 12:54:57,702 INFO pybatis.engine.Engine select 'hi'
-    2020-10-24 12:54:57,702 INFO pybatis.engine.Engine ()
+    2020-10-24 12:54:57,701 DEBUG pbatis.pool.impl.SingletonThreadPool Created new connection <sqlite3.Connection object at 0x7f287819ac60>
+    2020-10-24 12:54:57,701 DEBUG pbatis.pool.impl.SingletonThreadPool Connection <sqlite3.Connection object at 0x7f287819ac60> checked out from pool
+    2020-10-24 12:54:57,702 INFO pbatis.engine.Engine select 'hi'
+    2020-10-24 12:54:57,702 INFO pbatis.engine.Engine ()
     hi
-    2020-10-24 12:54:57,703 DEBUG pybatis.pool.impl.SingletonThreadPool Connection <sqlite3.Connection object at 0x7f287819ac60> being returned to pool
-    2020-10-24 12:54:57,704 DEBUG pybatis.pool.impl.SingletonThreadPool Connection <sqlite3.Connection object at 0x7f287819ac60> rollback-on-return
+    2020-10-24 12:54:57,703 DEBUG pbatis.pool.impl.SingletonThreadPool Connection <sqlite3.Connection object at 0x7f287819ac60> being returned to pool
+    2020-10-24 12:54:57,704 DEBUG pbatis.pool.impl.SingletonThreadPool Connection <sqlite3.Connection object at 0x7f287819ac60> rollback-on-return
 
 Use of these flags is roughly equivalent to::
 
     import logging
 
     logging.basicConfig()
-    logging.getLogger("pybatis.engine").setLevel(logging.INFO)
-    logging.getLogger("pybatis.pool").setLevel(logging.DEBUG)
+    logging.getLogger("pbatis.engine").setLevel(logging.INFO)
+    logging.getLogger("pbatis.pool").setLevel(logging.DEBUG)
 
 It's important to note that these two flags work **independently** of any
 existing logging configuration, and will make use of ``logging.basicConfig()``
@@ -588,27 +588,27 @@ getting duplicate log lines.
 Setting the Logging Name
 -------------------------
 
-The logger name for :class:`~pybatis.engine.Engine` or
-:class:`~pybatis.pool.Pool` is set to be the module-qualified class name of the
+The logger name for :class:`~pbatis.engine.Engine` or
+:class:`~pbatis.pool.Pool` is set to be the module-qualified class name of the
 object.  This name can be further qualified with an additional name
 using the
 :paramref:`_sa.create_engine.logging_name` and
 :paramref:`_sa.create_engine.pool_logging_name` parameters with
-:func:`pybatis.create_engine`; the name will be appended to existing
+:func:`pbatis.create_engine`; the name will be appended to existing
 class-qualified logging name.   This use is recommended for applications that
 make use of multiple global :class:`.Engine` instances simultaneously, so
 that they may be distinguished in logging::
 
     >>> import logging
-    >>> from pybatis import create_engine
-    >>> from pybatis import text
+    >>> from pbatis import create_engine
+    >>> from pbatis import text
     >>> logging.basicConfig()
-    >>> logging.getLogger("pybatis.engine.Engine.myengine").setLevel(logging.INFO)
+    >>> logging.getLogger("pbatis.engine.Engine.myengine").setLevel(logging.INFO)
     >>> e = create_engine("sqlite://", logging_name="myengine")
     >>> with e.connect() as conn:
     ...     conn.execute(text("select 'hi'"))
-    2020-10-24 12:47:04,291 INFO pybatis.engine.Engine.myengine select 'hi'
-    2020-10-24 12:47:04,292 INFO pybatis.engine.Engine.myengine ()
+    2020-10-24 12:47:04,291 INFO pbatis.engine.Engine.myengine select 'hi'
+    2020-10-24 12:47:04,292 INFO pbatis.engine.Engine.myengine ()
 
 .. tip::
 
@@ -618,10 +618,10 @@ that they may be distinguished in logging::
     :paramref:`_sa.create_engine.echo_pool`. However, an unavoidable double logging
     condition will occur if other engines are created with echo flags set to True
     and **no** logging name. This is because a handler will be added automatically
-    for ``pybatis.engine.Engine`` which will log messages both for the name-less
+    for ``pbatis.engine.Engine`` which will log messages both for the name-less
     engine as well as engines with logging names.   For example::
 
-        from pybatis import create_engine, text
+        from pbatis import create_engine, text
 
         e1 = create_engine("sqlite://", echo=True, logging_name="myname")
         with e1.begin() as conn:
@@ -659,14 +659,14 @@ The :paramref:`_engine.Connection.execution_options.logging_token` parameter
 accepts a string argument that may be used to establish per-connection tracking
 tokens::
 
-    >>> from pybatis import create_engine
+    >>> from pbatis import create_engine
     >>> e = create_engine("sqlite://", echo="debug")
     >>> with e.connect().execution_options(logging_token="track1") as conn:
     ...     conn.execute(text("select 1")).all()
-    2021-02-03 11:48:45,754 INFO pybatis.engine.Engine [track1] select 1
-    2021-02-03 11:48:45,754 INFO pybatis.engine.Engine [track1] [raw sql] ()
-    2021-02-03 11:48:45,754 DEBUG pybatis.engine.Engine [track1] Col ('1',)
-    2021-02-03 11:48:45,755 DEBUG pybatis.engine.Engine [track1] Row (1,)
+    2021-02-03 11:48:45,754 INFO pbatis.engine.Engine [track1] select 1
+    2021-02-03 11:48:45,754 INFO pbatis.engine.Engine [track1] [raw sql] ()
+    2021-02-03 11:48:45,754 DEBUG pbatis.engine.Engine [track1] Col ('1',)
+    2021-02-03 11:48:45,755 DEBUG pbatis.engine.Engine [track1] Row (1,)
 
 The :paramref:`_engine.Connection.execution_options.logging_token` parameter
 may also be established on engines or sub-engines via
@@ -674,23 +674,23 @@ may also be established on engines or sub-engines via
 This may be useful to apply different logging tokens to different components
 of an application without creating new engines::
 
-    >>> from pybatis import create_engine
+    >>> from pbatis import create_engine
     >>> e = create_engine("sqlite://", echo="debug")
     >>> e1 = e.execution_options(logging_token="track1")
     >>> e2 = e.execution_options(logging_token="track2")
     >>> with e1.connect() as conn:
     ...     conn.execute(text("select 1")).all()
-    2021-02-03 11:51:08,960 INFO pybatis.engine.Engine [track1] select 1
-    2021-02-03 11:51:08,960 INFO pybatis.engine.Engine [track1] [raw sql] ()
-    2021-02-03 11:51:08,960 DEBUG pybatis.engine.Engine [track1] Col ('1',)
-    2021-02-03 11:51:08,961 DEBUG pybatis.engine.Engine [track1] Row (1,)
+    2021-02-03 11:51:08,960 INFO pbatis.engine.Engine [track1] select 1
+    2021-02-03 11:51:08,960 INFO pbatis.engine.Engine [track1] [raw sql] ()
+    2021-02-03 11:51:08,960 DEBUG pbatis.engine.Engine [track1] Col ('1',)
+    2021-02-03 11:51:08,961 DEBUG pbatis.engine.Engine [track1] Row (1,)
 
     >>> with e2.connect() as conn:
     ...     conn.execute(text("select 2")).all()
-    2021-02-03 11:52:05,518 INFO pybatis.engine.Engine [track2] Select 1
-    2021-02-03 11:52:05,519 INFO pybatis.engine.Engine [track2] [raw sql] ()
-    2021-02-03 11:52:05,520 DEBUG pybatis.engine.Engine [track2] Col ('1',)
-    2021-02-03 11:52:05,520 DEBUG pybatis.engine.Engine [track2] Row (1,)
+    2021-02-03 11:52:05,518 INFO pbatis.engine.Engine [track2] Select 1
+    2021-02-03 11:52:05,519 INFO pbatis.engine.Engine [track2] [raw sql] ()
+    2021-02-03 11:52:05,520 DEBUG pbatis.engine.Engine [track2] Col ('1',)
+    2021-02-03 11:52:05,520 DEBUG pbatis.engine.Engine [track2] Row (1,)
 
 
 Hiding Parameters
@@ -704,5 +704,5 @@ these parameters from being logged for privacy purposes, enable the
     >>> e = create_engine("sqlite://", echo=True, hide_parameters=True)
     >>> with e.connect() as conn:
     ...     conn.execute(text("select :some_private_name"), {"some_private_name": "pii"})
-    2020-10-24 12:48:32,808 INFO pybatis.engine.Engine select ?
-    2020-10-24 12:48:32,808 INFO pybatis.engine.Engine [SQL parameters hidden due to hide_parameters=True]
+    2020-10-24 12:48:32,808 INFO pbatis.engine.Engine select ?
+    2020-10-24 12:48:32,808 INFO pbatis.engine.Engine [SQL parameters hidden due to hide_parameters=True]

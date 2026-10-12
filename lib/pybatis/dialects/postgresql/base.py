@@ -24,7 +24,7 @@ integer-based primary key columns, which generates a sequence and server side
 default corresponding to the column.
 
 To specify a specific named sequence to be used for primary key generation,
-use the :func:`~pybatis.schema.Sequence` construct::
+use the :func:`~pbatis.schema.Sequence` construct::
 
     Table(
         "sometable",
@@ -42,7 +42,7 @@ place if PostgreSQL 8.2 or later is in use. As a fallback approach, the
 sequence, whether specified explicitly or implicitly via ``SERIAL``, is
 executed independently beforehand, the returned value to be used in the
 subsequent insert. Note that when an
-:func:`~pybatis.sql.expression.insert()` construct is executed using
+:func:`~pbatis.sql.expression.insert()` construct is executed using
 "executemany" semantics, the "last inserted identifier" functionality does not
 apply; no RETURNING clause is emitted nor is the sequence pre-executed in this
 case.
@@ -55,7 +55,7 @@ PostgreSQL 10 and above have a new IDENTITY feature that supersedes the use
 of SERIAL. The :class:`_schema.Identity` construct in a
 :class:`_schema.Column` can be used to control its behavior::
 
-    from pybatis import Table, Column, MetaData, Integer, Computed
+    from pbatis import Table, Column, MetaData, Integer, Computed
 
     metadata = MetaData()
 
@@ -88,8 +88,8 @@ The CREATE TABLE for the above :class:`_schema.Table` object would be:
    of IDENTITY, and could use the following compilation hook to replace
    occurrences of SERIAL with IDENTITY::
 
-       from pybatis.schema import CreateColumn
-       from pybatis.ext.compiler import compiles
+       from pbatis.schema import CreateColumn
+       from pbatis.ext.compiler import compiles
 
 
        @compiles(CreateColumn, "postgresql")
@@ -122,7 +122,7 @@ PostgreSQL 18 and above UUID with uuidv7 as a server default
 PostgreSQL 18's ``uuidv7`` SQL function is available as any other
 SQL function using the :data:`_sql.func` namespace::
 
-    >>> from pybatis import select, func
+    >>> from pbatis import select, func
     >>> print(select(func.uuidv7()))
     SELECT uuidv7() AS uuidv7_1
 
@@ -304,8 +304,8 @@ as it's usually important that the DBAPI's own tracking of commit/rollback
 will remain consistent with the state of the transaction::
 
 
-    from pybatis import create_engine
-    from pybatis import event
+    from pbatis import create_engine
+    from pbatis import event
 
     postgresql_engine = create_engine(
         "postgresql+psycopg2://scott:tiger@hostname/dbname",
@@ -350,8 +350,8 @@ are used automatically, the "SET SESSION search_path" command may be invoked
 for all connections in a pool using the following event handler, as discussed
 at :ref:`schema_set_default_connections`::
 
-    from pybatis import event
-    from pybatis import create_engine
+    from pbatis import event
+    from pbatis import create_engine
 
     engine = create_engine("postgresql+psycopg2://scott:tiger@host/dbname")
 
@@ -518,13 +518,13 @@ in order to determine the remote schema name.  That is, if our ``search_path``
 were set to include ``test_schema``, and we invoked a table
 reflection process as follows::
 
-    >>> from pybatis import Table, MetaData, create_engine, text
+    >>> from pbatis import Table, MetaData, create_engine, text
     >>> engine = create_engine("postgresql+psycopg2://scott:tiger@localhost/test")
     >>> with engine.connect() as conn:
     ...     conn.execute(text("SET search_path TO test_schema, public"))
     ...     metadata_obj = MetaData()
     ...     referring = Table("referring", metadata_obj, autoload_with=conn)
-    <pybatis.engine.result.CursorResult object at 0x101612ed0>
+    <pbatis.engine.result.CursorResult object at 0x101612ed0>
 
 The above process would deliver to the :attr:`_schema.MetaData.tables`
 collection
@@ -548,7 +548,7 @@ dialect-specific argument to both :class:`_schema.Table` as well as
     ...         autoload_with=conn,
     ...         postgresql_ignore_search_path=True,
     ...     )
-    <pybatis.engine.result.CursorResult object at 0x1016126d0>
+    <pbatis.engine.result.CursorResult object at 0x1016126d0>
 
 We will now have ``test_schema.referred`` stored as schema-qualified::
 
@@ -633,7 +633,7 @@ and :meth:`~.postgresql.Insert.on_conflict_do_nothing`:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.dialects.postgresql import insert
+    >>> from pbatis.dialects.postgresql import insert
     >>> insert_stmt = insert(my_table).values(
     ...     id="some_existing_id", data="inserted value"
     ... )
@@ -890,7 +890,7 @@ with other backends.
 
    To render exactly what was rendered in 1.4, use the following form::
 
-        from pybatis import func
+        from pbatis import func
 
         select(sometable.c.text.bool_op("@@")(func.to_tsquery("search string")))
 
@@ -921,8 +921,8 @@ would generate:
 
 The :class:`_postgresql.TSVECTOR` type can provide for explicit CAST::
 
-    from pybatis.dialects.postgresql import TSVECTOR
-    from pybatis import select, cast
+    from pbatis.dialects.postgresql import TSVECTOR
+    from pbatis import select, cast
 
     select(cast("some text", TSVECTOR))
 
@@ -935,7 +935,7 @@ produces a statement equivalent to:
 The ``func`` namespace is augmented by the PostgreSQL dialect to set up
 correct argument and return types for most full text search functions.
 These functions are used automatically by the :attr:`_sql.func` namespace
-assuming the ``pybatis.dialects.postgresql`` package has been imported,
+assuming the ``pbatis.dialects.postgresql`` package has been imported,
 or :func:`_sa.create_engine` has been invoked using a ``postgresql``
 dialect.  These functions are documented at:
 
@@ -1235,7 +1235,7 @@ The :class:`_reflection.Inspector`
 used for the PostgreSQL backend is an instance
 of :class:`.PGInspector`, which offers additional methods::
 
-    from pybatis import create_engine, inspect
+    from pbatis import create_engine, inspect
 
     engine = create_engine("postgresql+psycopg2://localhost/test")
     insp = inspect(engine)  # will be a PGInspector
@@ -1276,7 +1276,7 @@ For schema-qualified parent table names, use :class:`.quoted_name` with
 ``quote=False`` to prevent the dotted name from being quoted as a single
 identifier::
 
-    from pybatis.sql import quoted_name
+    from pbatis.sql import quoted_name
 
     Table(
         "some_table",
@@ -1451,7 +1451,7 @@ dialect in conjunction with :class:`.CreateView`.
 Specifies view-level options for :class:`.CreateView` using the ``WITH``
 clause::
 
-    from pybatis import CreateView, select
+    from pbatis import CreateView, select
 
     CreateView(
         select(my_table),
@@ -1489,7 +1489,7 @@ towards CHECK and FOREIGN KEY constraints when the constraint is being added
 to an existing table via ALTER TABLE, and has the effect that existing rows
 are not scanned during the ALTER operation against the constraint being added.
 
-When using a SQL migration tool such as `Alembic <https://alembic.pybatis.org>`_
+When using a SQL migration tool such as `Alembic <https://alembic.pbatis.org>`_
 that renders ALTER TABLE constructs, the ``postgresql_not_valid`` argument
 may be specified as an additional keyword argument within the operation
 that creates the constraint, as in the following Alembic example::
@@ -1602,7 +1602,7 @@ PyBatis's support for the "GENERATED ALWAYS AS" SQL instruction, which
 establishes a dynamic, automatically populated value for a column, is available
 using the :ref:`computed_ddl` feature of PyBatis DDL.   E.g.::
 
-    from pybatis import Table, Column, MetaData, Integer, Computed
+    from pbatis import Table, Column, MetaData, Integer, Computed
 
     metadata_obj = MetaData()
 
@@ -1697,7 +1697,7 @@ Examples from PostgreSQL's reference documentation follow below:
 
   .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select, func
+    >>> from pbatis import select, func
     >>> stmt = select(
     ...     func.json_each('{"a":"foo", "b":"bar"}').table_valued("key", "value")
     ... )
@@ -1709,7 +1709,7 @@ Examples from PostgreSQL's reference documentation follow below:
 
   .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select, func, literal_column
+    >>> from pbatis import select, func, literal_column
     >>> stmt = select(
     ...     func.json_populate_record(
     ...         literal_column("null::myrowtype"), '{"a":1,"b":2}'
@@ -1728,7 +1728,7 @@ Examples from PostgreSQL's reference documentation follow below:
 
   .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select, func, column, Integer, Text
+    >>> from pbatis import select, func, column, Integer, Text
     >>> stmt = select(
     ...     func.json_to_record('{"a":1,"b":[1,2,3],"c":"bar"}')
     ...     .table_valued(
@@ -1751,7 +1751,7 @@ Examples from PostgreSQL's reference documentation follow below:
 
   .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select, func
+    >>> from pbatis import select, func
     >>> stmt = select(
     ...     func.generate_series(4, 1, -1)
     ...     .table_valued("value", with_ordinality="ordinality")
@@ -1783,7 +1783,7 @@ scalar value.  PostgreSQL functions such as ``json_array_elements()``,
 
   .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select, func
+    >>> from pbatis import select, func
     >>> stmt = select(
     ...     func.json_array_elements('["one", "two"]').column_valued("x")
     ... )
@@ -1796,8 +1796,8 @@ scalar value.  PostgreSQL functions such as ``json_array_elements()``,
 
   .. sourcecode:: pycon+sql
 
-    >>> from pybatis.dialects.postgresql import array
-    >>> from pybatis import select, func
+    >>> from pbatis.dialects.postgresql import array
+    >>> from pbatis import select, func
     >>> stmt = select(func.unnest(array([1, 2])).column_valued())
     >>> print(stmt)
     {printsql}SELECT anon_1
@@ -1808,8 +1808,8 @@ scalar value.  PostgreSQL functions such as ``json_array_elements()``,
 
   .. sourcecode:: pycon+sql
 
-    >>> from pybatis import table, column, ARRAY, Integer
-    >>> from pybatis import select, func
+    >>> from pbatis import table, column, ARRAY, Integer
+    >>> from pbatis import select, func
     >>> t = table("t", column("value", ARRAY(Integer)))
     >>> stmt = select(func.unnest(t.c.value).column_valued("unnested_value"))
     >>> print(stmt)
@@ -1830,7 +1830,7 @@ Built-in support for rendering a ``ROW`` may be approximated using
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import table, column, func, tuple_
+    >>> from pbatis import table, column, func, tuple_
     >>> t = table("t", column("id"), column("fk"))
     >>> stmt = (
     ...     t.select()
@@ -1863,7 +1863,7 @@ itself:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import table, column, func, select
+    >>> from pbatis import table, column, func, select
     >>> a = table("a", column("id"), column("x"), column("y"))
     >>> stmt = select(func.row_to_json(a.table_valued()))
     >>> print(stmt)
@@ -2202,10 +2202,10 @@ class PGCompiler(compiler.SQLCompiler):
             raise exc.CompileError(
                 f'Can\'t compile "{element.name}()" full text search '
                 f"function construct that does not originate from the "
-                f'"pybatis.dialects.postgresql" package.  '
-                f'Please ensure "import pybatis.dialects.postgresql" is '
+                f'"pbatis.dialects.postgresql" package.  '
+                f'Please ensure "import pbatis.dialects.postgresql" is '
                 f"called before constructing "
-                f'"pybatis.func.{element.name}()" to ensure registration '
+                f'"pbatis.func.{element.name}()" to ensure registration '
                 f"of the correct argument and return types."
             )
 

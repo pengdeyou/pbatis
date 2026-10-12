@@ -73,12 +73,12 @@ Using SQL Expressions with Sessions
 ===================================
 
 SQL expressions and strings can be executed via the
-:class:`~pybatis.orm.session.Session` within its transactional context.
+:class:`~pbatis.orm.session.Session` within its transactional context.
 This is most easily accomplished using the
 :meth:`~.Session.execute` method, which returns a
-:class:`~pybatis.engine.CursorResult` in the same manner as an
-:class:`~pybatis.engine.Engine` or
-:class:`~pybatis.engine.Connection`::
+:class:`~pbatis.engine.CursorResult` in the same manner as an
+:class:`~pbatis.engine.Engine` or
+:class:`~pbatis.engine.Connection`::
 
     Session = sessionmaker(bind=engine)
     session = Session()
@@ -89,8 +89,8 @@ This is most easily accomplished using the
     # execute a SQL expression construct
     result = session.execute(select(mytable).where(mytable.c.id == 7))
 
-The current :class:`~pybatis.engine.Connection` held by the
-:class:`~pybatis.orm.session.Session` is accessible using the
+The current :class:`~pbatis.engine.Connection` held by the
+:class:`~pbatis.orm.session.Session` is accessible using the
 :meth:`~.Session.connection` method::
 
     connection = session.connection()
@@ -192,7 +192,7 @@ column has a default value?  There are two approaches.  One is that
 on a per-instance level, we assign the attribute using the
 :obj:`_expression.null` SQL construct::
 
-    from pybatis import null
+    from pbatis import null
 
     obj = MyObject(id=1, data=null())
     session.add(obj)
@@ -545,7 +545,7 @@ MySQL actually stores a binary value, we need to add an additional "CAST" to our
 usage of "NOW()" so that we retrieve a binary value that can be persisted
 into the column::
 
-    from pybatis import cast, Binary
+    from pbatis import cast, Binary
 
 
     class MyModel(Base):
@@ -695,8 +695,8 @@ arbitrary Python class as a key, which will be used if it is found to be in the
 Supposing two declarative bases are representing two different database
 connections::
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Session
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Session
 
 
     class BaseA(DeclarativeBase):
@@ -782,8 +782,8 @@ a custom :class:`.Session` which delivers the following rules:
         "follower2": create_engine("sqlite:///follower2.db"),
     }
 
-    from pybatis.sql import Update, Delete
-    from pybatis.orm import Session, sessionmaker
+    from pbatis.sql import Update, Delete
+    from pbatis.orm import Session, sessionmaker
     import random
 
 
@@ -825,7 +825,7 @@ keyword, described at :ref:`declarative_abstract`.
 
 .. seealso::
 
-    `Django-style Database Routers in PyBatis <https://techspot.zzzeek.org/2012/01/11/django-style-database-routers-in-pybatis/>`_  - blog post on a more comprehensive example of :meth:`.Session.get_bind`
+    `Django-style Database Routers in PyBatis <https://techspot.zzzeek.org/2012/01/11/django-style-database-routers-in-pbatis/>`_  - blog post on a more comprehensive example of :meth:`.Session.get_bind`
 
 Horizontal Partitioning
 -----------------------

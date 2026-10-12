@@ -34,10 +34,10 @@ highly customized ORM queries and dealing with stale session
 state, commits and rollbacks.
 
 * `ORM Tutorial
-  <https://www.pybatis.org/docs/05/ormtutorial.html>`_
+  <https://www.pbatis.org/docs/05/ormtutorial.html>`_
 
 * `Session Documentation
-  <https://www.pybatis.org/docs/05/session.html>`_
+  <https://www.pbatis.org/docs/05/session.html>`_
 
 Deprecations Source
 ===================
@@ -45,7 +45,7 @@ Deprecations Source
 Another source of information is documented within a series
 of unit tests illustrating up to date usages of some common
 ``Query`` patterns; this file can be viewed at
-[source:pybatis/trunk/test/orm/test_deprecations.py].
+[source:pbatis/trunk/test/orm/test_deprecations.py].
 
 Requirements Changes
 ====================
@@ -58,7 +58,7 @@ Object Relational Mapping
 
 * **Column level expressions within Query.** - as detailed
   in the `tutorial
-  <https://www.pybatis.org/docs/05/ormtutorial.html>`_,
+  <https://www.pbatis.org/docs/05/ormtutorial.html>`_,
   ``Query`` has the capability to create specific SELECT
   statements, not just those against full rows:
 
@@ -500,7 +500,7 @@ Schema/Types
 
   ::
 
-       from pybatis.databases.sqlite import DateTimeMixin
+       from pbatis.databases.sqlite import DateTimeMixin
 
        DateTimeMixin.__legacy_microseconds__ = True
 
@@ -560,7 +560,7 @@ Removed
   map them separately.  An example of this is at
   [wiki:UsageRecipes/EntityName].  More information
   regarding rationale is described at https://groups.google.c
-  om/group/pybatis/browse_thread/thread/9e23a0641a88b96d?
+  om/group/pbatis/browse_thread/thread/9e23a0641a88b96d?
   hl=en .
 
 * **get()/load() cleanup**
@@ -595,7 +595,7 @@ Removed
 
        ad1 = session.query(Address).get(1)
 
-* ``pybatis.orm.relation()``
+* ``pbatis.orm.relation()``
 
 
   The following deprecated keyword arguments have been
@@ -625,12 +625,12 @@ Removed
 
   ::
 
-      from pybatis.orm import aliased
+      from pbatis.orm import aliased
 
       address_alias = aliased(Address)
       print(session.query(User, address_alias).join((address_alias, User.addresses)).all())
 
-* ``pybatis.orm.Mapper``
+* ``pbatis.orm.Mapper``
 
 
   * instances()
@@ -653,18 +653,18 @@ Removed
   Mapped classes no are longer instrumented with a "c" class
   attribute; e.g. ``MyClass.c``
 
-* ``pybatis.orm.collections``
+* ``pbatis.orm.collections``
 
 
   The _prepare_instrumentation alias for
   prepare_instrumentation has been removed.
 
-* ``pybatis.orm``
+* ``pbatis.orm``
 
 
   Removed the ``EXT_PASS`` alias of ``EXT_CONTINUE``.
 
-* ``pybatis.engine``
+* ``pbatis.engine``
 
 
   The alias from ``DefaultDialect.preexecute_sequences`` to
@@ -673,51 +673,51 @@ Removed
   The deprecated engine_descriptors() function has been
   removed.
 
-* ``pybatis.ext.activemapper``
+* ``pbatis.ext.activemapper``
 
 
   Module removed.
 
-* ``pybatis.ext.assignmapper``
+* ``pbatis.ext.assignmapper``
 
 
   Module removed.
 
-* ``pybatis.ext.associationproxy``
+* ``pbatis.ext.associationproxy``
 
 
   Pass-through of keyword args on the proxy's
   ``.append(item, \**kw)`` has been removed and is now
   simply ``.append(item)``
 
-* ``pybatis.ext.selectresults``,
-  ``pybatis.mods.selectresults``
+* ``pbatis.ext.selectresults``,
+  ``pbatis.mods.selectresults``
 
   Modules removed.
 
-* ``pybatis.ext.declarative``
+* ``pbatis.ext.declarative``
 
 
   ``declared_synonym()`` removed.
 
-* ``pybatis.ext.sessioncontext``
+* ``pbatis.ext.sessioncontext``
 
 
   Module removed.
 
-* ``pybatis.log``
+* ``pbatis.log``
 
 
   The ``SADeprecationWarning`` alias to
-  ``pybatis.exc.SADeprecationWarning`` has been removed.
+  ``pbatis.exc.SADeprecationWarning`` has been removed.
 
-* ``pybatis.exc``
+* ``pbatis.exc``
 
 
   ``exc.AssertionError`` has been removed and usage replaced
   by the Python built-in of the same name.
 
-* ``pybatis.databases.mysql``
+* ``pbatis.databases.mysql``
 
 
   The deprecated ``get_version_info`` dialect method has
@@ -726,20 +726,20 @@ Removed
 Renamed or Moved
 ================
 
-* ``pybatis.exceptions`` is now ``pybatis.exc``
+* ``pbatis.exceptions`` is now ``pbatis.exc``
 
 
   The module may still be imported under the old name until
   0.6.
 
 * ``FlushError``, ``ConcurrentModificationError``,
-  ``UnmappedColumnError`` -> pybatis.orm.exc
+  ``UnmappedColumnError`` -> pbatis.orm.exc
 
   These exceptions moved to the orm package.  Importing
-  'pybatis.orm' will install aliases in pybatis.exc
+  'pbatis.orm' will install aliases in pbatis.exc
   for compatibility until 0.6.
 
-* ``pybatis.logging`` -> ``pybatis.log``
+* ``pbatis.logging`` -> ``pbatis.log``
 
 
   This internal module was renamed.  No longer needs to be
@@ -757,11 +757,11 @@ Deprecated
 
   All three replaced by ``Session.add()``
 
-* ``pybatis.PassiveDefault``
+* ``pbatis.PassiveDefault``
 
 
   Use ``Column(server_default=...)`` Translates to
-  pybatis.DefaultClause() under the hood.
+  pbatis.DefaultClause() under the hood.
 
 * ``session.Query().iterate_instances()``. It has been
   renamed to ``instances()``.

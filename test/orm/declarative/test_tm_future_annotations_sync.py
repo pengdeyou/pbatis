@@ -37,71 +37,71 @@ import uuid
 import typing_extensions
 from typing_extensions import TypeAliasType
 
-from pybatis import BIGINT
-from pybatis import BigInteger
-from pybatis import Column
-from pybatis import DateTime
-from pybatis import exc
-from pybatis import exc as sa_exc
-from pybatis import Float
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Identity
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import JSON
-from pybatis import Numeric
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import types
-from pybatis import VARCHAR
-from pybatis.exc import ArgumentError
-from pybatis.ext.associationproxy import association_proxy
-from pybatis.ext.associationproxy import AssociationProxy
-from pybatis.ext.mutable import MutableDict
-from pybatis.orm import as_declarative
-from pybatis.orm import composite
-from pybatis.orm import declarative_base
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import declared_attr
-from pybatis.orm import deferred
-from pybatis.orm import DynamicMapped
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import foreign
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import MappedAsDataclass
-from pybatis.orm import Relationship
-from pybatis.orm import relationship
-from pybatis.orm import remote
-from pybatis.orm import Session
-from pybatis.orm import undefer
-from pybatis.orm import WriteOnlyMapped
-from pybatis.orm.attributes import _CollectionAttributeImpl
-from pybatis.orm.collections import attribute_keyed_dict
-from pybatis.orm.collections import KeyFuncDict
-from pybatis.orm.dynamic import _DynamicAttributeImpl
-from pybatis.orm.properties import MappedColumn
-from pybatis.orm.writeonly import _WriteOnlyAttributeImpl
-from pybatis.schema import CreateTable
-from pybatis.sql.base import _NoArg
-from pybatis.sql.sqltypes import Enum
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_deprecated
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_not
-from pybatis.testing import is_true
-from pybatis.testing import requires
-from pybatis.testing import Variation
-from pybatis.testing.assertions import ne_
-from pybatis.testing.fixtures import fixture_session
+from pbatis import BIGINT
+from pbatis import BigInteger
+from pbatis import Column
+from pbatis import DateTime
+from pbatis import exc
+from pbatis import exc as sa_exc
+from pbatis import Float
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Identity
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import JSON
+from pbatis import Numeric
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import types
+from pbatis import VARCHAR
+from pbatis.exc import ArgumentError
+from pbatis.ext.associationproxy import association_proxy
+from pbatis.ext.associationproxy import AssociationProxy
+from pbatis.ext.mutable import MutableDict
+from pbatis.orm import as_declarative
+from pbatis.orm import composite
+from pbatis.orm import declarative_base
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import declared_attr
+from pbatis.orm import deferred
+from pbatis.orm import DynamicMapped
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import foreign
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import MappedAsDataclass
+from pbatis.orm import Relationship
+from pbatis.orm import relationship
+from pbatis.orm import remote
+from pbatis.orm import Session
+from pbatis.orm import undefer
+from pbatis.orm import WriteOnlyMapped
+from pbatis.orm.attributes import _CollectionAttributeImpl
+from pbatis.orm.collections import attribute_keyed_dict
+from pbatis.orm.collections import KeyFuncDict
+from pbatis.orm.dynamic import _DynamicAttributeImpl
+from pbatis.orm.properties import MappedColumn
+from pbatis.orm.writeonly import _WriteOnlyAttributeImpl
+from pbatis.schema import CreateTable
+from pbatis.sql.base import _NoArg
+from pbatis.sql.sqltypes import Enum
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_deprecated
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_not
+from pbatis.testing import is_true
+from pbatis.testing import requires
+from pbatis.testing import Variation
+from pbatis.testing.assertions import ne_
+from pbatis.testing.fixtures import fixture_session
 
 # try to differentiate between typing_extensions.TypeAliasType
 # and typing.TypeAliasType
@@ -2162,7 +2162,7 @@ class TypeResolutionTests(fixtures.TestBase, testing.AssertsCompiledSQL):
             "ref_to_column",
         ],
     )
-    def test_construct_lhs_pybatis_type(self, decl_base, argtype):
+    def test_construct_lhs_pbatis_type(self, decl_base, argtype):
         """test for #12329.
 
         of note here are all the different messages we have for when the
@@ -2234,7 +2234,7 @@ class TypeResolutionTests(fixtures.TestBase, testing.AssertsCompiledSQL):
                 # future annotations mode and legacy annotations mode
                 r"The object provided inside the 'data' attribute "
                 "Mapped annotation is not a Python type, it's the object "
-                r"\<pybatis.orm.properties.MappedColumn.*\>. "
+                r"\<pbatis.orm.properties.MappedColumn.*\>. "
                 "Expected a Python type.",
             ):
 
@@ -2279,7 +2279,7 @@ class TypeResolutionTests(fixtures.TestBase, testing.AssertsCompiledSQL):
                     else re.escape(
                         "The type provided inside the 'data' attribute Mapped "
                         "annotation is the PyBatis type "
-                        "<class 'pybatis.sql.sqltypes.BigInteger'>. "
+                        "<class 'pbatis.sql.sqltypes.BigInteger'>. "
                         "Expected a Python type instead"
                     )
                 ),

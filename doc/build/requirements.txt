@@ -1,7 +1,7 @@
-git+https://gitee.com/pybatisorg/changelog.git#egg=changelog
-git+https://gitee.com/pybatisorg/sphinx-paramlinks.git#egg=sphinx-paramlinks
-git+https://gitee.com/pybatisorg/zzzeeksphinx.git#egg=zzzeeksphinx
+git+https://gitee.com/pbatisorg/changelog.git#egg=changelog
+git+https://gitee.com/pbatisorg/sphinx-paramlinks.git#egg=sphinx-paramlinks
+git+https://gitee.com/pbatisorg/zzzeeksphinx.git#egg=zzzeeksphinx
 sphinx-copybutton==0.5.1
 sphinx-autobuild
 typing-extensions  # for autodoc to be able to import source files
-greenlet  # for autodoc to be able to import pybatis source files
+greenlet  # for autodoc to be able to import pbatis source files

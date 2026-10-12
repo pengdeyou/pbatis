@@ -12,15 +12,15 @@ This page illustrates the mappings and fixture data used by the
     >>> from typing import List
     >>> from typing import Optional
     >>>
-    >>> from pybatis import Column
-    >>> from pybatis import create_engine
-    >>> from pybatis import ForeignKey
-    >>> from pybatis import Table
-    >>> from pybatis.orm import DeclarativeBase
-    >>> from pybatis.orm import Mapped
-    >>> from pybatis.orm import mapped_column
-    >>> from pybatis.orm import relationship
-    >>> from pybatis.orm import Session
+    >>> from pbatis import Column
+    >>> from pbatis import create_engine
+    >>> from pbatis import ForeignKey
+    >>> from pbatis import Table
+    >>> from pbatis.orm import DeclarativeBase
+    >>> from pbatis.orm import Mapped
+    >>> from pbatis.orm import mapped_column
+    >>> from pbatis.orm import relationship
+    >>> from pbatis.orm import Session
     >>>
     >>>
     >>> class Base(DeclarativeBase):
@@ -71,13 +71,13 @@ This page illustrates the mappings and fixture data used by the
     ...         User(
     ...             name="spongebob",
     ...             fullname="Spongebob Squarepants",
-    ...             addresses=[Address(email_address="spongebob@pybatis.org")],
+    ...             addresses=[Address(email_address="spongebob@pbatis.org")],
     ...         ),
     ...         User(
     ...             name="sandy",
     ...             fullname="Sandy Cheeks",
     ...             addresses=[
-    ...                 Address(email_address="sandy@pybatis.org"),
+    ...                 Address(email_address="sandy@pbatis.org"),
     ...                 Address(email_address="squirrel@squirrelpower.org"),
     ...             ],
     ...         ),
@@ -89,7 +89,7 @@ This page illustrates the mappings and fixture data used by the
     ...         User(
     ...             name="squidward",
     ...             fullname="Squidward Tentacles",
-    ...             addresses=[Address(email_address="stentcl@pybatis.org")],
+    ...             addresses=[Address(email_address="stentcl@pbatis.org")],
     ...         ),
     ...         User(name="ehkrabs", fullname="Eugene H. Krabs"),
     ...     ]

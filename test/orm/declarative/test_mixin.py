@@ -2,50 +2,50 @@ from operator import is_not
 from typing import Annotated
 import weakref
 
-import pybatis as sa
-from pybatis import event
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import schema
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import base as orm_base
-from pybatis.orm import class_mapper
-from pybatis.orm import clear_mappers
-from pybatis.orm import close_all_sessions
-from pybatis.orm import column_property
-from pybatis.orm import configure_mappers
-from pybatis.orm import declarative_base
-from pybatis.orm import declarative_mixin
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import declared_attr
-from pybatis.orm import deferred
-from pybatis.orm import events as orm_events
-from pybatis.orm import has_inherited_table
-from pybatis.orm import Mapped
-from pybatis.orm import registry
-from pybatis.orm import relationship
-from pybatis.orm import synonym
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing import uses_deprecated
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import mapped_column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import gc_collect
-from pybatis.util import classproperty
+import pbatis as sa
+from pbatis import event
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import schema
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import base as orm_base
+from pbatis.orm import class_mapper
+from pbatis.orm import clear_mappers
+from pbatis.orm import close_all_sessions
+from pbatis.orm import column_property
+from pbatis.orm import configure_mappers
+from pbatis.orm import declarative_base
+from pbatis.orm import declarative_mixin
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import declared_attr
+from pbatis.orm import deferred
+from pbatis.orm import events as orm_events
+from pbatis.orm import has_inherited_table
+from pbatis.orm import Mapped
+from pbatis.orm import registry
+from pbatis.orm import relationship
+from pbatis.orm import synonym
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing import uses_deprecated
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import mapped_column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import gc_collect
+from pbatis.util import classproperty
 
 Base = None
 mapper_registry = None
@@ -1945,7 +1945,7 @@ class DeclarativeMixinTest(DeclarativeTestBase):
         eq_(Mapped.__dict__["some_attr"], "MappedSOME ATTR")
 
     def test_arbitrary_attrs_two(self):
-        from pybatis.ext.associationproxy import association_proxy
+        from pbatis.ext.associationproxy import association_proxy
 
         class FilterA(Base):
             __tablename__ = "filter_a"
@@ -2213,8 +2213,8 @@ class DeclarativeMixinPropertyTest(
         eq_(MyModel.t2.__doc__, """this is another document.""")
 
     def test_correct_for_proxies(self):
-        from pybatis.ext.hybrid import hybrid_property
-        from pybatis import inspect
+        from pbatis.ext.hybrid import hybrid_property
+        from pbatis import inspect
 
         class Mixin:
             @hybrid_property
@@ -2252,7 +2252,7 @@ class DeclarativeMixinPropertyTest(
         is_(b1.all_orm_descriptors["hp2"], d1.all_orm_descriptors["hp2"])
 
     def test_correct_for_proxies_doesnt_impact_synonyms(self):
-        from pybatis import inspect
+        from pbatis import inspect
 
         class Mixin:
             @declared_attr
@@ -2484,7 +2484,7 @@ class DeclaredAttrTest(DeclarativeTestBase, testing.AssertsCompiledSQL):
         del A
         gc_collect()
 
-        from pybatis.orm.clsregistry import _key_is_empty
+        from pbatis.orm.clsregistry import _key_is_empty
 
         assert _key_is_empty(
             "A",
@@ -2655,7 +2655,7 @@ class DeclaredAttrTest(DeclarativeTestBase, testing.AssertsCompiledSQL):
         eq_(A.__table__.name, "foo")
 
     def test_col_prop_attrs_associated_w_class_for_mapper_args(self):
-        from pybatis import Column
+        from pbatis import Column
         import collections
 
         asserted = collections.defaultdict(set)

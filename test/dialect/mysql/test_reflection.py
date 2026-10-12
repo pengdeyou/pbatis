@@ -1,44 +1,44 @@
 import re
 
-from pybatis import BigInteger
-from pybatis import Column
-from pybatis import DateTime
-from pybatis import DDL
-from pybatis import DefaultClause
-from pybatis import event
-from pybatis import exc
-from pybatis import Float
-from pybatis import ForeignKey
-from pybatis import ForeignKeyConstraint
-from pybatis import Index
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import LargeBinary
-from pybatis import MetaData
-from pybatis import NCHAR
-from pybatis import Numeric
-from pybatis import select
-from pybatis import SmallInteger
-from pybatis import sql
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import Text
-from pybatis import TIMESTAMP
-from pybatis import types
-from pybatis import Unicode
-from pybatis import UnicodeText
-from pybatis import UniqueConstraint
-from pybatis.dialects.mysql import base as mysql
-from pybatis.dialects.mysql import reflection as _reflection
-from pybatis.schema import CreateIndex
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import mock
+from pbatis import BigInteger
+from pbatis import Column
+from pbatis import DateTime
+from pbatis import DDL
+from pbatis import DefaultClause
+from pbatis import event
+from pbatis import exc
+from pbatis import Float
+from pbatis import ForeignKey
+from pbatis import ForeignKeyConstraint
+from pbatis import Index
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import LargeBinary
+from pbatis import MetaData
+from pbatis import NCHAR
+from pbatis import Numeric
+from pbatis import select
+from pbatis import SmallInteger
+from pbatis import sql
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import Text
+from pbatis import TIMESTAMP
+from pbatis import types
+from pbatis import Unicode
+from pbatis import UnicodeText
+from pbatis import UniqueConstraint
+from pbatis.dialects.mysql import base as mysql
+from pbatis.dialects.mysql import reflection as _reflection
+from pbatis.schema import CreateIndex
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import mock
 
 
 class TypeReflectionTest(fixtures.TestBase):

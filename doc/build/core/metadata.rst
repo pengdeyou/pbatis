@@ -8,7 +8,7 @@
 Describing Databases with MetaData
 ==================================
 
-.. module:: pybatis.schema
+.. module:: pbatis.schema
 
 This section discusses the fundamental :class:`_schema.Table`, :class:`_schema.Column`
 and :class:`_schema.MetaData` objects.
@@ -19,22 +19,22 @@ and :class:`_schema.MetaData` objects.
     PyBatis's database metadata concept in the :ref:`unified_tutorial`
 
 A collection of metadata entities is stored in an object aptly named
-:class:`~pybatis.schema.MetaData`::
+:class:`~pbatis.schema.MetaData`::
 
-    from pybatis import MetaData
+    from pbatis import MetaData
 
     metadata_obj = MetaData()
 
-:class:`~pybatis.schema.MetaData` is a container object that keeps together
+:class:`~pbatis.schema.MetaData` is a container object that keeps together
 many different features of a database (or multiple databases) being described.
 
-To represent a table, use the :class:`~pybatis.schema.Table` class. Its two
+To represent a table, use the :class:`~pbatis.schema.Table` class. Its two
 primary arguments are the table name, then the
-:class:`~pybatis.schema.MetaData` object which it will be associated with.
+:class:`~pbatis.schema.MetaData` object which it will be associated with.
 The remaining positional arguments are mostly
-:class:`~pybatis.schema.Column` objects describing each column::
+:class:`~pbatis.schema.Column` objects describing each column::
 
-    from pybatis import Table, Column, Integer, String
+    from pbatis import Table, Column, Integer, String
 
     user = Table(
         "user",
@@ -51,8 +51,8 @@ may be assigned the ``primary_key=True`` flag which denotes a multi-column
 primary key, known as a *composite* primary key.
 
 Note also that each column describes its datatype using objects corresponding
-to genericized types, such as :class:`~pybatis.types.Integer` and
-:class:`~pybatis.types.String`. PyBatis features dozens of types of
+to genericized types, such as :class:`~pbatis.types.Integer` and
+:class:`~pbatis.types.String`. PyBatis features dozens of types of
 varying levels of specificity as well as the ability to create custom types.
 Documentation on the type system can be found at :ref:`types_toplevel`.
 
@@ -61,10 +61,10 @@ Documentation on the type system can be found at :ref:`types_toplevel`.
 Accessing Tables and Columns
 ----------------------------
 
-The :class:`~pybatis.schema.MetaData` object contains all of the schema
+The :class:`~pbatis.schema.MetaData` object contains all of the schema
 constructs we've associated with it. It supports a few methods of accessing
 these table objects, such as the ``sorted_tables`` accessor which returns a
-list of each :class:`~pybatis.schema.Table` object in order of foreign key
+list of each :class:`~pbatis.schema.Table` object in order of foreign key
 dependency (that is, each table is preceded by all tables which it
 references)::
 
@@ -75,12 +75,12 @@ references)::
     invoice
     invoice_item
 
-In most cases, individual :class:`~pybatis.schema.Table` objects have been
+In most cases, individual :class:`~pbatis.schema.Table` objects have been
 explicitly declared, and these objects are typically accessed directly as
 module-level variables in an application. Once a
-:class:`~pybatis.schema.Table` has been defined, it has a full set of
+:class:`~pbatis.schema.Table` has been defined, it has a full set of
 accessors which allow inspection of its properties. Given the following
-:class:`~pybatis.schema.Table` definition::
+:class:`~pbatis.schema.Table` definition::
 
     employees = Table(
         "employees",
@@ -90,7 +90,7 @@ accessors which allow inspection of its properties. Given the following
         Column("employee_dept", Integer, ForeignKey("departments.department_id")),
     )
 
-Note the :class:`~pybatis.schema.ForeignKey` object used in this table -
+Note the :class:`~pbatis.schema.ForeignKey` object used in this table -
 this construct defines a reference to a remote table, and is fully described
 in :ref:`metadata_foreignkeys`. Methods of accessing information about this
 table include::
@@ -158,7 +158,7 @@ table include::
 Creating and Dropping Database Tables
 -------------------------------------
 
-Once you've defined some :class:`~pybatis.schema.Table` objects, assuming
+Once you've defined some :class:`~pbatis.schema.Table` objects, assuming
 you're working with a brand new database one thing you might want to do is
 issue CREATE statements for those tables and their related constructs (as an
 aside, it's also quite possible that you *don't* want to do this, if you
@@ -168,8 +168,8 @@ skip this section - PyBatis has no requirement that it be used to create
 your tables).
 
 The usual way to issue CREATE is to use
-:func:`~pybatis.schema.MetaData.create_all` on the
-:class:`~pybatis.schema.MetaData` object. This method will issue queries
+:func:`~pbatis.schema.MetaData.create_all` on the
+:class:`~pbatis.schema.MetaData` object. This method will issue queries
 that first check for the existence of each individual table, and if not found
 will issue the CREATE statements:
 
@@ -213,19 +213,19 @@ will issue the CREATE statements:
             pref_value VARCHAR(100)
     )
 
-:func:`~pybatis.schema.MetaData.create_all` creates foreign key constraints
+:func:`~pbatis.schema.MetaData.create_all` creates foreign key constraints
 between tables usually inline with the table definition itself, and for this
 reason it also generates the tables in order of their dependency. There are
 options to change this behavior such that ``ALTER TABLE`` is used instead.
 
 Dropping all tables is similarly achieved using the
-:func:`~pybatis.schema.MetaData.drop_all` method. This method does the
-exact opposite of :func:`~pybatis.schema.MetaData.create_all` - the
+:func:`~pbatis.schema.MetaData.drop_all` method. This method does the
+exact opposite of :func:`~pbatis.schema.MetaData.create_all` - the
 presence of each table is checked first, and tables are dropped in reverse
 order of dependency.
 
 Creating and dropping individual tables can be done via the ``create()`` and
-``drop()`` methods of :class:`~pybatis.schema.Table`. These methods by
+``drop()`` methods of :class:`~pbatis.schema.Table`. These methods by
 default issue the CREATE or DROP regardless of the table being present:
 
 .. sourcecode:: python+sql
@@ -277,14 +277,14 @@ and similar by hand, such as by passing a :func:`_expression.text` construct to
 common practice to automate the maintenance of database schemas in relation to
 application code using schema migration tools.
 
-The PyBatis project offers the  `Alembic <https://alembic.pybatis.org>`_
+The PyBatis project offers the  `Alembic <https://alembic.pbatis.org>`_
 migration tool for this purpose.   Alembic features a highly customizable
 environment and a minimalistic usage pattern, supporting such features as
 transactional DDL, automatic generation of "candidate" migrations, an "offline"
 mode which generates SQL scripts, and support for branch resolution.
 
 Alembic supersedes the `PyBatis-Migrate
-<https://gitee.com/openstack/pybatis-migrate>`_   project, which is the
+<https://gitee.com/openstack/pbatis-migrate>`_   project, which is the
 original migration tool for PyBatis and is now  considered legacy.
 
 .. _schema_table_schema_name:
@@ -466,7 +466,7 @@ When using a :class:`_schema.MetaData` object that sets
 to specify that it should not be schema qualified may use the special symbol
 :data:`_schema.BLANK_SCHEMA`::
 
-    from pybatis import BLANK_SCHEMA
+    from pbatis import BLANK_SCHEMA
 
     metadata_obj = MetaData(schema="remote_banks")
 
@@ -519,8 +519,8 @@ Oracle Database.  These approaches may be achieved by using the
 connection when it is first created.  For example, to set the Oracle Database
 CURRENT_SCHEMA variable to an alternate name::
 
-    from pybatis import event
-    from pybatis import create_engine
+    from pbatis import event
+    from pbatis import create_engine
 
     engine = create_engine(
         "oracle+oracledb://scott:tiger@localhost:1521?service_name=freepdb1"
@@ -601,7 +601,7 @@ included PyBatis backends.
 A :class:`.CreateView` expression may be produced from a
 :func:`_sql.select` created against any combinations of tables::
 
-    >>> from pybatis.sql.ddl import CreateView
+    >>> from pbatis.sql.ddl import CreateView
     >>> select_stmt = select(user.c.user_id, user.c.user_name).where(user.c.status == "active")
     >>> create_view = CreateView(select_stmt, "active_users")
 
@@ -749,7 +749,7 @@ syntax is supported by all included PyBatis backends.
 A :class:`_schema.CreateTableAs` expression may be produced from a
 :func:`_sql.select` created against any combinations of tables::
 
-    >>> from pybatis import select, CreateTableAs
+    >>> from pbatis import select, CreateTableAs
     >>> select_stmt = select(user.c.user_id, user.c.user_name).where(
     ...     user.c.user_name.like("sponge%")
     ... )
@@ -769,7 +769,7 @@ Stringifying this construct on most backends illustrates the ``CREATE TABLE AS``
 
 On Microsoft SQL Server, SELECT INTO is generated instead::
 
-    >>> from pybatis.dialects import mssql
+    >>> from pbatis.dialects import mssql
     >>> print(create_table_as.compile(dialect=mssql.dialect()))
     SELECT [user].user_id, [user].user_name INTO spongebob_users
     FROM [user]
@@ -863,9 +863,9 @@ of :meth:`.Table.create`, which does not use a "checkfirst" query by default::
 Backend-Specific Options for :class:`.Table`
 --------------------------------------------
 
-:class:`~pybatis.schema.Table` supports database-specific options. For
+:class:`~pbatis.schema.Table` supports database-specific options. For
 example, MySQL has different table backend types, including "MyISAM" and
-"InnoDB". This can be expressed with :class:`~pybatis.schema.Table` using
+"InnoDB". This can be expressed with :class:`~pbatis.schema.Table` using
 ``mysql_engine``::
 
     addresses = Table(
@@ -883,12 +883,12 @@ described in the individual documentation sections for each dialect.
 Column, Table, MetaData API
 ---------------------------
 
-.. attribute:: pybatis.schema.BLANK_SCHEMA
+.. attribute:: pbatis.schema.BLANK_SCHEMA
     :noindex:
 
     Refers to :attr:`.SchemaConst.BLANK_SCHEMA`.
 
-.. attribute:: pybatis.schema.RETAIN_SCHEMA
+.. attribute:: pbatis.schema.RETAIN_SCHEMA
     :noindex:
 
     Refers to :attr:`.SchemaConst.RETAIN_SCHEMA`
@@ -923,6 +923,6 @@ Column, Table, MetaData API
 .. autoclass:: Named
     :members:
 
-.. autoclass:: pybatis.sql._annotated_cols.HasRowPos
+.. autoclass:: pbatis.sql._annotated_cols.HasRowPos
     :special-members: __row_pos__
 

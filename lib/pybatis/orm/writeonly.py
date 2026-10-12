@@ -35,7 +35,7 @@ from typing import TYPE_CHECKING
 from typing import TypeVar
 from typing import Union
 
-from pybatis.sql import bindparam
+from pbatis.sql import bindparam
 from . import attributes
 from . import interfaces
 from . import relationships

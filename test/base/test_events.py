@@ -3,18 +3,18 @@
 from unittest.mock import call
 from unittest.mock import Mock
 
-from pybatis import event
-from pybatis import exc
-from pybatis import testing
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import expect_deprecated
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_not
-from pybatis.testing.util import gc_collect
+from pbatis import event
+from pbatis import exc
+from pbatis import testing
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import expect_deprecated
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_not
+from pbatis.testing.util import gc_collect
 
 
 class TearDownLocalEventsFixture:
@@ -1368,7 +1368,7 @@ class RemovalTest(TearDownLocalEventsFixture, fixtures.TestBase):
     def test_two_subclasses_one_event_reg_cleanup(self):
         """test #12216"""
 
-        from pybatis.event import registry
+        from pbatis.event import registry
 
         Target = self._fixture()
 
@@ -1615,7 +1615,7 @@ class RemovalTest(TearDownLocalEventsFixture, fixtures.TestBase):
 
     @testing.requires.predictable_gc
     def test_listener_collection_removed_cleanup(self):
-        from pybatis.event import registry
+        from pbatis.event import registry
 
         Target = self._fixture()
 
@@ -1644,7 +1644,7 @@ class RemovalTest(TearDownLocalEventsFixture, fixtures.TestBase):
     def test_listener_collection_removed_cleanup_clslevel(self):
         """test related to #12216"""
 
-        from pybatis.event import registry
+        from pbatis.event import registry
 
         Target = self._fixture()
 

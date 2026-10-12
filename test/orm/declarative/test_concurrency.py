@@ -2,18 +2,18 @@ import random
 import threading
 import time
 
-from pybatis import Column
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis.orm import clear_mappers
-from pybatis.orm import declarative_base
-from pybatis.orm import declared_attr
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import relationship
-from pybatis.testing import fixtures
-from pybatis.testing.fixtures import fixture_session
+from pbatis import Column
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis.orm import clear_mappers
+from pbatis.orm import declarative_base
+from pbatis.orm import declared_attr
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import relationship
+from pbatis.testing import fixtures
+from pbatis.testing.fixtures import fixture_session
 
 
 class ConcurrentUseDeclMappingTest(fixtures.TestBase):

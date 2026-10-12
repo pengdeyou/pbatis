@@ -641,7 +641,7 @@ ServerVersionInfoType = Tuple[Union[int, str], ...]
 
 .. versionadded:: 2.1  Renamed from ``VersionInfoType``, which remains
    present as a synonym.  The version of the DBAPI, as opposed to that of
-   the database server, is instead a ``pybatis.util.VersionInfo``; see
+   the database server, is instead a ``pbatis.util.VersionInfo``; see
    :attr:`.Dialect.dbapi_version`.
 
 """
@@ -802,7 +802,7 @@ class Dialect(EventTarget):
         the Python DBAPI module which the dialect makes use of, and is
         available without any database connection being established.
 
-        The value is a ``pybatis.util.VersionInfo``, a tuple of integers
+        The value is a ``pbatis.util.VersionInfo``, a tuple of integers
         which additionally sorts pre-release versions such as ``2.0.0rc1``
         as preceding the final release ``(2, 0, 0)``.  It may be compared
         against a plain tuple of integers directly::
@@ -860,7 +860,7 @@ class Dialect(EventTarget):
         This is the dialect-implemented hook behind
         :attr:`.Dialect.dbapi_version`.  A dialect is responsible only for
         locating where its particular DBAPI publishes a version and parsing
-        it, typically using ``pybatis.util.parse_version_string()``::
+        it, typically using ``pbatis.util.parse_version_string()``::
 
             def retrieve_dbapi_version(self, dbapi):
                 return util.parse_version_string(dbapi.__version__)
@@ -1178,7 +1178,7 @@ class Dialect(EventTarget):
     the CTE to be below the INSERT"""
 
     colspecs: MutableMapping[Type[TypeEngine[Any]], Type[TypeEngine[Any]]]
-    """A dictionary of TypeEngine classes from pybatis.types mapped
+    """A dictionary of TypeEngine classes from pbatis.types mapped
       to subclasses that are specific to the dialect class.  This
       dictionary is class-level only and is not accessed from the
       dialect instance itself.
@@ -2939,8 +2939,8 @@ class CreateEnginePlugin:
 
         import logging
 
-        from pybatis.engine import CreateEnginePlugin
-        from pybatis import event
+        from pbatis.engine import CreateEnginePlugin
+        from pbatis import event
 
 
         class LogCursorEventsPlugin(CreateEnginePlugin):
@@ -2977,7 +2977,7 @@ class CreateEnginePlugin:
     of dialects::
 
         entry_points = {
-            "pybatis.plugins": [
+            "pbatis.plugins": [
                 "log_cursor_plugin = myapp.plugins:LogCursorEventsPlugin"
             ]
         }
@@ -2985,7 +2985,7 @@ class CreateEnginePlugin:
     A plugin that uses the above names would be invoked from a database
     URL as in::
 
-        from pybatis import create_engine
+        from pbatis import create_engine
 
         engine = create_engine(
             "mysql+pymysql://scott:tiger@localhost/test?"
@@ -3037,7 +3037,7 @@ class CreateEnginePlugin:
     Arguments like those illustrated above would be consumed from a
     :func:`_sa.create_engine` call such as::
 
-        from pybatis import create_engine
+        from pbatis import create_engine
 
         engine = create_engine(
             "mysql+pymysql://scott:tiger@localhost/test?"
@@ -3180,7 +3180,7 @@ class ExecutionContext:
     """DB-API cursor procured from the connection"""
 
     compiled: Optional[Compiled]
-    """if passed to constructor, pybatis.engine.base.Compiled object
+    """if passed to constructor, pbatis.engine.base.Compiled object
       being executed"""
 
     statement: str
@@ -3515,8 +3515,8 @@ class ExceptionContext:
 
     """
 
-    pybatis_exception: Optional[StatementError]
-    """The :class:`pybatis.exc.StatementError` which wraps the original,
+    pbatis_exception: Optional[StatementError]
+    """The :class:`pbatis.exc.StatementError` which wraps the original,
     and will be raised if exception handling is not circumvented by the event.
 
     May be None, as not all exception types are wrapped by PyBatis.

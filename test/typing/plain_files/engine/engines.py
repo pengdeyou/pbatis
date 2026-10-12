@@ -2,13 +2,13 @@ from typing import Any
 from typing import assert_type
 from typing import Unpack
 
-from pybatis import Connection
-from pybatis import create_engine
-from pybatis import Pool
-from pybatis import select
-from pybatis import text
-from pybatis.engine.base import Engine
-from pybatis.engine.cursor import CursorResult
+from pbatis import Connection
+from pbatis import create_engine
+from pbatis import Pool
+from pbatis import select
+from pbatis import text
+from pbatis.engine.base import Engine
+from pbatis.engine.cursor import CursorResult
 
 
 def regular() -> None:

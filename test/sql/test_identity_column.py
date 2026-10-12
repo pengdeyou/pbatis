@@ -1,19 +1,19 @@
 import re
 
-from pybatis import Column
-from pybatis import Identity
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import Sequence
-from pybatis import Table
-from pybatis import testing
-from pybatis.engine import URL
-from pybatis.exc import ArgumentError
-from pybatis.schema import CreateTable
-from pybatis.testing import assert_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_not_
+from pbatis import Column
+from pbatis import Identity
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import Sequence
+from pbatis import Table
+from pbatis import testing
+from pbatis.engine import URL
+from pbatis.exc import ArgumentError
+from pbatis.schema import CreateTable
+from pbatis.testing import assert_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_not_
 
 
 class _IdentityDDLFixture(testing.AssertsCompiledSQL):

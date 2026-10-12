@@ -1,11 +1,11 @@
-.. _pybatis.ext.compiler_toplevel:
+.. _pbatis.ext.compiler_toplevel:
 
 Custom SQL Constructs and Compilation Extension
 ===============================================
 
-.. automodule:: pybatis.ext.compiler
+.. automodule:: pbatis.ext.compiler
     :members:
 
 
-.. autoclass:: pybatis.sql.SyntaxExtension
+.. autoclass:: pbatis.sql.SyntaxExtension
     :members:

@@ -37,7 +37,7 @@ here include:
 Be sure to read the :ref:`session_events_toplevel` chapter for context
 on these events.
 
-.. autoclass:: pybatis.orm.SessionEvents
+.. autoclass:: pbatis.orm.SessionEvents
    :members:
 
 Mapper Events
@@ -67,7 +67,7 @@ Types of things which occur at the :class:`_orm.Mapper` level include:
   and :meth:`_orm.MapperEvents.after_configured` at the level of collections of
   :class:`_orm.Mapper` objects.
 
-.. autoclass:: pybatis.orm.MapperEvents
+.. autoclass:: pbatis.orm.MapperEvents
    :members:
 
 Registry Events
@@ -79,10 +79,10 @@ Registry event hooks indicate things happening in reference to a particular
 :meth:`_orm.RegistryEvents.after_configured`, as well as a hook to customize
 type resolution :meth:`_orm.RegistryEvents.resolve_type_annotation`.
 
-.. autoclass:: pybatis.orm.RegistryEvents
+.. autoclass:: pbatis.orm.RegistryEvents
    :members:
 
-.. autoclass:: pybatis.orm.TypeResolve
+.. autoclass:: pbatis.orm.TypeResolve
    :members:
 
 
@@ -94,7 +94,7 @@ including when they are instantiated as :term:`transient` objects,
 when they are loaded from the database and become :term:`persistent` objects,
 as well as when database refresh or expiration operations occur on the object.
 
-.. autoclass:: pybatis.orm.InstanceEvents
+.. autoclass:: pbatis.orm.InstanceEvents
    :members:
 
 
@@ -113,21 +113,21 @@ ORM mapped objects.  These events form the basis for things like
 
   :ref:`mapping_attributes_toplevel`
 
-.. autoclass:: pybatis.orm.AttributeEvents
+.. autoclass:: pbatis.orm.AttributeEvents
    :members:
 
 
 Query Events
 ------------
 
-.. autoclass:: pybatis.orm.QueryEvents
+.. autoclass:: pbatis.orm.QueryEvents
    :members:
 
 Instrumentation Events
 ----------------------
 
-.. automodule:: pybatis.orm.instrumentation
+.. automodule:: pbatis.orm.instrumentation
 
-.. autoclass:: pybatis.orm.InstrumentationEvents
+.. autoclass:: pbatis.orm.InstrumentationEvents
    :members:
 

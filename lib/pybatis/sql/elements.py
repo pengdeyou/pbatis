@@ -174,14 +174,14 @@ def literal(
     etc.) are
     used in a comparison operation with a :class:`_expression.ColumnElement`
     subclass,
-    such as a :class:`~pybatis.schema.Column` object.  Use this function
+    such as a :class:`~pbatis.schema.Column` object.  Use this function
     to force the generation of a literal clause, which will be created as a
     :class:`BindParameter` with a bound value.
 
     :param value: the value to be bound. Can be any Python object supported by
      the underlying DB-API, or is translatable via the given type argument.
 
-    :param type\_: an optional :class:`~pybatis.types.TypeEngine` which will
+    :param type\_: an optional :class:`~pbatis.types.TypeEngine` which will
      provide bind-parameter translation for this literal.
 
     :param literal_execute: optional bool, when True, the SQL engine will
@@ -220,7 +220,7 @@ def literal_column(
       which should be subject to quoting rules, use the :func:`column`
       function.
 
-    :param type\_: an optional :class:`~pybatis.types.TypeEngine`
+    :param type\_: an optional :class:`~pbatis.types.TypeEngine`
       object which will
       provide result-set translation and additional expression semantics for
       this column. If left as ``None`` the type will be :class:`.NullType`.
@@ -252,8 +252,8 @@ class CompilerElement(Visitable):
 
     stringify_dialect = "default"
 
-    @util.preload_module("pybatis.engine.default")
-    @util.preload_module("pybatis.engine.url")
+    @util.preload_module("pbatis.engine.default")
+    @util.preload_module("pbatis.engine.url")
     def compile(
         self,
         bind: Optional[_HasDialect] = None,
@@ -290,7 +290,7 @@ class CompilerElement(Visitable):
             a custom compilation construct, for example.  It is also used
             for the case of passing the ``literal_binds`` flag through::
 
-                from pybatis.sql import table, column, select
+                from pbatis.sql import table, column, select
 
                 t = table("t", column("x"))
 
@@ -1363,9 +1363,9 @@ class ColumnElement(
 
     .. sourcecode:: pycon+sql
 
-        >>> from pybatis.sql import column
+        >>> from pbatis.sql import column
         >>> column("a") + column("b")
-        <pybatis.sql.expression.BinaryExpression object at 0x101029dd0>
+        <pbatis.sql.expression.BinaryExpression object at 0x101029dd0>
         >>> print(column("a") + column("b"))
         {printsql}a + b
 
@@ -2020,7 +2020,7 @@ class BindParameter(roles.InElementRole, KeyedColumnElement[_T]):
     :class:`.BindParameter` is invoked explicitly using the
     :func:`.bindparam` function, as in::
 
-        from pybatis import bindparam
+        from pbatis import bindparam
 
         stmt = select(users_table).where(
             users_table.c.name == bindparam("username")
@@ -2399,7 +2399,7 @@ class AbstractTextClause(
         """
         raise NotImplementedError()
 
-    @util.preload_module("pybatis.sql.selectable")
+    @util.preload_module("pbatis.sql.selectable")
     def columns(
         self,
         *cols: _OnlyColumnArgument[Any],
@@ -2421,7 +2421,7 @@ class AbstractTextClause(
         textual SELECT statement and the SQL expression language concept
         of a "selectable"::
 
-            from pybatis.sql import column, text
+            from pbatis.sql import column, text
 
             stmt = text("SELECT id, name FROM some_table")
             stmt = stmt.columns(column("id"), column("name")).subquery("st")
@@ -2547,7 +2547,7 @@ class TextClause(AbstractTextClause, inspection.Inspectable["TextClause"]):
 
     E.g.::
 
-        from pybatis import text
+        from pbatis import text
 
         t = text("SELECT * FROM users")
         result = connection.execute(t)
@@ -2602,7 +2602,7 @@ class TextClause(AbstractTextClause, inspection.Inspectable["TextClause"]):
 
         Given a text construct such as::
 
-            from pybatis import text
+            from pbatis import text
 
             stmt = text(
                 "SELECT id, name FROM user WHERE name=:name AND timestamp=:timestamp"
@@ -2629,7 +2629,7 @@ class TextClause(AbstractTextClause, inspection.Inspectable["TextClause"]):
         directly.  These constructs must include at least the ``key``
         argument, then an optional value and type::
 
-            from pybatis import bindparam
+            from pbatis import bindparam
 
             stmt = stmt.bindparams(
                 bindparam("name", value="jack", type_=String),
@@ -2770,7 +2770,7 @@ class TString(AbstractTextClause, inspection.Inspectable["TString"]):
 
     E.g.::
 
-        from pybatis import tstring, column
+        from pbatis import tstring, column
 
         a = 5
         b = 10
@@ -3545,7 +3545,7 @@ class Tuple(ClauseList, ColumnElement[TupleAny]):
 
     type: TupleType
 
-    @util.preload_module("pybatis.sql.sqltypes")
+    @util.preload_module("pbatis.sql.sqltypes")
     def __init__(
         self,
         *clauses: _ColumnExpressionArgument[Any],
@@ -3617,7 +3617,7 @@ class Case(ColumnElement[_T]):
     :class:`.Case` is produced using the :func:`.case` factory function,
     as in::
 
-        from pybatis import case
+        from pbatis import case
 
         stmt = select(users_table).where(
             case(
@@ -3714,7 +3714,7 @@ class Cast(WrapsColumnExpression[_T]):
     :class:`.Cast` is produced using the :func:`.cast` factory function,
     as in::
 
-        from pybatis import cast, Numeric
+        from pbatis import cast, Numeric
 
         stmt = select(cast(product_table.c.unit_price, Numeric(10, 4)))
 
@@ -4114,7 +4114,7 @@ class CollectionAggregate(UnaryExpression[_T]):
             type_=type_api.BOOLEANTYPE,
         )
 
-    @util.preload_module("pybatis.sql.sqltypes")
+    @util.preload_module("pbatis.sql.sqltypes")
     def _bind_param(
         self,
         operator: operators.OperatorType,
@@ -4201,9 +4201,9 @@ class BinaryExpression(OperatorExpression[_T]):
 
     .. sourcecode:: pycon+sql
 
-        >>> from pybatis.sql import column
+        >>> from pbatis.sql import column
         >>> column("a") + column("b")
-        <pybatis.sql.expression.BinaryExpression object at 0x101029dd0>
+        <pbatis.sql.expression.BinaryExpression object at 0x101029dd0>
         >>> print(column("a") + column("b"))
         {printsql}a + b
 
@@ -5013,7 +5013,7 @@ class FunctionFilter(Generative, ColumnElement[_T]):
 
         is shorthand for::
 
-            from pybatis import over, funcfilter
+            from pbatis import over, funcfilter
 
             over(funcfilter(func.rank(), MyClass.y > 5), order_by="x")
 
@@ -5390,7 +5390,7 @@ class ColumnClause(
     :class:`_schema.Column` class, is typically invoked using the
     :func:`_expression.column` function, as in::
 
-        from pybatis import column
+        from pbatis import column
 
         id, name = column("id"), column("name")
         stmt = select(id, name).select_from("user")
@@ -5670,7 +5670,7 @@ class CollationClause(ColumnElement[str]):
     ]
 
     @classmethod
-    @util.preload_module("pybatis.sql.sqltypes")
+    @util.preload_module("pbatis.sql.sqltypes")
     def _create_collation_expression(
         cls,
         expression: _ColumnExpressionArgument[str],
@@ -5754,9 +5754,9 @@ class quoted_name(util.MemoizedSlots, str):
     can be quoted, such as :meth:`.Inspector.has_table` with an
     unconditionally quoted name::
 
-        from pybatis import create_engine
-        from pybatis import inspect
-        from pybatis.sql import quoted_name
+        from pbatis import create_engine
+        from pbatis import inspect
+        from pbatis.sql import quoted_name
 
         engine = create_engine("oracle+oracledb://some_dsn")
         print(inspect(engine).has_table(quoted_name("some_table", True)))

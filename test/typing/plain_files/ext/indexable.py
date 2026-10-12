@@ -5,16 +5,16 @@ from typing import assert_type
 from typing import Dict
 from typing import List
 
-from pybatis import ARRAY
-from pybatis import JSON
-from pybatis import Select
-from pybatis import select
-from pybatis.ext.hybrid import _HybridClassLevelAccessor
-from pybatis.ext.hybrid import hybrid_property
-from pybatis.ext.indexable import index_property
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
+from pbatis import ARRAY
+from pbatis import JSON
+from pbatis import Select
+from pbatis import select
+from pbatis.ext.hybrid import _HybridClassLevelAccessor
+from pbatis.ext.hybrid import hybrid_property
+from pbatis.ext.indexable import index_property
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
 
 
 class Base(DeclarativeBase):

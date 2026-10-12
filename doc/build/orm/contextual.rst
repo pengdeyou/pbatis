@@ -43,7 +43,7 @@ Architecture <https://martinfowler.com/eaaCatalog/registry.html>`_.
    term "thread-local variable" seems strange to you, we recommend that
    if possible you familiarize first with an off-the-shelf integration
    system such as `Flask-PyBatis <https://pypi.org/project/Flask-PyBatis/>`_
-   or `zope.pybatis <https://pypi.org/project/zope.pybatis>`_.
+   or `zope.pbatis <https://pypi.org/project/zope.pbatis>`_.
 
 A :class:`.scoped_session` is constructed by calling it, passing it a
 **factory** which can create new :class:`.Session` objects.   A factory
@@ -51,8 +51,8 @@ is just something that produces a new object when called, and in the
 case of :class:`.Session`, the most common factory is the :class:`.sessionmaker`,
 introduced earlier in this section.  Below we illustrate this usage::
 
-    >>> from pybatis.orm import scoped_session
-    >>> from pybatis.orm import sessionmaker
+    >>> from pbatis.orm import scoped_session
+    >>> from pbatis.orm import sessionmaker
 
     >>> session_factory = sessionmaker(bind=some_engine)
     >>> Session = scoped_session(session_factory)
@@ -251,7 +251,7 @@ this in conjunction with a hypothetical event marker provided by the web framewo
 ``on_request_end``, which allows code to be invoked whenever a request ends::
 
     from my_web_framework import get_current_request, on_request_end
-    from pybatis.orm import scoped_session, sessionmaker
+    from pbatis.orm import scoped_session, sessionmaker
 
     Session = scoped_session(sessionmaker(bind=some_engine), scopefunc=get_current_request)
 
@@ -271,13 +271,13 @@ otherwise self-managed.
 Contextual Session API
 ----------------------
 
-.. autoclass:: pybatis.orm.scoped_session
+.. autoclass:: pbatis.orm.scoped_session
     :members:
     :inherited-members:
 
-.. autoclass:: pybatis.util.ScopedRegistry
+.. autoclass:: pbatis.util.ScopedRegistry
     :members:
 
-.. autoclass:: pybatis.util.ThreadLocalRegistry
+.. autoclass:: pbatis.util.ThreadLocalRegistry
 
-.. autoclass:: pybatis.orm.QueryPropertyDescriptor
+.. autoclass:: pbatis.orm.QueryPropertyDescriptor

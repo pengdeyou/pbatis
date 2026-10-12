@@ -1,18 +1,18 @@
 from datetime import datetime
 
-from pybatis import DateTime
-from pybatis import Float
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import LargeBinary
-from pybatis import String
-from pybatis.orm import backref
-from pybatis.orm import deferred
-from pybatis.orm import relationship
-from pybatis.testing import fixtures
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import DateTime
+from pbatis import Float
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import LargeBinary
+from pbatis import String
+from pbatis.orm import backref
+from pbatis.orm import deferred
+from pbatis.orm import relationship
+from pbatis.testing import fixtures
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class InheritTest(fixtures.MappedTest):

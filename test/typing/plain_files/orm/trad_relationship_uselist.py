@@ -9,15 +9,15 @@ from typing import List
 from typing import Set
 from typing import Type
 
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import InstrumentedAttribute
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm.collections import attribute_keyed_dict
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import InstrumentedAttribute
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm.collections import attribute_keyed_dict
 
 
 class Base(DeclarativeBase):

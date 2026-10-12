@@ -1,4 +1,4 @@
-"""Illustrates use of the ``pybatis.ext.asyncio.AsyncSession`` object
+"""Illustrates use of the ``pbatis.ext.asyncio.AsyncSession`` object
 for asynchronous ORM use.
 
 """
@@ -10,17 +10,17 @@ import datetime
 from typing import List
 from typing import Optional
 
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis.ext.asyncio import async_sessionmaker
-from pybatis.ext.asyncio import AsyncAttrs
-from pybatis.ext.asyncio import create_async_engine
-from pybatis.future import select
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis.ext.asyncio import async_sessionmaker
+from pbatis.ext.asyncio import AsyncAttrs
+from pbatis.ext.asyncio import create_async_engine
+from pbatis.future import select
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
 
 
 class Base(AsyncAttrs, DeclarativeBase):

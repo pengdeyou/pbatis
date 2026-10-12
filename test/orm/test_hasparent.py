@@ -1,18 +1,18 @@
 """test the current state of the hasparent() flag."""
 
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import testing
-from pybatis.orm import attributes
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import relationship
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import gc_collect
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import testing
+from pbatis.orm import attributes
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import relationship
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import gc_collect
 
 
 class ParentRemovalTest(fixtures.MappedTest):

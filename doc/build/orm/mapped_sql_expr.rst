@@ -1,4 +1,4 @@
-.. currentmodule:: pybatis.orm
+.. currentmodule:: pbatis.orm
 
 .. _mapper_sql_expressions:
 
@@ -19,7 +19,7 @@ SQL expression level.  For example, below we map a class ``User``,
 containing attributes ``firstname`` and ``lastname``, and include a hybrid that
 will provide for us the ``fullname``, which is the string concatenation of the two::
 
-    from pybatis.ext.hybrid import hybrid_property
+    from pbatis.ext.hybrid import hybrid_property
 
 
     class User(Base):
@@ -51,8 +51,8 @@ must be distinguished from the Python expression, which can be achieved using
 needs to be present inside the hybrid, using the ``if`` statement in Python and the
 :func:`_expression.case` construct for SQL expressions::
 
-    from pybatis.ext.hybrid import hybrid_property
-    from pybatis.sql import case
+    from pbatis.ext.hybrid import hybrid_property
+    from pbatis.sql import case
 
 
     class User(Base):
@@ -98,7 +98,7 @@ when using :func:`_orm.column_property` from declarative mixins.
 Our "fullname" example can be expressed using :func:`_orm.column_property` as
 follows::
 
-    from pybatis.orm import column_property
+    from pbatis.orm import column_property
 
 
     class User(Base):
@@ -113,11 +113,11 @@ Correlated subqueries may be used as well. Below we use the
 representing a column-oriented SELECT statement, that links together the count
 of ``Address`` objects available for a particular ``User``::
 
-    from pybatis.orm import column_property
-    from pybatis import select, func
-    from pybatis import Column, Integer, String, ForeignKey
+    from pbatis.orm import column_property
+    from pbatis import select, func
+    from pbatis import Column, Integer, String, ForeignKey
 
-    from pybatis.orm import DeclarativeBase
+    from pbatis.orm import DeclarativeBase
 
 
     class Base(DeclarativeBase):
@@ -172,7 +172,7 @@ For a :func:`.column_property` that refers to columns linked from a
 many-to-many relationship, use :func:`.and_` to join the fields of the
 association table to both tables in a relationship::
 
-    from pybatis import and_
+    from pbatis import and_
 
 
     class Author(Base):
@@ -210,7 +210,7 @@ such as the :meth:`_orm.registry.mapped` decorator, the :meth:`_orm.Mapper.add_p
 method may be invoked explicitly on the underlying :class:`_orm.Mapper` object,
 which can be obtained using :func:`_sa.inspect`::
 
-    from pybatis.orm import registry
+    from pbatis.orm import registry
 
     reg = registry()
 
@@ -225,7 +225,7 @@ which can be obtained using :func:`_sa.inspect`::
     # later ...
 
     # works for any kind of mapping
-    from pybatis import inspect
+    from pbatis import inspect
 
     inspect(User).add_property(
         column_property(
@@ -283,7 +283,7 @@ at :ref:`orm_queryguide_column_deferral` may be applied at mapping time
 to a SQL expression mapped by :func:`_orm.column_property` by using the
 :func:`_orm.deferred` function in place of :func:`_orm.column_property`::
 
-    from pybatis.orm import deferred
+    from pbatis.orm import deferred
 
 
     class User(Base):
@@ -312,8 +312,8 @@ attribute.   Within the function, :func:`.object_session`
 is used to locate the :class:`.Session` corresponding to the current object,
 which is then used to emit a query::
 
-    from pybatis.orm import object_session
-    from pybatis import select, func
+    from pbatis.orm import object_session
+    from pbatis import select, func
 
 
     class User(Base):

@@ -126,7 +126,7 @@ def inspect(subject: Any, raiseerr: bool = True) -> Any:
     :param raiseerr: When ``True``, if the given subject
      does not
      correspond to a known PyBatis inspected type,
-     :class:`pybatis.exc.NoInspectionAvailable`
+     :class:`pbatis.exc.NoInspectionAvailable`
      is raised.  If ``False``, ``None`` is returned.
 
     """

@@ -40,15 +40,15 @@ objects but also relationships and SQL expressions::
     from typing import List
     from typing import Optional
 
-    from pybatis import Column
-    from pybatis import ForeignKey
-    from pybatis import String
-    from pybatis import Text
-    from pybatis.orm import column_property
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis import Column
+    from pbatis import ForeignKey
+    from pbatis import String
+    from pbatis import Text
+    from pbatis.orm import column_property
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -98,11 +98,11 @@ hybrid table style::
     # mapping attributes using declarative with imperative table
     # i.e. __table__
 
-    from pybatis import Column, ForeignKey, Integer, String, Table, Text
-    from pybatis.orm import column_property
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import deferred
-    from pybatis.orm import relationship
+    from pbatis import Column, ForeignKey, Integer, String, Table, Text
+    from pbatis.orm import column_property
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import deferred
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -266,12 +266,12 @@ can use a ``__mapper_args__`` method that scans for these columns from the
 ``cls.__table__`` attribute and passes them to the :paramref:`_orm.Mapper.exclude_properties`
 collection::
 
-    from pybatis import Column
-    from pybatis import Integer
-    from pybatis import select
-    from pybatis import String
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import declared_attr
+    from pbatis import Column
+    from pbatis import Integer
+    from pbatis import select
+    from pbatis import String
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import declared_attr
 
 
     class ExcludeColsWFlag:
@@ -349,7 +349,7 @@ the application to the same event therefore runs after the corresponding
 hook; passing ``insert=True`` to :func:`.event.listen` places the listener
 ahead of it::
 
-    from pybatis import event
+    from pbatis import event
 
 
     @event.listens_for(Base.registry, "before_configured", insert=True)

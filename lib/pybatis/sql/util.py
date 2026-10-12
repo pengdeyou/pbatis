@@ -1150,7 +1150,7 @@ class ClauseAdapter(visitors.ReplacingExternalTraversal):
             newcol = self.selectable.exported_columns.get(col.name)
         return newcol
 
-    @util.preload_module("pybatis.sql.functions")
+    @util.preload_module("pbatis.sql.functions")
     def replace(
         self, col: _ET, _include_singleton_constants: bool = False
     ) -> Optional[_ET]:

@@ -1,7 +1,7 @@
 # Contributing to PyBatis
 
 For general developer guidelines, please see out current Developer Guide at
-[Develop](https://www.pybatis.org/develop.html).
+[Develop](https://www.pbatis.org/develop.html).
 
 ## Pull requests require an approved issue ##
 
@@ -42,7 +42,7 @@ to be argued about, and we'd rather have one rule.  A typo is a two-line issue
 and we'll label it quickly.
 
 For more background on the pull request system see
-[Pull requests and AI contributions](https://www.pybatis.org/develop.html#pullrequests).
+[Pull requests and AI contributions](https://www.pbatis.org/develop.html#pullrequests).
 
 
 ## Note on use of AI, agents and bots ##

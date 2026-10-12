@@ -38,7 +38,7 @@ def expect_warnings(*messages, **kw):
     """Context manager which expects one or more warnings.
 
     With no arguments, squelches all SAWarning emitted via
-    pybatis.util.warn and pybatis.util.warn_limited.   Otherwise
+    pbatis.util.warn and pbatis.util.warn_limited.   Otherwise
     pass string expressions that will match selected warnings via regex;
     all non-matching warnings are sent through.
 
@@ -130,7 +130,7 @@ def uses_deprecated(*messages):
 
     As a special case, you may pass a function name prefixed with //
     and it will be re-written as needed to match the standard warning
-    verbiage emitted by the pybatis.util.deprecated decorator.
+    verbiage emitted by the pbatis.util.deprecated decorator.
 
     Note that uses_deprecated does **not** assert that the warnings
     were in fact seen.
@@ -588,7 +588,7 @@ class AssertsCompiledSQL:
         if from_linting or getattr(self, "assert_from_linting", False):
             kw["linting"] = sql.FROM_LINTING
 
-        from pybatis import orm
+        from pbatis import orm
 
         if isinstance(clause, orm.Query):
             stmt = clause._statement_20()

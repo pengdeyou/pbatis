@@ -4,17 +4,17 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from pybatis import create_engine
-from pybatis import ForeignKey
-from pybatis import or_
-from pybatis import select
-from pybatis import String
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import with_polymorphic
+from pbatis import create_engine
+from pbatis import ForeignKey
+from pbatis import or_
+from pbatis import select
+from pbatis import String
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import with_polymorphic
 
 intpk = Annotated[int, mapped_column(primary_key=True)]
 str50 = Annotated[str, mapped_column(String(50))]

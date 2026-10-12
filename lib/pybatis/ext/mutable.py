@@ -18,7 +18,7 @@ Following the example introduced in :ref:`types_toplevel`, we
 begin with a custom type that marshals Python dictionaries into
 JSON strings before being persisted::
 
-    from pybatis.types import TypeDecorator, VARCHAR
+    from pbatis.types import TypeDecorator, VARCHAR
     import json
 
 
@@ -38,16 +38,16 @@ JSON strings before being persisted::
             return value
 
 The usage of ``json`` is only for the purposes of example. The
-:mod:`pybatis.ext.mutable` extension can be used
+:mod:`pbatis.ext.mutable` extension can be used
 with any type whose target Python type may be mutable, including
 :class:`.PickleType`, :class:`_postgresql.ARRAY`, etc.
 
-When using the :mod:`pybatis.ext.mutable` extension, the value itself
+When using the :mod:`pbatis.ext.mutable` extension, the value itself
 tracks all parents which reference it.  Below, we illustrate a simple
 version of the :class:`.MutableDict` dictionary object, which applies
 the :class:`.Mutable` mixin to a plain Python dictionary::
 
-    from pybatis.ext.mutable import Mutable
+    from pbatis.ext.mutable import Mutable
 
 
     class MutableDict(Mutable, dict):
@@ -101,7 +101,7 @@ class and associates a listener that will detect all future mappings
 of this type, applying event listening instrumentation to the mapped
 attribute. Such as, with classical table metadata::
 
-    from pybatis import Table, Column, Integer
+    from pbatis import Table, Column, Integer
 
     my_data = Table(
         "my_data",
@@ -115,9 +115,9 @@ Above, :meth:`~.Mutable.as_mutable` returns an instance of ``JSONEncodedDict``
 attributes which are mapped against this type.  Below we establish a simple
 mapping against the ``my_data`` table::
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -137,7 +137,7 @@ to its value.
 Any in-place changes to the ``MyDataClass.data`` member
 will flag the attribute as "dirty" on the parent object::
 
-    >>> from pybatis.orm import Session
+    >>> from pbatis.orm import Session
 
     >>> sess = Session(some_engine)
     >>> m1 = MyDataClass(data={"value1": "foo"})
@@ -155,9 +155,9 @@ of ``JSONEncodedDict`` in one step, using
 of ``MutableDict`` in all mappings unconditionally, without
 the need to declare it individually::
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
     MutableDict.associate_with(JSONEncodedDict)
 
@@ -174,7 +174,7 @@ the need to declare it individually::
 Supporting Pickling
 --------------------
 
-The key to the :mod:`pybatis.ext.mutable` extension relies upon the
+The key to the :mod:`pbatis.ext.mutable` extension relies upon the
 placement of a ``weakref.WeakKeyDictionary`` upon the value object, which
 stores a mapping of parent mapped objects keyed to the attribute name under
 which they are associated with this value. ``WeakKeyDictionary`` objects are
@@ -217,10 +217,10 @@ an event when a mutable scalar emits a change event.  This event handler
 is called when the :func:`.attributes.flag_modified` function is called
 from within the mutable extension::
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis import event
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis import event
 
 
     class Base(DeclarativeBase):
@@ -259,7 +259,7 @@ class introduced in :ref:`mapper_composite` to include
 ``__setattr__`` to the :meth:`.MutableComposite.changed` method::
 
     import dataclasses
-    from pybatis.ext.mutable import MutableComposite
+    from pbatis.ext.mutable import MutableComposite
 
 
     @dataclasses.dataclass
@@ -282,8 +282,8 @@ specifies our ``Point`` type. Below, when ``Point`` is mapped to the ``Vertex``
 class, listeners are established which will route change events from ``Point``
 objects to each of the ``Vertex.start`` and ``Vertex.end`` attributes::
 
-    from pybatis.orm import DeclarativeBase, Mapped
-    from pybatis.orm import composite, mapped_column
+    from pbatis.orm import DeclarativeBase, Mapped
+    from pbatis.orm import composite, mapped_column
 
 
     class Base(DeclarativeBase):
@@ -310,7 +310,7 @@ will flag the attribute as "dirty" on the parent object:
 
 .. sourcecode:: python+sql
 
-    >>> from pybatis.orm import Session
+    >>> from pbatis.orm import Session
     >>> sess = Session(engine)
     >>> v1 = Vertex(start=Point(3, 4), end=Point(12, 15))
     >>> sess.add(v1)

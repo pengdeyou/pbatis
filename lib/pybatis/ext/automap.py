@@ -5,7 +5,7 @@
 # This module is part of PyBatis and is released under
 # the MIT License: https://www.opensource.org/licenses/mit-license.php
 
-r"""Define an extension to the :mod:`pybatis.ext.declarative` system
+r"""Define an extension to the :mod:`pbatis.ext.declarative` system
 which automatically generates mapped classes and relationships from a database
 schema, typically though not necessarily one which is reflected.
 
@@ -38,9 +38,9 @@ we create a declarative base class, using :func:`.automap_base`.
 We then call :meth:`.AutomapBase.prepare` on the resulting base class,
 asking it to reflect the schema and produce mappings::
 
-    from pybatis.ext.automap import automap_base
-    from pybatis.orm import Session
-    from pybatis import create_engine
+    from pbatis.ext.automap import automap_base
+    from pbatis.orm import Session
+    from pbatis import create_engine
 
     Base = automap_base()
 
@@ -99,8 +99,8 @@ a serialized file, or from itself being reflected using
 Below we illustrate a combination of reflection and
 explicit table declaration::
 
-    from pybatis import create_engine, MetaData, Table, Column, ForeignKey
-    from pybatis.ext.automap import automap_base
+    from pbatis import create_engine, MetaData, Table, Column, ForeignKey
+    from pbatis.ext.automap import automap_base
 
     engine = create_engine("sqlite:///mydatabase.db")
 
@@ -219,11 +219,11 @@ all three of the default schema, the ``test_schema`` schema, and the
     Base.by_module.mymodule.test_schema_2.accounts
 
 The default module namespace generated for all :class:`.AutomapBase` classes is
-``pybatis.ext.automap``. If no
+``pbatis.ext.automap``. If no
 :paramref:`.AutomapBase.prepare.modulename_for_table` hook is used, the
 contents of :attr:`.AutomapBase.by_module` will be entirely within the
-``pybatis.ext.automap`` namespace (e.g.
-``MyBase.by_module.pybatis.ext.automap.<classname>``), which would contain
+``pbatis.ext.automap`` namespace (e.g.
+``MyBase.by_module.pbatis.ext.automap.<classname>``), which would contain
 the same series of classes as what would be seen in
 :attr:`.AutomapBase.classes`. Therefore it's generally only necessary to use
 :attr:`.AutomapBase.by_module` when explicit ``__module__`` conventions are
@@ -245,7 +245,7 @@ Specifying Classes Explicitly
 .. tip:: If explicit classes are expected to be prominent in an application,
    consider using :class:`.DeferredReflection` instead.
 
-The :mod:`.pybatis.ext.automap` extension allows classes to be defined
+The :mod:`.pbatis.ext.automap` extension allows classes to be defined
 explicitly, in a way similar to that of the :class:`.DeferredReflection` class.
 Classes that extend from :class:`.AutomapBase` act like regular declarative
 classes, but are not immediately mapped after their construction, and are
@@ -254,8 +254,8 @@ instead mapped when we call :meth:`.AutomapBase.prepare`.  The
 established based on the table name we use.  If our schema contains tables
 ``user`` and ``address``, we can define one or both of the classes to be used::
 
-    from pybatis.ext.automap import automap_base
-    from pybatis import create_engine
+    from pbatis.ext.automap import automap_base
+    from pbatis import create_engine
 
     # automap base
     Base = automap_base()
@@ -302,7 +302,7 @@ it as ``Address`` within our usage of this class.
 Overriding Naming Schemes
 =========================
 
-:mod:`.pybatis.ext.automap` is tasked with producing mapped classes and
+:mod:`.pbatis.ext.automap` is tasked with producing mapped classes and
 relationship names based on a schema, which means it has decision points in how
 these names are determined.  These three decision points are provided using
 functions which can be passed to the :meth:`.AutomapBase.prepare` method, and
@@ -348,7 +348,7 @@ scheme for class names and a "pluralizer" for collection names using the
         return pluralized
 
 
-    from pybatis.ext.automap import automap_base
+    from pbatis.ext.automap import automap_base
 
     Base = automap_base()
 
@@ -446,8 +446,8 @@ Below is an illustration of how to send
 :paramref:`_orm.relationship.passive_deletes`
 options along to all one-to-many relationships::
 
-    from pybatis.ext.automap import generate_relationship
-    from pybatis.orm import interfaces
+    from pbatis.ext.automap import generate_relationship
+    from pbatis.orm import interfaces
 
 
     def _gen_relationship(
@@ -463,8 +463,8 @@ options along to all one-to-many relationships::
         )
 
 
-    from pybatis.ext.automap import automap_base
-    from pybatis import create_engine
+    from pbatis.ext.automap import automap_base
+    from pbatis import create_engine
 
     # automap base
     Base = automap_base()
@@ -475,7 +475,7 @@ options along to all one-to-many relationships::
 Many-to-Many relationships
 --------------------------
 
-:mod:`.pybatis.ext.automap` will generate many-to-many relationships, e.g.
+:mod:`.pbatis.ext.automap` will generate many-to-many relationships, e.g.
 those which contain a ``secondary`` argument.  The process for producing these
 is as follows:
 
@@ -506,7 +506,7 @@ is as follows:
 Relationships with Inheritance
 ------------------------------
 
-:mod:`.pybatis.ext.automap` will not generate any relationships between
+:mod:`.pbatis.ext.automap` will not generate any relationships between
 two classes that are in an inheritance relationship.   That is, with two
 classes given as follows::
 
@@ -637,8 +637,8 @@ collection.  From this, it follows that automap can also be used
 generate missing relationships given an otherwise complete model that fully
 defines table metadata::
 
-    from pybatis.ext.automap import automap_base
-    from pybatis import Column, Integer, String, ForeignKey
+    from pbatis.ext.automap import automap_base
+    from pbatis import Column, Integer, String, ForeignKey
 
     Base = automap_base()
 
@@ -1064,10 +1064,10 @@ class AutomapBase:
     apply distinct ``__module__`` attributes to generated classes.
 
     The default ``__module__`` an automap-generated class is
-    ``pybatis.ext.automap``; to access this namespace using
+    ``pbatis.ext.automap``; to access this namespace using
     :attr:`.AutomapBase.by_module` looks like::
 
-        User = Base.by_module.pybatis.ext.automap.User
+        User = Base.by_module.pbatis.ext.automap.User
 
     If a class had a ``__module__`` of ``mymodule.account``, accessing
     this namespace looks like::
@@ -1164,7 +1164,7 @@ class AutomapBase:
 
          Defaults to ``None``, which will indicate that ``__module__`` will not
          be set explicitly; the Python runtime will use the value
-         ``pybatis.ext.automap`` for these classes.
+         ``pbatis.ext.automap`` for these classes.
 
          When assigning ``__module__`` to generated classes, they can be
          accessed based on dot-separated module names using the

@@ -3,40 +3,40 @@ import datetime
 from unittest.mock import patch
 import uuid
 
-import pybatis as sa
-from pybatis import Date
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import orm
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import TypeDecorator
-from pybatis import util
-from pybatis import Uuid
-from pybatis.orm import configure_mappers
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assert_warns
-from pybatis.testing import assert_warns_message
-from pybatis.testing import config
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_false
-from pybatis.testing import is_true
-from pybatis.testing import provision
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import Date
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import orm
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import TypeDecorator
+from pbatis import util
+from pbatis import Uuid
+from pbatis.orm import configure_mappers
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assert_warns
+from pbatis.testing import assert_warns_message
+from pbatis.testing import config
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_false
+from pbatis.testing import is_true
+from pbatis.testing import provision
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 def make_uuid():
@@ -438,7 +438,7 @@ class VersioningTest(fixtures.MappedTest):
             patch.object(
                 config.db.dialect, "supports_sane_multi_rowcount", False
             ),
-            patch("pybatis.engine.cursor.CursorResult.rowcount", rowcount),
+            patch("pbatis.engine.cursor.CursorResult.rowcount", rowcount),
         ):
             Foo = self.classes.Foo
             s1 = self._fixture()
@@ -1340,8 +1340,8 @@ class ServerVersioningTest(fixtures.MappedTest):
 
     @classmethod
     def define_tables(cls, metadata):
-        from pybatis.sql import ColumnElement
-        from pybatis.ext.compiler import compiles
+        from pbatis.sql import ColumnElement
+        from pbatis.ext.compiler import compiles
         import itertools
 
         counter = itertools.count(1)

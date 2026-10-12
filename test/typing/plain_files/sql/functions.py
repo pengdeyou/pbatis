@@ -7,14 +7,14 @@ from decimal import Decimal
 from typing import assert_type
 from typing import Sequence
 
-from pybatis import column
-from pybatis import func
-from pybatis import Integer
-from pybatis import Select
-from pybatis import select
-from pybatis import Sequence as PyBatisSequence
-from pybatis import String
-from pybatis.sql import functions
+from pbatis import column
+from pbatis import func
+from pbatis import Integer
+from pbatis import Select
+from pbatis import select
+from pbatis import Sequence as PyBatisSequence
+from pbatis import String
+from pbatis.sql import functions
 
 # START GENERATED FUNCTION TYPING TESTS
 

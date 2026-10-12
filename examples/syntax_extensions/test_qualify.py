@@ -1,15 +1,15 @@
 import random
 import unittest
 
-from pybatis import Column
-from pybatis import func
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import Table
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
+from pbatis import Column
+from pbatis import func
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import Table
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
 from .qualify import qualify
 
 qt_table = Table(

@@ -14,8 +14,8 @@ allowing "contextual" deserialization.
     The serializer extension is **legacy** and should not be used for
     new development.
 
-Any PyBatis query structure, either based on pybatis.sql.*
-or pybatis.orm.* can be used.  The mappers, Tables, Columns, Session
+Any PyBatis query structure, either based on pbatis.sql.*
+or pbatis.orm.* can be used.  The mappers, Tables, Columns, Session
 etc. which are referenced by the structure are not persisted in serialized
 form, but are instead re-associated with the query structure
 when it is deserialized.
@@ -27,7 +27,7 @@ when it is deserialized.
 
 Usage is nearly the same as that of the standard Python pickle module::
 
-    from pybatis.ext.serializer import loads, dumps
+    from pbatis.ext.serializer import loads, dumps
 
     metadata = MetaData(bind=some_engine)
     Session = scoped_session(sessionmaker())

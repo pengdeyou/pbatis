@@ -1,20 +1,20 @@
-import pybatis as sa
-from pybatis import Computed
-from pybatis import event
-from pybatis import Identity
-from pybatis import Integer
-from pybatis import String
-from pybatis import testing
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.assertsql import assert_engine
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.assertsql import Conditional
-from pybatis.testing.assertsql import RegexSQL
-from pybatis.testing.entities import BasicEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import Computed
+from pbatis import event
+from pbatis import Identity
+from pbatis import Integer
+from pbatis import String
+from pbatis import testing
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.assertsql import assert_engine
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.assertsql import Conditional
+from pbatis.testing.assertsql import RegexSQL
+from pbatis.testing.entities import BasicEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class TriggerDefaultsTest(fixtures.MappedTest):

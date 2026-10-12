@@ -1,4 +1,4 @@
-.. currentmodule:: pybatis.schema
+.. currentmodule:: pbatis.schema
 
 .. _metadata_reflection_toplevel:
 .. _metadata_reflection:
@@ -7,10 +7,10 @@
 Reflecting Database Objects
 ===========================
 
-A :class:`~pybatis.schema.Table` object can be instructed to load
+A :class:`~pbatis.schema.Table` object can be instructed to load
 information about itself from the corresponding database schema object already
 existing within the database. This process is called *reflection*. In the
-most simple case you need only specify the table name, a :class:`~pybatis.schema.MetaData`
+most simple case you need only specify the table name, a :class:`~pbatis.schema.MetaData`
 object, and the ``autoload_with`` argument::
 
     >>> messages = Table("messages", metadata_obj, autoload_with=engine)
@@ -19,13 +19,13 @@ object, and the ``autoload_with`` argument::
 
 The above operation will use the given engine to query the database for
 information about the ``messages`` table, and will then generate
-:class:`~pybatis.schema.Column`, :class:`~pybatis.schema.ForeignKey`,
+:class:`~pbatis.schema.Column`, :class:`~pbatis.schema.ForeignKey`,
 and other objects corresponding to this information as though the
-:class:`~pybatis.schema.Table` object were hand-constructed in Python.
+:class:`~pbatis.schema.Table` object were hand-constructed in Python.
 
 When tables are reflected, if a given table references another one via foreign
-key, a second :class:`~pybatis.schema.Table` object is created within the
-:class:`~pybatis.schema.MetaData` object representing the connection.
+key, a second :class:`~pbatis.schema.Table` object is created within the
+:class:`~pbatis.schema.MetaData` object representing the connection.
 Below, assume the table ``shopping_cart_items`` references a table named
 ``shopping_carts``. Reflecting the ``shopping_cart_items`` table has the
 effect such that the ``shopping_carts`` table will also be loaded::
@@ -34,12 +34,12 @@ effect such that the ``shopping_carts`` table will also be loaded::
     >>> "shopping_carts" in metadata_obj.tables
     True
 
-The :class:`~pybatis.schema.MetaData` has an interesting "singleton-like"
+The :class:`~pbatis.schema.MetaData` has an interesting "singleton-like"
 behavior such that if you requested both tables individually,
-:class:`~pybatis.schema.MetaData` will ensure that exactly one
-:class:`~pybatis.schema.Table` object is created for each distinct table
-name. The :class:`~pybatis.schema.Table` constructor actually returns to
-you the already-existing :class:`~pybatis.schema.Table` object if one
+:class:`~pbatis.schema.MetaData` will ensure that exactly one
+:class:`~pbatis.schema.Table` object is created for each distinct table
+name. The :class:`~pbatis.schema.Table` constructor actually returns to
+you the already-existing :class:`~pbatis.schema.Table` object if one
 already exists with the given name. Such as below, we can access the already
 generated ``shopping_carts`` table just by naming it::
 
@@ -49,7 +49,7 @@ Of course, it's a good idea to use ``autoload_with=engine`` with the above table
 regardless. This is so that the table's attributes will be loaded if they have
 not been already. The autoload operation only occurs for the table if it
 hasn't already been loaded; once loaded, new calls to
-:class:`~pybatis.schema.Table` with the same name will not re-issue any
+:class:`~pbatis.schema.Table` with the same name will not re-issue any
 reflection queries.
 
 .. _reflection_overriding_columns:
@@ -86,8 +86,8 @@ of a table::
 
     my_view = Table("some_view", metadata, autoload_with=engine)
 
-Above, ``my_view`` is a :class:`~pybatis.schema.Table` object with
-:class:`~pybatis.schema.Column` objects representing the names and types of
+Above, ``my_view`` is a :class:`~pbatis.schema.Table` object with
+:class:`~pbatis.schema.Column` objects representing the names and types of
 each column within the view "some_view".
 
 Usually, it's desired to have at least a primary key constraint when
@@ -108,10 +108,10 @@ which are part of the primary key or have foreign key constraints::
 Reflecting All Tables at Once
 -----------------------------
 
-The :class:`~pybatis.schema.MetaData` object can also get a listing of
+The :class:`~pbatis.schema.MetaData` object can also get a listing of
 tables and reflect the full set. This is achieved by using the
-:func:`~pybatis.schema.MetaData.reflect` method. After calling it, all
-located tables are present within the :class:`~pybatis.schema.MetaData`
+:func:`~pbatis.schema.MetaData.reflect` method. After calling it, all
+located tables are present within the :class:`~pbatis.schema.MetaData`
 object's dictionary of tables::
 
     metadata_obj = MetaData()
@@ -355,50 +355,50 @@ A low level interface which provides a backend-agnostic system of loading
 lists of schema, table, column, and constraint descriptions from a given
 database is also available. This is known as the "Inspector"::
 
-    from pybatis import create_engine
-    from pybatis import inspect
+    from pbatis import create_engine
+    from pbatis import inspect
 
     engine = create_engine("...")
     insp = inspect(engine)
     print(insp.get_table_names())
 
-.. autoclass:: pybatis.engine.reflection.Inspector
+.. autoclass:: pbatis.engine.reflection.Inspector
     :members:
     :undoc-members:
 
-.. autoclass:: pybatis.engine.interfaces.ReflectedColumn
+.. autoclass:: pbatis.engine.interfaces.ReflectedColumn
     :members:
     :inherited-members: dict
 
-.. autoclass:: pybatis.engine.interfaces.ReflectedComputed
+.. autoclass:: pbatis.engine.interfaces.ReflectedComputed
     :members:
     :inherited-members: dict
 
-.. autoclass:: pybatis.engine.interfaces.ReflectedCheckConstraint
+.. autoclass:: pbatis.engine.interfaces.ReflectedCheckConstraint
     :members:
     :inherited-members: dict
 
-.. autoclass:: pybatis.engine.interfaces.ReflectedForeignKeyConstraint
+.. autoclass:: pbatis.engine.interfaces.ReflectedForeignKeyConstraint
     :members:
     :inherited-members: dict
 
-.. autoclass:: pybatis.engine.interfaces.ReflectedIdentity
+.. autoclass:: pbatis.engine.interfaces.ReflectedIdentity
     :members:
     :inherited-members: dict
 
-.. autoclass:: pybatis.engine.interfaces.ReflectedIndex
+.. autoclass:: pbatis.engine.interfaces.ReflectedIndex
     :members:
     :inherited-members: dict
 
-.. autoclass:: pybatis.engine.interfaces.ReflectedPrimaryKeyConstraint
+.. autoclass:: pbatis.engine.interfaces.ReflectedPrimaryKeyConstraint
     :members:
     :inherited-members: dict
 
-.. autoclass:: pybatis.engine.interfaces.ReflectedUniqueConstraint
+.. autoclass:: pbatis.engine.interfaces.ReflectedUniqueConstraint
     :members:
     :inherited-members: dict
 
-.. autoclass:: pybatis.engine.interfaces.ReflectedTableComment
+.. autoclass:: pbatis.engine.interfaces.ReflectedTableComment
     :members:
     :inherited-members: dict
 
@@ -414,10 +414,10 @@ the :meth:`_reflection.Inspector.get_columns` method of
 :class:`_reflection.Inspector`, the datatypes will be as specific as possible
 to the target database.   This means that if an "integer" datatype is reflected
 from a MySQL database, the type will be represented by the
-:class:`pybatis.dialects.mysql.INTEGER` class, which includes MySQL-specific
+:class:`pbatis.dialects.mysql.INTEGER` class, which includes MySQL-specific
 attributes such as "display_width".   Or on PostgreSQL, a PostgreSQL-specific
-datatype such as :class:`pybatis.dialects.postgresql.INTERVAL` or
-:class:`pybatis.dialects.postgresql.ENUM` may be returned.
+datatype such as :class:`pbatis.dialects.postgresql.INTERVAL` or
+:class:`pbatis.dialects.postgresql.ENUM` may be returned.
 
 There is a use case for reflection which is that a given :class:`_schema.Table`
 is to be transferred to a different vendor database.   To suit this use case,
@@ -448,7 +448,7 @@ and options:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import MetaData, Table, create_engine
+    >>> from pbatis import MetaData, Table, create_engine
     >>> mysql_engine = create_engine("mysql+mysqldb://scott:tiger@localhost/test")
     >>> metadata_obj = MetaData()
     >>> my_mysql_table = Table("my_table", metadata_obj, autoload_with=mysql_engine)
@@ -459,7 +459,7 @@ object.  We can then, for demonstration purposes, print out the MySQL-specific
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.schema import CreateTable
+    >>> from pbatis.schema import CreateTable
     >>> print(CreateTable(my_mysql_table).compile(mysql_engine))
     {printsql}CREATE TABLE my_table (
     id INTEGER(11) NOT NULL AUTO_INCREMENT,
@@ -473,8 +473,8 @@ object.  We can then, for demonstration purposes, print out the MySQL-specific
 Above, the MySQL-specific datatypes and options were maintained.   If we wanted
 a :class:`_schema.Table` that we could instead transfer cleanly to another
 database vendor, replacing the special datatypes
-:class:`pybatis.dialects.mysql.MEDIUMINT` and
-:class:`pybatis.dialects.mysql.TINYINT` with :class:`_types.Integer`, we can
+:class:`pbatis.dialects.mysql.MEDIUMINT` and
+:class:`pbatis.dialects.mysql.TINYINT` with :class:`_types.Integer`, we can
 choose instead to "genericize" the datatypes on this table, or otherwise change
 them in any way we'd like, by establishing a handler using the
 :meth:`_events.DDLEvents.column_reflect` event.  The custom handler will make use
@@ -485,7 +485,7 @@ The format of this dictionary is described at :meth:`_reflection.Inspector.get_c
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import event
+    >>> from pbatis import event
     >>> metadata_obj = MetaData()
 
     >>> @event.listens_for(metadata_obj, "column_reflect")

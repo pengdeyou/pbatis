@@ -4,45 +4,45 @@ import re
 from unittest import mock
 from unittest.mock import Mock
 
-from pybatis import bindparam
-from pybatis import Computed
-from pybatis import create_engine
-from pybatis import Enum
-from pybatis import exc
-from pybatis import Float
-from pybatis import func
-from pybatis import Integer
-from pybatis import literal_column
-from pybatis import outparam
-from pybatis import select
-from pybatis import Sequence
-from pybatis import String
-from pybatis import testing
-from pybatis import text
-from pybatis import Unicode
-from pybatis import UnicodeText
-from pybatis.dialects.oracle import base as oracle
-from pybatis.dialects.oracle import cx_oracle
-from pybatis.dialects.oracle import oracledb
-from pybatis.engine import url
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import async_test
-from pybatis.testing import config
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_false
-from pybatis.testing import is_true
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.assertions import is_
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import pep435_enum
-from pybatis.testing.schema import Table
-from pybatis.testing.suite import test_select
-from pybatis.util import greenlet_spawn
+from pbatis import bindparam
+from pbatis import Computed
+from pbatis import create_engine
+from pbatis import Enum
+from pbatis import exc
+from pbatis import Float
+from pbatis import func
+from pbatis import Integer
+from pbatis import literal_column
+from pbatis import outparam
+from pbatis import select
+from pbatis import Sequence
+from pbatis import String
+from pbatis import testing
+from pbatis import text
+from pbatis import Unicode
+from pbatis import UnicodeText
+from pbatis.dialects.oracle import base as oracle
+from pbatis.dialects.oracle import cx_oracle
+from pbatis.dialects.oracle import oracledb
+from pbatis.engine import url
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import async_test
+from pbatis.testing import config
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_false
+from pbatis.testing import is_true
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.assertions import is_
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import pep435_enum
+from pbatis.testing.schema import Table
+from pbatis.testing.suite import test_select
+from pbatis.util import greenlet_spawn
 
 
 class CxOracleDialectTest(fixtures.TestBase):
@@ -805,7 +805,7 @@ class CompatFlagsTest(fixtures.TestBase, AssertsCompiledSQL):
         assert dialect.supports_native_boolean
 
     def test_ident_length_in_13_is_30(self):
-        from pybatis import __version__
+        from pbatis import __version__
 
         m = re.match(r"(\d+)\.(\d+)(?:\.(\d+))?", __version__)
         version = tuple(int(x) for x in m.group(1, 2, 3) if x is not None)

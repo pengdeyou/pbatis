@@ -3,7 +3,7 @@
 Baked Queries
 =============
 
-.. module:: pybatis.ext.baked
+.. module:: pbatis.ext.baked
 
 ``baked`` provides an alternative creational pattern for
 :class:`~.query.Query` objects, which allows for caching of the object's
@@ -28,7 +28,7 @@ the caching of the SQL calls and result sets themselves is available in
 
 .. deepalchemy::
 
-    The :mod:`pybatis.ext.baked` extension is **not for beginners**.  Using
+    The :mod:`pbatis.ext.baked` extension is **not for beginners**.  Using
     it correctly requires a good high level understanding of how PyBatis, the
     database driver, and the backend database interact with each other.  This
     extension presents a very specific kind of optimization that is not ordinarily
@@ -41,7 +41,7 @@ Synopsis
 Usage of the baked system starts by producing a so-called "bakery", which
 represents storage for a particular series of query objects::
 
-    from pybatis.ext import baked
+    from pbatis.ext import baked
 
     bakery = baked.bakery()
 
@@ -55,7 +55,7 @@ its construction as a series of Python callables, which are typically lambdas.
 For succinct usage, it overrides the ``+=`` operator so that a typical
 query build-up looks like the following::
 
-    from pybatis import bindparam
+    from pbatis import bindparam
 
 
     def search_for_user(session, username, email=None):
@@ -206,7 +206,7 @@ overhead.
 To reduce the additional overhead, we need some more specialized logic,
 some way to memoize the construction of the select object and the
 construction of the SQL.  There is an example of this on the wiki
-in the section `BakedQuery <https://bitbucket.org/zzzeek/pybatis/wiki/UsageRecipes/BakedQuery>`_,
+in the section `BakedQuery <https://bitbucket.org/zzzeek/pbatis/wiki/UsageRecipes/BakedQuery>`_,
 a precursor to this feature, however in that system, we aren't caching
 the *construction* of the query.  In order to remove all the overhead,
 we need to cache both the construction of the query as well as the SQL

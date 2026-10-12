@@ -1,11 +1,11 @@
 from datetime import datetime
 
-from pybatis import create_engine
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import registry
-from pybatis.orm import Session
-from pybatis.sql.functions import now
+from pbatis import create_engine
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import registry
+from pbatis.orm import Session
+from pbatis.sql.functions import now
 
 mapper_registry: registry = registry()
 e = create_engine("sqlite:///database.db", echo=True)

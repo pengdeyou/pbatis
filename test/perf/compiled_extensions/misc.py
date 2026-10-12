@@ -1,9 +1,9 @@
 from decimal import Decimal
 from types import MappingProxyType
 
-from pybatis import bindparam
-from pybatis import column
-from pybatis.util.langhelpers import load_uncompiled_module
+from pbatis import bindparam
+from pbatis import column
+from pbatis.util.langhelpers import load_uncompiled_module
 from .base import Case
 from .base import test_case
 
@@ -11,7 +11,7 @@ from .base import test_case
 class Processors(Case):
     @staticmethod
     def python():
-        from pybatis.engine import _processors_cy
+        from pbatis.engine import _processors_cy
 
         py_processors = load_uncompiled_module(_processors_cy)
         assert not py_processors._is_compiled()
@@ -19,7 +19,7 @@ class Processors(Case):
 
     @staticmethod
     def cython():
-        from pybatis.engine import _processors_cy
+        from pbatis.engine import _processors_cy
 
         assert _processors_cy._is_compiled()
         return _processors_cy
@@ -102,7 +102,7 @@ class DistillParam(Case):
 
     @staticmethod
     def python():
-        from pybatis.engine import _util_cy
+        from pbatis.engine import _util_cy
 
         py_util = load_uncompiled_module(_util_cy)
         assert not py_util._is_compiled()
@@ -110,7 +110,7 @@ class DistillParam(Case):
 
     @staticmethod
     def cython():
-        from pybatis.engine import _util_cy
+        from pbatis.engine import _util_cy
 
         assert _util_cy._is_compiled()
         return _util_cy
@@ -193,7 +193,7 @@ class AnonMap(Case):
 
     @staticmethod
     def python():
-        from pybatis.sql import _util_cy
+        from pbatis.sql import _util_cy
 
         py_util = load_uncompiled_module(_util_cy)
         assert not py_util._is_compiled()
@@ -201,7 +201,7 @@ class AnonMap(Case):
 
     @staticmethod
     def cython():
-        from pybatis.sql import _util_cy
+        from pbatis.sql import _util_cy
 
         assert _util_cy._is_compiled()
         return _util_cy.anon_map
@@ -255,7 +255,7 @@ class AnonMap(Case):
 class PrefixAnonMap(Case):
     @staticmethod
     def python():
-        from pybatis.sql import _util_cy
+        from pbatis.sql import _util_cy
 
         py_util = load_uncompiled_module(_util_cy)
         assert not py_util._is_compiled()
@@ -263,7 +263,7 @@ class PrefixAnonMap(Case):
 
     @staticmethod
     def cython():
-        from pybatis.sql import _util_cy
+        from pbatis.sql import _util_cy
 
         assert _util_cy._is_compiled()
         return _util_cy.prefix_anon_map
@@ -273,7 +273,7 @@ class PrefixAnonMap(Case):
     NUMBER = 1000000
 
     def init_objects(self):
-        from pybatis.sql.elements import _anonymous_label
+        from pbatis.sql.elements import _anonymous_label
 
         self.name = _anonymous_label.safe_construct(58243, "some_column_name")
 

@@ -3,12 +3,12 @@
 MySQL and MariaDB
 =================
 
-.. automodule:: pybatis.dialects.mysql.base
+.. automodule:: pbatis.dialects.mysql.base
 
 MySQL SQL Constructs
 --------------------
 
-.. currentmodule:: pybatis.dialects.mysql
+.. currentmodule:: pbatis.dialects.mysql
 
 .. autoclass:: match
     :members:
@@ -19,7 +19,7 @@ MySQL Data Types
 As with all PyBatis dialects, all UPPERCASE types that are known to be
 valid with MySQL are importable from the top level dialect::
 
-    from pybatis.dialects.mysql import (
+    from pbatis.dialects.mysql import (
         BIGINT,
         BINARY,
         BIT,
@@ -58,7 +58,7 @@ valid with MySQL are importable from the top level dialect::
 
 In addition to the above types, MariaDB also supports the following::
 
-    from pybatis.dialects.mysql import (
+    from pbatis.dialects.mysql import (
         INET4,
         INET6,
     )
@@ -70,7 +70,7 @@ construction arguments, are as follows:
    in the dialect module, just imported from sqltypes.  this avoids warnings
    in the sphinx build
 
-.. currentmodule:: pybatis.dialects.mysql
+.. currentmodule:: pbatis.dialects.mysql
 
 .. autoclass:: BIGINT
     :members: __init__
@@ -218,41 +218,41 @@ construction arguments, are as follows:
 MySQL DML Constructs
 -------------------------
 
-.. autofunction:: pybatis.dialects.mysql.insert
+.. autofunction:: pbatis.dialects.mysql.insert
 
-.. autoclass:: pybatis.dialects.mysql.Insert
+.. autoclass:: pbatis.dialects.mysql.Insert
   :members:
 
-.. autofunction:: pybatis.dialects.mysql.limit
+.. autofunction:: pbatis.dialects.mysql.limit
 
 
 
 mysqlclient (fork of MySQL-Python)
 ----------------------------------
 
-.. automodule:: pybatis.dialects.mysql.mysqldb
+.. automodule:: pbatis.dialects.mysql.mysqldb
 
 PyMySQL
 -------
 
-.. automodule:: pybatis.dialects.mysql.pymysql
+.. automodule:: pbatis.dialects.mysql.pymysql
 
 MariaDB-Connector
 ------------------
 
-.. automodule:: pybatis.dialects.mysql.mariadbconnector
+.. automodule:: pbatis.dialects.mysql.mariadbconnector
 
 MySQL-Connector
 ---------------
 
-.. automodule:: pybatis.dialects.mysql.mysqlconnector
+.. automodule:: pbatis.dialects.mysql.mysqlconnector
 
 .. _asyncmy:
 
 asyncmy
 -------
 
-.. automodule:: pybatis.dialects.mysql.asyncmy
+.. automodule:: pbatis.dialects.mysql.asyncmy
 
 
 .. _aiomysql:
@@ -260,14 +260,14 @@ asyncmy
 aiomysql
 --------
 
-.. automodule:: pybatis.dialects.mysql.aiomysql
+.. automodule:: pbatis.dialects.mysql.aiomysql
 
 cymysql
 -------
 
-.. automodule:: pybatis.dialects.mysql.cymysql
+.. automodule:: pbatis.dialects.mysql.cymysql
 
 pyodbc
 ------
 
-.. automodule:: pybatis.dialects.mysql.pyodbc
+.. automodule:: pbatis.dialects.mysql.pyodbc

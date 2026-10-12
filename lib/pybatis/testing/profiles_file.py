@@ -35,7 +35,7 @@ format is spelled out in exactly one place.
 .. note::
 
     ``tools/profiles.py`` loads this module directly from the source tree,
-    without importing the ``pybatis`` package, so that the maintenance
+    without importing the ``pbatis`` package, so that the maintenance
     tooling and the noxfile that drives it work in an environment where
     PyBatis itself isn't installed.  Keep the imports here to the
     standard library only.

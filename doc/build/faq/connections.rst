@@ -248,7 +248,7 @@ statement executions::
 
     import time
 
-    from pybatis import event
+    from pbatis import event
 
 
     def reconnecting_engine(engine, num_retries, retry_interval):
@@ -307,8 +307,8 @@ Given the above recipe, a reconnection mid-transaction may be demonstrated
 using the following proof of concept script.  Once run, it will emit a
 ``SELECT 1`` statement to the database every five seconds::
 
-    from pybatis import create_engine
-    from pybatis import select
+    from pbatis import create_engine
+    from pbatis import select
 
     if __name__ == "__main__":
         engine = create_engine("mysql+mysqldb://scott:tiger@localhost/test", echo_pool=True)
@@ -339,7 +339,7 @@ reconnect operation:
     Traceback (most recent call last):
       ...
     MySQLdb._exceptions.OperationalError: (2006, 'MySQL server has gone away')
-    2020-10-19 16:16:22,624 INFO pybatis.pool.impl.QueuePool Invalidate connection <_mysql.connection open to 'localhost' at 0xf59240>
+    2020-10-19 16:16:22,624 INFO pbatis.pool.impl.QueuePool Invalidate connection <_mysql.connection open to 'localhost' at 0xf59240>
     ping: 1
     ping: 1
     ...
@@ -375,8 +375,8 @@ I'm on MyISAM - how do I turn it off?
 The behavior of the connection pool's connection return behavior can be
 configured using ``reset_on_return``::
 
-    from pybatis import create_engine
-    from pybatis.pool import QueuePool
+    from pbatis import create_engine
+    from pbatis.pool import QueuePool
 
     engine = create_engine(
         "mysql+mysqldb://scott:tiger@localhost/myisam_database",

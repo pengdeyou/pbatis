@@ -3,7 +3,7 @@
 Automap
 =======
 
-.. automodule:: pybatis.ext.automap
+.. automodule:: pbatis.ext.automap
 
 API Reference
 -------------

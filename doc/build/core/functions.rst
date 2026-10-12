@@ -5,7 +5,7 @@
 SQL and Generic Functions
 =========================
 
-.. currentmodule:: pybatis.sql.functions
+.. currentmodule:: pbatis.sql.functions
 
 SQL functions are invoked by using the :data:`_sql.func` namespace.
 See the tutorial at :ref:`tutorial_functions` for background on how to

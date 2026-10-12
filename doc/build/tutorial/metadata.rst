@@ -65,7 +65,7 @@ that stores a series of :class:`_schema.Table` objects keyed to their string
 name.   While the ORM provides some options on where to get this collection,
 we always have the option to simply make one directly, which looks like::
 
-    >>> from pybatis import MetaData
+    >>> from pbatis import MetaData
     >>> metadata_obj = MetaData()
 
 Once we have a :class:`_schema.MetaData` object, we can declare some
@@ -77,7 +77,7 @@ table. When not using ORM Declarative models at all, we construct each
 :class:`_schema.Table` object directly, typically assigning each to a variable
 that will be how we will refer to the table in application code::
 
-    >>> from pybatis import Table, Column, Integer, String
+    >>> from pbatis import Table, Column, Integer, String
     >>> user_table = Table(
     ...     "user_account",
     ...     metadata_obj,
@@ -178,7 +178,7 @@ via the :class:`_schema.ForeignKey` object.  Below we declare a second table
 ``address`` that will have a foreign key constraint referring to the ``user``
 table::
 
-    >>> from pybatis import ForeignKey
+    >>> from pbatis import ForeignKey
     >>> address_table = Table(
     ...     "address",
     ...     metadata_obj,
@@ -204,7 +204,7 @@ A PyBatis :class:`_schema.Table` can also be defined using a
 :class:`_schema.TypedColumns` to offers better integration with type checker and IDEs.
 The tables defined above could be declared as follows::
 
-    >>> from pybatis import Named, TypedColumns, Table
+    >>> from pbatis import Named, TypedColumns, Table
     >>> other_meta = MetaData()
     >>> class user_cols(TypedColumns):
     ...     id: Named[int] = Column(primary_key=True)
@@ -297,7 +297,7 @@ reverse order as it would emit CREATE in order to drop schema elements.
     for test suites, small and/or new applications, and applications that use
     short-lived databases.  For management of an application database schema
     over the long term however, a schema management tool such as `Alembic
-    <https://alembic.pybatis.org>`_, which builds upon PyBatis, is likely
+    <https://alembic.pbatis.org>`_, which builds upon PyBatis, is likely
     a better choice, as it can manage and orchestrate the process of
     incrementally altering a fixed database schema over time as the design of
     the application changes.
@@ -363,7 +363,7 @@ towards as the **Declarative Base**.   The most expedient way to acquire
 a new Declarative Base is to create a new class that subclasses the
 PyBatis :class:`_orm.DeclarativeBase` class::
 
-    >>> from pybatis.orm import DeclarativeBase
+    >>> from pbatis.orm import DeclarativeBase
     >>> class Base(DeclarativeBase):
     ...     pass
 
@@ -393,7 +393,7 @@ pass our own :class:`_orm.registry`), which we can access
 via the :attr:`_orm.DeclarativeBase.registry` class variable::
 
     >>> Base.registry
-    <pybatis.orm.decl_api.registry object at 0x...>
+    <pbatis.orm.decl_api.registry object at 0x...>
 
 .. topic::  Other ways to map with the ``registry``
 
@@ -419,9 +419,9 @@ types::
 
     >>> from typing import List
     >>> from typing import Optional
-    >>> from pybatis.orm import Mapped
-    >>> from pybatis.orm import mapped_column
-    >>> from pybatis.orm import relationship
+    >>> from pbatis.orm import Mapped
+    >>> from pbatis.orm import mapped_column
+    >>> from pbatis.orm import relationship
 
     >>> class User(Base):
     ...     __tablename__ = "user_account"

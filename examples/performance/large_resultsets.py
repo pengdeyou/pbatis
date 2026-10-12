@@ -14,14 +14,14 @@ provide a huge amount of functionality.
 
 """
 
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import Identity
-from pybatis import Integer
-from pybatis import String
-from pybatis.ext.declarative import declarative_base
-from pybatis.orm import Bundle
-from pybatis.orm import Session
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import Identity
+from pbatis import Integer
+from pbatis import String
+from pbatis.ext.declarative import declarative_base
+from pbatis.orm import Bundle
+from pbatis.orm import Session
 from . import Profiler
 
 Base = declarative_base()

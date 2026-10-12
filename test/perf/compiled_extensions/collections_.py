@@ -1,7 +1,7 @@
 from secrets import token_urlsafe
 from textwrap import wrap
 
-from pybatis.util.langhelpers import load_uncompiled_module
+from pbatis.util.langhelpers import load_uncompiled_module
 from .base import Case
 from .base import test_case
 
@@ -9,7 +9,7 @@ from .base import test_case
 class ImmutableDict(Case):
     @staticmethod
     def python():
-        from pybatis.util import _immutabledict_cy
+        from pbatis.util import _immutabledict_cy
 
         py_immutabledict = load_uncompiled_module(_immutabledict_cy)
         assert not py_immutabledict._is_compiled()
@@ -17,7 +17,7 @@ class ImmutableDict(Case):
 
     @staticmethod
     def cython():
-        from pybatis.util import _immutabledict_cy
+        from pbatis.util import _immutabledict_cy
 
         assert _immutabledict_cy._is_compiled()
         return _immutabledict_cy.immutabledict
@@ -182,7 +182,7 @@ class IdentitySet(Case):
 
     @staticmethod
     def python():
-        from pybatis.util import _collections_cy
+        from pbatis.util import _collections_cy
 
         py_coll = load_uncompiled_module(_collections_cy)
         assert not py_coll._is_compiled()
@@ -190,7 +190,7 @@ class IdentitySet(Case):
 
     @staticmethod
     def cython():
-        from pybatis.util import _collections_cy
+        from pbatis.util import _collections_cy
 
         assert _collections_cy._is_compiled()
         return _collections_cy.IdentitySet
@@ -438,7 +438,7 @@ class OrderedSet(IdentitySet):
 
     @staticmethod
     def python():
-        from pybatis.util import _collections_cy
+        from pbatis.util import _collections_cy
 
         py_coll = load_uncompiled_module(_collections_cy)
         assert not py_coll._is_compiled()
@@ -446,7 +446,7 @@ class OrderedSet(IdentitySet):
 
     @staticmethod
     def cython():
-        from pybatis.util import _collections_cy
+        from pbatis.util import _collections_cy
 
         assert _collections_cy._is_compiled()
         return _collections_cy.OrderedSet
@@ -496,7 +496,7 @@ class OrderedSet(IdentitySet):
 class UniqueList(Case):
     @staticmethod
     def python():
-        from pybatis.util import _collections_cy
+        from pbatis.util import _collections_cy
 
         py_coll = load_uncompiled_module(_collections_cy)
         assert not py_coll._is_compiled()
@@ -504,7 +504,7 @@ class UniqueList(Case):
 
     @staticmethod
     def cython():
-        from pybatis.util import _collections_cy
+        from pbatis.util import _collections_cy
 
         assert _collections_cy._is_compiled()
         return _collections_cy.unique_list

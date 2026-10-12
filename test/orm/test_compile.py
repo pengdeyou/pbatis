@@ -1,18 +1,18 @@
-from pybatis import Column
-from pybatis import exc as sa_exc
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import String
-from pybatis import Table
-from pybatis import Unicode
-from pybatis.orm import backref
-from pybatis.orm import clear_mappers
-from pybatis.orm import configure_mappers
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.testing import assert_raises_message
-from pybatis.testing import fixtures
+from pbatis import Column
+from pbatis import exc as sa_exc
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import String
+from pbatis import Table
+from pbatis import Unicode
+from pbatis.orm import backref
+from pbatis.orm import clear_mappers
+from pbatis.orm import configure_mappers
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.testing import assert_raises_message
+from pbatis.testing import fixtures
 
 
 class CompileTest(fixtures.MappedTest):

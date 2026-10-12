@@ -68,10 +68,10 @@ that derive from it, relative to a particular :class:`_orm.registry` that
 is local to the new base by default. The example below illustrates
 the use of a declarative base which is then used in a declarative table mapping::
 
-    from pybatis import Integer, String, ForeignKey
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis import Integer, String, ForeignKey
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     # declarative base class
@@ -159,7 +159,7 @@ where the target class does not include any declarative class attributes.
    configuration.
 
 .. versionchanged:: 2.0  The :meth:`_orm.registry.map_imperatively` method
-   is now used to create classical mappings.  The ``pybatis.orm.mapper()``
+   is now used to create classical mappings.  The ``pbatis.orm.mapper()``
    standalone function is effectively removed.
 
 In "classical" form, the table metadata is created separately with the
@@ -169,8 +169,8 @@ a :class:`_orm.registry` instance.  Normally, a single instance of
 :class:`_orm.registry`
 shared for all mapped classes that are related to each other::
 
-    from pybatis import Table, Column, Integer, String, ForeignKey
-    from pybatis.orm import registry
+    from pbatis import Table, Column, Integer, String, ForeignKey
+    from pbatis.orm import registry
 
     mapper_registry = registry()
 
@@ -342,9 +342,9 @@ method, to all mapped classes that don't explicitly have their own
 a convenient keyword constructor that will accept as optional keyword arguments
 all the attributes that are named.   E.g.::
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -386,7 +386,7 @@ used as the default constructor.
 
 The constructor also applies to imperative mappings::
 
-    from pybatis.orm import registry
+    from pbatis.orm import registry
 
     mapper_registry = registry()
 
@@ -473,7 +473,7 @@ below.
    state is not affected by expiration operations.   To revise the ``Point``
    example above looks like::
 
-      from pybatis import event
+      from pbatis import event
 
 
       class Point(Base):
@@ -520,7 +520,7 @@ attributes that are common to all mappings:
   This :class:`_orm.Mapper` is also what's returned when using the
   :func:`_sa.inspect` function against the mapped class::
 
-    from pybatis import inspect
+    from pbatis import inspect
 
     mapper = inspect(User)
 
@@ -558,13 +558,13 @@ available from any mapped class, regardless of method, using the
 :func:`_sa.inspect` function, one can acquire the :class:`_orm.Mapper` from a
 mapped class::
 
-    >>> from pybatis import inspect
+    >>> from pbatis import inspect
     >>> insp = inspect(User)
 
 Detailed information is available including :attr:`_orm.Mapper.columns`::
 
     >>> insp.columns
-    <pybatis.util._collections.OrderedProperties object at 0x102f407f8>
+    <pbatis.util._collections.OrderedProperties object at 0x102f407f8>
 
 This is a namespace that can be viewed in a list format or
 via individual names::
@@ -578,7 +578,7 @@ Other namespaces include :attr:`_orm.Mapper.all_orm_descriptors`, which includes
 attributes as well as hybrids, association proxies::
 
     >>> insp.all_orm_descriptors
-    <pybatis.util._collections.ImmutableProperties object at 0x1040e2c68>
+    <pbatis.util._collections.ImmutableProperties object at 0x1040e2c68>
     >>> insp.all_orm_descriptors.keys()
     ['fullname', 'nickname', 'name', 'id']
 
@@ -617,7 +617,7 @@ object::
 
   >>> insp = inspect(u1)
   >>> insp
-  <pybatis.orm.state.InstanceState object at 0x7f07e5fec2e0>
+  <pbatis.orm.state.InstanceState object at 0x7f07e5fec2e0>
 
 With this object we can see elements such as the :class:`.Mapper`::
 
@@ -627,7 +627,7 @@ With this object we can see elements such as the :class:`.Mapper`::
 The :class:`_orm.Session` to which the object is :term:`attached`, if any::
 
   >>> insp.session
-  <pybatis.orm.session.Session object at 0x7f07e614f160>
+  <pbatis.orm.session.Session object at 0x7f07e614f160>
 
 Information about the current :ref:`persistence state <session_object_states>`
 for the object::

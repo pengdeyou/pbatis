@@ -38,7 +38,7 @@ New Features and Improvements - ORM
 "Baked" loading now the default for lazy loads
 ----------------------------------------------
 
-The :mod:`pybatis.ext.baked` extension, first introduced in the 1.0 series,
+The :mod:`pbatis.ext.baked` extension, first introduced in the 1.0 series,
 allows for the construction of a so-called :class:`.BakedQuery` object,
 which is an object that generates a :class:`_query.Query` object in conjunction
 with a cache key representing the structure of the query; this cache key
@@ -182,7 +182,7 @@ are loaded with additional SELECT statements:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.orm import selectin_polymorphic
+    >>> from pbatis.orm import selectin_polymorphic
 
     >>> query = session.query(Employee).options(
     ...     selectin_polymorphic(Employee, [Manager, Engineer])
@@ -230,8 +230,8 @@ is similar to :func:`_orm.deferred`, except its SQL expression
 is determined at query time using a new option :func:`_orm.with_expression`;
 if not specified, the attribute defaults to ``None``::
 
-    from pybatis.orm import query_expression
-    from pybatis.orm import with_expression
+    from pbatis.orm import query_expression
+    from pbatis.orm import with_expression
 
 
     class A(Base):
@@ -283,7 +283,7 @@ against ``SomeOtherEntity``::
 Support for bulk updates of hybrids, composites
 -----------------------------------------------
 
-Both hybrid attributes (e.g. :mod:`pybatis.ext.hybrid`) as well as composite
+Both hybrid attributes (e.g. :mod:`pbatis.ext.hybrid`) as well as composite
 attributes (:ref:`mapper_composite`) now support being used in the
 SET clause of an UPDATE statement when using :meth:`_query.Query.update`.
 
@@ -328,7 +328,7 @@ will be broken out into their individual columns for bulk UPDATE::
 Hybrid attributes support reuse among subclasses, redefinition of @getter
 -------------------------------------------------------------------------
 
-The :class:`pybatis.ext.hybrid.hybrid_property` class now supports
+The :class:`pbatis.ext.hybrid.hybrid_property` class now supports
 calling mutators like ``@setter``, ``@expression`` etc. multiple times
 across subclasses, and now provides a ``@getter`` mutator, so that
 a particular hybrid can be repurposed across subclasses or other
@@ -432,7 +432,7 @@ already handled by "bulk_replace" if collection assignment is used.
 A new symbol :attr:`~.attributes.OP_BULK_REPLACE` may be used to determine
 if this "append" event is the second part of a bulk replace::
 
-    from pybatis.orm.attributes import OP_BULK_REPLACE
+    from pbatis.orm.attributes import OP_BULK_REPLACE
 
 
     @event.listens_for(SomeObject.collection, "bulk_replace")
@@ -452,17 +452,17 @@ if this "append" event is the second part of a bulk replace::
 
 .. _change_3303:
 
-New "modified" event handler for pybatis.ext.mutable
+New "modified" event handler for pbatis.ext.mutable
 -------------------------------------------------------
 
 A new event handler :meth:`.AttributeEvents.modified` is added, which is
 triggered corresponding to calls to the :func:`.attributes.flag_modified`
-method, which is normally called from the :mod:`pybatis.ext.mutable`
+method, which is normally called from the :mod:`pbatis.ext.mutable`
 extension::
 
-    from pybatis.ext.declarative import declarative_base
-    from pybatis.ext.mutable import MutableDict
-    from pybatis import event
+    from pbatis.ext.declarative import declarative_base
+    from pbatis.ext.mutable import MutableDict
+    from pbatis import event
 
     Base = declarative_base()
 
@@ -679,8 +679,8 @@ of boolean values, the :class:`.TypeDecorator` should be used.   Below
 illustrates a recipe that will allow for the "liberal" behavior of the pre-1.1
 :class:`.Boolean` datatype::
 
-    from pybatis import Boolean
-    from pybatis import TypeDecorator
+    from pbatis import Boolean
+    from pbatis import TypeDecorator
 
 
     class LiberalBoolean(TypeDecorator):
@@ -1029,7 +1029,7 @@ are named in the documentation now:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select, table, column, func, tuple_
+    >>> from pbatis import select, table, column, func, tuple_
     >>> t = table("t", column("value"), column("x"), column("y"), column("z"), column("q"))
     >>> stmt = select([func.sum(t.c.value)]).group_by(
     ...     func.grouping_sets(
@@ -1303,7 +1303,7 @@ is considered within the flush process for the purpose of custom event handlers
 such as :meth:`.SessionEvents.before_flush`, use the new
 :func:`.attributes.flag_dirty` function::
 
-    from pybatis.orm import attributes
+    from pbatis.orm import attributes
 
     attributes.flag_dirty(a1)
 
@@ -1316,7 +1316,7 @@ such as :meth:`.SessionEvents.before_flush`, use the new
 
 A very old and undocumented keyword argument ``scope`` has been removed::
 
-    from pybatis.orm import scoped_session
+    from pbatis.orm import scoped_session
 
     Session = scoped_session(sessionmaker())
 
@@ -1521,7 +1521,7 @@ construct that stated a single percent sign:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import literal_column
+    >>> from pbatis import literal_column
     >>> print(literal_column("some%symbol"))
     {printsql}some%%symbol
 
@@ -1532,10 +1532,10 @@ as is appropriate:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import literal_column
+    >>> from pbatis import literal_column
     >>> print(literal_column("some%symbol"))
     {printsql}some%symbol{stop}
-    >>> from pybatis.dialects import mysql
+    >>> from pbatis.dialects import mysql
     >>> print(literal_column("some%symbol").compile(dialect=mysql.dialect()))
     {printsql}some%%symbol{stop}
 
@@ -1617,7 +1617,7 @@ of which fields of the interval to store, including such values as "YEAR",
 "MONTH", "YEAR TO MONTH", etc.   The :class:`_postgresql.INTERVAL` datatype
 now allows these values to be specified::
 
-    from pybatis.dialects.postgresql import INTERVAL
+    from pbatis.dialects.postgresql import INTERVAL
 
     Table("my_table", metadata, Column("some_interval", INTERVAL(fields="DAY TO SECOND")))
 
@@ -1643,11 +1643,11 @@ Support for INSERT..ON DUPLICATE KEY UPDATE
 
 The ``ON DUPLICATE KEY UPDATE`` clause of ``INSERT`` supported by MySQL
 is now supported using a MySQL-specific version of the
-:class:`_expression.Insert` object, via :func:`pybatis.dialects.mysql.dml.insert`.
+:class:`_expression.Insert` object, via :func:`pbatis.dialects.mysql.dml.insert`.
 This :class:`_expression.Insert` subclass adds a new method
 :meth:`~.mysql.dml.Insert.on_duplicate_key_update` that implements MySQL's syntax::
 
-    from pybatis.dialects.mysql import insert
+    from pbatis.dialects.mysql import insert
 
     insert_stmt = insert(my_table).values(id="some_id", data="some data to insert")
 

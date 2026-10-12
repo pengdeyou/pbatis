@@ -5,49 +5,49 @@ from functools import partial
 import random
 from typing import List
 
-from pybatis import Column
-from pybatis import DateTime
-from pybatis import delete
-from pybatis import event
-from pybatis import exc as sa_exc
-from pybatis import exists
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import insert
-from pybatis import Integer
-from pybatis import literal_column
-from pybatis import orm
-from pybatis import select
-from pybatis import sql
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import union
-from pybatis import update
-from pybatis.orm import aliased
-from pybatis.orm import column_property
-from pybatis.orm import contains_eager
-from pybatis.orm import defer
-from pybatis.orm import join as orm_join
-from pybatis.orm import joinedload
-from pybatis.orm import lazyload
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import registry
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.orm import subqueryload
-from pybatis.orm import with_loader_criteria
-from pybatis.orm.decl_api import declared_attr
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing.assertions import expect_raises
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.util import resolve_lambda
+from pbatis import Column
+from pbatis import DateTime
+from pbatis import delete
+from pbatis import event
+from pbatis import exc as sa_exc
+from pbatis import exists
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import insert
+from pbatis import Integer
+from pbatis import literal_column
+from pbatis import orm
+from pbatis import select
+from pbatis import sql
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import union
+from pbatis import update
+from pbatis.orm import aliased
+from pbatis.orm import column_property
+from pbatis.orm import contains_eager
+from pbatis.orm import defer
+from pbatis.orm import join as orm_join
+from pbatis.orm import joinedload
+from pbatis.orm import lazyload
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import registry
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.orm import subqueryload
+from pbatis.orm import with_loader_criteria
+from pbatis.orm.decl_api import declared_attr
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing.assertions import expect_raises
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.util import resolve_lambda
 from test.orm import _fixtures
 
 

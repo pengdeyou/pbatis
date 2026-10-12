@@ -5,25 +5,25 @@ Primary key changing capabilities and passive/non-passive cascading updates.
 
 import itertools
 
-import pybatis as sa
-from pybatis import bindparam
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis import testing
-from pybatis import TypeDecorator
-from pybatis.orm import make_transient
-from pybatis.orm import relationship
-from pybatis.orm import with_parent
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import ne_
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import bindparam
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis import testing
+from pbatis import TypeDecorator
+from pbatis.orm import make_transient
+from pbatis.orm import relationship
+from pbatis.orm import with_parent
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import ne_
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 from test.orm import _fixtures
 
 
@@ -1405,7 +1405,7 @@ class CascadeToFKPKTest(fixtures.MappedTest, testing.AssertsCompiledSQL):
         sess.add(u2)
         sess.add(a2)
 
-        from pybatis.testing.assertsql import CompiledSQL
+        from pbatis.testing.assertsql import CompiledSQL
 
         # test that the primary key columns of addresses are not
         # being updated as well, since this is a row switch.

@@ -180,7 +180,7 @@ class ShardedSession(Session):
              supersedes the ``query_chooser`` parameter.
 
         :param shards: A dictionary of string shard names
-          to :class:`~pybatis.engine.Engine` objects.
+          to :class:`~pbatis.engine.Engine` objects.
 
         """
         super().__init__(query_cls=query_cls, **kwargs)

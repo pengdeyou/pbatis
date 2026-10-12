@@ -11,11 +11,11 @@ Synopsis
 ========
 
 Usage involves the creation of one or more
-:class:`~pybatis.sql.expression.ClauseElement` subclasses and one or
+:class:`~pbatis.sql.expression.ClauseElement` subclasses and one or
 more callables defining its compilation::
 
-    from pybatis.ext.compiler import compiles
-    from pybatis.sql.expression import ColumnClause
+    from pbatis.ext.compiler import compiles
+    from pbatis.sql.expression import ColumnClause
 
 
     class MyColumn(ColumnClause):
@@ -26,12 +26,12 @@ more callables defining its compilation::
     def compile_mycolumn(element, compiler, **kw):
         return "[%s]" % element.name
 
-Above, ``MyColumn`` extends :class:`~pybatis.sql.expression.ColumnClause`,
+Above, ``MyColumn`` extends :class:`~pbatis.sql.expression.ColumnClause`,
 the base expression element for named column objects. The ``compiles``
 decorator registers itself with the ``MyColumn`` class so that it is invoked
 when the object is compiled to a string::
 
-    from pybatis import select
+    from pbatis import select
 
     s = select(MyColumn("x"), MyColumn("y"))
     print(str(s))
@@ -48,7 +48,7 @@ Dialect-specific compilation rules
 Compilers can also be made dialect-specific. The appropriate compiler will be
 invoked for the dialect in use::
 
-    from pybatis.schema import DDLElement
+    from pbatis.schema import DDLElement
 
 
     class AlterColumn(DDLElement):
@@ -80,14 +80,14 @@ Compiling sub-elements of a custom expression construct
 =======================================================
 
 The ``compiler`` argument is the
-:class:`~pybatis.engine.interfaces.Compiled` object in use. This object
+:class:`~pbatis.engine.interfaces.Compiled` object in use. This object
 can be inspected for any information about the in-progress compilation,
 including ``compiler.dialect``, ``compiler.statement`` etc. The
-:class:`~pybatis.sql.compiler.SQLCompiler` and
-:class:`~pybatis.sql.compiler.DDLCompiler` both include a ``process()``
+:class:`~pbatis.sql.compiler.SQLCompiler` and
+:class:`~pbatis.sql.compiler.DDLCompiler` both include a ``process()``
 method which can be used for compilation of embedded attributes::
 
-    from pybatis.sql.expression import Executable, ClauseElement
+    from pbatis.sql.expression import Executable, ClauseElement
 
 
     class InsertFromSelect(Executable, ClauseElement):
@@ -166,7 +166,7 @@ routine, use the appropriate visit_XXX method - this
 because compiler.process() will call upon the overriding routine and cause
 an endless loop.   Such as, to add "prefix" to all insert statements::
 
-    from pybatis.sql.expression import Insert
+    from pbatis.sql.expression import Insert
 
 
     @compiles(Insert)
@@ -203,17 +203,17 @@ expression constructs. To make this easier, the expression and
 schema packages feature a set of "bases" intended for common tasks.
 A synopsis is as follows:
 
-* :class:`~pybatis.sql.expression.ClauseElement` - This is the root
+* :class:`~pbatis.sql.expression.ClauseElement` - This is the root
   expression class. Any SQL expression can be derived from this base, and is
   probably the best choice for longer constructs such as specialized INSERT
   statements.
 
-* :class:`~pybatis.sql.expression.ColumnElement` - The root of all
+* :class:`~pbatis.sql.expression.ColumnElement` - The root of all
   "column-like" elements. Anything that you'd place in the "columns" clause of
   a SELECT statement (as well as order by and group by) can derive from this -
   the object will automatically have Python "comparison" behavior.
 
-  :class:`~pybatis.sql.expression.ColumnElement` classes want to have a
+  :class:`~pbatis.sql.expression.ColumnElement` classes want to have a
   ``type`` member which is expression's return type.  This can be established
   at the instance level in the constructor, or at the class level if its
   generally constant::
@@ -222,14 +222,14 @@ A synopsis is as follows:
           type = TIMESTAMP()
           inherit_cache = True
 
-* :class:`~pybatis.sql.functions.FunctionElement` - This is a hybrid of a
+* :class:`~pbatis.sql.functions.FunctionElement` - This is a hybrid of a
   ``ColumnElement`` and a "from clause" like object, and represents a SQL
   function or stored procedure type of call. Since most databases support
   statements along the line of "SELECT FROM <some function>"
   ``FunctionElement`` adds in the ability to be used in the FROM clause of a
   ``select()`` construct::
 
-      from pybatis.sql.expression import FunctionElement
+      from pbatis.sql.expression import FunctionElement
 
 
       class coalesce(FunctionElement):
@@ -265,7 +265,7 @@ A synopsis is as follows:
     :class:`.DDL` objects (which are themselves :class:`.ExecutableDDLElement`
     instances) with :class:`.DDLEvents` event hooks.
 
-* :class:`~pybatis.sql.expression.Executable` - This is a mixin which
+* :class:`~pbatis.sql.expression.Executable` - This is a mixin which
   should be used with any expression class that represents a "standalone"
   SQL statement that can be passed directly to an ``execute()`` method.  It
   is already implicit within ``DDLElement`` and ``FunctionElement``.
@@ -316,7 +316,7 @@ datatype of the object::
     CacheKey(
         key=('0', <class '__main__.MyColumn'>,
         'name', 'some_name',
-        'type', (<class 'pybatis.sql.sqltypes.String'>,
+        'type', (<class 'pbatis.sql.sqltypes.String'>,
                  ('length', None), ('collation', None))
     ), bindparams=[])
 
@@ -377,9 +377,9 @@ encodings - they're best applied only at the endpoints of an application
 
 For PostgreSQL and Microsoft SQL Server::
 
-    from pybatis.sql import expression
-    from pybatis.ext.compiler import compiles
-    from pybatis.types import DateTime
+    from pbatis.sql import expression
+    from pbatis.ext.compiler import compiles
+    from pbatis.types import DateTime
 
 
     class utcnow(expression.FunctionElement):
@@ -398,7 +398,7 @@ For PostgreSQL and Microsoft SQL Server::
 
 Example usage::
 
-    from pybatis import Table, Column, Integer, String, DateTime, MetaData
+    from pbatis import Table, Column, Integer, String, DateTime, MetaData
 
     metadata = MetaData()
     event = Table(
@@ -417,9 +417,9 @@ that is of the highest value - its equivalent to Python's ``max``
 function.  A SQL standard version versus a CASE based version which only
 accommodates two arguments::
 
-    from pybatis.sql import expression, case
-    from pybatis.ext.compiler import compiles
-    from pybatis.types import Numeric
+    from pbatis.sql import expression, case
+    from pbatis.ext.compiler import compiles
+    from pbatis.types import Numeric
 
 
     class greatest(expression.FunctionElement):
@@ -452,8 +452,8 @@ Example usage::
 Render a "false" constant expression, rendering as "0" on platforms that
 don't have a "false" constant::
 
-    from pybatis.sql import expression
-    from pybatis.ext.compiler import compiles
+    from pbatis.sql import expression
+    from pbatis.ext.compiler import compiles
 
 
     class sql_false(expression.ColumnElement):
@@ -473,7 +473,7 @@ don't have a "false" constant::
 
 Example usage::
 
-    from pybatis import select, union_all
+    from pbatis import select, union_all
 
     exp = union_all(
         select(users.c.name, sql_false().label("enrolled")),

@@ -8,27 +8,27 @@ T1/T2.
 
 from itertools import count
 
-from pybatis import bindparam
-from pybatis import event
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import backref
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import mock
-from pybatis.testing.assertsql import AllOf
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.assertsql import Conditional
-from pybatis.testing.assertsql import RegexSQL
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import bindparam
+from pbatis import event
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import backref
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import mock
+from pbatis.testing.assertsql import AllOf
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.assertsql import Conditional
+from pbatis.testing.assertsql import RegexSQL
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class SelfReferentialTest(fixtures.MappedTest):

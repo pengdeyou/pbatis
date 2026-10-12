@@ -1,20 +1,20 @@
 from typing import Optional
 
-from pybatis import Boolean
-from pybatis import FetchedValue
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Index
-from pybatis import Integer
-from pybatis import literal_column
-from pybatis import String
-from pybatis import text
-from pybatis import true
-from pybatis import UniqueConstraint
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.sql.schema import SchemaConst
+from pbatis import Boolean
+from pbatis import FetchedValue
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Index
+from pbatis import Integer
+from pbatis import literal_column
+from pbatis import String
+from pbatis import text
+from pbatis import true
+from pbatis import UniqueConstraint
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.sql.schema import SchemaConst
 
 
 class Base(DeclarativeBase):

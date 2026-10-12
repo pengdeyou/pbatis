@@ -3,7 +3,7 @@
 Horizontal Sharding
 ===================
 
-.. automodule:: pybatis.ext.horizontal_shard
+.. automodule:: pbatis.ext.horizontal_shard
 
 API Documentation
 -----------------

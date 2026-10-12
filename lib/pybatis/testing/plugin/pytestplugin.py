@@ -33,7 +33,7 @@ except ImportError:
 
 
 def pytest_addoption(parser):
-    group = parser.getgroup("pybatis")
+    group = parser.getgroup("pbatis")
 
     def make_option(name, **kw):
         callback_ = kw.pop("callback", None)
@@ -133,21 +133,21 @@ def collect_types_fixture():
         collect_types.stop()
 
 
-def _log_pybatis_info(session):
-    import pybatis
-    from pybatis import __version__
-    from pybatis.util import has_compiled_ext
-    from pybatis.util._has_cython import _CYEXTENSION_MSG
+def _log_pbatis_info(session):
+    import pbatis
+    from pbatis import __version__
+    from pbatis.util import has_compiled_ext
+    from pbatis.util._has_cython import _CYEXTENSION_MSG
 
-    greet = "pybatis installation"
+    greet = "pbatis installation"
     site = "no user site" if sys.flags.no_user_site else "user site loaded"
     msgs = [
         f"PyBatis {__version__} ({site})",
-        f"Path: {pybatis.__file__}",
+        f"Path: {pbatis.__file__}",
     ]
 
     if has_compiled_ext():
-        from pybatis.engine import _util_cy
+        from pbatis.engine import _util_cy
 
         msgs.append(f"compiled extension enabled, e.g. {_util_cy.__file__} ")
     else:
@@ -166,14 +166,14 @@ def _log_pybatis_info(session):
 
 
 def pytest_sessionstart(session):
-    from pybatis.testing import asyncio
+    from pbatis.testing import asyncio
 
-    _log_pybatis_info(session)
+    _log_pbatis_info(session)
     asyncio._assume_async(plugin_base.post_begin)
 
 
 def pytest_sessionfinish(session):
-    from pybatis.testing import asyncio
+    from pbatis.testing import asyncio
 
     asyncio._maybe_async_provisioning(plugin_base.final_process_cleanup)
 
@@ -184,7 +184,7 @@ def pytest_sessionfinish(session):
 
 
 def pytest_unconfigure(config):
-    from pybatis.testing import asyncio
+    from pbatis.testing import asyncio
 
     asyncio._shutdown()
 
@@ -193,12 +193,12 @@ def pytest_collection_finish(session):
     if session.config.option.dump_pyannotate:
         from pyannotate_runtime import collect_types
 
-        lib_pybatis = os.path.abspath("lib/pybatis")
+        lib_pbatis = os.path.abspath("lib/pbatis")
 
         def _filter(filename):
             filename = os.path.normpath(os.path.abspath(filename))
-            if "lib/pybatis" not in os.path.commonpath(
-                [filename, lib_pybatis]
+            if "lib/pbatis" not in os.path.commonpath(
+                [filename, lib_pbatis]
             ):
                 return None
             if "testing" in filename:
@@ -211,8 +211,8 @@ def pytest_collection_finish(session):
 
 class XDistHooks:
     def pytest_configure_node(self, node):
-        from pybatis.testing import provision
-        from pybatis.testing import asyncio
+        from pbatis.testing import provision
+        from pbatis.testing import asyncio
 
         # the master for each node fills workerinput dictionary
         # which pytest-xdist will transfer to the subprocess
@@ -226,8 +226,8 @@ class XDistHooks:
         )
 
     def pytest_testnodedown(self, node, error):
-        from pybatis.testing import provision
-        from pybatis.testing import asyncio
+        from pbatis.testing import provision
+        from pbatis.testing import asyncio
 
         asyncio._maybe_async_provisioning(
             provision.drop_follower_db, node.workerinput["follower_ident"]
@@ -245,7 +245,7 @@ def pytest_collection_modifyitems(session, config, items):
     # it's to suit the rather odd use case here which is that we are adding
     # new classes to a module on the fly.
 
-    from pybatis.testing import asyncio
+    from pbatis.testing import asyncio
 
     rebuilt_items = collections.defaultdict(
         lambda: collections.defaultdict(list)
@@ -340,7 +340,7 @@ def pytest_collection_modifyitems(session, config, items):
 
 def pytest_pycollect_makeitem(collector, name, obj):
     if inspect.isclass(obj) and plugin_base.want_class(name, obj):
-        from pybatis.testing import config
+        from pbatis.testing import config
 
         if config.any_async:
             obj = _apply_maybe_async(obj)
@@ -372,7 +372,7 @@ def _is_wrapped_coroutine_function(fn):
 
 
 def _apply_maybe_async(obj, recurse=True):
-    from pybatis.testing import asyncio
+    from pbatis.testing import asyncio
 
     for name, value in vars(obj).items():
         if (
@@ -442,7 +442,7 @@ _current_warning_context = None
 
 
 def pytest_runtest_setup(item):
-    from pybatis.testing import asyncio
+    from pbatis.testing import asyncio
 
     # pytest_runtest_setup runs *before* pytest fixtures with scope="class".
     # plugin_base.start_test_class_outside_fixtures may opt to raise SkipTest
@@ -473,7 +473,7 @@ def pytest_runtest_teardown(item, nextitem):
     # runs inside of pytest function fixture scope
     # after test function runs
 
-    from pybatis.testing import asyncio
+    from pbatis.testing import asyncio
 
     asyncio._maybe_async(plugin_base.after_test, item)
 
@@ -532,7 +532,7 @@ def pytest_runtest_call(item):
     # runs inside of pytest function fixture scope
     # before test function runs
 
-    from pybatis.testing import asyncio
+    from pbatis.testing import asyncio
 
     asyncio._maybe_async(
         plugin_base.before_test,
@@ -579,7 +579,7 @@ def pytest_runtest_logreport(report):
 
 @pytest.fixture(scope="class")
 def setup_class_methods(request):
-    from pybatis.testing import asyncio
+    from pbatis.testing import asyncio
 
     cls = request.cls
 
@@ -596,7 +596,7 @@ def setup_class_methods(request):
 
 @pytest.fixture(scope="function")
 def setup_test_methods(request):
-    from pybatis.testing import asyncio
+    from pbatis.testing import asyncio
 
     # called for each test
 
@@ -660,8 +660,8 @@ def setup_test_methods(request):
 def _pytest_fn_decorator(target):
     """Port of langhelpers.decorator with pytest-specific tricks."""
 
-    from pybatis.util.langhelpers import format_argspec_plus
-    from pybatis.util.compat import inspect_getfullargspec
+    from pbatis.util.langhelpers import format_argspec_plus
+    from pbatis.util.compat import inspect_getfullargspec
 
     def _exec_code_in_env(code, env, fn_name):
         # note this is affected by "from __future__ import annotations" at
@@ -736,7 +736,7 @@ class PytestFixtureFunctions(plugin_base.FixtureFunctions):
         ids for parameter sets are derived using an optional template.
 
         """
-        from pybatis.testing import exclusions
+        from pbatis.testing import exclusions
 
         if len(arg_sets) == 1 and hasattr(arg_sets[0], "__next__"):
             arg_sets = list(arg_sets[0])
@@ -867,8 +867,8 @@ class PytestFixtureFunctions(plugin_base.FixtureFunctions):
         return pytest.param(*parameters[1:], id=ident)
 
     def fixture(self, *arg, **kw):
-        from pybatis.testing import config
-        from pybatis.testing import asyncio
+        from pbatis.testing import config
+        from pbatis.testing import asyncio
 
         # wrapping pytest.fixture function.  determine if
         # decorator was called as @fixture or @fixture().
@@ -914,7 +914,7 @@ class PytestFixtureFunctions(plugin_base.FixtureFunctions):
         return os.environ.get("PYTEST_CURRENT_TEST")
 
     def async_test(self, fn):
-        from pybatis.testing import asyncio
+        from pbatis.testing import asyncio
 
         @_pytest_fn_decorator
         def decorate(fn, *args, **kwargs):

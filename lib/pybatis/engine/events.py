@@ -54,7 +54,7 @@ class ConnectionEvents(event.Events[ConnectionEventsTarget]):
     :class:`_engine.Connection` or :class:`_engine.Engine`
     class or instance, such as an :class:`_engine.Engine`, e.g.::
 
-        from pybatis import event, create_engine
+        from pbatis import event, create_engine
 
 
         def before_cursor_execute(
@@ -88,8 +88,8 @@ class ConnectionEvents(event.Events[ConnectionEventsTarget]):
     particularly useful here to add ad-hoc string transformations, such
     as comments, to all executions::
 
-        from pybatis.engine import Engine
-        from pybatis import event
+        from pbatis.engine import Engine
+        from pbatis import event
 
 
         @event.listens_for(Engine, "before_cursor_execute", retval=True)
@@ -817,7 +817,7 @@ class DialectEvents(event.Events[Dialect]):
         When a custom exception is raised or returned, PyBatis raises
         this new exception as-is, it is not wrapped by any PyBatis
         object.  If the exception is not a subclass of
-        :class:`pybatis.exc.StatementError`,
+        :class:`pbatis.exc.StatementError`,
         certain features may not be available; currently this includes
         the ORM's feature of adding a detail hint about "autoflush" to
         exceptions raised within the autoflush process.

@@ -66,8 +66,8 @@ Python function call overhead (over 75%).    By  specifying a
 :class:`_query.Query` object as a series of lambdas which are only invoked
 once, a query as a pre-compiled unit begins to be feasible::
 
-    from pybatis.ext import baked
-    from pybatis import bindparam
+    from pbatis.ext import baked
+    from pbatis import bindparam
 
     bakery = baked.bakery()
 
@@ -192,9 +192,9 @@ Finally, the :class:`.AbstractConcreteBase` class has been reworked
 so that a relationship or other mapper property can be set up inline
 on the abstract base::
 
-    from pybatis import Column, Integer, ForeignKey
-    from pybatis.orm import relationship
-    from pybatis.ext.declarative import (
+    from pbatis import Column, Integer, ForeignKey
+    from pbatis.orm import relationship
+    from pbatis.ext.declarative import (
         declarative_base,
         declared_attr,
         AbstractConcreteBase,
@@ -242,9 +242,9 @@ Assuming a 1M row table, a script like the following illustrates the type
 of load that's improved the most::
 
     import time
-    from pybatis import Integer, Column, create_engine, Table
-    from pybatis.orm import Session
-    from pybatis.ext.declarative import declarative_base
+    from pbatis import Integer, Column, create_engine, Table
+    from pbatis.orm import Session
+    from pbatis.ext.declarative import declarative_base
 
     Base = declarative_base()
 
@@ -347,7 +347,7 @@ loader strategy system.
 A bench that makes use of heapy measure the startup size of Nova
 illustrates a difference of about 3.7 fewer megs, or 46%,
 taken up by PyBatis's objects, associated dictionaries, as
-well as weakrefs, within a basic import of "nova.db.pybatis.models":
+well as weakrefs, within a basic import of "nova.db.pbatis.models":
 
 .. sourcecode:: text
 
@@ -756,7 +756,7 @@ Constraints referring to unattached Columns can auto-attach to the Table when th
 Since at least version 0.8, a :class:`.Constraint` has had the ability to
 "auto-attach" itself to a :class:`_schema.Table` based on being passed table-attached columns::
 
-    from pybatis import Table, Column, MetaData, Integer, UniqueConstraint
+    from pbatis import Table, Column, MetaData, Integer, UniqueConstraint
 
     m = MetaData()
 
@@ -772,7 +772,7 @@ objects are not yet associated with the :class:`_schema.Table`; additional event
 are established such that when those :class:`_schema.Column` objects are associated,
 the :class:`.Constraint` is also added::
 
-    from pybatis import Table, Column, MetaData, Integer, UniqueConstraint
+    from pbatis import Table, Column, MetaData, Integer, UniqueConstraint
 
     m = MetaData()
 
@@ -791,7 +791,7 @@ does not occur if the :class:`.Constraint` refers to a mixture of
 :class:`_schema.Column` objects and string column names; as we do not yet have
 tracking for the addition of names to a :class:`_schema.Table`::
 
-    from pybatis import Table, Column, MetaData, Integer, UniqueConstraint
+    from pbatis import Table, Column, MetaData, Integer, UniqueConstraint
 
     m = MetaData()
 
@@ -816,7 +816,7 @@ The original auto-attach logic of course remains in place, if the :class:`_schem
 already contains all the target :class:`_schema.Column` objects at the time
 the :class:`.Constraint` is constructed::
 
-    from pybatis import Table, Column, MetaData, Integer, UniqueConstraint
+    from pbatis import Table, Column, MetaData, Integer, UniqueConstraint
 
     m = MetaData()
 
@@ -846,7 +846,7 @@ otherwise unspecified; the limitation where non-server column defaults
 aren't included in an INSERT FROM SELECT is now lifted and these
 expressions are rendered as constants into the SELECT statement::
 
-    from pybatis import Table, Column, MetaData, Integer, select, func
+    from pbatis import Table, Column, MetaData, Integer, select, func
 
     m = MetaData()
 
@@ -877,10 +877,10 @@ The "literal binds" compiler flag is switched on when a
 is present as a SQL expression to be compiled.  This allows literals
 embedded in SQL to render correctly, such as::
 
-    from pybatis import Table, Column, MetaData, Text
-    from pybatis.schema import CreateTable
-    from pybatis.dialects.postgresql import ARRAY, array
-    from pybatis.dialects import postgresql
+    from pbatis import Table, Column, MetaData, Text
+    from pbatis.schema import CreateTable
+    from pbatis.dialects.postgresql import ARRAY, array
+    from pbatis.dialects import postgresql
 
     metadata = MetaData()
 
@@ -985,7 +985,7 @@ them as duplicates.
 To illustrate, the following test script will show only ten warnings being
 emitted for ten of the parameter sets, out of a total of 1000::
 
-    from pybatis import create_engine, Unicode, select, cast
+    from pbatis import create_engine, Unicode, select, cast
     import random
     import warnings
 
@@ -1006,7 +1006,7 @@ The format of the warning here is:
 
 .. sourcecode:: text
 
-    /path/lib/pybatis/sql/sqltypes.py:186: SAWarning: Unicode type received
+    /path/lib/pbatis/sql/sqltypes.py:186: SAWarning: Unicode type received
       non-unicode bind param value 'foo_4852'. (this warning may be
       suppressed after 10 occurrences)
 
@@ -1402,9 +1402,9 @@ multiple times to the same target relationship.
 
 Starting with a mapping as::
 
-    from pybatis import Integer, Column, String, ForeignKey
-    from pybatis.orm import Session, relationship
-    from pybatis.ext.declarative import declarative_base
+    from pbatis import Integer, Column, String, ForeignKey
+    from pbatis.orm import Session, relationship
+    from pbatis.ext.declarative import declarative_base
 
     Base = declarative_base()
 
@@ -1479,9 +1479,9 @@ any aliasing to disambiguate should raise an error in all cases.
 The change also has an impact on single-table inheritance targets.  Using
 a mapping as follows::
 
-    from pybatis import Integer, Column, String, ForeignKey
-    from pybatis.orm import Session, relationship
-    from pybatis.ext.declarative import declarative_base
+    from pbatis import Integer, Column, String, ForeignKey
+    from pbatis.orm import Session, relationship
+    from pbatis.ext.declarative import declarative_base
 
     Base = declarative_base()
 
@@ -1595,7 +1595,7 @@ The new :class:`.Bundle` object of 0.9 has a small change in API,
 when the ``create_row_processor()`` method is overridden on a custom class.
 Previously, the sample code looked like::
 
-    from pybatis.orm import Bundle
+    from pbatis.orm import Bundle
 
 
     class DictBundle(Bundle):
@@ -1609,7 +1609,7 @@ Previously, the sample code looked like::
 
 The unused ``result`` member is now removed::
 
-    from pybatis.orm import Bundle
+    from pbatis.orm import Bundle
 
 
     class DictBundle(Bundle):
@@ -1977,7 +1977,7 @@ should be used::
 Given the above warnings, our statement works just fine, but
 to get rid of the warnings we would rewrite our statement as follows::
 
-    from pybatis import select, text
+    from pbatis import select, text
 
     stmt = (
         select([text("a"), text("b")]).where(text("a = b")).select_from(text("sometable"))
@@ -1986,7 +1986,7 @@ to get rid of the warnings we would rewrite our statement as follows::
 and as the warnings suggest, we can give our statement more specificity
 about the text if we use :func:`_expression.column` and :func:`.table`::
 
-    from pybatis import select, text, column, table
+    from pbatis import select, text, column, table
 
     stmt = (
         select([column("a"), column("b")])
@@ -1995,7 +1995,7 @@ about the text if we use :func:`_expression.column` and :func:`.table`::
     )
 
 Where note also that :func:`.table` and :func:`_expression.column` can now
-be imported from "pybatis" without the "sql" part.
+be imported from "pbatis" without the "sql" part.
 
 The behavior here applies to :func:`_expression.select` as well as to key methods
 on :class:`_query.Query`, including :meth:`_query.Query.filter`,
@@ -2153,7 +2153,7 @@ will raise:
 
 .. sourcecode:: text
 
-    pybatis.exc.CompileError: INSERT value for column my_table.data is
+    pbatis.exc.CompileError: INSERT value for column my_table.data is
     explicitly rendered as a boundparameter in the VALUES clause; a
     Python-side value or SQL expression is required
 
@@ -2390,7 +2390,7 @@ The :func:`_sa.inspect` method returns a :class:`.PGInspector` object in the
 case of PostgreSQL, which includes a new :meth:`.PGInspector.get_enums`
 method that returns information on all available ``ENUM`` types::
 
-    from pybatis import inspect, create_engine
+    from pbatis import inspect, create_engine
 
     engine = create_engine("postgresql+psycopg2://host/dbname")
     insp = inspect(engine)
@@ -2435,7 +2435,7 @@ PostgreSQL ``has_table()`` now works for temporary tables
 This is a simple fix such that "has table" for temporary tables now works,
 so that code like the following may proceed::
 
-    from pybatis import *
+    from pbatis import *
 
     metadata = MetaData()
     user_tmp = Table(
@@ -2459,7 +2459,7 @@ to silently overwrite a temporary table.  So code like the following will
 now act completely differently, no longer creating the real table following
 the temporary table::
 
-    from pybatis import *
+    from pbatis import *
 
     metadata = MetaData()
     user_tmp = Table(
@@ -2526,7 +2526,7 @@ Support for the pypy psycopg2cffi dialect is added.
 
 .. seealso::
 
-    :mod:`pybatis.dialects.postgresql.psycopg2cffi`
+    :mod:`pbatis.dialects.postgresql.psycopg2cffi`
 
 Dialect Improvements and Changes - MySQL
 ========================================
@@ -2681,7 +2681,7 @@ Drizzle Dialect is now an External Dialect
 ------------------------------------------
 
 The dialect for `Drizzle <https://en.wikipedia.org/wiki/Drizzle_(database_server)>`_ is now an external
-dialect, available at https://bitbucket.org/zzzeek/pybatis-drizzle.
+dialect, available at https://bitbucket.org/zzzeek/pbatis-drizzle.
 This dialect was added to PyBatis right before PyBatis was able to
 accommodate third party dialects well; going forward, all databases that aren't
 within the "ubiquitous use" category are third party dialects.

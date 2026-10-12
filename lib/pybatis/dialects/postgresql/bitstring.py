@@ -20,7 +20,7 @@ class BitString(str):
     values.   :class:`_postgresql.BitString` values may also be constructed
     directly and used with :class:`_postgresql.BIT` columns::
 
-        from pybatis.dialects.postgresql import BitString
+        from pbatis.dialects.postgresql import BitString
 
         with engine.connect() as conn:
             conn.execute(table.insert(), {"data": BitString("011001101")})

@@ -137,7 +137,7 @@ def and_(  # type: ignore[empty-body]
 
     E.g.::
 
-        from pybatis import and_
+        from pbatis import and_
 
         stmt = select(users_table).where(
             and_(users_table.c.name == "wendy", users_table.c.enrolled == True)
@@ -171,7 +171,7 @@ def and_(  # type: ignore[empty-body]
     a "default" element of :func:`_sql.true` (or just ``True``) should be
     specified::
 
-        from pybatis import true
+        from pbatis import true
 
         criteria = and_(true(), *expressions)
 
@@ -201,7 +201,7 @@ if not TYPE_CHECKING:
 
         E.g.::
 
-            from pybatis import and_
+            from pbatis import and_
 
             stmt = select(users_table).where(
                 and_(users_table.c.name == "wendy", users_table.c.enrolled == True)
@@ -235,7 +235,7 @@ if not TYPE_CHECKING:
         a "default" element of :func:`_sql.true` (or just ``True``) should be
         specified::
 
-            from pybatis import true
+            from pbatis import true
 
             criteria = and_(true(), *expressions)
 
@@ -337,7 +337,7 @@ def asc(
 
     e.g.::
 
-        from pybatis import asc
+        from pbatis import asc
 
         stmt = select(users_table).order_by(asc(users_table.c.name))
 
@@ -428,7 +428,7 @@ def between(
 
     E.g.::
 
-        from pybatis import between
+        from pbatis import between
 
         stmt = select(users_table).where(between(users_table.c.id, 5, 7))
 
@@ -488,7 +488,7 @@ def outparam(
 
     The ``outparam`` can be used like a regular function parameter.
     The "output" value will be available from the
-    :class:`~pybatis.engine.CursorResult` object via its ``out_parameters``
+    :class:`~pbatis.engine.CursorResult` object via its ``out_parameters``
     attribute, which returns a dictionary containing the values.
 
     """
@@ -585,7 +585,7 @@ def bindparam(
     construct accepts a name which can then be referred to at execution
     time::
 
-        from pybatis import bindparam
+        from pbatis import bindparam
 
         stmt = select(users_table).where(
             users_table.c.name == bindparam("username")
@@ -833,7 +833,7 @@ def case(
     :func:`.case` in its usual form is passed a series of "when"
     constructs, that is, a list of conditions and results as tuples::
 
-        from pybatis import case
+        from pbatis import case
 
         stmt = select(users_table).where(
             case(
@@ -877,7 +877,7 @@ def case(
     construct,
     as in::
 
-        from pybatis import case, literal_column
+        from pbatis import case, literal_column
 
         case(
             (orderline.c.qty > 100, literal_column("'greaterthan100'")),
@@ -946,7 +946,7 @@ def cast(
 
     E.g.::
 
-        from pybatis import cast, Numeric
+        from pbatis import cast, Numeric
 
         stmt = select(cast(product_table.c.unit_price, Numeric(10, 4)))
 
@@ -1008,8 +1008,8 @@ def try_cast(
     this construct.
 
     .. tip:: As :func:`_sql.try_cast` originates from the SQL Server dialect,
-       it's importable both from ``pybatis.`` as well as from
-       ``pybatis.dialects.mssql``.
+       it's importable both from ``pbatis.`` as well as from
+       ``pbatis.dialects.mssql``.
 
     :func:`_sql.try_cast` returns an instance of :class:`.TryCast` and
     generally behaves similarly to the :class:`.Cast` construct;
@@ -1019,7 +1019,7 @@ def try_cast(
 
     E.g.::
 
-        from pybatis import select, try_cast, Numeric
+        from pbatis import select, try_cast, Numeric
 
         stmt = select(try_cast(product_table.c.unit_price, Numeric(10, 4)))
 
@@ -1051,7 +1051,7 @@ def column(
     function can
     be invoked with just a name alone, as in::
 
-        from pybatis import column
+        from pbatis import column
 
         id, name = column("id"), column("name")
         stmt = select(id, name).select_from("user")
@@ -1067,7 +1067,7 @@ def column(
     expression element such as within :func:`_expression.select`
     constructs::
 
-        from pybatis.sql import column
+        from pbatis.sql import column
 
         id, name = column("id"), column("name")
         stmt = select(id, name).select_from("user")
@@ -1092,7 +1092,7 @@ def column(
     ) to produce
     a working table construct with minimal boilerplate::
 
-        from pybatis import table, column, select
+        from pbatis import table, column, select
 
         user = table(
             "user",
@@ -1156,7 +1156,7 @@ def desc(
 
     e.g.::
 
-        from pybatis import desc
+        from pbatis import desc
 
         stmt = select(users_table).order_by(desc(users_table.c.name))
 
@@ -1203,7 +1203,7 @@ def distinct(expr: _ColumnExpressionArgument[_T]) -> UnaryExpression[_T]:
     in that column position**; this is used for containment within
     an aggregate function, as in::
 
-        from pybatis import distinct, func
+        from pbatis import distinct, func
 
         stmt = select(users_table.c.id, func.count(distinct(users_table.c.name)))
 
@@ -1283,8 +1283,8 @@ def extract(field: str, expr: _ColumnExpressionArgument[Any]) -> Extract:
 
     E.g.::
 
-        from pybatis import extract
-        from pybatis import table, column
+        from pbatis import extract
+        from pbatis import table, column
 
         logged_table = table(
             "user",
@@ -1318,7 +1318,7 @@ def false() -> False_:
 
     .. sourcecode:: pycon+sql
 
-        >>> from pybatis import false
+        >>> from pbatis import false
         >>> print(select(t.c.x).where(false()))
         {printsql}SELECT x FROM t WHERE false
 
@@ -1361,7 +1361,7 @@ def funcfilter(
 
     E.g.::
 
-        from pybatis import funcfilter
+        from pbatis import funcfilter
 
         funcfilter(func.count(1), MyClass.name == "some name")
 
@@ -1432,7 +1432,7 @@ def nulls_first(
     should be handled when they are encountered during ordering::
 
 
-        from pybatis import desc, nulls_first
+        from pbatis import desc, nulls_first
 
         stmt = select(users_table).order_by(nulls_first(desc(users_table.c.name)))
 
@@ -1495,7 +1495,7 @@ def nulls_last(
     should be handled when they are encountered during ordering::
 
 
-        from pybatis import desc, nulls_last
+        from pbatis import desc, nulls_last
 
         stmt = select(users_table).order_by(nulls_last(desc(users_table.c.name)))
 
@@ -1542,7 +1542,7 @@ def or_(  # type: ignore[empty-body]
 
     E.g.::
 
-        from pybatis import or_
+        from pbatis import or_
 
         stmt = select(users_table).where(
             or_(users_table.c.name == "wendy", users_table.c.name == "jack")
@@ -1564,7 +1564,7 @@ def or_(  # type: ignore[empty-body]
     a "default" element of :func:`_sql.false` (or just ``False``) should be
     specified::
 
-        from pybatis import false
+        from pbatis import false
 
         or_criteria = or_(false(), *expressions)
 
@@ -1594,7 +1594,7 @@ if not TYPE_CHECKING:
 
         E.g.::
 
-            from pybatis import or_
+            from pbatis import or_
 
             stmt = select(users_table).where(
                 or_(users_table.c.name == "wendy", users_table.c.name == "jack")
@@ -1616,7 +1616,7 @@ if not TYPE_CHECKING:
         a "default" element of :func:`_sql.false` (or just ``False``) should be
         specified::
 
-            from pybatis import false
+            from pbatis import false
 
             or_criteria = or_(false(), *expressions)
 
@@ -1708,7 +1708,7 @@ def over(
     to specify the frame boundaries.  E.g.::
 
         from datetime import timedelta
-        from pybatis import FrameClause, FrameClauseType
+        from pbatis import FrameClause, FrameClauseType
 
         func.sum(my_table.c.amount).over(
             order_by=my_table.c.date,
@@ -1791,7 +1791,7 @@ def text(text: str) -> TextClause:
 
     E.g.::
 
-        from pybatis import text
+        from pbatis import text
 
         t = text("SELECT * FROM users")
         result = connection.execute(t)
@@ -1877,7 +1877,7 @@ def tstring(template: Template) -> TString:
 
     E.g.::
 
-        from pybatis import tstring
+        from pbatis import tstring
 
         a = 5
         b = 10
@@ -1901,7 +1901,7 @@ def tstring(template: Template) -> TString:
 
     For example::
 
-        from pybatis import tstring, select, literal, JSON, table, column
+        from pbatis import tstring, select, literal, JSON, table, column
 
         # Python values become bound parameters
         user_id = 42
@@ -1926,7 +1926,7 @@ def tstring(template: Template) -> TString:
     whose value is passed at execution time may be embedded explicitly
     using :func:`_expression.bindparam`::
 
-        from pybatis import tstring, bindparam, Integer
+        from pbatis import tstring, bindparam, Integer
 
         user_id = bindparam("user_id", type_=Integer)
         stmt = tstring(t"SELECT * FROM users WHERE id = {user_id}")
@@ -1942,7 +1942,7 @@ def tstring(template: Template) -> TString:
     supports the :meth:`_expression.TString.columns` method to specify
     return columns and their types::
 
-        from pybatis import tstring, column, Integer, String
+        from pbatis import tstring, column, Integer, String
 
         stmt = tstring(t"SELECT id, name FROM users").columns(
             column("id", Integer), column("name", String)
@@ -1976,7 +1976,7 @@ def true() -> True_:
 
     .. sourcecode:: pycon+sql
 
-        >>> from pybatis import true
+        >>> from pbatis import true
         >>> print(select(t.c.x).where(true()))
         {printsql}SELECT x FROM t WHERE true
 
@@ -2018,7 +2018,7 @@ def tuple_(
     Main usage is to produce a composite IN construct using
     :meth:`.ColumnOperators.in_` ::
 
-        from pybatis import tuple_
+        from pbatis import tuple_
 
         tuple_(table.c.col1, table.c.col2).in_([(1, 2), (5, 12), (10, 19)])
 
@@ -2027,7 +2027,7 @@ def tuple_(
         The composite IN construct is not supported by all backends, and is
         currently known to work on PostgreSQL, MySQL, and SQLite.
         Unsupported backends will raise a subclass of
-        :class:`~pybatis.exc.DBAPIError` when such an expression is
+        :class:`~pbatis.exc.DBAPIError` when such an expression is
         invoked.
 
     """
@@ -2043,7 +2043,7 @@ def type_coerce(
 
     E.g.::
 
-        from pybatis import type_coerce
+        from pbatis import type_coerce
 
         stmt = select(type_coerce(log_table.date_string, StringDateTime()))
 

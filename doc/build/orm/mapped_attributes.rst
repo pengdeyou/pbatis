@@ -1,6 +1,6 @@
 .. _mapping_attributes_toplevel:
 
-.. currentmodule:: pybatis.orm
+.. currentmodule:: pbatis.orm
 
 Changing Attribute Behavior
 ===========================
@@ -15,13 +15,13 @@ Simple Validators
 -----------------
 
 A quick way to add a "validation" routine to an attribute is to use the
-:func:`~pybatis.orm.validates` decorator. An attribute validator can raise
+:func:`~pbatis.orm.validates` decorator. An attribute validator can raise
 an exception, halting the process of mutating the attribute's value, or can
 change the given value into something different. Validators, like all
 attribute extensions, are only called by normal userland code; they are not
 issued when the ORM is populating the object::
 
-    from pybatis.orm import validates
+    from pbatis.orm import validates
 
 
     class EmailAddress(Base):
@@ -39,7 +39,7 @@ issued when the ORM is populating the object::
 Validators also receive collection append events, when items are added to a
 collection::
 
-    from pybatis.orm import validates
+    from pbatis.orm import validates
 
 
     class User(Base):
@@ -60,7 +60,7 @@ of these events by specifying ``include_removes=True`` to the decorator.  When
 this flag is set, the validation function must receive an additional boolean
 argument which if ``True`` indicates that the operation is a removal::
 
-    from pybatis.orm import validates
+    from pbatis.orm import validates
 
 
     class User(Base):
@@ -82,7 +82,7 @@ can also be tailored, using the ``include_backrefs=False`` option; this option,
 when set to ``False``, prevents a validation function from emitting if the
 event occurs as a result of a backref::
 
-    from pybatis.orm import validates
+    from pbatis.orm import validates
 
 
     class User(Base):
@@ -125,7 +125,7 @@ behavior.  If the subclass wishes to combine its own behavior with that
 of the parent, it may call ``super()`` within the overriding method to
 also invoke the parent validator::
 
-    from pybatis.orm import validates
+    from pbatis.orm import validates
 
 
     class User(Base):
@@ -203,9 +203,9 @@ The approach above will work, but there's more we can add. While our
 descriptor and into the ``_email`` mapped attribute, the class level
 ``EmailAddress.email`` attribute does not have the usual expression semantics
 usable with :class:`_sql.Select`. To provide these, we instead use the
-:mod:`~pybatis.ext.hybrid` extension as follows::
+:mod:`~pbatis.ext.hybrid` extension as follows::
 
-    from pybatis.ext.hybrid import hybrid_property
+    from pbatis.ext.hybrid import hybrid_property
 
 
     class EmailAddress(Base):
@@ -229,8 +229,8 @@ that is, from the ``EmailAddress`` class directly:
 
 .. sourcecode:: python+sql
 
-    from pybatis.orm import Session
-    from pybatis import select
+    from pbatis.orm import Session
+    from pbatis import select
 
     session = Session()
 
@@ -314,7 +314,7 @@ to "mirror" another attribute that is mapped.
 In the most basic sense, the synonym is an easy way to make a certain
 attribute available by an additional name::
 
-    from pybatis.orm import synonym
+    from pbatis.orm import synonym
 
 
     class MyClass(Base):
@@ -370,7 +370,7 @@ a user-defined :term:`descriptor`.  We can supply our
 When using Declarative, the above pattern can be expressed more succinctly
 using the :func:`.synonym_for` decorator::
 
-    from pybatis.ext.declarative import synonym_for
+    from pbatis.ext.declarative import synonym_for
 
 
     class MyClass(Base):

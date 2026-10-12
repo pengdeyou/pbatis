@@ -149,7 +149,7 @@ looks like:
 
 .. sourcecode:: python+sql
 
-    from pybatis.orm import aliased
+    from pbatis.orm import aliased
 
     nodealias = aliased(Node)
     session.scalars(

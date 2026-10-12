@@ -1,20 +1,20 @@
-from pybatis import FetchedValue
-from pybatis import ForeignKey
-from pybatis import Identity
-from pybatis import insert
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import String
-from pybatis import testing
-from pybatis import update
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import mock
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.assertsql import Conditional
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import FetchedValue
+from pbatis import ForeignKey
+from pbatis import Identity
+from pbatis import insert
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import String
+from pbatis import testing
+from pbatis import update
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import mock
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.assertsql import Conditional
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 from test.orm import _fixtures
 
 
@@ -217,7 +217,7 @@ class BulkInsertUpdateTest(BulkTest, _fixtures.FixtureTest):
 
         objects = [user1, user3, user2]
 
-        from pybatis import inspect
+        from pbatis import inspect
 
         def _bulk_save_mappings(
             mapper,

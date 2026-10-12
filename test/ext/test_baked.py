@@ -1,23 +1,23 @@
 import contextlib
 import itertools
 
-from pybatis import bindparam
-from pybatis import event
-from pybatis import exc as sa_exc
-from pybatis import func
-from pybatis import testing
-from pybatis.ext import baked
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import subqueryload
-from pybatis.orm.query import Query
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import is_
-from pybatis.testing import is_not
-from pybatis.testing import mock
-from pybatis.testing.fixtures import fixture_session
+from pbatis import bindparam
+from pbatis import event
+from pbatis import exc as sa_exc
+from pbatis import func
+from pbatis import testing
+from pbatis.ext import baked
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import subqueryload
+from pbatis.orm.query import Query
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import is_
+from pbatis.testing import is_not
+from pbatis.testing import mock
+from pbatis.testing.fixtures import fixture_session
 from test.orm import _fixtures
 
 
@@ -338,7 +338,7 @@ class LikeQueryTest(BakedTest):
 
         # simulate race where mapper._get_clause
         # may be generated more than once
-        from pybatis import inspect
+        from pbatis import inspect
 
         del inspect(User).__dict__["_get_clause"]
 
@@ -383,7 +383,7 @@ class ResultPostCriteriaTest(BakedTest):
 
     @contextlib.contextmanager
     def _fixture(self):
-        from pybatis import event
+        from pbatis import event
 
         User = self.classes.User
 
@@ -1000,7 +1000,7 @@ class CustomIntegrationTest(testing.AssertsCompiledSQL, BakedTest):
         return User, Address
 
     def _query_fixture(self):
-        from pybatis.orm.query import Query
+        from pbatis.orm.query import Query
 
         class CachingQuery(Query):
             cache = {}
@@ -1041,7 +1041,7 @@ class CustomIntegrationTest(testing.AssertsCompiledSQL, BakedTest):
         return s1
 
     def _option_fixture(self):
-        from pybatis.orm.interfaces import UserDefinedOption
+        from pbatis.orm.interfaces import UserDefinedOption
 
         class RelationshipCache(UserDefinedOption):
             inherit_cache = True

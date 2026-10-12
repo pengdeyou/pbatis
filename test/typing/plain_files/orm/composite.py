@@ -2,12 +2,12 @@ from typing import Any
 from typing import assert_type
 from typing import Tuple
 
-from pybatis import Select
-from pybatis import select
-from pybatis.orm import composite
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
+from pbatis import Select
+from pbatis import select
+from pbatis.orm import composite
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
 
 
 class Base(DeclarativeBase):

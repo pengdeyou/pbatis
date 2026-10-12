@@ -150,7 +150,7 @@ def __go(lcls: Any) -> None:
     _prepare_annotations(FromClause, AnnotatedFromClause)
     _prepare_annotations(ClauseList, Annotated)
 
-    _sa_util.preloaded.import_prefix("pybatis.sql")
+    _sa_util.preloaded.import_prefix("pbatis.sql")
 
 
 __go(locals())

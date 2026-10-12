@@ -3,52 +3,52 @@
 import datetime
 import operator
 
-import pybatis as sa
-from pybatis import and_
-from pybatis import Date
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Integer
-from pybatis import null
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import text
-from pybatis import true
-from pybatis.orm import aliased
-from pybatis.orm import backref
-from pybatis.orm import close_all_sessions
-from pybatis.orm import column_property
-from pybatis.orm import contains_eager
-from pybatis.orm import defaultload
-from pybatis.orm import deferred
-from pybatis.orm import joinedload
-from pybatis.orm import lazyload
-from pybatis.orm import Load
-from pybatis.orm import load_only
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import undefer
-from pybatis.sql import operators
-from pybatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assert_warns
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import in_
-from pybatis.testing import is_
-from pybatis.testing import is_not
-from pybatis.testing import mock
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.assertsql import RegexSQL
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.util import OrderedDict as odict
+import pbatis as sa
+from pbatis import and_
+from pbatis import Date
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Integer
+from pbatis import null
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import text
+from pbatis import true
+from pbatis.orm import aliased
+from pbatis.orm import backref
+from pbatis.orm import close_all_sessions
+from pbatis.orm import column_property
+from pbatis.orm import contains_eager
+from pbatis.orm import defaultload
+from pbatis.orm import deferred
+from pbatis.orm import joinedload
+from pbatis.orm import lazyload
+from pbatis.orm import Load
+from pbatis.orm import load_only
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import undefer
+from pbatis.sql import operators
+from pbatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assert_warns
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import in_
+from pbatis.testing import is_
+from pbatis.testing import is_not
+from pbatis.testing import mock
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.assertsql import RegexSQL
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.util import OrderedDict as odict
 from test.orm import _fixtures
 from test.orm import _join_criteria_fixtures
 
@@ -739,7 +739,7 @@ class EagerTest(_fixtures.FixtureTest, testing.AssertsCompiledSQL):
             return operator.itemgetter(index)
 
         with mock.patch(
-            "pybatis.engine.result.ResultMetaData._getter", strict_getter
+            "pbatis.engine.result.ResultMetaData._getter", strict_getter
         ):
             result = s.execute(q).unique().scalars().all()
 
@@ -1696,7 +1696,7 @@ class EagerTest(_fixtures.FixtureTest, testing.AssertsCompiledSQL):
             },
         )
 
-        from pybatis.orm.interfaces import MapperOption
+        from pbatis.orm.interfaces import MapperOption
 
         class MyBogusOption(MapperOption):
             propagate_to_loaders = True
@@ -3634,7 +3634,7 @@ class InnerJoinSplicingTest(fixtures.MappedTest, testing.AssertsCompiledSQL):
         b_table = self.tables.b
         c1_table = self.tables.c1
 
-        from pybatis import inspect
+        from pbatis import inspect
 
         weird_selectable = b_table.outerjoin(c1_table)
 

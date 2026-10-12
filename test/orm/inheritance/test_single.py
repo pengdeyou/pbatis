@@ -3,42 +3,42 @@ from __future__ import annotations
 from contextlib import nullcontext
 from typing import List
 
-from pybatis import and_
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import literal
-from pybatis import null
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import true
-from pybatis.orm import aliased
-from pybatis.orm import Bundle
-from pybatis.orm import column_property
-from pybatis.orm import join as orm_join
-from pybatis.orm import joinedload
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.orm import subqueryload
-from pybatis.orm import with_loader_criteria
-from pybatis.orm import with_polymorphic
-from pybatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import mock
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import and_
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import literal
+from pbatis import null
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import true
+from pbatis.orm import aliased
+from pbatis.orm import Bundle
+from pbatis.orm import column_property
+from pbatis.orm import join as orm_join
+from pbatis.orm import joinedload
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.orm import subqueryload
+from pbatis.orm import with_loader_criteria
+from pbatis.orm import with_polymorphic
+from pbatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import mock
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 def _aliased_join_warning(arg):
@@ -593,7 +593,7 @@ class SingleInheritanceTest(testing.AssertsCompiledSQL, fixtures.MappedTest):
 
         Engineer = self.classes.Engineer
 
-        from pybatis import update
+        from pbatis import update
 
         stmt = (
             update(Engineer)

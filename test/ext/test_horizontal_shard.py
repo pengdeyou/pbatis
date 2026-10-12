@@ -1,44 +1,44 @@
 import datetime
 import os
 
-from pybatis import Column
-from pybatis import DateTime
-from pybatis import delete
-from pybatis import event
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import Numeric
-from pybatis import select
-from pybatis import sql
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import text
-from pybatis import update
-from pybatis import util
-from pybatis.ext.horizontal_shard import set_shard_id
-from pybatis.ext.horizontal_shard import ShardedSession
-from pybatis.orm import clear_mappers
-from pybatis.orm import defer
-from pybatis.orm import deferred
-from pybatis.orm import lazyload
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
-from pybatis.pool import SingletonThreadPool
-from pybatis.sql import operators
-from pybatis.sql import Select
-from pybatis.testing import eq_
-from pybatis.testing import expect_deprecated
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import provision
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.engines import testing_engine
-from pybatis.testing.engines import testing_reaper
+from pbatis import Column
+from pbatis import DateTime
+from pbatis import delete
+from pbatis import event
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import Numeric
+from pbatis import select
+from pbatis import sql
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import text
+from pbatis import update
+from pbatis import util
+from pbatis.ext.horizontal_shard import set_shard_id
+from pbatis.ext.horizontal_shard import ShardedSession
+from pbatis.orm import clear_mappers
+from pbatis.orm import defer
+from pbatis.orm import deferred
+from pbatis.orm import lazyload
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
+from pbatis.pool import SingletonThreadPool
+from pbatis.sql import operators
+from pbatis.sql import Select
+from pbatis.testing import eq_
+from pbatis.testing import expect_deprecated
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import provision
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.engines import testing_engine
+from pbatis.testing.engines import testing_reaper
 
 
 class ShardTest:
@@ -479,7 +479,7 @@ class ShardTest:
         tokyo.city
         sess.expunge_all()
 
-        from pybatis.ext.baked import BakedQuery
+        from pbatis.ext.baked import BakedQuery
 
         bakery = BakedQuery.bakery()
 
@@ -496,7 +496,7 @@ class ShardTest:
         tokyo.city
         sess.expunge_all()
 
-        from pybatis.ext.baked import BakedQuery
+        from pbatis.ext.baked import BakedQuery
 
         bakery = BakedQuery.bakery()
 
@@ -517,7 +517,7 @@ class ShardTest:
         tokyo.city
         sess.expunge_all()
 
-        from pybatis.ext.baked import BakedQuery
+        from pbatis.ext.baked import BakedQuery
 
         bakery = BakedQuery.bakery()
 
@@ -573,7 +573,7 @@ class ShardTest:
         tokyo.city
         sess.expunge_all()
 
-        from pybatis.ext.baked import BakedQuery
+        from pbatis.ext.baked import BakedQuery
 
         bakery = BakedQuery.bakery()
 
@@ -1137,7 +1137,7 @@ class UseAssocProxForM2MTest(fixtures.DeclarativeMappedTest):
     def setup_classes(cls):
         Base = cls.DeclarativeBasic
 
-        from pybatis.ext.associationproxy import association_proxy
+        from pbatis.ext.associationproxy import association_proxy
 
         class Book(Base):
             __tablename__ = "book"

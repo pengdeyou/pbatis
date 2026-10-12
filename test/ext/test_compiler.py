@@ -1,35 +1,35 @@
-from pybatis import Column
-from pybatis import column
-from pybatis import desc
-from pybatis import exc
-from pybatis import Integer
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import Numeric
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import table
-from pybatis import testing
-from pybatis.ext.compiler import compiles
-from pybatis.ext.compiler import deregister
-from pybatis.orm import Session
-from pybatis.schema import CreateColumn
-from pybatis.schema import CreateTable
-from pybatis.schema import ExecutableDDLElement
-from pybatis.sql.elements import ColumnElement
-from pybatis.sql.expression import BindParameter
-from pybatis.sql.expression import ClauseElement
-from pybatis.sql.expression import ColumnClause
-from pybatis.sql.expression import Executable
-from pybatis.sql.expression import FunctionElement
-from pybatis.sql.expression import Select
-from pybatis.sql.sqltypes import NULLTYPE
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.types import TypeEngine
+from pbatis import Column
+from pbatis import column
+from pbatis import desc
+from pbatis import exc
+from pbatis import Integer
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import Numeric
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import table
+from pbatis import testing
+from pbatis.ext.compiler import compiles
+from pbatis.ext.compiler import deregister
+from pbatis.orm import Session
+from pbatis.schema import CreateColumn
+from pbatis.schema import CreateTable
+from pbatis.schema import ExecutableDDLElement
+from pbatis.sql.elements import ColumnElement
+from pbatis.sql.expression import BindParameter
+from pbatis.sql.expression import ClauseElement
+from pbatis.sql.expression import ColumnClause
+from pbatis.sql.expression import Executable
+from pbatis.sql.expression import FunctionElement
+from pbatis.sql.expression import Select
+from pbatis.sql.sqltypes import NULLTYPE
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.types import TypeEngine
 
 
 class UserDefinedTest(fixtures.TestBase, AssertsCompiledSQL):
@@ -87,8 +87,8 @@ class UserDefinedTest(fixtures.TestBase, AssertsCompiledSQL):
         def visit_pg_type(type_, compiler, **kw):
             return "POSTGRES_FOO"
 
-        from pybatis.dialects.sqlite import base as sqlite
-        from pybatis.dialects.postgresql import base as postgresql
+        from pbatis.dialects.sqlite import base as sqlite
+        from pbatis.dialects.postgresql import base as postgresql
 
         self.assert_compile(MyType(), "SQLITE_FOO", dialect=sqlite.dialect())
 
@@ -240,7 +240,7 @@ class UserDefinedTest(fixtures.TestBase, AssertsCompiledSQL):
         )
 
     def test_default_subclass(self):
-        from pybatis.types import ARRAY
+        from pbatis.types import ARRAY
 
         class MyArray(ARRAY):
             pass
@@ -299,7 +299,7 @@ class UserDefinedTest(fixtures.TestBase, AssertsCompiledSQL):
 
         self.assert_compile(DropThingy(), "DROP THINGY")
 
-        from pybatis.dialects.sqlite import base
+        from pbatis.dialects.sqlite import base
 
         self.assert_compile(
             AddThingy(), "ADD SPECIAL SL THINGY", dialect=base.dialect()
@@ -320,7 +320,7 @@ class UserDefinedTest(fixtures.TestBase, AssertsCompiledSQL):
         self.assert_compile(DropThingy(), "DROP THINGY")
 
     def test_functions(self):
-        from pybatis.dialects import postgresql
+        from pbatis.dialects import postgresql
 
         class MyUtcFunction(FunctionElement):
             inherit_cache = True
@@ -355,7 +355,7 @@ class UserDefinedTest(fixtures.TestBase, AssertsCompiledSQL):
         self.assert_compile(myfunc(column("x"), column("y")), "myfunc(x, y)")
 
     def test_function_calls_base(self):
-        from pybatis.dialects import mssql
+        from pbatis.dialects import mssql
 
         class greatest(FunctionElement):
             type = Numeric()
@@ -512,7 +512,7 @@ class DefaultOnExistingTest(fixtures.TestBase, AssertsCompiledSQL):
         s1 = select(t1)
         self.assert_compile(s1, "SELECT t1.c1, t1.c2 FROM t1")
 
-        from pybatis.dialects.sqlite import base as sqlite
+        from pbatis.dialects.sqlite import base as sqlite
 
         self.assert_compile(s1, "OVERRIDE", dialect=sqlite.dialect())
 

@@ -340,7 +340,7 @@ def is_generic(type_: _AnnotationScanType) -> TypeGuard[GenericProtocol[Any]]:
 
 def is_pep695(type_: _AnnotationScanType) -> TypeGuard[TypeAliasType]:
     # NOTE: a generic TAT does not instance check as TypeAliasType outside of
-    # python 3.10. For pybatis use cases it's fine to consider it a TAT
+    # python 3.10. For pbatis use cases it's fine to consider it a TAT
     # though.
     # NOTE: things seems to work also without this additional check
     if is_generic(type_):
@@ -628,7 +628,7 @@ class DescriptorReference(Generic[_DESC]):
     object that is itself a descriptor, which typically confuses typing tools
     as they don't know when they should use ``__get__`` or not when referring
     to the descriptor assignment as an instance variable. See
-    pybatis.orm.interfaces.PropComparator.prop
+    pbatis.orm.interfaces.PropComparator.prop
 
     """
 

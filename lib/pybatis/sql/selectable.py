@@ -339,9 +339,9 @@ class Selectable(ReturnsRows):
         "1.4",
         message="The :meth:`.Selectable.replace_selectable` method is "
         "deprecated, and will be removed in a future release.  Similar "
-        "functionality is available via the pybatis.sql.visitors module.",
+        "functionality is available via the pbatis.sql.visitors module.",
     )
-    @util.preload_module("pybatis.sql.util")
+    @util.preload_module("pbatis.sql.util")
     def replace_selectable(self, old: FromClause, alias: Alias) -> Self:
         """Replace all occurrences of :class:`_expression.FromClause`
         'old' with the given :class:`_expression.Alias`
@@ -712,7 +712,7 @@ class FromClause(
 
         E.g.::
 
-            from pybatis import join
+            from pbatis import join
 
             j = user_table.join(
                 address_table, user_table.c.id == address_table.c.user_id
@@ -765,7 +765,7 @@ class FromClause(
 
         E.g.::
 
-            from pybatis import outerjoin
+            from pbatis import outerjoin
 
             j = user_table.outerjoin(
                 address_table, user_table.c.id == address_table.c.user_id
@@ -1104,7 +1104,7 @@ class NamedFromClause(FromClause[_KeyColCC_co]):
 
     name: str
 
-    @util.preload_module("pybatis.sql.sqltypes")
+    @util.preload_module("pbatis.sql.sqltypes")
     def table_valued(self) -> TableValuedColumn[Any]:
         """Return a :class:`_sql.TableValuedColumn` object for this
         :class:`_expression.FromClause`.
@@ -1118,7 +1118,7 @@ class NamedFromClause(FromClause[_KeyColCC_co]):
 
         .. sourcecode:: pycon+sql
 
-            >>> from pybatis import select, column, func, table
+            >>> from pbatis import select, column, func, table
             >>> a = table("a", column("id"), column("x"), column("y"))
             >>> stmt = select(func.row_to_json(a.table_valued()))
             >>> print(stmt)
@@ -1155,7 +1155,7 @@ class SelectLabelStyle(Enum):
 
     .. sourcecode:: pycon+sql
 
-        >>> from pybatis import table, column, select, true, LABEL_STYLE_NONE
+        >>> from pbatis import table, column, select, true, LABEL_STYLE_NONE
         >>> table1 = table("table1", column("columna"), column("columnb"))
         >>> table2 = table("table2", column("columna"), column("columnc"))
         >>> print(
@@ -1184,7 +1184,7 @@ class SelectLabelStyle(Enum):
 
     .. sourcecode:: pycon+sql
 
-        >>> from pybatis import (
+        >>> from pbatis import (
         ...     table,
         ...     column,
         ...     select,
@@ -1223,7 +1223,7 @@ class SelectLabelStyle(Enum):
 
     .. sourcecode:: pycon+sql
 
-        >>> from pybatis import (
+        >>> from pbatis import (
         ...     table,
         ...     column,
         ...     select,
@@ -1376,7 +1376,7 @@ class Join(roles.DMLTableRole, FromClause[_KeyColCC_co]):
     ) -> FromGrouping:
         return FromGrouping(self)
 
-    @util.preload_module("pybatis.sql.util")
+    @util.preload_module("pbatis.sql.util")
     def _populate_column_collection(
         self,
         columns: WriteableColumnCollection[str, KeyedColumnElement[Any]],
@@ -1468,7 +1468,7 @@ class Join(roles.DMLTableRole, FromClause[_KeyColCC_co]):
     ) -> ColumnElement[bool]:
         """Create a join condition between two tables or selectables.
 
-        See pybatis.sql.util.join_condition() for full docs.
+        See pbatis.sql.util.join_condition() for full docs.
 
         """
         constraints = cls._joincond_scan_left_right(
@@ -1525,7 +1525,7 @@ class Join(roles.DMLTableRole, FromClause[_KeyColCC_co]):
         return bool(constraints)
 
     @classmethod
-    @util.preload_module("pybatis.sql.util")
+    @util.preload_module("pbatis.sql.util")
     def _joincond_scan_left_right(
         cls,
         a: FromClause,
@@ -1669,7 +1669,7 @@ class Join(roles.DMLTableRole, FromClause[_KeyColCC_co]):
         else:
             return name
 
-    @util.preload_module("pybatis.sql.util")
+    @util.preload_module("pbatis.sql.util")
     def _anonymous_fromclause(
         self, name: Optional[str] = None, flat: bool = False
     ) -> TODO_Any:
@@ -1911,7 +1911,7 @@ class TableValuedAlias(LateralFromClause, Alias):
 
     .. sourcecode:: pycon+sql
 
-        >>> from pybatis import select, func
+        >>> from pbatis import select, func
         >>> fn = func.json_array_elements_text('["one", "two", "three"]').table_valued(
         ...     "value"
         ... )
@@ -2154,7 +2154,7 @@ class TableSample(FromClauseAlias):
             sampling, name=name, seed=seed
         )
 
-    @util.preload_module("pybatis.sql.functions")
+    @util.preload_module("pbatis.sql.functions")
     def _init(  # type: ignore[override]
         self,
         selectable: Any,
@@ -2642,7 +2642,7 @@ class HasCTE(roles.HasCTERole, SelectsRows):
 
         E.g.::
 
-            from pybatis import table, column, select
+            from pbatis import table, column, select
 
             t = table("t", column("c1"), column("c2"))
 
@@ -2667,8 +2667,8 @@ class HasCTE(roles.HasCTERole, SelectsRows):
         Similarly in a DML-related context, using the PostgreSQL
         :class:`_postgresql.Insert` construct to generate an "upsert"::
 
-            from pybatis import table, column
-            from pybatis.dialects.postgresql import insert
+            from pbatis import table, column
+            from pbatis.dialects.postgresql import insert
 
             t = table("t", column("c1"), column("c2"))
 
@@ -2781,7 +2781,7 @@ class HasCTE(roles.HasCTERole, SelectsRows):
 
         Example 1, non recursive::
 
-            from pybatis import (
+            from pbatis import (
                 Table,
                 Column,
                 String,
@@ -2833,7 +2833,7 @@ class HasCTE(roles.HasCTERole, SelectsRows):
 
         Example 2, WITH RECURSIVE::
 
-            from pybatis import (
+            from pbatis import (
                 Table,
                 Column,
                 String,
@@ -2878,7 +2878,7 @@ class HasCTE(roles.HasCTERole, SelectsRows):
         Example 3, an upsert using UPDATE and INSERT with CTEs::
 
             from datetime import date
-            from pybatis import (
+            from pbatis import (
                 MetaData,
                 Table,
                 Column,
@@ -3173,7 +3173,7 @@ class TableClause(
     collection of columns, which are typically produced
     by the :func:`_expression.column` function, and a schema::
 
-        from pybatis import table, column
+        from pbatis import table, column
 
         user = table(
             "user",
@@ -3288,7 +3288,7 @@ class TableClause(
         """
         self._insert_col_impl(column, index=index)
 
-    @util.preload_module("pybatis.sql.dml")
+    @util.preload_module("pbatis.sql.dml")
     def insert(self) -> util.preloaded.sql_dml.Insert:
         """Generate an :class:`_sql.Insert` construct against this
         :class:`_expression.TableClause`.
@@ -3303,7 +3303,7 @@ class TableClause(
 
         return util.preloaded.sql_dml.Insert(self)
 
-    @util.preload_module("pybatis.sql.dml")
+    @util.preload_module("pbatis.sql.dml")
     def update(self) -> Update:
         """Generate an :func:`_expression.update` construct against this
         :class:`_expression.TableClause`.
@@ -3319,7 +3319,7 @@ class TableClause(
             self,
         )
 
-    @util.preload_module("pybatis.sql.dml")
+    @util.preload_module("pbatis.sql.dml")
     def delete(self) -> Delete:
         """Generate a :func:`_expression.delete` construct against this
         :class:`_expression.TableClause`.
@@ -3879,7 +3879,7 @@ class SelectBase(
             self._ensure_disambiguated_names(), name=name
         )
 
-    @util.preload_module("pybatis.sql.ddl")
+    @util.preload_module("pbatis.sql.ddl")
     def into(
         self,
         target: str,
@@ -3901,7 +3901,7 @@ class SelectBase(
 
         e.g.::
 
-            from pybatis import select
+            from pbatis import select
 
             # Create a new table from a SELECT
             stmt = (
@@ -4458,7 +4458,7 @@ class GenerativeSelect(DialectKWArgs, SelectBase, Generative):
         return self
 
     @_generative
-    @util.preload_module("pybatis.sql.util")
+    @util.preload_module("pbatis.sql.util")
     def slice(
         self,
         start: int,
@@ -5260,7 +5260,7 @@ class SelectState(util.MemoizedSlots, CompileState):
                     Join(left, right, onclause, isouter=isouter, full=full),
                 )
 
-    @util.preload_module("pybatis.sql.util")
+    @util.preload_module("pbatis.sql.util")
     def _join_determine_implicit_left_side(
         self,
         raw_columns: List[_ColumnsClauseElement],
@@ -5332,7 +5332,7 @@ class SelectState(util.MemoizedSlots, CompileState):
             )
         return left, replace_from_obj_index
 
-    @util.preload_module("pybatis.sql.util")
+    @util.preload_module("pbatis.sql.util")
     def _join_place_explicit_left_side(
         self, left: FromClause
     ) -> Optional[int]:
@@ -6255,7 +6255,7 @@ class Select(
         """
         return self.add_columns(column)
 
-    @util.preload_module("pybatis.sql.util")
+    @util.preload_module("pbatis.sql.util")
     def reduce_columns(
         self, only_synonyms: bool = True
     ) -> Select[Unpack[TupleAny]]:
@@ -6540,7 +6540,7 @@ class Select(
 
         E.g.::
 
-            from pybatis import select
+            from pbatis import select
 
             stmt = select(users_table.c.id, users_table.c.name).distinct()
 
@@ -6555,8 +6555,8 @@ class Select(
         This is now replaced using the :func:`_postgresql.distinct_on`
         extension::
 
-            from pybatis import select
-            from pybatis.dialects.postgresql import distinct_on
+            from pbatis import select
+            from pbatis.dialects.postgresql import distinct_on
 
             stmt = select(users_table).ext(distinct_on(users_table.c.name))
 

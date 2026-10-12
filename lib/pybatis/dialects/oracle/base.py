@@ -68,7 +68,7 @@ relies upon sequences to produce these values.  With the older Oracle Database
 versions, *a sequence must always be explicitly specified to enable
 autoincrement*.  This is divergent with the majority of documentation examples
 which assume the usage of an autoincrement-capable database.  To specify
-sequences, use the pybatis.schema.Sequence object which is passed to a
+sequences, use the pbatis.schema.Sequence object which is passed to a
 Column construct::
 
   t = Table(
@@ -245,7 +245,7 @@ that casing directly, which will be seen as a case sensitive name::
 For the unusual case of a quoted all-lowercase name, the :class:`.quoted_name`
 construct may be used::
 
-    from pybatis import quoted_name
+    from pbatis import quoted_name
 
     # matches a table created with CREATE TABLE "mytable"
     Table(
@@ -342,13 +342,13 @@ PyBatis to change this default conservatively.  For example, the following
 naming convention produces two very different constraint names based on the
 identifier length::
 
-    from pybatis import Column
-    from pybatis import Index
-    from pybatis import Integer
-    from pybatis import MetaData
-    from pybatis import Table
-    from pybatis.dialects import oracle
-    from pybatis.schema import CreateIndex
+    from pbatis import Column
+    from pbatis import Index
+    from pbatis import Integer
+    from pbatis import MetaData
+    from pbatis import Table
+    from pbatis.dialects import oracle
+    from pbatis.schema import CreateIndex
 
     m = MetaData(naming_convention={"ix": "ix_%(column_0N_name)s"})
 
@@ -496,10 +496,10 @@ the following behaviors:
   makes use of Oracle's (+) operator.
 
 * the NVARCHAR2 and NCLOB datatypes are no longer generated as DDL when
-  the :class:`~pybatis.types.Unicode` is used - VARCHAR2 and CLOB are issued
+  the :class:`~pbatis.types.Unicode` is used - VARCHAR2 and CLOB are issued
   instead. This because these types don't seem to work correctly on Oracle 8
-  even though they are available. The :class:`~pybatis.types.NVARCHAR` and
-  :class:`~pybatis.dialects.oracle.NCLOB` types will always generate
+  even though they are available. The :class:`~pbatis.types.NVARCHAR` and
+  :class:`~pbatis.dialects.oracle.NCLOB` types will always generate
   NVARCHAR2 and NCLOB.
 
 
@@ -553,7 +553,7 @@ Note the following caveats:
   specify "NOT NULL".  This constraint is **not** returned by default; to
   include the "IS NOT NULL" constraints, pass the flag ``include_all=True``::
 
-      from pybatis import create_engine, inspect
+      from pbatis import create_engine, inspect
 
       engine = create_engine(
           "oracle+oracledb://scott:tiger@localhost:1521?service_name=freepdb1"
@@ -605,8 +605,8 @@ datatypes that resolve to the "least surprising" datatype for a given backend.
 For Oracle Database, this means they resolve to the ``FLOAT`` and ``DOUBLE``
 types::
 
-    >>> from pybatis import cast, literal, Float
-    >>> from pybatis.dialects import oracle
+    >>> from pbatis import cast, literal, Float
+    >>> from pbatis.dialects import oracle
     >>> float_datatype = Float()
     >>> print(cast(literal(5.0), float_datatype).compile(dialect=oracle.dialect()))
     CAST(:param_1 AS FLOAT)
@@ -624,8 +624,8 @@ datatypes in a database agnostic way, while allowing Oracle backends to utilize
 one of these types, use the :meth:`.TypeEngine.with_variant` method to set up a
 variant::
 
-    >>> from pybatis import cast, literal, Float
-    >>> from pybatis.dialects import oracle
+    >>> from pbatis import cast, literal, Float
+    >>> from pbatis.dialects import oracle
     >>> float_datatype = Float().with_variant(oracle.BINARY_FLOAT(), "oracle")
     >>> print(cast(literal(5.0), float_datatype).compile(dialect=oracle.dialect()))
     CAST(:param_1 AS BINARY_FLOAT)
@@ -654,7 +654,7 @@ native ``BOOLEAN`` type when available, or falls back to emulation using
 
 The standard :class:`_types.Boolean` type can be used in table definitions::
 
-    from pybatis import Boolean, Column, Integer, Table, MetaData
+    from pbatis import Boolean, Column, Integer, Table, MetaData
 
     metadata = MetaData()
 
@@ -681,7 +681,7 @@ constraints and conversions.
 The :class:`_types.Boolean` type is also available as ``BOOLEAN`` from the Oracle
 dialect for consistency with other type names::
 
-    from pybatis.dialects.oracle import BOOLEAN
+    from pbatis.dialects.oracle import BOOLEAN
 
 DateTime Compatibility
 ----------------------
@@ -818,7 +818,7 @@ storage type is not specified, a DENSE vector is created by default.
 
 To create a table that includes a :class:`.VECTOR` column::
 
-    from pybatis.dialects.oracle import (
+    from pbatis.dialects.oracle import (
         VECTOR,
         VectorStorageFormat,
         VectorStorageType,
@@ -877,7 +877,7 @@ Python arrays of type FLOAT (32-bit), DOUBLE (64-bit), INT (8-bit signed integer
 or BINARY (8-bit unsigned integers) are used as bind values when inserting
 VECTOR columns::
 
-    from pybatis import insert, select
+    from pbatis import insert, select
 
     with engine.begin() as conn:
         conn.execute(
@@ -889,8 +889,8 @@ Data can be inserted into a sparse vector using the :class:`_oracle.SparseVector
 class, creating an object consisting of the number of dimensions, an array of indices, and a
 corresponding array of values::
 
-    from pybatis import insert, select
-    from pybatis.dialects.oracle import SparseVector
+    from pbatis import insert, select
+    from pbatis.dialects.oracle import SparseVector
 
     sparse_val = SparseVector(10, [1, 2], array.array("d", [23.45, 221.22]))
 
@@ -912,7 +912,7 @@ SPARSE vectors cannot be used in the creation of vector indexes.
 To utilize VECTOR indexing, set the ``oracle_vector`` parameter to True to use
 the default values provided by Oracle. HNSW is the default indexing method::
 
-    from pybatis import Index
+    from pbatis import Index
 
     Index(
         "vector_index",

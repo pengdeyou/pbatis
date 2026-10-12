@@ -167,7 +167,7 @@
         :tickets: 3324
 
         Fixed regression from 0.9.9 where the :func:`.as_declarative`
-        symbol was removed from the ``pybatis.ext.declarative``
+        symbol was removed from the ``pbatis.ext.declarative``
         namespace.
 
     .. change::
@@ -518,7 +518,7 @@
 
         .. seealso::
 
-            :mod:`~pybatis.dialects.sqlite.pysqlcipher`
+            :mod:`~pbatis.dialects.sqlite.pysqlcipher`
 
     .. change::
         :tags: bug, orm
@@ -792,8 +792,8 @@
         The exception wrapping system for DBAPI errors can now accommodate
         non-standard DBAPI exceptions, such as the psycopg2
         TransactionRollbackError.  These exceptions will now be raised
-        using the closest available subclass in ``pybatis.exc``, in the
-        case of TransactionRollbackError, ``pybatis.exc.OperationalError``.
+        using the closest available subclass in ``pbatis.exc``, in the
+        case of TransactionRollbackError, ``pbatis.exc.OperationalError``.
 
     .. change::
         :tags: bug, sql
@@ -1332,7 +1332,7 @@
         :tags: bug, sql
         :versions: 1.0.0b1
 
-        Restored the import for :class:`.Function` to the ``pybatis.sql.expression``
+        Restored the import for :class:`.Function` to the ``pbatis.sql.expression``
         import namespace, which was removed at the beginning of 0.9.
 
     .. change::
@@ -2046,7 +2046,7 @@
         :tickets: 2927
 
         Fixed regression whereby the "annotation" system used by the ORM was leaking
-        into the names used by standard functions in :mod:`pybatis.sql.functions`,
+        into the names used by standard functions in :mod:`pbatis.sql.functions`,
         such as ``func.coalesce()`` and ``func.max()``.  Using these functions
         in ORM attributes and thus producing annotated versions of them could
         corrupt the actual function name rendered in the SQL.
@@ -2320,7 +2320,7 @@
     .. change::
         :tags: bug, schema
 
-        Restored :class:`pybatis.schema.SchemaVisitor` to the ``.schema``
+        Restored :class:`pbatis.schema.SchemaVisitor` to the ``.schema``
         module.  Pullreq courtesy Sean Dague.
 
 .. changelog::
@@ -2343,7 +2343,7 @@
     .. change::
         :tags: feature, orm, extensions
 
-        A new, **experimental** extension :mod:`pybatis.ext.automap` is added.
+        A new, **experimental** extension :mod:`pbatis.ext.automap` is added.
         This extension expands upon the functionality of Declarative as well as
         the :class:`.DeferredReflection` class to produce a base class which
         automatically generates mapped classes *and relationships* based on
@@ -3068,12 +3068,12 @@
 
         A large refactoring of packages has reorganized
         the import structure of many Core modules as well as some aspects
-        of the ORM modules.  In particular ``pybatis.sql`` has been broken
+        of the ORM modules.  In particular ``pbatis.sql`` has been broken
         out into several more modules than before so that the very large size
-        of ``pybatis.sql.expression`` is now pared down.   The effort
+        of ``pbatis.sql.expression`` is now pared down.   The effort
         has focused on a large reduction in import cycles.   Additionally,
-        the system of API functions in ``pybatis.sql.expression`` and
-        ``pybatis.orm`` has been reorganized to eliminate redundancy
+        the system of API functions in ``pbatis.sql.expression`` and
+        ``pbatis.orm`` has been reorganized to eliminate redundancy
         in documentation between the functions vs. the objects they produce.
 
     .. change::
@@ -3287,7 +3287,7 @@
         :tags: feature, sql
         :tickets: 1068
 
-        A :func:`~pybatis.sql.expression.label` construct will now render as its name alone
+        A :func:`~pbatis.sql.expression.label` construct will now render as its name alone
         in an ``ORDER BY`` clause, if that label is also referred to
         in the columns clause of the select, instead of rewriting the
         full expression.  This gives the database a better chance to

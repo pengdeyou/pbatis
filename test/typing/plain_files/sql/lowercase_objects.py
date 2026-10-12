@@ -1,4 +1,4 @@
-import pybatis as sa
+import pbatis as sa
 
 Book = sa.table(
     "book",

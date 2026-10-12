@@ -1,15 +1,15 @@
 from typing import Union
 
-from pybatis import CheckConstraint
-from pybatis import Column
-from pybatis import Constraint
-from pybatis import ForeignKey
-from pybatis import ForeignKeyConstraint
-from pybatis import ForeignKeyTarget
-from pybatis import Index
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import Table
+from pbatis import CheckConstraint
+from pbatis import Column
+from pbatis import Constraint
+from pbatis import ForeignKey
+from pbatis import ForeignKeyConstraint
+from pbatis import ForeignKeyTarget
+from pbatis import Index
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import Table
 
 MetaData(
     naming_convention={

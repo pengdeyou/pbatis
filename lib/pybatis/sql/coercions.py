@@ -856,7 +856,7 @@ class InElementImpl(RoleImpl):
             % (elem.__class__.__name__)
         )
 
-    @util.preload_module("pybatis.sql.elements")
+    @util.preload_module("pbatis.sql.elements")
     def _literal_coercion(self, element, *, expr, operator, **kw):  # type: ignore[override] # noqa: E501
         if util.is_non_string_iterable(element):
             non_literal_expressions: Dict[

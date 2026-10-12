@@ -1,11 +1,11 @@
-from pybatis import Column
-from pybatis import Integer
-from pybatis import testing
-from pybatis.ext.automap import automap_base
-from pybatis.ext.horizontal_shard import ShardedSession
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import mock
+from pbatis import Column
+from pbatis import Integer
+from pbatis import testing
+from pbatis.ext.automap import automap_base
+from pbatis.ext.horizontal_shard import ShardedSession
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import mock
 from ..orm._fixtures import FixtureTest
 
 

@@ -1,49 +1,49 @@
-from pybatis import and_
-from pybatis import asc
-from pybatis import desc
-from pybatis import exc as sa_exc
-from pybatis import exists
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Integer
-from pybatis import literal
-from pybatis import literal_column
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import Text
-from pybatis import text
-from pybatis import true
-from pybatis import union
-from pybatis import util
-from pybatis.engine import default
-from pybatis.orm import aliased
-from pybatis.orm import backref
-from pybatis.orm import clear_mappers
-from pybatis.orm import column_property
-from pybatis.orm import configure_mappers
-from pybatis.orm import contains_eager
-from pybatis.orm import declarative_base
-from pybatis.orm import joinedload
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm.context import _ORMSelectCompileState
-from pybatis.sql import column
-from pybatis.sql import table
-from pybatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import in_
-from pybatis.testing import is_
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
+from pbatis import and_
+from pbatis import asc
+from pbatis import desc
+from pbatis import exc as sa_exc
+from pbatis import exists
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Integer
+from pbatis import literal
+from pbatis import literal_column
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import Text
+from pbatis import text
+from pbatis import true
+from pbatis import union
+from pbatis import util
+from pbatis.engine import default
+from pbatis.orm import aliased
+from pbatis.orm import backref
+from pbatis.orm import clear_mappers
+from pbatis.orm import column_property
+from pbatis.orm import configure_mappers
+from pbatis.orm import contains_eager
+from pbatis.orm import declarative_base
+from pbatis.orm import joinedload
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm.context import _ORMSelectCompileState
+from pbatis.sql import column
+from pbatis.sql import table
+from pbatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import in_
+from pbatis.testing import is_
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
 from test.orm import _fixtures
 
 
@@ -499,9 +499,9 @@ class EntityFromSubqueryTest(QueryTest, AssertsCompiledSQL):
         assert_raises_message(
             sa_exc.ArgumentError,
             "Column expression, FROM clause, or other .* expected, got "
-            "<pybatis.sql.selectable.Select .*> object resolved from "
+            "<pbatis.sql.selectable.Select .*> object resolved from "
             "<AliasedClass .* User> object. To create a FROM clause from "
-            "a <class 'pybatis.sql.selectable.Select'> object",
+            "a <class 'pbatis.sql.selectable.Select'> object",
             s.query,
             aliased(User, stmt),
         )
@@ -1050,7 +1050,7 @@ class ColumnAccessTest(QueryTest, AssertsCompiledSQL):
 
     def test_anonymous_expression_oldstyle(self):
         # relies upon _orm_only_from_obj_alias setting
-        from pybatis.sql import column
+        from pbatis.sql import column
 
         sess = fixture_session()
         c1, c2 = column("c1"), column("c2")
@@ -1066,7 +1066,7 @@ class ColumnAccessTest(QueryTest, AssertsCompiledSQL):
         )
 
     def test_anonymous_expression_newstyle(self):
-        from pybatis.sql import column
+        from pbatis.sql import column
 
         c1, c2 = column("c1"), column("c2")
         q1 = select(c1, c2).where(c1 == "dog")
@@ -1083,7 +1083,7 @@ class ColumnAccessTest(QueryTest, AssertsCompiledSQL):
         )
 
     def test_table_anonymous_expression_from_self_twice_newstyle(self):
-        from pybatis.sql import column
+        from pbatis.sql import column
 
         t1 = table("t1", column("c1"), column("c2"))
         stmt = (
@@ -1123,7 +1123,7 @@ class ColumnAccessTest(QueryTest, AssertsCompiledSQL):
         )
 
     def test_anonymous_expression_from_self_twice_newstyle_wlabels(self):
-        from pybatis.sql import column
+        from pbatis.sql import column
 
         c1, c2 = column("c1"), column("c2")
         subq = select(c1, c2).where(c1 == "dog").subquery()
@@ -1148,7 +1148,7 @@ class ColumnAccessTest(QueryTest, AssertsCompiledSQL):
         )
 
     def test_anonymous_expression_from_self_twice_newstyle_wolabels(self):
-        from pybatis.sql import column
+        from pbatis.sql import column
 
         c1, c2 = column("c1"), column("c2")
         subq = select(c1, c2).where(c1 == "dog").subquery()

@@ -61,8 +61,8 @@ The :class:`_orm.Session` may be constructed on its own or by using the
 :class:`_engine.Engine` as a source of connectivity up front.  A typical use
 may look like::
 
-    from pybatis import create_engine
-    from pybatis.orm import Session
+    from pbatis import create_engine
+    from pbatis.orm import Session
 
     # an Engine, which the Session will use for connection
     # resources
@@ -156,8 +156,8 @@ that an application will have an :class:`_engine.Engine` object in module
 scope, the :class:`_orm.sessionmaker` can provide a factory for
 :class:`_orm.Session` objects that are constructed against this engine::
 
-    from pybatis import create_engine
-    from pybatis.orm import sessionmaker
+    from pbatis import create_engine
+    from pbatis.orm import sessionmaker
 
     # an Engine, which the Session will use for connection
     # resources, typically in module scope
@@ -181,8 +181,8 @@ to :meth:`_engine.Engine.begin`, which returns a :class:`_orm.Session` object
 and also maintains a begin/commit/rollback block::
 
 
-    from pybatis import create_engine
-    from pybatis.orm import sessionmaker
+    from pbatis import create_engine
+    from pbatis.orm import sessionmaker
 
     # an Engine, which the Session will use for connection
     # resources
@@ -231,8 +231,8 @@ return a result using methods such as :meth:`_orm.Session.execute` and
 A complete guide to PyBatis ORM querying can be found at
 :ref:`queryguide_toplevel`.   Some brief examples follow::
 
-    from pybatis import select
-    from pybatis.orm import Session
+    from pbatis import select
+    from pbatis.orm import Session
 
     with Session(engine) as session:
         # query for ``User`` objects
@@ -371,7 +371,7 @@ the rules are:
 Flushing
 ~~~~~~~~
 
-When the :class:`~pybatis.orm.session.Session` is used with its default
+When the :class:`~pbatis.orm.session.Session` is used with its default
 configuration, the flush step is nearly always done transparently.
 Specifically, the flush occurs before any individual
 SQL statement is issued as a result of a :class:`_query.Query` or
@@ -712,7 +712,7 @@ method explicitly, is as follows:
     :paramref:`_orm.Session.join_transaction_mode` parameter, which could
     involve rolling back savepoints or emitting a real ROLLBACK.
   * Objects which were initially in the :term:`pending` state when they were added
-    to the :class:`~pybatis.orm.session.Session` within the lifespan of the
+    to the :class:`~pbatis.orm.session.Session` within the lifespan of the
     transaction are expunged, corresponding to their INSERT statement being
     rolled back. The state of their attributes remains unchanged.
   * Objects which were marked as :term:`deleted` within the lifespan of the
@@ -966,7 +966,7 @@ It has to issue SQL to the database, get the rows back, and then when it
 sees the primary key in the row, *then* it can look in the local identity
 map and see that the object is already there. It's only when you say
 ``query.get({some primary key})`` that the
-:class:`~pybatis.orm.session.Session` doesn't have to issue a query.
+:class:`~pbatis.orm.session.Session` doesn't have to issue a query.
 
 Additionally, the Session stores object instances using a weak reference
 by default. This also defeats the purpose of using the Session as a cache.
@@ -977,17 +977,17 @@ That's more the job of a **second level cache**.   PyBatis provides
 a pattern for implementing second level caching using `dogpile.cache <https://dogpilecache.readthedocs.io/>`_,
 via the :ref:`examples_caching` example.
 
-How can I get the :class:`~pybatis.orm.session.Session` for a certain object?
+How can I get the :class:`~pbatis.orm.session.Session` for a certain object?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Use the :meth:`~.Session.object_session` classmethod
-available on :class:`~pybatis.orm.session.Session`::
+available on :class:`~pbatis.orm.session.Session`::
 
     session = Session.object_session(someobject)
 
 The newer :ref:`core_inspection_toplevel` system can also be used::
 
-    from pybatis import inspect
+    from pbatis import inspect
 
     session = inspect(someobject).session
 

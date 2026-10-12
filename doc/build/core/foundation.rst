@@ -7,7 +7,7 @@ SQL Expression Language Foundational Constructs
 Base classes and mixins that are used to compose SQL Expression Language
 elements.
 
-.. currentmodule:: pybatis.sql.expression
+.. currentmodule:: pbatis.sql.expression
 
 .. autoclass:: CacheKey
    :members:
@@ -17,15 +17,15 @@ elements.
    :inherited-members:
 
 
-.. autoclass:: pybatis.sql.base.DialectKWArgs
+.. autoclass:: pbatis.sql.base.DialectKWArgs
    :members:
 
 
-.. autoclass:: pybatis.sql.base.DialectKWArgConst
+.. autoclass:: pbatis.sql.base.DialectKWArgConst
    :members:
 
 
-.. autoclass:: pybatis.sql.traversals.HasCacheKey
+.. autoclass:: pbatis.sql.traversals.HasCacheKey
     :members:
 
 .. autoclass:: LambdaElement

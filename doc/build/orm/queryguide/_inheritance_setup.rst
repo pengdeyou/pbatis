@@ -12,13 +12,13 @@ the :ref:`queryguide_toplevel`.
 
 
     >>> from typing import List
-    >>> from pybatis import create_engine
-    >>> from pybatis import ForeignKey
-    >>> from pybatis.orm import DeclarativeBase
-    >>> from pybatis.orm import Mapped
-    >>> from pybatis.orm import mapped_column
-    >>> from pybatis.orm import relationship
-    >>> from pybatis.orm import Session
+    >>> from pbatis import create_engine
+    >>> from pbatis import ForeignKey
+    >>> from pbatis.orm import DeclarativeBase
+    >>> from pbatis.orm import Mapped
+    >>> from pbatis.orm import mapped_column
+    >>> from pbatis.orm import relationship
+    >>> from pbatis.orm import Session
     >>>
     >>>
     >>> class Base(DeclarativeBase):
@@ -76,7 +76,7 @@ the :ref:`queryguide_toplevel`.
     BEGIN ...
 
     >>> conn = engine.connect()
-    >>> from pybatis.orm import Session
+    >>> from pbatis.orm import Session
     >>> session = Session(conn)
     >>> session.add(
     ...     Company(

@@ -223,7 +223,7 @@ regular attributes.  Composites can also act as a proxy for
 The major backwards-incompatible change of composites is
 that they no longer use the ``mutable=True`` system to
 detect in-place mutations.   Please use the `Mutation
-Tracking <https://www.pybatis.org/docs/07/orm/extensions/m
+Tracking <https://www.pbatis.org/docs/07/orm/extensions/m
 utable.html>`_ extension to establish in-place change events
 to existing composite usage.
 
@@ -272,7 +272,7 @@ unchanged:
     # ... etc
 
 `Querying with Joins
-<https://www.pybatis.org/docs/07/orm/tutorial.html
+<https://www.pbatis.org/docs/07/orm/tutorial.html
 #querying-with-joins>`_
 
 :ticket:`1923`
@@ -288,7 +288,7 @@ events back to the owning parent or parents.   The extension
 includes an approach for scalar database values, such as
 those managed by :class:`.PickleType`, ``postgresql.ARRAY``, or
 other custom ``MutableType`` classes, as well as an approach
-for ORM "composites", those configured using :func:`~.pybatis.orm.composite`.
+for ORM "composites", those configured using :func:`~.pbatis.orm.composite`.
 
 .. seealso::
 
@@ -318,11 +318,11 @@ to the ``distinct`` keyword argument of ``select()``, the
 accept positional arguments which are rendered as DISTINCT
 ON when a PostgreSQL backend is used.
 
-`distinct() <https://www.pybatis.org/docs/07/core/expressi
-on_api.html#pybatis.sql.expression.Select.distinct>`_
+`distinct() <https://www.pbatis.org/docs/07/core/expressi
+on_api.html#pbatis.sql.expression.Select.distinct>`_
 
-`Query.distinct() <https://www.pybatis.org/docs/07/orm/que
-ry.html#pybatis.orm.query.Query.distinct>`_
+`Query.distinct() <https://www.pbatis.org/docs/07/orm/que
+ry.html#pbatis.orm.query.Query.distinct>`_
 
 :ticket:`1069`
 
@@ -360,7 +360,7 @@ The primary rationale here is for the benefit of declarative
         __tablename__ = "user"
         id = Column("id", Integer, primary_key=True)
 
-`Indexes <https://www.pybatis.org/docs/07/core/schema.html
+`Indexes <https://www.pbatis.org/docs/07/core/schema.html
 #indexes>`_
 
 Window Function SQL Construct
@@ -386,7 +386,7 @@ tutorial:
 
 ::
 
-    from pybatis.sql import table, column, select, func
+    from pbatis.sql import table, column, select, func
 
     empsalary = table("empsalary", column("depname"), column("empno"), column("salary"))
 
@@ -409,8 +409,8 @@ SQL:
     avg(empsalary.salary) OVER (PARTITION BY empsalary.depname) AS avg
     FROM empsalary
 
-`pybatis.sql.expression.over <https://www.pybatis.org/d
-ocs/07/core/expression_api.html#pybatis.sql.expression.ov
+`pbatis.sql.expression.over <https://www.pbatis.org/d
+ocs/07/core/expression_api.html#pbatis.sql.expression.ov
 er>`_
 
 :ticket:`1844`
@@ -428,8 +428,8 @@ The default isolation level is set using the
 Transaction isolation support is currently only supported by
 the PostgreSQL and SQLite backends.
 
-`execution_options() <https://www.pybatis.org/docs/07/core
-/connections.html#pybatis.engine.base.Connection.executio
+`execution_options() <https://www.pbatis.org/docs/07/core
+/connections.html#pbatis.engine.base.Connection.executio
 n_options>`_
 
 :ticket:`2001`
@@ -448,11 +448,11 @@ those received by the DBAPI ``cursor.lastrowid`` accessor.
 
 :ticket:`2005` :ticket:`2006`
 
-``TypeDecorator`` is present in the "pybatis" import space
+``TypeDecorator`` is present in the "pbatis" import space
 -------------------------------------------------------------
 
-No longer need to import this from ``pybatis.types``,
-it's now mirrored in ``pybatis``.
+No longer need to import this from ``pbatis.types``,
+it's now mirrored in ``pbatis``.
 
 New Dialects
 ------------
@@ -462,15 +462,15 @@ Dialects have been added:
 * a MySQLdb driver for the Drizzle database:
 
 
-  `Drizzle <https://www.pybatis.org/docs/07/dialects/drizz
+  `Drizzle <https://www.pbatis.org/docs/07/dialects/drizz
   le.html>`_
 
 * support for the pymysql DBAPI:
 
 
   `pymsql Notes
-  <https://www.pybatis.org/docs/07/dialects/mysql.html
-  #module-pybatis.dialects.mysql.pymysql>`_
+  <https://www.pbatis.org/docs/07/dialects/mysql.html
+  #module-pbatis.dialects.mysql.pymysql>`_
 
 * psycopg2 now works with Python 3
 
@@ -535,7 +535,7 @@ be used:
 
 ::
 
-    from pybatis import func
+    from pbatis import func
 
     session.query(func.count(MyClass.id)).scalar()
 
@@ -543,7 +543,7 @@ or for ``count(*)``:
 
 ::
 
-    from pybatis import func, literal_column
+    from pbatis import func, literal_column
 
     session.query(func.count(literal_column("*"))).select_from(MyClass).scalar()
 
@@ -669,14 +669,14 @@ realized that the import pattern here meant that Nose's
 "coverage" plugin would break, since "coverage" requires
 that it be started before any modules to be covered are
 imported; so in the middle of 0.6 we made the situation
-worse by adding a separate ``pybatis-nose`` package to
+worse by adding a separate ``pbatis-nose`` package to
 the build to overcome this.
 
 In 0.7 we've done away with trying to get ``nosetests`` to
 work automatically, since the PyBatis module would
 produce a large number of nose configuration options for all
 usages of ``nosetests``, not just the PyBatis unit tests
-themselves, and the additional ``pybatis-nose`` install
+themselves, and the additional ``pbatis-nose`` install
 was an even worse idea, producing an extra package in Python
 environments.   The ``sqla_nose.py`` script in 0.7 is now
 the only way to run the tests with nose.
@@ -691,8 +691,8 @@ function, can be mapped.
 
 ::
 
-    from pybatis import select, func
-    from pybatis.orm import mapper
+    from pbatis import select, func
+    from pbatis.orm import mapper
 
 
     class Subset(object):
@@ -725,10 +725,10 @@ implement their own ``get_bind()`` method and arguments to
 use those custom arguments with both the ``execute()`` and
 ``connection()`` methods equally.
 
-`Session.connection <https://www.pybatis.org/docs/07/orm/s
-ession.html#pybatis.orm.session.Session.connection>`_
-`Session.execute <https://www.pybatis.org/docs/07/orm/sess
-ion.html#pybatis.orm.session.Session.execute>`_
+`Session.connection <https://www.pbatis.org/docs/07/orm/s
+ession.html#pbatis.orm.session.Session.connection>`_
+`Session.execute <https://www.pbatis.org/docs/07/orm/sess
+ion.html#pbatis.orm.session.Session.execute>`_
 
 :ticket:`1996`
 
@@ -788,7 +788,7 @@ mutations, the type object must be constructed with
     )
 
 The ``mutable=True`` flag is being phased out, in favor of
-the new `Mutation Tracking <https://www.pybatis.org/docs/0
+the new `Mutation Tracking <https://www.pbatis.org/docs/0
 7/orm/extensions/mutable.html>`_ extension.  This extension
 provides a mechanism by which user-defined datatypes can
 provide change events back to the owning parent or parents.
@@ -815,14 +815,14 @@ Mutability detection of ``composite()`` requires the Mutation Tracking Extension
 
 So-called "composite" mapped attributes, those configured
 using the technique described at `Composite Column Types
-<https://www.pybatis.org/docs/07/orm/mapper_config.html
+<https://www.pbatis.org/docs/07/orm/mapper_config.html
 #composite-column-types>`_, have been re-implemented such
 that the ORM internals are no longer aware of them (leading
 to shorter and more efficient codepaths in critical
 sections).   While composite types are generally intended to
 be treated as immutable value objects, this was never
 enforced.   For applications that use composites with
-mutability, the `Mutation Tracking <https://www.pybatis.or
+mutability, the `Mutation Tracking <https://www.pbatis.or
 g/docs/07/orm/extensions/mutable.html>`_ extension offers a
 base class which establishes a mechanism for user-defined
 composite types to send change event messages back to the
@@ -858,7 +858,7 @@ connections are used.
 Note that this change **breaks temporary tables used across
 Session commits**, due to the way SQLite handles temp
 tables. See the note at
-https://www.pybatis.org/docs/dialects/sqlite.html#using-
+https://www.pbatis.org/docs/dialects/sqlite.html#using-
 temporary-tables-with-sqlite if temporary tables beyond the
 scope of one pool connection are desired.
 
@@ -1038,7 +1038,7 @@ This is somewhat related to the previous change in
 :ticket:`1892`.   When mapping to a join, same-named columns
 must be explicitly linked to mapped attributes, i.e. as
 described in `Mapping a Class Against Multiple Tables <http:
-//www.pybatis.org/docs/07/orm/mapper_config.html#mapping-
+//www.pbatis.org/docs/07/orm/mapper_config.html#mapping-
 a-class-against-multiple-tables>`_.
 
 Given two tables ``foo`` and ``bar``, each with a primary
@@ -1152,22 +1152,22 @@ detected a sequence default.
 
 :ticket:`2020` :ticket:`2021`
 
-The ``pybatis.exceptions`` alias in sys.modules is removed
+The ``pbatis.exceptions`` alias in sys.modules is removed
 -------------------------------------------------------------
 
 For a few years we've added the string
-``pybatis.exceptions`` to ``sys.modules``, so that a
-statement like "``import pybatis.exceptions``" would
+``pbatis.exceptions`` to ``sys.modules``, so that a
+statement like "``import pbatis.exceptions``" would
 work.   The name of the core exceptions module has been
 ``exc`` for a long time now, so the recommended import for
 this module is:
 
 ::
 
-    from pybatis import exc
+    from pbatis import exc
 
-The ``exceptions`` name is still present in "``pybatis``"
-for applications which might have said ``from pybatis
+The ``exceptions`` name is still present in "``pbatis``"
+for applications which might have said ``from pbatis
 import exceptions``, but they should also start using the
 ``exc`` name.
 
@@ -1196,7 +1196,7 @@ deprecation warning.
 
 If arguments are being used with a core type like
 ``Integer``, it may be that you intended to use a dialect
-specific type, such as ``pybatis.dialects.mysql.INTEGER``
+specific type, such as ``pbatis.dialects.mysql.INTEGER``
 which does accept a "display_width" argument for example.
 
 compile_mappers() renamed configure_mappers(), simplified configuration internals
@@ -1278,7 +1278,7 @@ types.type_map is now private, types._type_map
 ----------------------------------------------
 
 We noticed some users tapping into this dictionary inside of
-``pybatis.types`` as a shortcut to associating Python
+``pbatis.types`` as a shortcut to associating Python
 types with SQL types. We can't guarantee the contents or
 format of this dictionary, and additionally the business of
 associating Python types in a one-to-one fashion has some

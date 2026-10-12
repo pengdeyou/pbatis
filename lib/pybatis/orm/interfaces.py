@@ -466,7 +466,7 @@ class _MapsColumns(_DCAttributeOptions, _MappedAttribute[_T]):
 # access to a descriptor attribute wants to move through __get__.
 # Therefore, references to MapperProperty as an instance variable, such
 # as in PropComparator, may have some special typing workarounds such as the
-# use of pybatis.util.typing.DescriptorReference to avoid mis-interpretation
+# use of pbatis.util.typing.DescriptorReference to avoid mis-interpretation
 # by typing tools
 @inspection._self_inspects
 class MapperProperty(
@@ -698,7 +698,7 @@ class MapperProperty(
         and the class to which it is mapped is ``User``, this sequence
         is possible::
 
-            >>> from pybatis import inspect
+            >>> from pbatis import inspect
             >>> mapper = inspect(User)
             >>> addresses_property = mapper.attrs.addresses
             >>> addresses_property.class_attribute is User.addresses
@@ -788,7 +788,7 @@ class PropComparator(SQLORMOperations[_T_co], Generic[_T_co], ColumnOperators):
 
         # definition of custom PropComparator subclasses
 
-        from pybatis.orm.properties import (
+        from pbatis.orm.properties import (
             ColumnProperty,
             Composite,
             Relationship,
@@ -823,8 +823,8 @@ class PropComparator(SQLORMOperations[_T_co], Generic[_T_co], ColumnOperators):
 
         # application of custom PropComparator subclasses
 
-        from pybatis.orm import column_property, relationship, composite
-        from pybatis import Column, String
+        from pbatis.orm import column_property, relationship, composite
+        from pbatis import Column, String
 
 
         class SomeMappedClass(Base):

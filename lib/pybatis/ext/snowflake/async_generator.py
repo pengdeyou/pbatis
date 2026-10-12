@@ -13,7 +13,7 @@ Examples
 .. code-block:: python
 
     import asyncio
-    from pybatis.ext.snowflake.async_generator import AsyncSnowflakeGenerator
+    from pbatis.ext.snowflake.async_generator import AsyncSnowflakeGenerator
 
     async def main():
         gen = AsyncSnowflakeGenerator(worker_id=1, datacenter_id=1)

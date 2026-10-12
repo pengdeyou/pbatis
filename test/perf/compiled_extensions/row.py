@@ -1,4 +1,4 @@
-from pybatis.util.langhelpers import load_uncompiled_module
+from pbatis.util.langhelpers import load_uncompiled_module
 from .base import Case
 from .base import test_case
 
@@ -8,7 +8,7 @@ class TupleGetter(Case):
 
     @staticmethod
     def python():
-        from pybatis.engine import _util_cy
+        from pbatis.engine import _util_cy
 
         py_util = load_uncompiled_module(_util_cy)
         assert not py_util._is_compiled()
@@ -16,7 +16,7 @@ class TupleGetter(Case):
 
     @staticmethod
     def cython():
-        from pybatis.engine import _util_cy
+        from pbatis.engine import _util_cy
 
         assert _util_cy._is_compiled()
         return _util_cy.tuplegetter
@@ -68,7 +68,7 @@ class TupleGetter(Case):
 class BaseRow(Case):
     @staticmethod
     def python():
-        from pybatis.engine import _row_cy
+        from pbatis.engine import _row_cy
 
         py_res = load_uncompiled_module(_row_cy)
         assert not py_res._is_compiled()
@@ -76,7 +76,7 @@ class BaseRow(Case):
 
     @staticmethod
     def cython():
-        from pybatis.engine import _row_cy
+        from pbatis.engine import _row_cy
 
         assert _row_cy._is_compiled()
         return _row_cy.BaseRow
@@ -87,7 +87,7 @@ class BaseRow(Case):
     }
 
     def init_objects(self):
-        from pybatis.engine.result import SimpleResultMetaData
+        from pbatis.engine.result import SimpleResultMetaData
         from string import ascii_letters
 
         self.parent = SimpleResultMetaData(("a", "b", "c"))

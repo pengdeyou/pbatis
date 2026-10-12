@@ -1,5 +1,5 @@
 
-.. currentmodule:: pybatis.orm
+.. currentmodule:: pbatis.orm
 
 Class Mapping API
 =================
@@ -120,7 +120,7 @@ Class Mapping API
 
 .. autofunction:: has_inherited_table
 
-.. autofunction:: pybatis.orm.util.identity_key
+.. autofunction:: pbatis.orm.util.identity_key
 
 .. autofunction:: mapped_as_dataclass
 

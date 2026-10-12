@@ -10,7 +10,7 @@
       Previous: |prev|
 
 
-.. currentmodule:: pybatis.orm
+.. currentmodule:: pbatis.orm
 
 .. _query_api_toplevel:
 
@@ -53,7 +53,7 @@ The Query Object
 
 Following is the full interface for the :class:`_query.Query` object.
 
-.. autoclass:: pybatis.orm.Query
+.. autoclass:: pbatis.orm.Query
    :members:
    :inherited-members:
 

@@ -1,30 +1,30 @@
 import re
 from unittest.mock import Mock
 
-import pybatis as tsa
-from pybatis import create_engine
-from pybatis import event
-from pybatis import pool
-from pybatis import select
-from pybatis import testing
-from pybatis.engine import BindTyping
-from pybatis.engine import reflection
-from pybatis.engine.base import Connection
-from pybatis.engine.base import Engine
-from pybatis.engine.default import DefaultDialect
-from pybatis.engine.mock import MockConnection
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assertions
-from pybatis.testing import config
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_instance_of
-from pybatis.testing import mock
-from pybatis.testing.assertions import expect_deprecated
-from pybatis.testing.engines import testing_engine
+import pbatis as tsa
+from pbatis import create_engine
+from pbatis import event
+from pbatis import pool
+from pbatis import select
+from pbatis import testing
+from pbatis.engine import BindTyping
+from pbatis.engine import reflection
+from pbatis.engine.base import Connection
+from pbatis.engine.base import Engine
+from pbatis.engine.default import DefaultDialect
+from pbatis.engine.mock import MockConnection
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assertions
+from pbatis.testing import config
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_instance_of
+from pbatis.testing import mock
+from pbatis.testing.assertions import expect_deprecated
+from pbatis.testing.engines import testing_engine
 
 
 def _string_deprecation_expect():
@@ -87,8 +87,8 @@ class CreateEngineTest(fixtures.TestBase):
 
         """
 
-        from pybatis.dialects.sqlite import pysqlite
-        from pybatis.dialects import registry
+        from pbatis.dialects.sqlite import pysqlite
+        from pbatis.dialects import registry
 
         canary = mock.Mock()
 
@@ -134,8 +134,8 @@ class CreateEngineTest(fixtures.TestBase):
 
         """
 
-        from pybatis.dialects.sqlite import pysqlite
-        from pybatis.dialects import registry
+        from pbatis.dialects.sqlite import pysqlite
+        from pbatis.dialects import registry
 
         canary = mock.Mock()
 

@@ -2,13 +2,13 @@ from __future__ import annotations
 
 from typing import Any
 
-from pybatis import ColumnElement
-from pybatis import func
-from pybatis.ext.hybrid import Comparator
-from pybatis.ext.hybrid import hybrid_property
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
+from pbatis import ColumnElement
+from pbatis import func
+from pbatis.ext.hybrid import Comparator
+from pbatis.ext.hybrid import hybrid_property
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
 
 
 class Base(DeclarativeBase):

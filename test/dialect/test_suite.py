@@ -1,1 +1,1 @@
-from pybatis.testing.suite import *  # noqa
+from pbatis.testing.suite import *  # noqa

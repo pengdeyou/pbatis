@@ -100,7 +100,7 @@ class Visitable:
         if "_compiler_dispatch" in cls.__dict__:
             # class has a fixed _compiler_dispatch() method.
             # copy it to "original" so that we can get it back if
-            # pybatis.ext.compiles overrides it.
+            # pbatis.ext.compiles overrides it.
             cls._original_compiler_dispatch = cls._compiler_dispatch
             return
 
@@ -253,7 +253,7 @@ class InternalTraversal(Enum):
     dp_operator = "O"
     """Visit an operator.
 
-    The operator is a function from the :mod:`pybatis.sql.operators`
+    The operator is a function from the :mod:`pbatis.sql.operators`
     module.
 
     The operator value is considered to be significant for cache key
@@ -441,7 +441,7 @@ class HasTraverseInternals:
 
     _is_immutable: bool = False
 
-    @util.preload_module("pybatis.sql.traversals")
+    @util.preload_module("pbatis.sql.traversals")
     def get_children(
         self, *, omit_attrs: Tuple[str, ...] = (), **kw: Any
     ) -> Iterable[HasTraverseInternals]:
@@ -918,7 +918,7 @@ def traverse(
 
      e.g.::
 
-        from pybatis.sql import visitors
+        from pbatis.sql import visitors
 
         stmt = select(some_table).where(some_table.c.foo == "bar")
 

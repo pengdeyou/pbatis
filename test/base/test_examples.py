@@ -1,7 +1,7 @@
 import os
 import sys
 
-from pybatis.testing import fixtures
+from pbatis.testing import fixtures
 
 here = os.path.dirname(__file__)
 sqla_base = os.path.normpath(os.path.join(here, "..", ".."))

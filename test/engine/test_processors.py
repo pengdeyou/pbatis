@@ -2,16 +2,16 @@ import datetime
 import re
 from types import MappingProxyType
 
-from pybatis import exc
-from pybatis.engine import processors
-from pybatis.testing import assert_raises_message
-from pybatis.testing import combinations
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_none
-from pybatis.testing.assertions import expect_deprecated
-from pybatis.util import immutabledict
+from pbatis import exc
+from pbatis.engine import processors
+from pbatis.testing import assert_raises_message
+from pbatis.testing import combinations
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_none
+from pbatis.testing.assertions import expect_deprecated
+from pbatis.util import immutabledict
 
 
 class _BooleanProcessorTest(fixtures.TestBase):
@@ -36,7 +36,7 @@ class CyBooleanProcessorTest(_BooleanProcessorTest):
 
     @classmethod
     def setup_test_class(cls):
-        from pybatis.engine import _processors_cy
+        from pbatis.engine import _processors_cy
 
         cls.module = _processors_cy
 
@@ -121,8 +121,8 @@ class _DateProcessorTest(fixtures.TestBase):
 class PyDateProcessorTest(_DateProcessorTest):
     @classmethod
     def setup_test_class(cls):
-        from pybatis.engine import _processors_cy
-        from pybatis.util.langhelpers import load_uncompiled_module
+        from pbatis.engine import _processors_cy
+        from pbatis.util.langhelpers import load_uncompiled_module
 
         py_mod = load_uncompiled_module(_processors_cy)
 
@@ -134,7 +134,7 @@ class CyDateProcessorTest(_DateProcessorTest):
 
     @classmethod
     def setup_test_class(cls):
-        from pybatis.engine import _processors_cy
+        from pbatis.engine import _processors_cy
 
         assert _processors_cy._is_compiled()
         cls.module = _processors_cy
@@ -271,8 +271,8 @@ class _DistillArgsTest(fixtures.TestBase):
 class PyDistillArgsTest(_DistillArgsTest):
     @classmethod
     def setup_test_class(cls):
-        from pybatis.engine import _util_cy
-        from pybatis.util.langhelpers import load_uncompiled_module
+        from pbatis.engine import _util_cy
+        from pbatis.util.langhelpers import load_uncompiled_module
 
         _py_util = load_uncompiled_module(_util_cy)
         cls.module = _py_util
@@ -283,7 +283,7 @@ class CyDistillArgsTest(_DistillArgsTest):
 
     @classmethod
     def setup_test_class(cls):
-        from pybatis.engine import _util_cy
+        from pbatis.engine import _util_cy
 
         assert _util_cy._is_compiled()
         cls.module = _util_cy

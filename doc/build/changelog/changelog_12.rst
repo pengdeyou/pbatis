@@ -2604,7 +2604,7 @@
         the owner and optionally the database name as well.  In addition,
         sending the :class:`.quoted_name` construct for the schema name will
         not split on the dot and will deliver the full string as the "owner".
-        :class:`.quoted_name` is also now available from the ``pybatis.sql``
+        :class:`.quoted_name` is also now available from the ``pbatis.sql``
         import space.
 
         .. seealso::
@@ -2687,7 +2687,7 @@
         :tags: bug, ext
         :tickets: 3911, 3912
 
-        The :class:`pybatis.ext.hybrid.hybrid_property` class now supports
+        The :class:`pbatis.ext.hybrid.hybrid_property` class now supports
         calling mutators like ``@setter``, ``@expression`` etc. multiple times
         across subclasses, and now provides a ``@getter`` mutator, so that
         a particular hybrid can be repurposed across subclasses or other
@@ -2807,7 +2807,7 @@
 
         Added new event handler :meth:`.AttributeEvents.modified` which is
         triggered when the func:`.attributes.flag_modified` function is
-        invoked, which is common when using the :mod:`pybatis.ext.mutable`
+        invoked, which is common when using the :mod:`pbatis.ext.mutable`
         extension module.
 
         .. seealso::
@@ -2818,7 +2818,7 @@
         :tags: bug, ext
         :tickets: 3918
 
-        Fixed a bug in the ``pybatis.ext.serializer`` extension whereby
+        Fixed a bug in the ``pbatis.ext.serializer`` extension whereby
         an "annotated" SQL element (as produced by the ORM for many types
         of SQL expressions) could not be reliably serialized.  Also bumped
         the default pickle level for the serializer to "HIGHEST_PROTOCOL".

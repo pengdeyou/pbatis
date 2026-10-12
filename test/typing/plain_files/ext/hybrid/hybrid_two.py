@@ -3,16 +3,16 @@ from __future__ import annotations
 import typing
 from typing import assert_type
 
-from pybatis import Float
-from pybatis import func
-from pybatis import Function
-from pybatis.ext.hybrid import _HybridClassLevelAccessor
-from pybatis.ext.hybrid import hybrid_property
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.sql.expression import BinaryExpression
-from pybatis.sql.expression import ColumnElement
+from pbatis import Float
+from pbatis import func
+from pbatis import Function
+from pbatis.ext.hybrid import _HybridClassLevelAccessor
+from pbatis.ext.hybrid import hybrid_property
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.sql.expression import BinaryExpression
+from pbatis.sql.expression import ColumnElement
 
 
 class Base(DeclarativeBase):

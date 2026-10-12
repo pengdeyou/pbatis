@@ -5,30 +5,30 @@ from unittest.mock import MagicMock
 from unittest.mock import Mock
 from unittest.mock import patch
 
-import pybatis as tsa
-from pybatis import create_engine
-from pybatis import create_pool_from_url
-from pybatis import engine_from_config
-from pybatis import exc
-from pybatis import pool
-from pybatis import testing
-from pybatis.dialects import plugins
-from pybatis.dialects import registry
-from pybatis.engine.default import DefaultDialect
-import pybatis.engine.url as url
-from pybatis.pool.impl import NullPool
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import fixture
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_not
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing import ne_
-from pybatis.testing.assertions import expect_raises_message
+import pbatis as tsa
+from pbatis import create_engine
+from pbatis import create_pool_from_url
+from pbatis import engine_from_config
+from pbatis import exc
+from pbatis import pool
+from pbatis import testing
+from pbatis.dialects import plugins
+from pbatis.dialects import registry
+from pbatis.engine.default import DefaultDialect
+import pbatis.engine.url as url
+from pbatis.pool.impl import NullPool
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import fixture
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_not
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing import ne_
+from pbatis.testing.assertions import expect_raises_message
 
 dialect = None
 
@@ -539,7 +539,7 @@ class DialectImportTest(fixtures.TestBase):
             "mssql",
         ):
             exec(
-                "from pybatis.dialects import %s\ndialect = "
+                "from pbatis.dialects import %s\ndialect = "
                 "%s.dialect()" % (name, name),
                 globals(),
             )
@@ -743,10 +743,10 @@ class CreateEngineTest(fixtures.TestBase):
         dbapi = mock_dbapi
 
         config = {
-            "pybatis.url": "postgresql+psycopg2://scott:tiger@somehost/test"
+            "pbatis.url": "postgresql+psycopg2://scott:tiger@somehost/test"
             "?fooz=somevalue",
-            "pybatis.pool_recycle": "50",
-            "pybatis.echo": "true",
+            "pbatis.pool_recycle": "50",
+            "pbatis.echo": "true",
         }
 
         e = engine_from_config(config, module=dbapi, _initialize=False)
@@ -760,9 +760,9 @@ class CreateEngineTest(fixtures.TestBase):
         dbapi = mock_dbapi
 
         config = {
-            "pybatis.url": "postgresql+psycopg2://scott:tiger@somehost/test"
+            "pbatis.url": "postgresql+psycopg2://scott:tiger@somehost/test"
             "?fooz=somevalue",
-            "pybatis.future": "true",
+            "pbatis.future": "true",
         }
 
         engine_from_config(config, module=dbapi, _initialize=False)
@@ -771,9 +771,9 @@ class CreateEngineTest(fixtures.TestBase):
         dbapi = mock_dbapi
 
         config = {
-            "pybatis.url": "postgresql+psycopg2://scott:tiger@somehost/test"
+            "pbatis.url": "postgresql+psycopg2://scott:tiger@somehost/test"
             "?fooz=somevalue",
-            "pybatis.future": "false",
+            "pbatis.future": "false",
         }
 
         with expect_raises_message(
@@ -792,15 +792,15 @@ class CreateEngineTest(fixtures.TestBase):
             ("none", pool.reset_none),
         ]:
             config = {
-                "pybatis.url": "postgresql+psycopg2://scott:tiger@somehost/test",  # noqa
-                "pybatis.pool_reset_on_return": value,
+                "pbatis.url": "postgresql+psycopg2://scott:tiger@somehost/test",  # noqa
+                "pbatis.pool_reset_on_return": value,
             }
 
             e = engine_from_config(config, module=dbapi, _initialize=False)
             eq_(e.pool._reset_on_return, expected)
 
     def test_engine_from_config_custom(self):
-        from pybatis import util
+        from pbatis import util
 
         tokens = __name__.split(".")
 
@@ -821,9 +821,9 @@ class CreateEngineTest(fixtures.TestBase):
         )
 
         config = {
-            "pybatis.url": "mockdialect+barb://",
-            "pybatis.foobar": "5",
-            "pybatis.bathoho": "false",
+            "pbatis.url": "mockdialect+barb://",
+            "pbatis.foobar": "5",
+            "pbatis.bathoho": "false",
         }
         e = engine_from_config(config, _initialize=False)
         eq_(e.dialect.foobar, 5)
@@ -1097,7 +1097,7 @@ class CreatePoolTest(fixtures.TestBase):
     @fixture
     def mock_create(self):
         with patch(
-            "pybatis.engine.create.create_engine",
+            "pbatis.engine.create.create_engine",
         ) as p:
             yield p
 
@@ -1186,7 +1186,7 @@ class TestRegNewDBAPI(fixtures.TestBase):
 
         registry.register("wrapperdialect", __name__, "WrapperFactory")
 
-        from pybatis.dialects import sqlite
+        from pbatis.dialects import sqlite
 
         e = create_engine("wrapperdialect://")
 
@@ -1375,7 +1375,7 @@ class TestGetDialect(fixtures.TestBase):
 
         registry.register("mockdialect", __name__, "MockDialectGetDialect")
 
-        from pybatis.dialects import sqlite
+        from pbatis.dialects import sqlite
 
         kw = {}
         if is_async is not None:

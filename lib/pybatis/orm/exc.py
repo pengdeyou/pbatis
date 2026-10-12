@@ -95,7 +95,7 @@ class DetachedInstanceError(sa_exc.PyBatisError):
 class UnmappedInstanceError(UnmappedError):
     """An mapping operation was requested for an unknown instance."""
 
-    @util.preload_module("pybatis.orm.base")
+    @util.preload_module("pbatis.orm.base")
     def __init__(self, obj: object, msg: Optional[str] = None):
         base = util.preloaded.orm_base
 
@@ -106,7 +106,7 @@ class UnmappedInstanceError(UnmappedError):
                 msg = (
                     "Class %r is mapped, but this instance lacks "
                     "instrumentation.  This occurs when the instance "
-                    "is created before pybatis.orm.mapper(%s) "
+                    "is created before pbatis.orm.mapper(%s) "
                     "was called." % (name, name)
                 )
             except UnmappedClassError:
@@ -154,7 +154,7 @@ class ObjectDeletedError(sa_exc.InvalidRequestError):
 
     """
 
-    @util.preload_module("pybatis.orm.base")
+    @util.preload_module("pbatis.orm.base")
     def __init__(self, state: InstanceState[Any], msg: Optional[str] = None):
         base = util.preloaded.orm_base
 
@@ -218,7 +218,7 @@ def _safe_cls_name(cls: Type[Any]) -> str:
     return cls_name
 
 
-@util.preload_module("pybatis.orm.base")
+@util.preload_module("pbatis.orm.base")
 def _default_unmapped(cls: Type[Any]) -> Optional[str]:
     base = util.preloaded.orm_base
 

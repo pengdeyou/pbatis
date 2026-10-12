@@ -13,8 +13,8 @@
 
 .. code-block:: python
 
-    from pybatis import Table, Column, MetaData, String
-    from pybatis.ext.snowflake import SnowflakeID
+    from pbatis import Table, Column, MetaData, String
+    from pbatis.ext.snowflake import SnowflakeID
 
     users = Table("users", MetaData(),
         Column("id", SnowflakeID, primary_key=True),
@@ -25,8 +25,8 @@ ORM 用法：
 
 .. code-block:: python
 
-    from pybatis.orm import Base, Mapped, mapped_column
-    from pybatis.ext.snowflake import SnowflakeID
+    from pbatis.orm import Base, Mapped, mapped_column
+    from pbatis.ext.snowflake import SnowflakeID
 
     class User(Base):
         __tablename__ = "users"
@@ -37,7 +37,7 @@ ORM 用法：
 
 .. code-block:: python
 
-    from pybatis.ext.snowflake import snowflake_id, SnowflakeGenerator
+    from pbatis.ext.snowflake import snowflake_id, SnowflakeGenerator
 
     # 进程默认生成器
     uid = snowflake_id()       # 例如 1537200202186752

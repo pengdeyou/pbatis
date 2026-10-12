@@ -3,62 +3,62 @@ import datetime
 import decimal
 import os
 
-import pybatis as sa
-from pybatis import Boolean
-from pybatis import cast
-from pybatis import Column
-from pybatis import column
-from pybatis import Date
-from pybatis import DateTime
-from pybatis import DefaultClause
-from pybatis import Float
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import LargeBinary
-from pybatis import literal
-from pybatis import MetaData
-from pybatis import Numeric
-from pybatis import NVARCHAR
-from pybatis import PickleType
-from pybatis import schema
-from pybatis import select
-from pybatis import Sequence
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import Text
-from pybatis import text
-from pybatis import Time
-from pybatis import types
-from pybatis import Unicode
-from pybatis import UnicodeText
-from pybatis import VARCHAR
-from pybatis.dialects.mssql import base as mssql
-from pybatis.dialects.mssql import NTEXT
-from pybatis.dialects.mssql import ROWVERSION
-from pybatis.dialects.mssql import TIMESTAMP
-from pybatis.dialects.mssql import UNIQUEIDENTIFIER
-from pybatis.dialects.mssql.base import _MSDate
-from pybatis.dialects.mssql.base import BIT
-from pybatis.dialects.mssql.base import DATETIMEOFFSET
-from pybatis.dialects.mssql.base import MS_2005_VERSION
-from pybatis.dialects.mssql.base import MS_2008_VERSION
-from pybatis.dialects.mssql.base import TIME
-from pybatis.sql import sqltypes
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import ComparesTables
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_not
-from pybatis.testing import pickleable
-from pybatis.testing.suite import test_types
-from pybatis.util import b
+import pbatis as sa
+from pbatis import Boolean
+from pbatis import cast
+from pbatis import Column
+from pbatis import column
+from pbatis import Date
+from pbatis import DateTime
+from pbatis import DefaultClause
+from pbatis import Float
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import LargeBinary
+from pbatis import literal
+from pbatis import MetaData
+from pbatis import Numeric
+from pbatis import NVARCHAR
+from pbatis import PickleType
+from pbatis import schema
+from pbatis import select
+from pbatis import Sequence
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import Text
+from pbatis import text
+from pbatis import Time
+from pbatis import types
+from pbatis import Unicode
+from pbatis import UnicodeText
+from pbatis import VARCHAR
+from pbatis.dialects.mssql import base as mssql
+from pbatis.dialects.mssql import NTEXT
+from pbatis.dialects.mssql import ROWVERSION
+from pbatis.dialects.mssql import TIMESTAMP
+from pbatis.dialects.mssql import UNIQUEIDENTIFIER
+from pbatis.dialects.mssql.base import _MSDate
+from pbatis.dialects.mssql.base import BIT
+from pbatis.dialects.mssql.base import DATETIMEOFFSET
+from pbatis.dialects.mssql.base import MS_2005_VERSION
+from pbatis.dialects.mssql.base import MS_2008_VERSION
+from pbatis.dialects.mssql.base import TIME
+from pbatis.sql import sqltypes
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import ComparesTables
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_not
+from pbatis.testing import pickleable
+from pbatis.testing.suite import test_types
+from pbatis.util import b
 
 
 class TimeParameterTest(fixtures.TablesTest):
@@ -157,7 +157,7 @@ class MSDateTypeTest(fixtures.TestBase):
         )
 
     def test_extract(self, connection):
-        from pybatis import extract
+        from pbatis import extract
 
         fivedaysago = datetime.datetime.now() - datetime.timedelta(days=5)
         for field, exp in (
@@ -437,15 +437,15 @@ class TypeDDLTest(fixtures.TestBase):
         "Exercise type specification for date types."
 
         if driver == "base":
-            from pybatis.dialects.mssql import base
+            from pbatis.dialects.mssql import base
 
             dialect = base.MSDialect()
         elif driver == "pyodbc":
-            from pybatis.dialects.mssql import pyodbc
+            from pbatis.dialects.mssql import pyodbc
 
             dialect = pyodbc.dialect()
         elif driver == "pymssql":
-            from pybatis.dialects.mssql import pymssql
+            from pbatis.dialects.mssql import pymssql
 
             dialect = pymssql.dialect()
         else:

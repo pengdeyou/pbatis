@@ -1,26 +1,26 @@
-from pybatis import cast
-from pybatis import Column
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import true
-from pybatis import tuple_
-from pybatis import union
-from pybatis.sql import column
-from pybatis.sql import literal
-from pybatis.sql import table
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
+from pbatis import cast
+from pbatis import Column
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import true
+from pbatis import tuple_
+from pbatis import union
+from pbatis.sql import column
+from pbatis.sql import literal
+from pbatis.sql import table
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
 
 table1 = table(
     "mytable",
@@ -133,7 +133,7 @@ class SelectTest(fixtures.TestBase, AssertsCompiledSQL):
             def __clause_element__(self):
                 return table1
 
-        from pybatis.inspection import _inspects
+        from pbatis.inspection import _inspects
 
         @_inspects(Thing)
         def _ce(thing):

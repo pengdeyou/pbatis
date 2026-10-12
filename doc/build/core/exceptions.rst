@@ -3,5 +3,5 @@
 Core Exceptions
 ===============
 
-.. automodule:: pybatis.exc
+.. automodule:: pbatis.exc
     :members:

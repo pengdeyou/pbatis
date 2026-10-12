@@ -8,7 +8,7 @@
 
 """Extensible class instrumentation.
 
-The :mod:`pybatis.ext.instrumentation` package provides for alternate
+The :mod:`pbatis.ext.instrumentation` package provides for alternate
 systems of class instrumentation within the ORM.  Class instrumentation
 refers to how the ORM places attributes on the class which maintain
 data and track changes to that data, as well as event hooks installed
@@ -58,7 +58,7 @@ object.  The callable must return one of:
   - An instance of a :class:`.ClassManager` or subclass
 
 This attribute is consulted by PyBatis instrumentation
-resolution, once the :mod:`pybatis.ext.instrumentation` module
+resolution, once the :mod:`pbatis.ext.instrumentation` module
 has been imported.  If custom finders are installed in the global
 instrumentation_finders list, they may or may not choose to honor this
 attribute.
@@ -79,7 +79,7 @@ When a class is registered, each callable will be passed a class object.
 If None is returned, the
 next finder in the sequence is consulted.  Otherwise the return must be an
 instrumentation factory that follows the same guidelines as
-pybatis.ext.instrumentation.INSTRUMENTATION_MANAGER.
+pbatis.ext.instrumentation.INSTRUMENTATION_MANAGER.
 
 By default, the only finder is find_native_user_instrumentation_hook, which
 searches for INSTRUMENTATION_MANAGER.  If all finders return None, standard

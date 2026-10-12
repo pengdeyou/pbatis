@@ -1,21 +1,21 @@
-from pybatis import bindparam
-from pybatis import Column
-from pybatis import exc
-from pybatis import Integer
-from pybatis import schema
-from pybatis import sql
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import types as sqltypes
-from pybatis import UniqueConstraint
-from pybatis.dialects.postgresql import insert
-from pybatis.testing import config
-from pybatis.testing import fixtures
-from pybatis.testing.assertions import assert_raises
-from pybatis.testing.assertions import AssertsExecutionResults
-from pybatis.testing.assertions import eq_
-from pybatis.testing.assertsql import CursorSQL
+from pbatis import bindparam
+from pbatis import Column
+from pbatis import exc
+from pbatis import Integer
+from pbatis import schema
+from pbatis import sql
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import types as sqltypes
+from pbatis import UniqueConstraint
+from pbatis.dialects.postgresql import insert
+from pbatis.testing import config
+from pbatis.testing import fixtures
+from pbatis.testing.assertions import assert_raises
+from pbatis.testing.assertions import AssertsExecutionResults
+from pbatis.testing.assertions import eq_
+from pbatis.testing.assertsql import CursorSQL
 
 
 class OnConflictTest(fixtures.TablesTest, AssertsExecutionResults):

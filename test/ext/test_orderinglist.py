@@ -1,17 +1,17 @@
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import String
-from pybatis import testing
-from pybatis.ext.orderinglist import ordering_list
-from pybatis.orm import clear_mappers
-from pybatis.orm import relationship
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import picklers
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import String
+from pbatis import testing
+from pbatis.ext.orderinglist import ordering_list
+from pbatis.orm import clear_mappers
+from pbatis.orm import relationship
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import picklers
 
 metadata = None
 
@@ -467,7 +467,7 @@ class OrderingListTest(fixtures.MappedTest):
             self.assert_(alpha[li].position == pos)
 
     def test_picklability(self):
-        from pybatis.ext.orderinglist import OrderingList
+        from pbatis.ext.orderinglist import OrderingList
 
         olist = OrderingList("order", reorder_on_append=True)
         olist.append(DummyItem())

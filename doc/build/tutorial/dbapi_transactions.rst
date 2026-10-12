@@ -58,7 +58,7 @@ in more detail later:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import text
+    >>> from pbatis import text
 
     >>> with engine.connect() as conn:
     ...     result = conn.execute(text("select 'hello world'"))
@@ -111,10 +111,10 @@ where we have the :class:`_engine.Connection` object:
     {execsql}BEGIN (implicit)
     CREATE TABLE some_table (x int, y int)
     [...] ()
-    <pybatis.engine.cursor.CursorResult object at 0x...>
+    <pbatis.engine.cursor.CursorResult object at 0x...>
     INSERT INTO some_table (x, y) VALUES (?, ?)
     [...] [(1, 1), (2, 4)]
-    <pybatis.engine.cursor.CursorResult object at 0x...>
+    <pbatis.engine.cursor.CursorResult object at 0x...>
     COMMIT
 
 Above, we execute two SQL statements, a "CREATE TABLE" statement [1]_
@@ -146,7 +146,7 @@ is known as **begin once**:
     {execsql}BEGIN (implicit)
     INSERT INTO some_table (x, y) VALUES (?, ?)
     [...] [(6, 8), (9, 10)]
-    <pybatis.engine.cursor.CursorResult object at 0x...>
+    <pbatis.engine.cursor.CursorResult object at 0x...>
     COMMIT
 
 You should mostly prefer the "begin once" style because it's shorter and shows the
@@ -369,7 +369,7 @@ of execution is known as :term:`executemany`:
     {execsql}BEGIN (implicit)
     INSERT INTO some_table (x, y) VALUES (?, ?)
     [...] [(11, 12), (13, 14)]
-    <pybatis.engine.cursor.CursorResult object at 0x...>
+    <pbatis.engine.cursor.CursorResult object at 0x...>
     COMMIT
 
 The above operation is equivalent to running the given INSERT statement once
@@ -428,7 +428,7 @@ a context manager:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.orm import Session
+    >>> from pbatis.orm import Session
 
     >>> stmt = text("SELECT x, y FROM some_table WHERE y > :y ORDER BY x, y")
     >>> with Session(engine) as session:

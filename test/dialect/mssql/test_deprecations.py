@@ -1,23 +1,23 @@
 from unittest.mock import Mock
 
-from pybatis import Column
-from pybatis import engine_from_config
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis.dialects.mssql import base as mssql
-from pybatis.sql import column
-from pybatis.sql import table
-from pybatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.testing import assertions
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
+from pbatis import Column
+from pbatis import engine_from_config
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis.dialects.mssql import base as mssql
+from pbatis.sql import column
+from pbatis.sql import table
+from pbatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.testing import assertions
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
 
 
 def _legacy_schema_aliasing_warning():
@@ -64,15 +64,15 @@ class LegacySchemaAliasingTest(fixtures.TestBase, AssertsCompiledSQL):
     @testing.combinations(
         (
             {
-                "pybatis.url": "mssql+pyodbc://foodsn",
-                "pybatis.legacy_schema_aliasing": "true",
+                "pbatis.url": "mssql+pyodbc://foodsn",
+                "pbatis.legacy_schema_aliasing": "true",
             },
             True,
         ),
         (
             {
-                "pybatis.url": "mssql+pyodbc://foodsn",
-                "pybatis.legacy_schema_aliasing": "false",
+                "pbatis.url": "mssql+pyodbc://foodsn",
+                "pbatis.legacy_schema_aliasing": "false",
             },
             False,
         ),

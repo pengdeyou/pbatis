@@ -10,23 +10,23 @@ from typing import Optional
 from typing import Set
 from typing import TYPE_CHECKING
 
-from pybatis import create_engine
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import select
-from pybatis import Table
-from pybatis.orm import aliased
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import InstrumentedAttribute
-from pybatis.orm import joinedload
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import registry
-from pybatis.orm import Relationship
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import with_polymorphic
-from pybatis.orm.attributes import QueryableAttribute
+from pbatis import create_engine
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import select
+from pbatis import Table
+from pbatis.orm import aliased
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import InstrumentedAttribute
+from pbatis.orm import joinedload
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import registry
+from pbatis.orm import Relationship
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import with_polymorphic
+from pbatis.orm.attributes import QueryableAttribute
 
 
 class Base(DeclarativeBase):

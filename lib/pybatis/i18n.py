@@ -6,13 +6,13 @@
 # the MIT License: https://www.opensource.org/licenses/mit-license.php
 """PyBatis 错误信息中文化（sidecar 翻译层）。
 
-不修改 vendored 上游的 ``pybatis.exc`` 模块；通过 ``explain()``
+不修改 vendored 上游的 ``pbatis.exc`` 模块；通过 ``explain()``
 函数把已捕获的异常实例转为更友好的中文提示。
 
 Examples
 --------
->>> from pybatis import exc
->>> from pybatis.i18n import explain
+>>> from pbatis import exc
+>>> from pbatis.i18n import explain
 >>>
 >>> try:
 ...     raise exc.NoSuchTableError("users")
@@ -22,7 +22,7 @@ Examples
 
 也支持批量翻译::
 
->>> from pybatis.i18n import explain_batch
+>>> from pbatis.i18n import explain_batch
 >>> errors = [exc.ArgumentError("bad arg"), exc.OperationalError("conn lost")]
 >>> for msg in explain_batch(errors):
 ...     print(msg)
@@ -31,7 +31,7 @@ Examples
 
 可定制：传入 ``extra`` 字典可覆盖默认翻译。::
 
->>> from pybatis.i18n import explain, ERRORS_ZH
+>>> from pbatis.i18n import explain, ERRORS_ZH
 >>> ERRORS_ZH["MyCustomError"] = "我的自定义错误"
 """
 
@@ -152,7 +152,7 @@ def register(error_class_name: str, template: str) -> None:
 
     Examples
     --------
-    >>> from pybatis.i18n import register
+    >>> from pbatis.i18n import register
     >>> register("MyCustomError", "我的自定义错误：{message}")
     """
     ERRORS_ZH[error_class_name] = template

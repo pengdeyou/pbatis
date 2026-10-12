@@ -4,7 +4,7 @@
 Working with Engines and Connections
 ====================================
 
-.. module:: pybatis.engine
+.. module:: pbatis.engine
 
 This section details direct usage of the :class:`_engine.Engine`,
 :class:`_engine.Connection`, and related objects. Its important to note that when
@@ -43,7 +43,7 @@ The most basic function of the :class:`_engine.Engine` is to provide access to a
 :class:`_engine.Connection`, which can then invoke SQL statements.   To emit
 a textual statement to the database looks like::
 
-    from pybatis import text
+    from pbatis import text
 
     with engine.connect() as connection:
         result = connection.execute(text("select username from users"))
@@ -96,7 +96,7 @@ Using Transactions
 Commit As You Go
 ~~~~~~~~~~~~~~~~
 
-The :class:`~pybatis.engine.Connection` object always emits SQL statements
+The :class:`~pbatis.engine.Connection` object always emits SQL statements
 within the context of a transaction block.   The first time the
 :meth:`_engine.Connection.execute` method is called to execute a SQL
 statement, this transaction is begun automatically, using a behavior known
@@ -212,16 +212,16 @@ returned by the :meth:`_engine.Connection.begin` method::
     ahead of time.  However, if we do so, no further SQL operations may be
     emitted on the :class:`_engine.Connection` until the block ends::
 
-        >>> from pybatis import create_engine
+        >>> from pbatis import create_engine
         >>> e = create_engine("sqlite://", echo=True)
         >>> with e.begin() as conn:
         ...     conn.commit()
         ...     conn.begin()
-        2021-11-08 09:49:07,517 INFO pybatis.engine.Engine BEGIN (implicit)
-        2021-11-08 09:49:07,517 INFO pybatis.engine.Engine COMMIT
+        2021-11-08 09:49:07,517 INFO pbatis.engine.Engine BEGIN (implicit)
+        2021-11-08 09:49:07,517 INFO pbatis.engine.Engine COMMIT
         Traceback (most recent call last):
         ...
-        pybatis.exc.InvalidRequestError: Can't operate on closed transaction inside
+        pbatis.exc.InvalidRequestError: Can't operate on closed transaction inside
         context manager.  Please complete the context manager before emitting
         further commands.
 
@@ -352,7 +352,7 @@ also be set engine wide, as is often preferable.  This may be
 achieved by passing the :paramref:`_sa.create_engine.isolation_level`
 parameter to :func:`.sa.create_engine`::
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     eng = create_engine(
         "postgresql://scott:tiger@localhost/test", isolation_level="REPEATABLE READ"
@@ -381,7 +381,7 @@ method, the latter of which will create a copy of the :class:`.Engine` that
 shares the dialect and connection pool of the original engine, but has its own
 per-connection isolation level setting::
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     eng = create_engine(
         "postgresql+psycopg2://scott:tiger@localhost/test",
@@ -403,7 +403,7 @@ break into "transactional" and "read-only" operations, a separate
 :class:`_engine.Engine` that makes use of ``"AUTOCOMMIT"`` may be separated off
 from the main engine::
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     eng = create_engine("postgresql+psycopg2://scott:tiger@localhost/test")
 
@@ -500,9 +500,9 @@ it probably will have no effect due to autocommit mode:
 
 .. sourcecode:: text
 
-    INFO pybatis.engine.Engine BEGIN (implicit)
+    INFO pbatis.engine.Engine BEGIN (implicit)
     ...
-    INFO pybatis.engine.Engine COMMIT using DBAPI connection.commit(), has no effect due to autocommit mode
+    INFO pbatis.engine.Engine COMMIT using DBAPI connection.commit(), has no effect due to autocommit mode
 
 At the same time, even though we are using "DBAPI autocommit", PyBatis's
 transactional semantics, that is, the in-Python behavior of :meth:`_engine.Connection.begin`
@@ -1021,15 +1021,15 @@ section :ref:`dbengine_logging` for background on logging configuration.
 
 As an example, we will examine the logging produced by the following program::
 
-    from pybatis import Column
-    from pybatis import create_engine
-    from pybatis import ForeignKey
-    from pybatis import Integer
-    from pybatis import select
-    from pybatis import String
-    from pybatis.ext.declarative import declarative_base
-    from pybatis.orm import relationship
-    from pybatis.orm import Session
+    from pbatis import Column
+    from pbatis import create_engine
+    from pbatis import ForeignKey
+    from pbatis import Integer
+    from pbatis import select
+    from pbatis import String
+    from pbatis.ext.declarative import declarative_base
+    from pbatis.orm import relationship
+    from pbatis.orm import Session
 
     Base = declarative_base()
 
@@ -1088,10 +1088,10 @@ checking for the existence of the "a" and "b" tables:
 
 .. sourcecode:: text
 
-  INFO pybatis.engine.Engine PRAGMA temp.table_info("a")
-  INFO pybatis.engine.Engine [raw sql] ()
-  INFO pybatis.engine.Engine PRAGMA main.table_info("b")
-  INFO pybatis.engine.Engine [raw sql] ()
+  INFO pbatis.engine.Engine PRAGMA temp.table_info("a")
+  INFO pbatis.engine.Engine [raw sql] ()
+  INFO pbatis.engine.Engine PRAGMA main.table_info("b")
+  INFO pbatis.engine.Engine [raw sql] ()
 
 For the above two SQLite PRAGMA statements, the badge reads ``[raw sql]``,
 which indicates the driver is sending a Python string directly to the
@@ -1104,15 +1104,15 @@ The next statements we see are the CREATE TABLE statements:
 
 .. sourcecode:: sql
 
-  INFO pybatis.engine.Engine
+  INFO pbatis.engine.Engine
   CREATE TABLE a (
     id INTEGER NOT NULL,
     data VARCHAR,
     PRIMARY KEY (id)
   )
 
-  INFO pybatis.engine.Engine [no key 0.00007s] ()
-  INFO pybatis.engine.Engine
+  INFO pbatis.engine.Engine [no key 0.00007s] ()
+  INFO pbatis.engine.Engine
   CREATE TABLE b (
     id INTEGER NOT NULL,
     a_id INTEGER,
@@ -1121,7 +1121,7 @@ The next statements we see are the CREATE TABLE statements:
     FOREIGN KEY(a_id) REFERENCES a (id)
   )
 
-  INFO pybatis.engine.Engine [no key 0.00006s] ()
+  INFO pbatis.engine.Engine [no key 0.00006s] ()
 
 For each of these statements, the badge reads ``[no key 0.00006s]``.  This
 indicates that these two particular statements, caching did not occur because
@@ -1143,18 +1143,18 @@ a segment looks like:
 
 .. sourcecode:: sql
 
-  INFO pybatis.engine.Engine INSERT INTO a (data) VALUES (?)
-  INFO pybatis.engine.Engine [generated in 0.00011s] (None,)
-  INFO pybatis.engine.Engine INSERT INTO a (data) VALUES (?)
-  INFO pybatis.engine.Engine [cached since 0.0003533s ago] (None,)
-  INFO pybatis.engine.Engine INSERT INTO a (data) VALUES (?)
-  INFO pybatis.engine.Engine [cached since 0.0005326s ago] (None,)
-  INFO pybatis.engine.Engine INSERT INTO b (a_id, data) VALUES (?, ?)
-  INFO pybatis.engine.Engine [generated in 0.00010s] (1, None)
-  INFO pybatis.engine.Engine INSERT INTO b (a_id, data) VALUES (?, ?)
-  INFO pybatis.engine.Engine [cached since 0.0003232s ago] (1, None)
-  INFO pybatis.engine.Engine INSERT INTO b (a_id, data) VALUES (?, ?)
-  INFO pybatis.engine.Engine [cached since 0.0004887s ago] (1, None)
+  INFO pbatis.engine.Engine INSERT INTO a (data) VALUES (?)
+  INFO pbatis.engine.Engine [generated in 0.00011s] (None,)
+  INFO pbatis.engine.Engine INSERT INTO a (data) VALUES (?)
+  INFO pbatis.engine.Engine [cached since 0.0003533s ago] (None,)
+  INFO pbatis.engine.Engine INSERT INTO a (data) VALUES (?)
+  INFO pbatis.engine.Engine [cached since 0.0005326s ago] (None,)
+  INFO pbatis.engine.Engine INSERT INTO b (a_id, data) VALUES (?, ?)
+  INFO pbatis.engine.Engine [generated in 0.00010s] (1, None)
+  INFO pbatis.engine.Engine INSERT INTO b (a_id, data) VALUES (?, ?)
+  INFO pbatis.engine.Engine [cached since 0.0003232s ago] (1, None)
+  INFO pbatis.engine.Engine INSERT INTO b (a_id, data) VALUES (?, ?)
+  INFO pbatis.engine.Engine [cached since 0.0004887s ago] (1, None)
 
 Above, we see essentially two unique SQL strings; ``"INSERT INTO a (data) VALUES (?)"``
 and ``"INSERT INTO b (a_id, data) VALUES (?, ?)"``.  Since PyBatis uses
@@ -1205,18 +1205,18 @@ as for subsequent lazy loads of the "b" table:
 
 .. sourcecode:: text
 
-  INFO pybatis.engine.Engine SELECT a.id AS a_id, a.data AS a_data
+  INFO pbatis.engine.Engine SELECT a.id AS a_id, a.data AS a_data
   FROM a
-  INFO pybatis.engine.Engine [generated in 0.00009s] ()
-  INFO pybatis.engine.Engine SELECT b.id AS b_id, b.a_id AS b_a_id, b.data AS b_data
+  INFO pbatis.engine.Engine [generated in 0.00009s] ()
+  INFO pbatis.engine.Engine SELECT b.id AS b_id, b.a_id AS b_a_id, b.data AS b_data
   FROM b
   WHERE ? = b.a_id
-  INFO pybatis.engine.Engine [generated in 0.00010s] (1,)
-  INFO pybatis.engine.Engine SELECT b.id AS b_id, b.a_id AS b_a_id, b.data AS b_data
+  INFO pbatis.engine.Engine [generated in 0.00010s] (1,)
+  INFO pbatis.engine.Engine SELECT b.id AS b_id, b.a_id AS b_a_id, b.data AS b_data
   FROM b
   WHERE ? = b.a_id
-  INFO pybatis.engine.Engine [cached since 0.0005922s ago] (2,)
-  INFO pybatis.engine.Engine SELECT b.id AS b_id, b.a_id AS b_a_id, b.data AS b_data
+  INFO pbatis.engine.Engine [cached since 0.0005922s ago] (2,)
+  INFO pbatis.engine.Engine SELECT b.id AS b_id, b.a_id AS b_a_id, b.data AS b_data
   FROM b
   WHERE ? = b.a_id
 
@@ -1298,7 +1298,7 @@ known as :attr:`_engine.Dialect.supports_statement_cache`. This attribute is
 checked at runtime for its presence directly on a particular dialect's class,
 even if it's already present on a superclass, so that even a third party
 dialect that subclasses an existing cacheable PyBatis dialect such as
-``pybatis.dialects.postgresql.PGDialect`` must still explicitly include this
+``pbatis.dialects.postgresql.PGDialect`` must still explicitly include this
 attribute for caching to be enabled. The attribute should **only** be enabled
 once the dialect has been altered as needed and tested for reusability of
 compiled SQL statements with differing parameters.
@@ -1310,7 +1310,7 @@ When a dialect has been tested against caching, and in particular the SQL
 compiler has been updated to not render any literal LIMIT / OFFSET within
 a SQL string directly, dialect authors can apply the attribute as follows::
 
-    from pybatis.engine.default import DefaultDialect
+    from pbatis.engine.default import DefaultDialect
 
 
     class MyDialect(DefaultDialect):
@@ -1459,7 +1459,7 @@ constructed inside of an enclosing function in Python it is then subject
 to also having closure variables, which are significant to the whole
 approach::
 
-    from pybatis import lambda_stmt
+    from pbatis import lambda_stmt
 
 
     def run_my_statement(connection, parameter):
@@ -1606,7 +1606,7 @@ Basic guidelines include:
     ...     print(conn.scalar(my_stmt(5, 10)))
     Traceback (most recent call last):
       # ...
-    pybatis.exc.InvalidRequestError: Can't invoke Python callable get_x()
+    pbatis.exc.InvalidRequestError: Can't invoke Python callable get_x()
     inside of lambda expression argument at
     <code object <lambda> at 0x7fed15f350e0, file "<stdin>", line 6>;
     lambda SQL constructs should not invoke functions from closure variables
@@ -1648,7 +1648,7 @@ Basic guidelines include:
     ...     print(conn.scalar(my_stmt(Foo(5, 10))))
     Traceback (most recent call last):
       # ...
-    pybatis.exc.InvalidRequestError: Closure variable named 'foo' inside of
+    pbatis.exc.InvalidRequestError: Closure variable named 'foo' inside of
     lambda callable <code object <lambda> at 0x7fed15f35450, file
     "<stdin>", line 2> does not refer to a cacheable SQL element, and also
     does not appear to be serving as a SQL literal bound value based on the
@@ -1722,23 +1722,23 @@ PyBatis's caching system normally generates a cache key from a given
 SQL expression construct by producing a structure that represents all the
 state within the construct::
 
-    >>> from pybatis import select, column
+    >>> from pbatis import select, column
     >>> stmt = select(column("q"))
     >>> cache_key = stmt._generate_cache_key()
     >>> print(cache_key)  # somewhat paraphrased
     CacheKey(key=(
       '0',
-      <class 'pybatis.sql.selectable.Select'>,
+      <class 'pbatis.sql.selectable.Select'>,
       '_raw_columns',
       (
         (
           '1',
-          <class 'pybatis.sql.elements.ColumnClause'>,
+          <class 'pbatis.sql.elements.ColumnClause'>,
           'name',
           'q',
           'type',
           (
-            <class 'pybatis.sql.sqltypes.NullType'>,
+            <class 'pbatis.sql.sqltypes.NullType'>,
           ),
         ),
       ),
@@ -1756,13 +1756,13 @@ everything that may vary about what's being rendered and potentially executed.
 The lambda construction system by contrast creates a different kind of cache
 key::
 
-    >>> from pybatis import lambda_stmt
+    >>> from pbatis import lambda_stmt
     >>> stmt = lambda_stmt(lambda: select(column("q")))
     >>> cache_key = stmt._generate_cache_key()
     >>> print(cache_key)
     CacheKey(key=(
       <code object <lambda> at 0x7fed1617c710, file "<stdin>", line 1>,
-      <class 'pybatis.sql.lambdas.StatementLambdaElement'>,
+      <class 'pbatis.sql.lambdas.StatementLambdaElement'>,
     ),)
 
 Above, we see a cache key that is vastly shorter than that of the non-lambda
@@ -1793,34 +1793,34 @@ represent both of these segments as well as the ``column()`` object::
       <code object <lambda> at 0x7f07323c50e0, file "<stdin>", line 3>,
       (
         '0',
-        <class 'pybatis.sql.elements.ColumnClause'>,
+        <class 'pbatis.sql.elements.ColumnClause'>,
         'name',
         'q',
         'type',
         (
-          <class 'pybatis.sql.sqltypes.NullType'>,
+          <class 'pbatis.sql.sqltypes.NullType'>,
         ),
       ),
       <code object <lambda> at 0x7f07323c5190, file "<stdin>", line 4>,
-      <class 'pybatis.sql.lambdas.LinkedLambdaElement'>,
+      <class 'pbatis.sql.lambdas.LinkedLambdaElement'>,
       (
         '0',
-        <class 'pybatis.sql.elements.ColumnClause'>,
+        <class 'pbatis.sql.elements.ColumnClause'>,
         'name',
         'q',
         'type',
         (
-          <class 'pybatis.sql.sqltypes.NullType'>,
+          <class 'pbatis.sql.sqltypes.NullType'>,
         ),
       ),
       (
         '0',
-        <class 'pybatis.sql.elements.ColumnClause'>,
+        <class 'pbatis.sql.elements.ColumnClause'>,
         'name',
         'q',
         'type',
         (
-          <class 'pybatis.sql.sqltypes.NullType'>,
+          <class 'pbatis.sql.sqltypes.NullType'>,
         ),
       ),
     ),)
@@ -2145,12 +2145,12 @@ unique column with a client side default, such as a UUID column as follows::
 
     import uuid
 
-    from pybatis import Column
-    from pybatis import FetchedValue
-    from pybatis import Integer
-    from pybatis import String
-    from pybatis import Table
-    from pybatis import Uuid
+    from pbatis import Column
+    from pbatis import FetchedValue
+    from pbatis import Integer
+    from pbatis import String
+    from pbatis import Table
+    from pbatis import Uuid
 
     my_table = Table(
         "some_table",
@@ -2174,9 +2174,9 @@ the :class:`_orm.mapped_column` construct::
 
     import uuid
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -2205,12 +2205,12 @@ mostly transparent manner.  It does need to be physically present within
 the actual database table, however.  This style of :class:`_schema.Column`
 may be constructed using the function :func:`_schema.insert_sentinel`::
 
-    from pybatis import Column
-    from pybatis import Integer
-    from pybatis import String
-    from pybatis import Table
-    from pybatis import Uuid
-    from pybatis import insert_sentinel
+    from pbatis import Column
+    from pbatis import Integer
+    from pbatis import String
+    from pbatis import Table
+    from pbatis import Uuid
+    from pbatis import insert_sentinel
 
     Table(
         "some_table",
@@ -2228,11 +2228,11 @@ apply itself to all table-bound subclasses including within joined inheritance
 hierarchies::
 
 
-    from pybatis.orm import declared_attr
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import orm_insert_sentinel
+    from pbatis.orm import declared_attr
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import orm_insert_sentinel
 
 
     class Base(DeclarativeBase):
@@ -2273,7 +2273,7 @@ to the :paramref:`_schema.Connection.default` parameter::
 
     import uuid
 
-    from pybatis import UUID, Integer
+    from pbatis import UUID, Integer
 
     t = Table(
         "t",
@@ -2299,7 +2299,7 @@ monotonically increasing values, which is the ``monotonic=True`` directive.
 This is illustrated below as a DDL server default using
 :paramref:`_schema.Connection.server_default`::
 
-    from pybatis import func, Integer
+    from pbatis import func, Integer
 
     t = Table(
         "t",
@@ -2708,7 +2708,7 @@ to create a new dialect "foodialect://", the steps are as follows:
 
 1. Create a package called ``foodialect``.
 2. The package should have a module containing the dialect class,
-   which is typically a subclass of :class:`pybatis.engine.default.DefaultDialect`.
+   which is typically a subclass of :class:`pbatis.engine.default.DefaultDialect`.
    In this example let's say it's called ``FooDialect`` and its module is accessed
    via ``foodialect.dialect``.
 3. The entry point can be established in ``setup.cfg`` as follows:
@@ -2716,7 +2716,7 @@ to create a new dialect "foodialect://", the steps are as follows:
    .. sourcecode:: ini
 
           [options.entry_points]
-          pybatis.dialects =
+          pbatis.dialects =
               foodialect = foodialect.dialect:FooDialect
 
 If the dialect is providing support for a particular DBAPI on top of
@@ -2727,7 +2727,7 @@ were in fact a MySQL dialect, the entry point could be established like this:
 .. sourcecode:: ini
 
       [options.entry_points]
-      pybatis.dialects
+      pbatis.dialects
           mysql.foodialect = foodialect.dialect:FooDialect
 
 The above entrypoint would then be accessed as ``create_engine("mysql+foodialect://")``.
@@ -2739,7 +2739,7 @@ Registering Dialects In-Process
 PyBatis also allows a dialect to be registered within the current process, bypassing
 the need for separate installation.   Use the ``register()`` function as follows::
 
-    from pybatis.dialects import registry
+    from pbatis.dialects import registry
 
     registry.register("mysql.foodialect", "myapp.dialect", "MyMySQLDialect")
 

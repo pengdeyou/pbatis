@@ -2,16 +2,16 @@ import typing
 from typing import assert_type
 from typing import Set
 
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis.ext.associationproxy import association_proxy
-from pybatis.ext.associationproxy import AssociationProxy
-from pybatis.ext.associationproxy import AssociationProxyInstance
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis.ext.associationproxy import association_proxy
+from pbatis.ext.associationproxy import AssociationProxy
+from pbatis.ext.associationproxy import AssociationProxyInstance
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
 
 
 class Base(DeclarativeBase):

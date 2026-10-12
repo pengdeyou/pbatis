@@ -19,7 +19,7 @@ is as per ``psycopg2``.
 
 .. seealso::
 
-    :mod:`pybatis.dialects.postgresql.psycopg2`
+    :mod:`pbatis.dialects.postgresql.psycopg2`
 
 """  # noqa
 

@@ -1,16 +1,16 @@
 from __future__ import annotations
 
-from pybatis import ColumnElement
-from pybatis import ForeignKey
-from pybatis import orm
-from pybatis import ScalarSelect
-from pybatis import select
-from pybatis.orm import aliased
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
+from pbatis import ColumnElement
+from pbatis import ForeignKey
+from pbatis import orm
+from pbatis import ScalarSelect
+from pbatis import select
+from pbatis.orm import aliased
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
 
 
 class Base(DeclarativeBase):
@@ -153,7 +153,7 @@ def test_bundles() -> None:
 
 def test_row_mapping_with_orm_entities() -> None:
     """Test row._mapping access with ORM entities and aliased entities."""
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     engine = create_engine("sqlite://")
 

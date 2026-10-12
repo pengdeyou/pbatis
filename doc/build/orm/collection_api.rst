@@ -2,7 +2,7 @@
 
 .. _custom_collections_toplevel:
 
-.. currentmodule:: pybatis.orm
+.. currentmodule:: pbatis.orm
 
 ========================================
 Collection Customization and API Details
@@ -29,12 +29,12 @@ common collection types for these are ``list`` and ``set``, which in
 the :class:`_orm.Mapped` container, as demonstrated in the ``Parent.children`` collection
 below where ``list`` is used::
 
-    from pybatis import ForeignKey
+    from pbatis import ForeignKey
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -59,12 +59,12 @@ below where ``list`` is used::
 Or for a ``set``, illustrated in the same
 ``Parent.children`` collection::
 
-    from pybatis import ForeignKey
+    from pbatis import ForeignKey
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -141,12 +141,12 @@ may be appropriately parametrized::
     from typing import Dict
     from typing import Optional
 
-    from pybatis import ForeignKey
-    from pybatis.orm import attribute_keyed_dict
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis.orm import attribute_keyed_dict
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -245,7 +245,7 @@ Other built-in dictionary types include :func:`.column_keyed_dict`,
 which is almost like :func:`.attribute_keyed_dict` except given the :class:`_schema.Column`
 object directly::
 
-    from pybatis.orm import column_keyed_dict
+    from pbatis.orm import column_keyed_dict
 
 
     class Item(Base):
@@ -262,7 +262,7 @@ as well as :func:`.mapped_collection` which is passed any callable function.
 Note that it's usually easier to use :func:`.attribute_keyed_dict` along
 with a ``@property`` as mentioned earlier::
 
-    from pybatis.orm import mapped_collection
+    from pbatis.orm import mapped_collection
 
 
     class Item(Base):
@@ -349,8 +349,8 @@ in the correct order using an ``__init__`` method.
 An event handler such as the following may also be used to track changes in the
 collection as well::
 
-    from pybatis import event
-    from pybatis.orm import attributes
+    from pbatis import event
+    from pbatis.orm import attributes
 
 
     @event.listens_for(B.data, "set")
@@ -402,7 +402,7 @@ means that normal operations on the collection are tracked and result in
 changes being written to the database at flush time. Additionally, collection
 operations can fire *events* which indicate some secondary operation must take
 place. Examples of a secondary operation include saving the child item in the
-parent's :class:`~pybatis.orm.session.Session` (i.e. the ``save-update``
+parent's :class:`~pbatis.orm.session.Session` (i.e. the ``save-update``
 cascade), as well as synchronizing the state of a bi-directional relationship
 (i.e. a :func:`.backref`).
 
@@ -480,7 +480,7 @@ get the job done.
 
 .. sourcecode:: python
 
-    from pybatis.orm.collections import collection
+    from pbatis.orm.collections import collection
 
 
     class SetLike:
@@ -506,7 +506,7 @@ methods can be changed as well:
 
 .. sourcecode:: python+sql
 
-    from pybatis.orm.collections import collection
+    from pbatis.orm.collections import collection
 
 
     class MyList(list):
@@ -536,7 +536,7 @@ collection support to other classes. It uses a keying function to delegate to
 
 .. sourcecode:: python+sql
 
-    from pybatis.orm.collections import KeyFuncDict
+    from pbatis.orm.collections import KeyFuncDict
 
 
     class MyNodeMap(KeyFuncDict):
@@ -555,7 +555,7 @@ from within an already instrumented call can cause events to be fired off
 repeatedly, or inappropriately, leading to internal state corruption in
 rare cases::
 
-    from pybatis.orm.collections import KeyFuncDict, collection
+    from pbatis.orm.collections import KeyFuncDict, collection
 
 
     class MyKeyFuncDict(KeyFuncDict):
@@ -609,7 +609,7 @@ subclass when a ``list``, ``set`` or ``dict`` is used directly.
 Collection API
 -----------------------------
 
-.. currentmodule:: pybatis.orm
+.. currentmodule:: pbatis.orm
 
 .. autofunction:: attribute_keyed_dict
 
@@ -623,16 +623,16 @@ Collection API
 
 .. autodata:: mapped_collection
 
-.. autoclass:: pybatis.orm.KeyFuncDict
+.. autoclass:: pbatis.orm.KeyFuncDict
    :members:
 
-.. autodata:: pybatis.orm.MappedCollection
+.. autodata:: pbatis.orm.MappedCollection
 
 
 Collection Internals
 -----------------------------
 
-.. currentmodule:: pybatis.orm.collections
+.. currentmodule:: pbatis.orm.collections
 
 .. autofunction:: bulk_replace
 

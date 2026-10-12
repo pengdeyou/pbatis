@@ -1,31 +1,31 @@
 import decimal
 
-from pybatis import and_
-from pybatis import Column
-from pybatis import DDL
-from pybatis import desc
-from pybatis import event
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Identity
-from pybatis import Integer
-from pybatis import literal
-from pybatis import Numeric
-from pybatis import or_
-from pybatis import PrimaryKeyConstraint
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis.dialects.mssql import base as mssql
-from pybatis.dialects.mssql import pyodbc as mssql_pyodbc
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import config
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.assertsql import CursorSQL
-from pybatis.testing.assertsql import DialectSQL
+from pbatis import and_
+from pbatis import Column
+from pbatis import DDL
+from pbatis import desc
+from pbatis import event
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Identity
+from pbatis import Integer
+from pbatis import literal
+from pbatis import Numeric
+from pbatis import or_
+from pbatis import PrimaryKeyConstraint
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis.dialects.mssql import base as mssql
+from pbatis.dialects.mssql import pyodbc as mssql_pyodbc
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import config
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.assertsql import CursorSQL
+from pbatis.testing.assertsql import DialectSQL
 
 
 class IdentityInsertTest(fixtures.TablesTest, AssertsCompiledSQL):
@@ -169,7 +169,7 @@ class QueryTest(testing.AssertsExecutionResults, fixtures.TestBase):
         to fire upon each insert and subsequently perform an
         insert into a different table.
 
-        PYBatis's MSSQL dialect by default will attempt to
+        PBatis's MSSQL dialect by default will attempt to
         use an OUTPUT_INSERTED clause, which in this case will
         raise the following error:
 

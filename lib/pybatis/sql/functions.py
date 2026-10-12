@@ -225,7 +225,7 @@ class FunctionElement(
 
         .. sourcecode:: pycon+sql
 
-            >>> from pybatis import func, select
+            >>> from pbatis import func, select
             >>> fn = func.jsonb_each("{'k', 'v'}").scalar_table_valued("key")
             >>> print(select(fn))
             {printsql}SELECT (jsonb_each(:jsonb_each_1)).key
@@ -360,7 +360,7 @@ class FunctionElement(
 
         .. sourcecode:: pycon+sql
 
-            >>> from pybatis import select, func
+            >>> from pbatis import select, func
             >>> gs = func.generate_series(1, 5, -1).column_valued()
             >>> print(select(gs))
             {printsql}SELECT anon_1
@@ -404,7 +404,7 @@ class FunctionElement(
 
         .. sourcecode:: pycon+sql
 
-            >>> from pybatis import column, select, func
+            >>> from pbatis import column, select, func
             >>> stmt = select(column("x"), column("y")).select_from(func.myfunction())
             >>> print(stmt)
             {printsql}SELECT x, y FROM myfunction()
@@ -476,7 +476,7 @@ class FunctionElement(
 
         is shorthand for::
 
-            from pybatis import over
+            from pbatis import over
 
             over(func.row_number(), order_by="x")
 
@@ -573,7 +573,7 @@ class FunctionElement(
 
         is shorthand for::
 
-            from pybatis import funcfilter
+            from pbatis import funcfilter
 
             funcfilter(func.count(1), True)
 
@@ -715,7 +715,7 @@ class FunctionElement(
 
         .. sourcecode:: pycon+sql
 
-            >>> from pybatis import func, select, column
+            >>> from pbatis import func, select, column
             >>> data_view = func.unnest([1, 2, 3]).alias("data_view")
             >>> print(select(data_view.column))
             {printsql}SELECT data_view
@@ -940,7 +940,7 @@ class _FunctionGenerator:
     type-specific lexical and result-based behavior. For example, to ensure
     that a string-based function returns a Unicode value and is similarly
     treated as a string in expressions, specify
-    :class:`~pybatis.types.Unicode` as the type:
+    :class:`~pbatis.types.Unicode` as the type:
 
     .. sourcecode:: pycon+sql
 
@@ -1514,8 +1514,8 @@ class GenericFunction(Function[_T]):
     example, a user-defined function ``as_utc()`` would
     be available immediately::
 
-        from pybatis.sql.functions import GenericFunction
-        from pybatis.types import DateTime
+        from pbatis.sql.functions import GenericFunction
+        from pbatis.types import DateTime
 
 
         class as_utc(GenericFunction):
@@ -1565,10 +1565,10 @@ class GenericFunction(Function[_T]):
 
     The name will be rendered as is, however without quoting unless the name
     contains special characters that require quoting.  To force quoting
-    on or off for the name, use the :class:`.pybatis.sql.quoted_name`
+    on or off for the name, use the :class:`.pbatis.sql.quoted_name`
     construct::
 
-        from pybatis.sql import quoted_name
+        from pbatis.sql import quoted_name
 
 
         class GeoBuffer(GenericFunction):
@@ -1921,9 +1921,9 @@ class count(GenericFunction[int]):
 
     E.g.::
 
-        from pybatis import func
-        from pybatis import select
-        from pybatis import table, column
+        from pbatis import func
+        from pbatis import select
+        from pbatis import table, column
 
         my_table = table("some_table", column("id"))
 
@@ -2270,7 +2270,7 @@ class grouping_sets(GenericFunction[_T]):
 
     In order to group by multiple sets, use the :func:`.tuple_` construct::
 
-        from pybatis import tuple_
+        from pbatis import tuple_
 
         stmt = select(
             func.sum(table.c.value), table.c.col_1, table.c.col_2, table.c.col_3
@@ -2336,7 +2336,7 @@ class aggregate_strings(GenericFunction[str]):
 
 
 # These aliases are required to avoid shadowing the class with the function
-# name. See https://gitee.com/pybatis/pybatis-plus/issues/13167
+# name. See https://gitee.com/pbatis/PBatis/issues/13167
 # START GENERATED FUNCTION ALIASES
 _aggregate_strings_func: TypeAlias = aggregate_strings
 _all__func: TypeAlias = all_[_T]

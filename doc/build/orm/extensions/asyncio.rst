@@ -34,14 +34,14 @@ as follows, which will include also instruct ``pip`` to install ``greenlet``:
 
 .. sourcecode:: text
 
-  pip install pybatis-plus[asyncio]
+  pip install PBatis[asyncio]
 
 Note that installation of ``greenlet`` on platforms that do not have a pre-built
 wheel file means that ``greenlet`` will be built from source, which requires
 that Python's development libraries also be present.
 
 .. versionchanged:: 2.1  ``greenlet`` is no longer installed by default; to
-   use the asyncio extension, the ``pybatis[asyncio]`` target must be used.
+   use the asyncio extension, the ``pbatis[asyncio]`` target must be used.
 
 
 Synopsis - Core
@@ -62,12 +62,12 @@ to deliver a streaming server-side :class:`_asyncio.AsyncResult`:
 
     >>> import asyncio
 
-    >>> from pybatis import Column
-    >>> from pybatis import MetaData
-    >>> from pybatis import select
-    >>> from pybatis import String
-    >>> from pybatis import Table
-    >>> from pybatis.ext.asyncio import create_async_engine
+    >>> from pbatis import Column
+    >>> from pbatis import MetaData
+    >>> from pbatis import select
+    >>> from pbatis import String
+    >>> from pbatis import Table
+    >>> from pbatis.ext.asyncio import create_async_engine
 
     >>> meta = MetaData()
     >>> t1 = Table("t1", meta, Column("name", String(50), primary_key=True))
@@ -173,18 +173,18 @@ configuration:
     >>> import datetime
     >>> from typing import List
 
-    >>> from pybatis import ForeignKey
-    >>> from pybatis import func
-    >>> from pybatis import select
-    >>> from pybatis.ext.asyncio import AsyncAttrs
-    >>> from pybatis.ext.asyncio import async_sessionmaker
-    >>> from pybatis.ext.asyncio import AsyncSession
-    >>> from pybatis.ext.asyncio import create_async_engine
-    >>> from pybatis.orm import DeclarativeBase
-    >>> from pybatis.orm import Mapped
-    >>> from pybatis.orm import mapped_column
-    >>> from pybatis.orm import relationship
-    >>> from pybatis.orm import selectinload
+    >>> from pbatis import ForeignKey
+    >>> from pbatis import func
+    >>> from pbatis import select
+    >>> from pbatis.ext.asyncio import AsyncAttrs
+    >>> from pbatis.ext.asyncio import async_sessionmaker
+    >>> from pbatis.ext.asyncio import AsyncSession
+    >>> from pbatis.ext.asyncio import create_async_engine
+    >>> from pbatis.orm import DeclarativeBase
+    >>> from pbatis.orm import Mapped
+    >>> from pbatis.orm import mapped_column
+    >>> from pbatis.orm import relationship
+    >>> from pbatis.orm import selectinload
 
 
     >>> class Base(AsyncAttrs, DeclarativeBase):
@@ -369,10 +369,10 @@ this are below, many of which are illustrated in the preceding example.
 
     from typing import List
 
-    from pybatis.ext.asyncio import AsyncAttrs
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import relationship
+    from pbatis.ext.asyncio import AsyncAttrs
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import relationship
 
 
     class Base(AsyncAttrs, DeclarativeBase):
@@ -584,8 +584,8 @@ attribute accesses within a separate function::
 
     import asyncio
 
-    from pybatis import select
-    from pybatis.ext.asyncio import AsyncSession, create_async_engine
+    from pbatis import select
+    from pbatis.ext.asyncio import AsyncSession, create_async_engine
 
 
     def fetch_and_update_objects(session):
@@ -731,10 +731,10 @@ constructs are illustrated below:
 
     import asyncio
 
-    from pybatis import event
-    from pybatis import text
-    from pybatis.engine import Engine
-    from pybatis.ext.asyncio import create_async_engine
+    from pbatis import event
+    from pbatis import text
+    from pbatis.engine import Engine
+    from pbatis.ext.asyncio import create_async_engine
 
     engine = create_async_engine("postgresql+asyncpg://scott:tiger@localhost:5432/test")
 
@@ -786,11 +786,11 @@ constructs are illustrated below:
 
     import asyncio
 
-    from pybatis import event
-    from pybatis import text
-    from pybatis.ext.asyncio import AsyncSession
-    from pybatis.ext.asyncio import create_async_engine
-    from pybatis.orm import Session
+    from pbatis import event
+    from pbatis import text
+    from pbatis.ext.asyncio import AsyncSession
+    from pbatis.ext.asyncio import create_async_engine
+    from pbatis.orm import Session
 
     engine = create_async_engine("postgresql+asyncpg://scott:tiger@localhost:5432/test")
 
@@ -843,9 +843,9 @@ constructs are illustrated below:
 
     import asyncio
 
-    from pybatis import event
-    from pybatis.ext.asyncio import async_sessionmaker
-    from pybatis.orm import sessionmaker
+    from pbatis import event
+    from pbatis.ext.asyncio import async_sessionmaker
+    from pbatis.orm import sessionmaker
 
     sync_maker = sessionmaker()
     maker = async_sessionmaker(sync_session_class=sync_maker)
@@ -944,8 +944,8 @@ method.  The given function itself does not need to be declared as ``async``;
 it's perfectly fine for it to be a Python ``lambda:``, as the return awaitable
 value will be invoked after being returned::
 
-    from pybatis import event
-    from pybatis.ext.asyncio import create_async_engine
+    from pbatis import event
+    from pbatis.ext.asyncio import create_async_engine
 
     engine = create_async_engine(...)
 
@@ -985,11 +985,11 @@ along the lines of
 ``Task <Task pending ...> got Future attached to a different loop``
 
 If the same engine must be shared between different loop, it should be configured
-to disable pooling using :class:`~pybatis.pool.NullPool`, preventing the Engine
+to disable pooling using :class:`~pbatis.pool.NullPool`, preventing the Engine
 from using any connection more than once::
 
-    from pybatis.ext.asyncio import create_async_engine
-    from pybatis.pool import NullPool
+    from pbatis.ext.asyncio import create_async_engine
+    from pbatis.pool import NullPool
 
     engine = create_async_engine(
         "postgresql+asyncpg://user:pass@host/dbname",
@@ -1019,7 +1019,7 @@ the constructor. The example below illustrates using the
 
     from asyncio import current_task
 
-    from pybatis.ext.asyncio import (
+    from pbatis.ext.asyncio import (
         async_scoped_session,
         async_sessionmaker,
     )
@@ -1066,7 +1066,7 @@ the usual ``await`` keywords are necessary, including for the
 
 .. versionadded:: 1.4.19
 
-.. currentmodule:: pybatis.ext.asyncio
+.. currentmodule:: pbatis.ext.asyncio
 
 
 .. _asyncio_inspector:
@@ -1082,8 +1082,8 @@ leveraging the :meth:`_asyncio.AsyncConnection.run_sync` method of
 
     import asyncio
 
-    from pybatis import inspect
-    from pybatis.ext.asyncio import create_async_engine
+    from pbatis import inspect
+    from pbatis.ext.asyncio import create_async_engine
 
     engine = create_async_engine("postgresql+asyncpg://scott:tiger@localhost/test")
 
@@ -1176,6 +1176,6 @@ ORM Session API Documentation
 .. autoclass:: AsyncSessionTransaction
    :members:
 
-.. currentmodule:: pybatis.ext.asyncio.exc
+.. currentmodule:: pbatis.ext.asyncio.exc
 
 .. autoclass:: AsyncBindNotFound

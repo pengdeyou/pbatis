@@ -1,5 +1,5 @@
 # test/ext/asyncio/test_greenlet_helpers.py
-"""Tests for ``pybatis.ext.asyncio._greenlet_helpers``.
+"""Tests for ``pbatis.ext.asyncio._greenlet_helpers``.
 
 These tests verify the PyBatis-owned wrapper around
 ``util.concurrency.greenlet_spawn``. The wrapper must be
@@ -15,7 +15,7 @@ import asyncio
 
 import pytest
 
-from pybatis.ext.asyncio._greenlet_helpers import (
+from pbatis.ext.asyncio._greenlet_helpers import (
     GreenletMetrics,
     async_context_preserving_spawn,
     batch_in_greenlet,
@@ -71,10 +71,10 @@ class TestTaskContextPreservation:
                 return e
             return None
 
-        task = asyncio.create_task(runner(), name="pybatis-test-task")
+        task = asyncio.create_task(runner(), name="pbatis-test-task")
         exc = await task
         assert exc is not None
-        assert getattr(exc, "__pybatis_async_task__", None) == "pybatis-test-task"
+        assert getattr(exc, "__pbatis_async_task__", None) == "pbatis-test-task"
 
     async def test_no_double_attachment_when_re_raised(self):
         """Re-raising the same exception shouldn't overwrite the marker.
@@ -91,10 +91,10 @@ class TestTaskContextPreservation:
             except ValueError as e:
                 raise type(e)(e.args) from None
 
-        task = asyncio.create_task(runner(), name="pybatis-attach-once")
+        task = asyncio.create_task(runner(), name="pbatis-attach-once")
         with pytest.raises(ValueError) as ei:
             await task
-        assert getattr(ei.value, "__pybatis_async_task__", None) is None
+        assert getattr(ei.value, "__pbatis_async_task__", None) is None
 
 
 @pytest.mark.asyncio
@@ -186,10 +186,10 @@ class TestBatchInGreenlet:
                 return e
             return None
 
-        task = asyncio.create_task(runner(), name="pybatis-batch-test")
+        task = asyncio.create_task(runner(), name="pbatis-batch-test")
         exc = await task
         assert exc is not None
-        assert getattr(exc, "__pybatis_async_task__", None) == "pybatis-batch-test"
+        assert getattr(exc, "__pbatis_async_task__", None) == "pbatis-batch-test"
 
     async def test_metrics_single_spawn_for_batch(self):
         """N callables should produce exactly 1 spawn event (not N)."""

@@ -171,7 +171,7 @@ used with the :meth:`.hybrid_property.update_expression` hook to indicate
 reuse of a column expression from elsewhere in the UPDATE statement's SET
 clause::
 
-    from pybatis import from_dml_column
+    from pbatis import from_dml_column
 
 
     class Product(Base):
@@ -197,7 +197,7 @@ column:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import update
+    >>> from pbatis import update
     >>> print(update(Product).values({Product.tax_rate: 0.08, Product.total_price: 125.00}))
     {printsql}UPDATE product SET tax_rate=:tax_rate, price=(:param_1 / (:tax_rate + :param_2))
 
@@ -206,7 +206,7 @@ using the original column expression:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import update
+    >>> from pbatis import update
     >>> print(update(Product).values({Product.total_price: 125.00}))
     {printsql}UPDATE product SET price=(:param_1 / (tax_rate + :param_2))
 
@@ -236,11 +236,11 @@ E.g.::
 
     from typing import Any
 
-    from pybatis import event
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import registry as RegistryType
-    from pybatis.orm import TypeResolve
-    from pybatis.types import TypeEngine
+    from pbatis import event
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import registry as RegistryType
+    from pbatis.orm import TypeResolve
+    from pbatis.types import TypeEngine
 
 
     class Base(DeclarativeBase):
@@ -886,7 +886,7 @@ automatically handles different types of interpolated values:
 
 Example usage::
 
-    from pybatis import tstring, select, literal, JSON
+    from pbatis import tstring, select, literal, JSON
 
     # Python values become bound values
     user_id = 42
@@ -894,7 +894,7 @@ Example usage::
     # renders: SELECT * FROM users WHERE id = :param_1
 
     # PyBatis expressions are embedded
-    from pybatis import table, column
+    from pbatis import table, column
 
     stmt = tstring(t"SELECT {column('q')} FROM {table('t')}")
     # renders: SELECT q FROM t
@@ -906,7 +906,7 @@ Example usage::
 Like :func:`_sql.text`, the :class:`_sql.TString` construct supports the
 :meth:`_sql.TString.columns` method to specify return columns and their types::
 
-    from pybatis import column, Integer, String
+    from pbatis import column, Integer, String
 
     stmt = tstring(t"SELECT id, name FROM users").columns(
         column("id", Integer), column("name", String)
@@ -950,8 +950,8 @@ correct DDL.
 
 E.g. using :class:`.CreateView`::
 
-    >>> from pybatis import Table, Column, Integer, String, MetaData
-    >>> from pybatis import CreateView, select
+    >>> from pbatis import Table, Column, Integer, String, MetaData
+    >>> from pbatis import CreateView, select
     >>>
     >>> metadata_obj = MetaData()
     >>> user_table = Table(
@@ -974,7 +974,7 @@ the view is created after all dependent tables have been created:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import create_engine
+    >>> from pbatis import create_engine
     >>> e = create_engine("sqlite://", echo=True)
     >>> metadata_obj.create_all(e)
     {execsql}BEGIN (implicit)
@@ -1002,12 +1002,12 @@ The view is usable in SQL expressions via the :attr:`.CreateView.table` attribut
     {execsql}BEGIN (implicit)
     SELECT spongebob_view.id, spongebob_view.name, spongebob_view.fullname
     FROM spongebob_view
-    <pybatis.engine.cursor.CursorResult object at 0x7f573e4a4ad0>
+    <pbatis.engine.cursor.CursorResult object at 0x7f573e4a4ad0>
     ROLLBACK
 
 :class:`_schema.CreateTableAs` works in the same way, emitting ``CREATE TABLE AS``::
 
-    >>> from pybatis import CreateTableAs
+    >>> from pbatis import CreateTableAs
     >>> select_stmt = select(user_table.c.id, user_table.c.name).where(
     ...     user_table.c.name == "squidward"
     ... )
@@ -1037,7 +1037,7 @@ Like before, the :class:`.Table` is accessible from :attr:`.CreateTableAs.table`
     {execsql}BEGIN (implicit)
     SELECT squidward_users.id, squidward_users.name
     FROM squidward_users
-    <pybatis.engine.cursor.CursorResult object at 0x7f573e4a4f30>
+    <pbatis.engine.cursor.CursorResult object at 0x7f573e4a4f30>
     ROLLBACK
 
 .. seealso::
@@ -1071,7 +1071,7 @@ from the WHERE clause, which works for simple cases.  The new
 :meth:`_sql.Delete.using` method allows more complex expressions such as
 explicit joins to be stated::
 
-    from pybatis import delete, table, column
+    from pbatis import delete, table, column
 
     user_table = table("users", column("id"), column("name"))
     address_table = table("addresses", column("id"), column("user_id"), column("email"))
@@ -1117,13 +1117,13 @@ needing to modify the construction or compilation code of
 directly.
 
 Custom extensions can be created by subclassing the class
-:class:`pybatis.sql.SyntaxExtension`.
+:class:`pbatis.sql.SyntaxExtension`.
 For example, support for the ``INTO OUTFILE`` clause of a select
 supported by MariaDB and MySQL can be implemented using syntax extensions
 as follows::
 
-    from pybatis.ext.compiler import compiles
-    from pybatis.sql import ClauseElement, Select, SyntaxExtension, visitors
+    from pbatis.ext.compiler import compiles
+    from pbatis.sql import ClauseElement, Select, SyntaxExtension, visitors
 
 
     def into_outfile(name: str) -> "IntoOutFile":
@@ -1160,7 +1160,7 @@ This can then be used in a select using the :meth:`.Select.ext` method:
 
 .. sourcecode:: pycon+sql
 
-    >>> import pybatis as sa
+    >>> import pbatis as sa
 
     >>> stmt = (
     ...     sa.select(sa.column("a"))
@@ -1199,8 +1199,8 @@ can infer the exact types of columns when accessing them via the
 
 Example usage::
 
-    from pybatis import Table, TypedColumns, Column, Integer
-    from pybatis import MetaData, Named, SmallInteger, select
+    from pbatis import Table, TypedColumns, Column, Integer
+    from pbatis import MetaData, Named, SmallInteger, select
 
 
     class user_cols(TypedColumns):
@@ -1227,7 +1227,7 @@ Example usage::
     # and also when selecting the whole table, when __row_pos__ is present
     stmt = select(user)  # Inferred as Select[int, str, int | None]
 
-The optional :attr:`pybatis.sql._annotated_cols.HasRowPos.__row_pos__` annotation
+The optional :attr:`pbatis.sql._annotated_cols.HasRowPos.__row_pos__` annotation
 is used to infer the types of a select when selecting the table directly.
 
 Columns can be declared in :class:`.TypedColumns` subclasses by instantiating
@@ -1249,9 +1249,9 @@ This functionality also offers some integration with the ORM, by using
 :class:`_orm.MappedColumn` annotated attributes in the ORM model and
 :func:`_orm.as_typed_table` to get an annotated :class:`_sql.FromClause`::
 
-    from pybatis import TypedColumns
-    from pybatis.orm import DeclarativeBase, mapped_column
-    from pybatis.orm import MappedColumn, as_typed_table
+    from pbatis import TypedColumns
+    from pbatis.orm import DeclarativeBase, mapped_column
+    from pbatis.orm import MappedColumn, as_typed_table
 
 
     class Base(DeclarativeBase):
@@ -1295,7 +1295,7 @@ construct provides explicit control over frame boundaries using the
 :class:`_sql.FrameClauseType` enum::
 
     from datetime import timedelta
-    from pybatis import FrameClause, FrameClauseType
+    from pbatis import FrameClause, FrameClauseType
 
     # Example: date-based RANGE with a 7-day window
     func.sum(my_table.c.amount).over(
@@ -1457,7 +1457,7 @@ to fail even though the joined entity was still part of the FROM clause.
 
 Example - previously failing case now works::
 
-    from pybatis import select, MetaData, Table, Column, Integer, String, ForeignKey
+    from pbatis import select, MetaData, Table, Column, Integer, String, ForeignKey
 
     metadata = MetaData()
 
@@ -1503,7 +1503,7 @@ explicit column references::
 
 The same behavior applies to ORM entities::
 
-    from pybatis.orm import Session
+    from pbatis.orm import Session
 
     stmt = select(User).join(Address)
 
@@ -1642,7 +1642,7 @@ URL stringify and parse now supports URL escaping for the "database" portion
 A URL that includes URL-escaped characters in the database portion will
 now parse with conversion of those escaped characters::
 
-    >>> from pybatis import make_url
+    >>> from pbatis import make_url
     >>> u = make_url("driver://user:pass@host/database%3Fname")
     >>> u.database
     'database?name'
@@ -1650,7 +1650,7 @@ now parse with conversion of those escaped characters::
 Previously, such characters would not be unescaped::
 
     >>> # pre-2.1 behavior
-    >>> from pybatis import make_url
+    >>> from pbatis import make_url
     >>> u = make_url("driver://user:pass@host/database%3Fname")
     >>> u.database
     'database%3Fname'
@@ -1659,7 +1659,7 @@ This change also applies to the stringify side; most special characters in
 the database name will be URL escaped, omitting a few such as plus signs and
 slashes::
 
-    >>> from pybatis import URL
+    >>> from pbatis import URL
     >>> u = URL.create("driver", database="a?b=c")
     >>> str(u)
     'driver:///a%3Fb%3Dc'
@@ -1678,7 +1678,7 @@ original database portion.  Below, ``b=c`` is part of the query string and
 not the database portion::
 
     >>> # pre-2.1 behavior
-    >>> from pybatis import URL
+    >>> from pbatis import URL
     >>> u = URL.create("driver", database="a?b=c")
     >>> str(u)
     'driver:///a?b=c'
@@ -1715,8 +1715,8 @@ unexpected inconsistencies.
 Code that uses :meth:`.ColumnOperators.contains` with :class:`_types.JSON` columns will
 now emit a deprecation warning::
 
-    from pybatis import JSON, select, Column
-    from pybatis.orm import DeclarativeBase, Mapped, mapped_column
+    from pbatis import JSON, select, Column
+    from pbatis.orm import DeclarativeBase, Mapped, mapped_column
 
 
     class Base(DeclarativeBase):
@@ -1741,7 +1741,7 @@ using LIKE, the
 column should first be cast (using either :func:`_sql.cast` for a full CAST,
 or :func:`_sql.type_coerce` for a Python-side cast) to :class:`.String`::
 
-    from pybatis import type_coerce, String
+    from pbatis import type_coerce, String
 
     # Explicit string-based matching
     select(MyTable).filter(type_coerce(MyTable.json_column, String).contains("some_value"))
@@ -1751,15 +1751,15 @@ with a :class:`_types.JSON` column and using PostgreSQL's JSONB containment
 operator with :class:`_postgresql.JSONB` columns as separate, explicitly-stated operations.
 
 The operator class system involves a mapping of PyBatis operators listed
-out in :mod:`pybatis.sql.operators` to operator class combinations that come
+out in :mod:`pbatis.sql.operators` to operator class combinations that come
 from the :class:`.OperatorClass` enumeration, which are reconciled at
 expression construction time with datatypes using the
 :attr:`.TypeEngine.operator_classes` attribute.  A custom user-defined type
 may want to set this attribute to indicate the kinds of operators that make
 sense::
 
-    from pybatis.types import OperatorClass
-    from pybatis.types import UserDefinedType
+    from pbatis.types import OperatorClass
+    from pbatis.types import UserDefinedType
 
 
     class ComplexNumber(UserDefinedType):
@@ -1800,7 +1800,7 @@ Python's ``float`` datatype, which uses 8-byte double-precision storage.
 This change is most visible in division operations, where a float divisor is
 automatically cast to ensure proper floating-point division::
 
-    from pybatis import table, column, Integer, select
+    from pbatis import table, column, Integer, select
 
     t = table("t", column("x", Integer))
 
@@ -1871,7 +1871,7 @@ Examples to summarize the change are as follows::
     engine = create_engine("postgresql+psycopg2://user:pass@host/dbname")
 
 The ``psycopg`` DBAPI driver itself can be installed either directly
-or via the ``pybatis[postgresql]`` extra:
+or via the ``pbatis[postgresql]`` extra:
 
 .. sourcecode:: text
 
@@ -1879,7 +1879,7 @@ or via the ``pybatis[postgresql]`` extra:
     pip install "psycopg[binary]"
 
     # or use PyBatis's postgresql extra (now installs psycopg)
-    pip install pybatis-plus[postgresql]
+    pip install PBatis[postgresql]
 
 .. seealso::
 
@@ -1969,7 +1969,7 @@ within :meth:`_schema.MetaData.create_all`, :meth:`_schema.MetaData.drop_all`,
 queries are emitted, allowing tests for types, sequences, etc. to be included
 or not::
 
-    from pybatis import CheckFirst
+    from pbatis import CheckFirst
 
     # Only check for table existence, skip type checks
     metadata.create_all(engine, checkfirst=CheckFirst.TABLES)
@@ -2009,7 +2009,7 @@ Migration Path
 To maintain the previous behavior of ``STORED`` computed columns,
 :paramref:`.Computed.persisted` should be set to ``True`` explicitly::
 
-    from pybatis import Table, Column, MetaData, Computed, Integer
+    from pbatis import Table, Column, MetaData, Computed, Integer
 
     metadata = MetaData()
 
@@ -2067,8 +2067,8 @@ operator syntax automatically, ensuring backward compatibility.
 
 Example of the new syntax when connected to PostgreSQL 14+::
 
-    from pybatis import table, column, select, update
-    from pybatis.dialects.postgresql import HSTORE
+    from pbatis import table, column, select, update
+    from pbatis.dialects.postgresql import HSTORE
 
     data = table("data", column("h", HSTORE))
 
@@ -2132,7 +2132,7 @@ parameter must be passed to the function to indicate that it produces
 monotonically increasing values. This enables PyBatis to use the function's
 values to correlate RETURNING results with input parameter sets::
 
-    from pybatis import Table, Column, MetaData, UUID, Integer, func
+    from pbatis import Table, Column, MetaData, UUID, Integer, func
 
     metadata = MetaData()
 
@@ -2240,7 +2240,7 @@ several SQL Server-specific features.
 The ``mssql-python`` driver can be used by specifying ``mssql+mssqlpython``
 in the connection URL::
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     # Basic connection
     engine = create_engine("mssql+mssqlpython://user:password@hostname/database")
@@ -2387,7 +2387,7 @@ Examples to summarize the change are as follows::
     engine = create_engine("oracle+cx_oracle://user:pass@host/dbname")
 
 The ``oracledb`` DBAPI driver itself can be installed either directly
-or via the ``pybatis[oracle]`` extra:
+or via the ``pbatis[oracle]`` extra:
 
 .. sourcecode:: text
 
@@ -2395,7 +2395,7 @@ or via the ``pybatis[oracle]`` extra:
     pip install oracledb
 
     # or use PyBatis's oracle extra (now installs oracledb)
-    pip install pybatis-plus[oracle]
+    pip install PBatis[oracle]
 
 .. seealso::
 

@@ -17,17 +17,17 @@ from __future__ import annotations
 import operator
 from typing import Mapping
 
-from pybatis import create_engine
-from pybatis import ForeignKey
-from pybatis import select
-from pybatis.ext.associationproxy import association_proxy
-from pybatis.ext.associationproxy import AssociationProxy
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm.collections import KeyFuncDict
+from pbatis import create_engine
+from pbatis import ForeignKey
+from pbatis import select
+from pbatis.ext.associationproxy import association_proxy
+from pbatis.ext.associationproxy import AssociationProxy
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm.collections import KeyFuncDict
 
 
 class Base(DeclarativeBase):

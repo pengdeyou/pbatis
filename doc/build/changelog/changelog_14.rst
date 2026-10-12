@@ -153,8 +153,8 @@ This document details individual issue-level changes made throughout
         greenlets to allow for duck-typed compatibility with third party libraries
         that implement PyBatis's "greenlet-to-asyncio" pattern directly.
         Running code within a greenlet that features the attribute
-        ``__pybatis_greenlet_provider__ = True`` will allow calls to
-        :func:`pybatis.util.await_only` directly.
+        ``__pbatis_greenlet_provider__ = True`` will allow calls to
+        :func:`pbatis.util.await_only` directly.
 
 
     .. change::
@@ -164,7 +164,7 @@ This document details individual issue-level changes made throughout
         The deprecated mypy plugin is no longer fully functional with the latest
         series of mypy 1.11.0, as changes in the mypy interpreter are no longer
         compatible with the approach used by the plugin.  If code is dependent on
-        the mypy plugin with pybatis2-stubs, it's recommended to pin mypy to be
+        the mypy plugin with pbatis2-stubs, it's recommended to pin mypy to be
         below the 1.11.0 series.    Seek upgrading to the 2.0 series of PyBatis
         and migrating to the modern type annotations.
 
@@ -485,10 +485,10 @@ This document details individual issue-level changes made throughout
         :versions: 2.0.0rc3
 
         Adjustments made to the mypy plugin to accommodate for some potential
-        changes being made for issue #236 pybatis2-stubs when using PyBatis
+        changes being made for issue #236 pbatis2-stubs when using PyBatis
         1.4. These changes are being kept in sync within PyBatis 2.0.
         The changes are also backwards compatible with older versions of
-        pybatis2-stubs.
+        pbatis2-stubs.
 
 
     .. change::
@@ -620,7 +620,7 @@ This document details individual issue-level changes made throughout
 
         A new deprecation "uber warning" is now emitted at runtime the
         first time any PyBatis 2.0 deprecation warning would normally be
-        emitted, but the ``PYBATIS_WARN_20`` environment variable is not set.
+        emitted, but the ``PBATIS_WARN_20`` environment variable is not set.
         The warning emits only once at most, before setting a boolean to prevent
         it from emitting a second time.
 
@@ -629,7 +629,7 @@ This document details individual issue-level changes made throughout
         surprise PyBatis 2.0 upgrade and also alert that the PyBatis 2.0
         upgrade process is available, as the first full 2.0 release is expected
         very soon. The deprecation warning can be silenced by setting the
-        environment variable ``PYBATIS_SILENCE_UBER_WARNING`` to ``"1"``.
+        environment variable ``PBATIS_SILENCE_UBER_WARNING`` to ``"1"``.
 
         .. seealso::
 
@@ -1222,7 +1222,7 @@ This document details individual issue-level changes made throughout
         :tags: bug, orm
         :tickets: 8446
 
-        Fixed issue in :mod:`pybatis.ext.mutable` extension where collection
+        Fixed issue in :mod:`pbatis.ext.mutable` extension where collection
         links to the parent object would be lost if the object were merged with
         :meth:`.Session.merge` while also passing :paramref:`.Session.merge.load`
         as False.
@@ -3004,7 +3004,7 @@ This document details individual issue-level changes made throughout
     .. change::
         :tags: usecase, sql
 
-        Added :class:`.TupleType` to the top level ``pybatis`` import namespace.
+        Added :class:`.TupleType` to the top level ``pbatis`` import namespace.
 
     .. change::
         :tags: bug, sql
@@ -3150,7 +3150,7 @@ This document details individual issue-level changes made throughout
 
         Fixed issue where SQL queries using the
         :meth:`_functions.FunctionElement.within_group` construct could not be
-        pickled, typically when using the ``pybatis.ext.serializer`` extension
+        pickled, typically when using the ``pbatis.ext.serializer`` extension
         but also for general generic pickling.
 
     .. change::
@@ -3329,7 +3329,7 @@ This document details individual issue-level changes made throughout
         :tags: bug, mysql
         :tickets: 7204
 
-        Fixed installation issue where the ``pybatis.dialects.mysql`` module
+        Fixed installation issue where the ``pbatis.dialects.mysql`` module
         would not be importable if "greenlet" were not installed.
 
     .. change::
@@ -3886,7 +3886,7 @@ This document details individual issue-level changes made throughout
         :tickets: 6812
 
         Fixed issue where the unit of work would internally use a 2.0-deprecated
-        SQL expression form, emitting a deprecation warning when PYBATIS_WARN_20
+        SQL expression form, emitting a deprecation warning when PBATIS_WARN_20
         were enabled.
 
 
@@ -3913,7 +3913,7 @@ This document details individual issue-level changes made throughout
         don't support ``greenlet``, excluding any asyncio features. In order to
         install with the ``greenlet`` dependency included on a machine architecture
         outside of the above list, the ``[asyncio]`` extra may be included by
-        running ``pip install pybatis-plus[asyncio]`` which will then attempt to
+        running ``pip install PBatis[asyncio]`` which will then attempt to
         install ``greenlet``.
 
         Additionally, the test suite has been repaired so that tests can complete
@@ -3972,7 +3972,7 @@ This document details individual issue-level changes made throughout
         :tickets: 6804, 6759
 
         Added support for PyBatis classes to be defined in user code using
-        "generic class" syntax as defined by ``pybatis2-stubs``, e.g.
+        "generic class" syntax as defined by ``pbatis2-stubs``, e.g.
         ``Column[String]``, without the need for qualifying these constructs within
         a ``TYPE_CHECKING`` block by implementing the Python special method
         ``__class_getitem__()``, which allows this syntax to pass without error at
@@ -4280,7 +4280,7 @@ This document details individual issue-level changes made throughout
         :tags: bug, regression, ext
         :tickets: 6679
 
-        Fixed regression in :mod:`pybatis.ext.automap` extension such that the
+        Fixed regression in :mod:`pbatis.ext.automap` extension such that the
         use case of creating an explicit mapped class to a table that is also the
         :paramref:`_orm.relationship.secondary` element of a
         :func:`_orm.relationship` that automap will be generating would emit
@@ -4739,11 +4739,11 @@ This document details individual issue-level changes made throughout
         :tags: bug, regression, ext
         :tickets: 6390
 
-        Fixed regression in the ``pybatis.ext.instrumentation`` extension that
+        Fixed regression in the ``pbatis.ext.instrumentation`` extension that
         prevented instrumentation disposal from working completely. This fix
         includes both a 1.4 regression fix as well as a fix for a related issue
         that existed in 1.3 also.   As part of this change, the
-        :class:`pybatis.ext.instrumentation.InstrumentationManager` class now
+        :class:`pbatis.ext.instrumentation.InstrumentationManager` class now
         has a new method ``unregister()``, which replaces the previous method
         ``dispose()``, which was not called as of version 1.4.
 
@@ -5095,7 +5095,7 @@ This document details individual issue-level changes made throughout
         :tickets: 6345
 
         Add :meth:`_types.TypeEngine.as_generic` support for
-        :class:`pybatis.dialects.mysql.BIT` columns, mapping
+        :class:`pbatis.dialects.mysql.BIT` columns, mapping
         them to :class:`_sql.sqltypes.Boolean`.
 
     .. change::
@@ -5574,7 +5574,7 @@ This document details individual issue-level changes made throughout
         not been exposed to the more strict behavior of :class:`_result.Row` up
         through 1.4.6, ``LegacyRow`` and :class:`_result.Row` both
         provide for string-key access as well as support for ``dict(row)``, in all
-        cases emitting the 2.0 deprecation warning when ``PYBATIS_WARN_20`` is
+        cases emitting the 2.0 deprecation warning when ``PBATIS_WARN_20`` is
         enabled. The :class:`_result.Row` object still uses tuple-like behavior for
         ``__contains__``, which is probably the only noticeable behavioral change
         compared to ``LegacyRow``, other than the removal of
@@ -5782,7 +5782,7 @@ This document details individual issue-level changes made throughout
 
     .. change::
         :tags: bug, mypy
-        :tickets: pybatis/pybatis2-stubs/#14
+        :tickets: pbatis/pbatis2-stubs/#14
 
         Fixed issue in mypy plugin where newly added support for
         :func:`_orm.as_declarative` needed to more fully add the
@@ -5959,7 +5959,7 @@ This document details individual issue-level changes made throughout
         :tickets: 6069
 
         Fixed a bug where python 2.7.5 (default on CentOS 7) wasn't able to import
-        pybatis, because on this version of Python ``exec "statement"`` and
+        pbatis, because on this version of Python ``exec "statement"`` and
         ``exec("statement")`` do not behave the same way.  The compatibility
         ``exec_()`` function was used instead.
 
@@ -6059,7 +6059,7 @@ This document details individual issue-level changes made throughout
         :tickets: 6119
 
         Restored the :class:`_engine.ResultProxy` name back to the
-        ``pybatis.engine`` namespace. This name refers to the
+        ``pbatis.engine`` namespace. This name refers to the
         ``LegacyCursorResult`` object.
 
     .. change::
@@ -6095,7 +6095,7 @@ This document details individual issue-level changes made throughout
     .. change::
         :tags: bug, engine, regression
 
-        Restored top level import for ``pybatis.engine.reflection``. This
+        Restored top level import for ``pbatis.engine.reflection``. This
         ensures that the base :class:`_reflection.Inspector` class is properly
         registered so that :func:`_sa.inspect` works for third party dialects that
         don't otherwise import this package.
@@ -6185,7 +6185,7 @@ This document details individual issue-level changes made throughout
 
     .. change::
         :tags: bug, mypy
-        :tickets: pybatis/pybatis2-stubs/2
+        :tickets: pbatis/pbatis2-stubs/2
 
         Fixed issue in MyPy extension which crashed on detecting the type of a
         :class:`.Column` if the type were given with a module prefix like
@@ -6499,7 +6499,7 @@ This document details individual issue-level changes made throughout
         :tags: bug, ext
         :tickets: 6020
 
-        The ``pybatis.ext.mutable`` extension now tracks the "parents"
+        The ``pbatis.ext.mutable`` extension now tracks the "parents"
         collection using the :class:`.InstanceState` associated with objects,
         rather than the object itself. The latter approach required that the object
         be hashable so that it can be inside of a ``WeakKeyDictionary``, which goes
@@ -6799,7 +6799,7 @@ This document details individual issue-level changes made throughout
         :tags: bug, sql
         :tickets: 5754
 
-        Deprecation warnings are emitted under "PYBATIS_WARN_20" mode when
+        Deprecation warnings are emitted under "PBATIS_WARN_20" mode when
         passing a plain string to :meth:`_orm.Session.execute`.
 
 
@@ -7076,7 +7076,7 @@ This document details individual issue-level changes made throughout
         Added the "future" keyword to the list of words that are known by the
         :func:`_sa.engine_from_config` function, so that the values "true" and
         "false" may be configured as "boolean" values when using a key such
-        as ``pybatis.future = true`` or ``pybatis.future = false``.
+        as ``pbatis.future = true`` or ``pbatis.future = false``.
 
 
     .. change::
@@ -7178,7 +7178,7 @@ This document details individual issue-level changes made throughout
         :tickets: 5659
 
         Added :meth:`_types.TypeEngine.as_generic` to map dialect-specific types,
-        such as :class:`pybatis.dialects.mysql.INTEGER`, with the "best match"
+        such as :class:`pbatis.dialects.mysql.INTEGER`, with the "best match"
         generic PyBatis type, in this case :class:`_types.Integer`.  Pull
         request courtesy Andrew Hannigan.
 
@@ -7308,7 +7308,7 @@ This document details individual issue-level changes made throughout
         :tags: bug, orm
 
         Fixed an issue where the API to create a custom executable SQL construct
-        using the ``pybatis.ext.compiles`` extension according to the
+        using the ``pbatis.ext.compiles`` extension according to the
         documentation that's been up for many years would no longer function if
         only ``Executable, ClauseElement`` were used as the base classes,
         additional classes were needed if wanting to use
@@ -7931,8 +7931,8 @@ This document details individual issue-level changes made throughout
     .. change::
         :tags: removed, sql
 
-        Removed the ``pybatis.sql.visitors.iterate_depthfirst`` and
-        ``pybatis.sql.visitors.traverse_depthfirst`` functions.  These functions
+        Removed the ``pbatis.sql.visitors.iterate_depthfirst`` and
+        ``pbatis.sql.visitors.traverse_depthfirst`` functions.  These functions
         were unused by any part of PyBatis.  The
         :func:`_sa.sql.visitors.iterate` and :func:`_sa.sql.visitors.traverse`
         functions are commonly used for these functions.  Also removed unused
@@ -8613,7 +8613,7 @@ This document details individual issue-level changes made throughout
         :tickets: 5508
 
         The ORM Declarative system is now unified into the ORM itself, with new
-        import spaces under ``pybatis.orm`` and new kinds of mappings.  Support
+        import spaces under ``pbatis.orm`` and new kinds of mappings.  Support
         for decorator-based mappings without using a base class, support for
         classical style-mapper() calls that have access to the declarative class
         registry for relationships, and full integration of Declarative with 3rd
@@ -8782,7 +8782,7 @@ This document details individual issue-level changes made throughout
         :tags: usecase, extensions
         :tickets: 4887
 
-        Custom compiler constructs created using the :mod:`pybatis.ext.compiled`
+        Custom compiler constructs created using the :mod:`pbatis.ext.compiled`
         extension will automatically add contextual information to the compiler
         when a custom construct is interpreted as an element in the columns
         clause of a SELECT statement, such that the custom element will be
@@ -8929,7 +8929,7 @@ This document details individual issue-level changes made throughout
        :tickets: 4643
 
        Remove deprecated function ``comparable_property``. Please refer to the
-       :mod:`~pybatis.ext.hybrid` extension. This also removes the function
+       :mod:`~pbatis.ext.hybrid` extension. This also removes the function
        ``comparable_using`` in the declarative extension.
 
        Remove deprecated function ``compile_mappers``.  Please use

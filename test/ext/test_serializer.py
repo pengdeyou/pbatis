@@ -1,31 +1,31 @@
 import pickle
 
-from pybatis import desc
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Integer
-from pybatis import join
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.ext import serializer
-from pybatis.orm import aliased
-from pybatis.orm import class_mapper
-from pybatis.orm import column_property
-from pybatis.orm import configure_mappers
-from pybatis.orm import joinedload
-from pybatis.orm import relationship
-from pybatis.orm import scoped_session
-from pybatis.orm import sessionmaker
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import combinations
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import desc
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Integer
+from pbatis import join
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.ext import serializer
+from pbatis.orm import aliased
+from pbatis.orm import class_mapper
+from pbatis.orm import column_property
+from pbatis.orm import configure_mappers
+from pbatis.orm import joinedload
+from pbatis.orm import relationship
+from pbatis.orm import scoped_session
+from pbatis.orm import sessionmaker
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import combinations
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 def pickle_protocols():
@@ -231,7 +231,7 @@ class SerializeTest(AssertsCompiledSQL, fixtures.MappedTest):
             serializer.loads(pickled_failing, users.metadata, None)
 
     def test_orm_join(self):
-        from pybatis.orm import join
+        from pbatis.orm import join
 
         j = join(User, Address, User.addresses)
 

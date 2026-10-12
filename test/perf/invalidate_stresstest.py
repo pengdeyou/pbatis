@@ -4,13 +4,13 @@ import sys
 
 import gevent.monkey
 
-from pybatis import create_engine
-from pybatis import event
+from pbatis import create_engine
+from pbatis import event
 
 gevent.monkey.patch_all()  # noqa
 
 logging.basicConfig()  # noqa
-# logging.getLogger("pybatis.pool").setLevel(logging.INFO)
+# logging.getLogger("pbatis.pool").setLevel(logging.INFO)
 
 engine = create_engine(
     "mysql+pymysql://scott:tiger@localhost/test", pool_size=50, max_overflow=0

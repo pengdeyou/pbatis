@@ -3,7 +3,7 @@
 PostgreSQL
 ==========
 
-.. automodule:: pybatis.dialects.postgresql.base
+.. automodule:: pbatis.dialects.postgresql.base
 
 ARRAY Types
 -----------
@@ -90,8 +90,8 @@ was needed in order to allow this combination to work, described below.
 
 .. sourcecode:: python
 
-    from pybatis import TypeDecorator
-    from pybatis.dialects.postgresql import ARRAY
+    from pbatis import TypeDecorator
+    from pbatis.dialects.postgresql import ARRAY
 
 
     class ArrayOfEnum(TypeDecorator):
@@ -176,11 +176,11 @@ E.g. an example of a fully typed model using the
 
     from datetime import datetime
 
-    from pybatis.dialects.postgresql import Range
-    from pybatis.dialects.postgresql import TSRANGE
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis.dialects.postgresql import Range
+    from pbatis.dialects.postgresql import TSRANGE
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -198,8 +198,8 @@ To represent data for the ``during`` column above, the :class:`_postgresql.Range
 type is a simple dataclass that will represent the bounds of the range.
 Below illustrates an INSERT of a row into the above ``room_booking`` table::
 
-    from pybatis import create_engine
-    from pybatis.orm import Session
+    from pbatis import create_engine
+    from pbatis.orm import Session
 
     engine = create_engine("postgresql+psycopg://scott:tiger@pg14/dbname")
 
@@ -215,7 +215,7 @@ Below illustrates an INSERT of a row into the above ``room_booking`` table::
 Selecting from any range column will also return :class:`_postgresql.Range`
 objects as indicated::
 
-    from pybatis import select
+    from pbatis import select
 
     with Session(engine) as session:
         for row in session.execute(select(RoomBooking.during)):
@@ -230,7 +230,7 @@ The available range datatypes are as follows:
 * :class:`_postgresql.TSRANGE`
 * :class:`_postgresql.TSTZRANGE`
 
-.. autoclass:: pybatis.dialects.postgresql.Range
+.. autoclass:: pbatis.dialects.postgresql.Range
     :members:
 
 Multiranges
@@ -258,11 +258,11 @@ datatype::
     from datetime import datetime
     from typing import List
 
-    from pybatis.dialects.postgresql import Range
-    from pybatis.dialects.postgresql import TSMULTIRANGE
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis.dialects.postgresql import Range
+    from pbatis.dialects.postgresql import TSMULTIRANGE
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -279,9 +279,9 @@ datatype::
 
 Illustrating insertion and selecting of a record::
 
-    from pybatis import create_engine
-    from pybatis import select
-    from pybatis.orm import Session
+    from pbatis import create_engine
+    from pbatis import select
+    from pbatis.orm import Session
 
     engine = create_engine("postgresql+psycopg://scott:tiger@pg14/test")
 
@@ -317,8 +317,8 @@ Use of a MultiRange sequence to infer the multirange type
 When using a multirange as a literal without specifying the type
 the utility :class:`_postgresql.MultiRange` sequence can be used::
 
-    from pybatis import literal
-    from pybatis.dialects.postgresql import MultiRange
+    from pbatis import literal
+    from pbatis.dialects.postgresql import MultiRange
 
     with Session(engine) as session:
         stmt = select(EventCalendar).where(
@@ -398,9 +398,9 @@ PostgreSQL Data Types
 
 As with all PyBatis dialects, all UPPERCASE types that are known to be
 valid with PostgreSQL are importable from the top level dialect, whether
-they originate from :mod:`pybatis.types` or from the local dialect::
+they originate from :mod:`pbatis.types` or from the local dialect::
 
-    from pybatis.dialects.postgresql import (
+    from pbatis.dialects.postgresql import (
         ARRAY,
         BIGINT,
         BIT,
@@ -458,14 +458,14 @@ construction arguments, are as follows:
    in the dialect module, just imported from sqltypes.  this avoids warnings
    in the sphinx build
 
-.. currentmodule:: pybatis.dialects.postgresql
+.. currentmodule:: pbatis.dialects.postgresql
 
-.. autoclass:: pybatis.dialects.postgresql.AbstractRange
+.. autoclass:: pbatis.dialects.postgresql.AbstractRange
     :members: comparator_factory
 
-.. autoclass:: pybatis.dialects.postgresql.AbstractSingleRange
+.. autoclass:: pbatis.dialects.postgresql.AbstractSingleRange
 
-.. autoclass:: pybatis.dialects.postgresql.AbstractMultiRange
+.. autoclass:: pbatis.dialects.postgresql.AbstractMultiRange
 
 
 .. autoclass:: ARRAY
@@ -625,7 +625,7 @@ PyBatis supports PostgreSQL EXCLUDE constraints via the
 
 For example::
 
-    from pybatis.dialects.postgresql import ExcludeConstraint, TSRANGE
+    from pbatis.dialects.postgresql import ExcludeConstraint, TSRANGE
 
 
     class RoomBooking(Base):
@@ -639,9 +639,9 @@ For example::
 PostgreSQL DML Constructs
 -------------------------
 
-.. autofunction:: pybatis.dialects.postgresql.insert
+.. autofunction:: pbatis.dialects.postgresql.insert
 
-.. autoclass:: pybatis.dialects.postgresql.Insert
+.. autoclass:: pbatis.dialects.postgresql.Insert
   :members:
 
 .. _postgresql_psycopg:
@@ -653,7 +653,7 @@ psycopg
     ``psycopg`` (psycopg 3) is now the default PostgreSQL dialect when no
     specific dialect is specified in the URL (e.g. ``postgresql://...``).
 
-.. automodule:: pybatis.dialects.postgresql.psycopg
+.. automodule:: pbatis.dialects.postgresql.psycopg
 
 .. _postgresql_psycopg2:
 
@@ -664,14 +664,14 @@ psycopg2
     ``psycopg2`` is no longer the default PostgreSQL dialect. To explicitly
     use ``psycopg2``, specify ``postgresql+psycopg2://...`` in the URL.
 
-.. automodule:: pybatis.dialects.postgresql.psycopg2
+.. automodule:: pbatis.dialects.postgresql.psycopg2
 
 .. _postgresql_pg8000:
 
 pg8000
 ------
 
-.. automodule:: pybatis.dialects.postgresql.pg8000
+.. automodule:: pbatis.dialects.postgresql.pg8000
 
 .. _dialect-postgresql-asyncpg:
 
@@ -680,9 +680,9 @@ pg8000
 asyncpg
 -------
 
-.. automodule:: pybatis.dialects.postgresql.asyncpg
+.. automodule:: pbatis.dialects.postgresql.asyncpg
 
 psycopg2cffi
 ------------
 
-.. automodule:: pybatis.dialects.postgresql.psycopg2cffi
+.. automodule:: pbatis.dialects.postgresql.psycopg2cffi

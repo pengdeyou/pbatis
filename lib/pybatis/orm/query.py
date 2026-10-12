@@ -694,7 +694,7 @@ class Query(
         ``Part`` entity, so column-mapped attributes are available
         directly::
 
-            from pybatis.orm import aliased
+            from pbatis.orm import aliased
 
 
             class Part(Base):
@@ -795,7 +795,7 @@ class Query(
         :class:`_query.Query`, converted to a scalar subquery.
 
         Analogous to
-        :meth:`pybatis.sql.expression.SelectBase.scalar_subquery`.
+        :meth:`pbatis.sql.expression.SelectBase.scalar_subquery`.
 
         .. versionchanged:: 1.4 The :meth:`_query.Query.scalar_subquery`
            method replaces the :meth:`_query.Query.as_scalar` method.
@@ -896,8 +896,8 @@ class Query(
         rendered.
 
         When set to False, the returned Query will not render
-        eager joins regardless of :func:`~pybatis.orm.joinedload`,
-        :func:`~pybatis.orm.subqueryload` options
+        eager joins regardless of :func:`~pbatis.orm.joinedload`,
+        :func:`~pbatis.orm.subqueryload` options
         or mapper-level ``lazy='joined'``/``lazy='subquery'``
         configurations.
 
@@ -1087,7 +1087,7 @@ class Query(
         marked as expired - a SELECT
         is emitted to refresh the object as well as to
         ensure that the row is still present.
-        If not, :class:`~pybatis.orm.exc.ObjectDeletedError` is raised.
+        If not, :class:`~pbatis.orm.exc.ObjectDeletedError` is raised.
 
         :meth:`_query.Query.get` is only used to return a single
         mapped instance, not multiple instances or
@@ -1259,7 +1259,7 @@ class Query(
         ":meth:`_orm.Query.with_parent`",
         alternative="Use the :func:`_orm.with_parent` standalone construct.",
     )
-    @util.preload_module("pybatis.orm.relationships")
+    @util.preload_module("pbatis.orm.relationships")
     def with_parent(
         self,
         instance: object,
@@ -1372,7 +1372,7 @@ class Query(
         :class:`_query.Query`
         object associated with a target session using this method::
 
-            from pybatis.orm import Query
+            from pbatis.orm import Query
 
             query = Query([MyClass]).filter(MyClass.id == 5)
 
@@ -1760,7 +1760,7 @@ class Query(
         :meth:`_orm.Query.yield_per`
 
         Note that the ``stream_results`` execution option is enabled
-        automatically if the :meth:`~pybatis.orm.query.Query.yield_per()`
+        automatically if the :meth:`~pbatis.orm.query.Query.yield_per()`
         method or execution option is used.
 
         .. versionadded:: 1.4 - added ORM options to
@@ -2205,7 +2205,7 @@ class Query(
     def union_all(self, *q: Query[Any]) -> Self:
         """Produce a UNION ALL of this Query against one or more queries.
 
-        Works the same way as :meth:`~pybatis.orm.query.Query.union`. See
+        Works the same way as :meth:`~pbatis.orm.query.Query.union`. See
         that method for usage examples.
 
         .. seealso::
@@ -2218,7 +2218,7 @@ class Query(
     def intersect(self, *q: Query[Any]) -> Self:
         """Produce an INTERSECT of this Query against one or more queries.
 
-        Works the same way as :meth:`~pybatis.orm.query.Query.union`. See
+        Works the same way as :meth:`~pbatis.orm.query.Query.union`. See
         that method for usage examples.
 
         .. seealso::
@@ -2231,7 +2231,7 @@ class Query(
     def intersect_all(self, *q: Query[Any]) -> Self:
         """Produce an INTERSECT ALL of this Query against one or more queries.
 
-        Works the same way as :meth:`~pybatis.orm.query.Query.union`. See
+        Works the same way as :meth:`~pbatis.orm.query.Query.union`. See
         that method for usage examples.
 
         .. seealso::
@@ -2244,7 +2244,7 @@ class Query(
     def except_(self, *q: Query[Any]) -> Self:
         """Produce an EXCEPT of this Query against one or more queries.
 
-        Works the same way as :meth:`~pybatis.orm.query.Query.union`. See
+        Works the same way as :meth:`~pbatis.orm.query.Query.union`. See
         that method for usage examples.
 
         .. seealso::
@@ -2257,7 +2257,7 @@ class Query(
     def except_all(self, *q: Query[Any]) -> Self:
         """Produce an EXCEPT ALL of this Query against one or more queries.
 
-        Works the same way as :meth:`~pybatis.orm.query.Query.union`. See
+        Works the same way as :meth:`~pbatis.orm.query.Query.union`. See
         that method for usage examples.
 
         .. seealso::
@@ -2364,7 +2364,7 @@ class Query(
         The above syntax can be useful for the case where we wish
         to join to an alias of a particular target entity.  If we wanted
         to join to ``Address`` twice, it could be achieved using two
-        aliases set up using the :func:`~pybatis.orm.aliased` function::
+        aliases set up using the :func:`~pbatis.orm.aliased` function::
 
             a1 = aliased(Address)
             a2 = aliased(Address)
@@ -2826,7 +2826,7 @@ class Query(
         """Return at most one result or raise an exception.
 
         Returns ``None`` if the query selects
-        no rows.  Raises ``pybatis.orm.exc.MultipleResultsFound``
+        no rows.  Raises ``pbatis.orm.exc.MultipleResultsFound``
         if multiple object identities are returned, or if multiple
         rows are returned for a query that returns only scalar values
         as opposed to full identity-mapped entities.
@@ -3114,7 +3114,7 @@ class Query(
         SELECT.    To select a simple boolean value based on the exists
         as a WHERE, use :func:`.literal`::
 
-            from pybatis import literal
+            from pbatis import literal
 
             session.query(literal(True)).filter(q.exists()).scalar()
 
@@ -3179,10 +3179,10 @@ class Query(
 
         For fine grained control over specific columns to count, to skip the
         usage of a subquery or otherwise control of the FROM clause, or to use
-        other aggregate functions, use :attr:`~pybatis.sql.expression.func`
+        other aggregate functions, use :attr:`~pbatis.sql.expression.func`
         expressions in conjunction with :meth:`~.Session.query`, i.e.::
 
-            from pybatis import func
+            from pbatis import func
 
             # count User records, without
             # using a subquery.
@@ -3192,7 +3192,7 @@ class Query(
             # by "name"
             session.query(func.count(User.id)).group_by(User.name)
 
-            from pybatis import distinct
+            from pbatis import distinct
 
             # count distinct "name" values
             session.query(func.count(distinct(User.name)))
@@ -3317,7 +3317,7 @@ class Query(
          values or sql expressions as values.   If :ref:`parameter-ordered
          mode <tutorial_parameter_ordered_updates>` is desired, the values can
          be passed as a list of 2-tuples; this requires that the
-         :paramref:`~pybatis.sql.expression.update.preserve_parameter_order`
+         :paramref:`~pbatis.sql.expression.update.preserve_parameter_order`
          flag is passed to the :paramref:`.Query.update.update_args` dictionary
          as well.
 
@@ -3330,7 +3330,7 @@ class Query(
          to the underlying :func:`_expression.update` construct as the ``**kw``
          for the object.  May be used to pass dialect-specific arguments such
          as ``mysql_limit``, as well as other special arguments such as
-         :paramref:`~pybatis.sql.expression.update.preserve_parameter_order`.
+         :paramref:`~pbatis.sql.expression.update.preserve_parameter_order`.
 
         :return: the count of rows matched as returned by the database's
          "row count" feature.

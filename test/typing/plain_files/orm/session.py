@@ -7,30 +7,30 @@ from typing import List
 from typing import Tuple
 from typing import Unpack
 
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import ForeignKey
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import Result
-from pybatis import Select
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis.engine.row import Row
-from pybatis.ext.asyncio import async_scoped_session
-from pybatis.ext.asyncio import async_sessionmaker
-from pybatis.ext.asyncio import AsyncSession
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import scoped_session
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
-from pybatis.orm import SessionTransaction
-from pybatis.orm.query import Query
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import ForeignKey
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import Result
+from pbatis import Select
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis.engine.row import Row
+from pbatis.ext.asyncio import async_scoped_session
+from pbatis.ext.asyncio import async_sessionmaker
+from pbatis.ext.asyncio import AsyncSession
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import scoped_session
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
+from pbatis.orm import SessionTransaction
+from pbatis.orm.query import Query
 
 
 class Base(DeclarativeBase):

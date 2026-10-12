@@ -1,23 +1,23 @@
 """Requirements specific to PyBatis's own unit tests."""
 
-from pybatis import exc
-from pybatis.sql import sqltypes
-from pybatis.sql import text
-from pybatis.testing import exclusions
-from pybatis.testing import profiling
-from pybatis.testing.exclusions import against
-from pybatis.testing.exclusions import fails_if
-from pybatis.testing.exclusions import fails_on
-from pybatis.testing.exclusions import fails_on_everything_except
-from pybatis.testing.exclusions import LambdaPredicate
-from pybatis.testing.exclusions import NotPredicate
-from pybatis.testing.exclusions import only_if
-from pybatis.testing.exclusions import only_on
-from pybatis.testing.exclusions import skip_if
-from pybatis.testing.exclusions import SpecPredicate
-from pybatis.testing.exclusions import succeeds_if
-from pybatis.testing.exclusions import warns_if
-from pybatis.testing.requirements import SuiteRequirements
+from pbatis import exc
+from pbatis.sql import sqltypes
+from pbatis.sql import text
+from pbatis.testing import exclusions
+from pbatis.testing import profiling
+from pbatis.testing.exclusions import against
+from pbatis.testing.exclusions import fails_if
+from pbatis.testing.exclusions import fails_on
+from pbatis.testing.exclusions import fails_on_everything_except
+from pbatis.testing.exclusions import LambdaPredicate
+from pbatis.testing.exclusions import NotPredicate
+from pbatis.testing.exclusions import only_if
+from pbatis.testing.exclusions import only_on
+from pbatis.testing.exclusions import skip_if
+from pbatis.testing.exclusions import SpecPredicate
+from pbatis.testing.exclusions import succeeds_if
+from pbatis.testing.exclusions import warns_if
+from pbatis.testing.requirements import SuiteRequirements
 
 
 def no_support(db, reason):

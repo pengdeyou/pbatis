@@ -8,22 +8,22 @@ to only the most recent version.
 import datetime
 import time
 
-from pybatis import and_
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import DateTime
-from pybatis import event
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import String
-from pybatis.ext.declarative import declarative_base
-from pybatis.orm import attributes
-from pybatis.orm import backref
-from pybatis.orm import make_transient
-from pybatis.orm import make_transient_to_detached
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import with_loader_criteria
+from pbatis import and_
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import DateTime
+from pbatis import event
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import String
+from pbatis.ext.declarative import declarative_base
+from pbatis.orm import attributes
+from pbatis.orm import backref
+from pbatis.orm import make_transient
+from pbatis.orm import make_transient_to_detached
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import with_loader_criteria
 
 Base = declarative_base()
 

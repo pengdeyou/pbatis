@@ -15,9 +15,9 @@ function creates a selectable unit comprised of
 multiple tables, complete with its own composite primary key, which can be
 mapped in the same way as a :class:`_schema.Table`::
 
-    from pybatis import Table, Column, Integer, String, MetaData, join, ForeignKey
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import column_property
+    from pbatis import Table, Column, Integer, String, MetaData, join, ForeignKey
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import column_property
 
     metadata_obj = MetaData()
 
@@ -104,7 +104,7 @@ may be used::
     A recipe to allow for an on-the-fly “insert” of the related row might make
     use of the .MapperEvents.before_update event and look like::
 
-        from pybatis import event
+        from pbatis import event
 
 
         @event.listens_for(PtoQ, "before_update")
@@ -129,7 +129,7 @@ can be used with a mapper as well.  The example fragment below illustrates
 mapping a class called ``Customer`` to a :func:`_expression.select` which
 includes a join to a subquery::
 
-    from pybatis import select, func
+    from pbatis import select, func
 
     subq = (
         select(
@@ -207,5 +207,5 @@ directly to mapped table columns.   The feature was removed and replaced
 with a simple recipe-oriented approach to accomplishing this task
 without any ambiguity of instrumentation - to create new subclasses, each
 mapped individually.  This pattern is now available as a recipe at `Entity Name
-<https://www.pybatis.org/trac/wiki/UsageRecipes/EntityName>`_.
+<https://www.pbatis.org/trac/wiki/UsageRecipes/EntityName>`_.
 

@@ -9,35 +9,35 @@ from typing import List
 from typing import MutableMapping
 from typing import MutableSet
 
-from pybatis import event
-from pybatis import exc as sa_exc
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis import testing
-from pybatis import text
-from pybatis import util
-from pybatis.ext.associationproxy import association_proxy
-from pybatis.orm import attributes
-from pybatis.orm import declarative_base
-from pybatis.orm import instrumentation
-from pybatis.orm import relationship
-from pybatis.orm import synonym
-import pybatis.orm.collections as collections
-from pybatis.orm.collections import collection
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_false
-from pybatis.testing import is_true
-from pybatis.testing import ne_
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import event
+from pbatis import exc as sa_exc
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis import testing
+from pbatis import text
+from pbatis import util
+from pbatis.ext.associationproxy import association_proxy
+from pbatis.orm import attributes
+from pbatis.orm import declarative_base
+from pbatis.orm import instrumentation
+from pbatis.orm import relationship
+from pbatis.orm import synonym
+import pbatis.orm.collections as collections
+from pbatis.orm.collections import collection
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_false
+from pbatis.testing import is_true
+from pbatis.testing import ne_
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 def _register_attribute(class_, key, **kw):
@@ -2310,7 +2310,7 @@ class ColumnMappedWSerialize(fixtures.MappedTest):
         )
 
     def test_selectable_column_mapped(self):
-        from pybatis import select
+        from pbatis import select
 
         s = select(self.tables.foo).alias()
         Foo = self.classes.Foo
@@ -2318,7 +2318,7 @@ class ColumnMappedWSerialize(fixtures.MappedTest):
         self._run_test([(Foo.b, Foo(b=5), 5), (s.c.b, Foo(b=5), 5)])
 
     def _run_test(self, specs):
-        from pybatis.testing.util import picklers
+        from pbatis.testing.util import picklers
 
         for spec, obj, expected in specs:
             coll = collections.column_keyed_dict(spec)()
@@ -2803,7 +2803,7 @@ class InstrumentationTest(fixtures.ORMTest):
             def base_remove(self, x):
                 return "base_remove"
 
-        from pybatis.orm.collections import _instrument_class
+        from pbatis.orm.collections import _instrument_class
 
         _instrument_class(Base)
 

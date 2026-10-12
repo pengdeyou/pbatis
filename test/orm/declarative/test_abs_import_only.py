@@ -8,11 +8,11 @@ from __future__ import annotations
 
 import typing
 
-import pybatis
-from pybatis import orm
-import pybatis.orm
-import pybatis.testing
-import pybatis.testing.fixtures
+import pbatis
+from pbatis import orm
+import pbatis.orm
+import pbatis.testing
+import pbatis.testing.fixtures
 
 try:
     x = Mapped  # type: ignore
@@ -23,7 +23,7 @@ else:
 
 
 class MappedColumnTest(
-    pybatis.testing.fixtures.TestBase, pybatis.testing.AssertsCompiledSQL
+    pbatis.testing.fixtures.TestBase, pbatis.testing.AssertsCompiledSQL
 ):
     __dialect__ = "default"
 
@@ -33,22 +33,22 @@ class MappedColumnTest(
         class Foo(decl_base):
             __tablename__ = "foo"
 
-            id: pybatis.orm.Mapped[int] = pybatis.orm.mapped_column(
+            id: pbatis.orm.Mapped[int] = pbatis.orm.mapped_column(
                 primary_key=True
             )
 
-            data: pybatis.orm.Mapped[int] = pybatis.orm.mapped_column()
+            data: pbatis.orm.Mapped[int] = pbatis.orm.mapped_column()
 
-            data2: pybatis.orm.Mapped[int]
+            data2: pbatis.orm.Mapped[int]
 
             data3: orm.Mapped[int]
 
         self.assert_compile(
-            pybatis.select(Foo),
+            pbatis.select(Foo),
             "SELECT foo.id, foo.data, foo.data2, foo.data3 FROM foo",
         )
 
-    @pybatis.testing.variation(
+    @pbatis.testing.variation(
         "construct", ["Mapped", "WriteOnlyMapped", "DynamicMapped"]
     )
     def test_fully_qualified_writeonly_mapped_name(self, decl_base, construct):
@@ -57,7 +57,7 @@ class MappedColumnTest(
         class Foo(decl_base):
             __tablename__ = "foo"
 
-            id: pybatis.orm.Mapped[int] = pybatis.orm.mapped_column(
+            id: pbatis.orm.Mapped[int] = pbatis.orm.mapped_column(
                 primary_key=True
             )
 
@@ -75,14 +75,14 @@ class MappedColumnTest(
         class Bar(decl_base):
             __tablename__ = "bar"
 
-            id: pybatis.orm.Mapped[int] = pybatis.orm.mapped_column(
+            id: pbatis.orm.Mapped[int] = pbatis.orm.mapped_column(
                 primary_key=True
             )
-            foo_id: pybatis.orm.Mapped[int] = pybatis.orm.mapped_column(
-                pybatis.ForeignKey("foo.id")
+            foo_id: pbatis.orm.Mapped[int] = pbatis.orm.mapped_column(
+                pbatis.ForeignKey("foo.id")
             )
 
         self.assert_compile(
-            pybatis.select(Foo).join(Foo.bars),
+            pbatis.select(Foo).join(Foo.bars),
             "SELECT foo.id FROM foo JOIN bar ON foo.id = bar.foo_id",
         )

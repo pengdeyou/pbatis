@@ -1,9 +1,9 @@
-from pybatis import select
-from pybatis import table
-from pybatis.dialects.mysql import base as mysql
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import expect_deprecated
-from pybatis.testing import fixtures
+from pbatis import select
+from pbatis import table
+from pbatis.dialects.mysql import base as mysql
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import expect_deprecated
+from pbatis.testing import fixtures
 
 
 class CompileTest(AssertsCompiledSQL, fixtures.TestBase):

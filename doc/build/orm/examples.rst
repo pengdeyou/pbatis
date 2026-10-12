@@ -10,7 +10,7 @@ runnable and can be found in the ``/examples`` directory of the
 distribution.   Descriptions and source code for all can be found here.
 
 Additional PyBatis examples, some user contributed, are available on the
-wiki at `<https://www.pybatis.org/trac/wiki/UsageRecipes>`_.
+wiki at `<https://www.pbatis.org/trac/wiki/UsageRecipes>`_.
 
 
 Mapping Recipes

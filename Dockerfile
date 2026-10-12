@@ -1,4 +1,4 @@
-# Dockerfile for pybatis-plus
+# Dockerfile for PBatis
 # 多阶段构建：builder 装 Cython 编译扩展，runtime 镜像小
 
 # ---- Stage 1: builder ----
@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         gcc g++ libc6-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# 装 pybatis-plus + 驱动
+# 装 PBatis + 驱动
 COPY pyproject.toml setup.py ./
 COPY lib/ ./lib/
 COPY README.rst CHANGELOG.md LICENSE AUTHORS ./
@@ -34,13 +34,13 @@ COPY --from=builder /usr/local/bin /usr/local/bin
 
 # 健康检查
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
-    CMD python -c "import pybatis; print('pybatis', pybatis.__version__)" || exit 1
+    CMD python -c "import pbatis; print('pbatis', pbatis.__version__)" || exit 1
 
 # 入口点（用户可覆盖）
-CMD ["python", "-c", "import pybatis; print('pybatis-plus', pybatis.__version__)"]
+CMD ["python", "-c", "import pbatis; print('PBatis', pbatis.__version__)"]
 
 # 元数据
-LABEL org.opencontainers.image.title="pybatis-plus"
+LABEL org.opencontainers.image.title="PBatis"
 LABEL org.opencontainers.image.description="Python 数据库工具与对象关系映射（ORM）框架"
-LABEL org.opencontainers.image.source="https://gitee.com/pybatis/pybatis-plus"
+LABEL org.opencontainers.image.source="https://gitee.com/pbatis/PBatis"
 LABEL org.opencontainers.image.licenses="MIT"

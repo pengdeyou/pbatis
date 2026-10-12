@@ -7,15 +7,15 @@ from typing import cast
 
 import typing_extensions
 
-from pybatis import Column
-from pybatis import util
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import requires
-from pybatis.util import py312
-from pybatis.util import py314
-from pybatis.util import typing as sa_typing
+from pbatis import Column
+from pbatis import util
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import requires
+from pbatis.util import py312
+from pbatis.util import py314
+from pbatis.util import typing as sa_typing
 
 TV = typing.TypeVar("TV")
 

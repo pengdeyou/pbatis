@@ -4,63 +4,63 @@ import datetime
 import logging
 import logging.handlers
 
-from pybatis import BigInteger
-from pybatis import bindparam
-from pybatis import cast
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import DateTime
-from pybatis import DDL
-from pybatis import event
-from pybatis import exc
-from pybatis import extract
-from pybatis import func
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import literal
-from pybatis import MetaData
-from pybatis import Numeric
-from pybatis import schema
-from pybatis import select
-from pybatis import Sequence
-from pybatis import SmallInteger
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import text
-from pybatis import TypeDecorator
-from pybatis.dialects.postgresql import asyncpg as asyncpg_dialect
-from pybatis.dialects.postgresql import base as postgresql
-from pybatis.dialects.postgresql import HSTORE
-from pybatis.dialects.postgresql import JSONB
-from pybatis.dialects.postgresql import psycopg as psycopg_dialect
-from pybatis.dialects.postgresql import psycopg2 as psycopg2_dialect
-from pybatis.dialects.postgresql import Range
-from pybatis.dialects.postgresql.psycopg2 import EXECUTEMANY_VALUES
-from pybatis.dialects.postgresql.psycopg2 import (
+from pbatis import BigInteger
+from pbatis import bindparam
+from pbatis import cast
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import DateTime
+from pbatis import DDL
+from pbatis import event
+from pbatis import exc
+from pbatis import extract
+from pbatis import func
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import literal
+from pbatis import MetaData
+from pbatis import Numeric
+from pbatis import schema
+from pbatis import select
+from pbatis import Sequence
+from pbatis import SmallInteger
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import text
+from pbatis import TypeDecorator
+from pbatis.dialects.postgresql import asyncpg as asyncpg_dialect
+from pbatis.dialects.postgresql import base as postgresql
+from pbatis.dialects.postgresql import HSTORE
+from pbatis.dialects.postgresql import JSONB
+from pbatis.dialects.postgresql import psycopg as psycopg_dialect
+from pbatis.dialects.postgresql import psycopg2 as psycopg2_dialect
+from pbatis.dialects.postgresql import Range
+from pbatis.dialects.postgresql.psycopg2 import EXECUTEMANY_VALUES
+from pbatis.dialects.postgresql.psycopg2 import (
     EXECUTEMANY_VALUES_PLUS_BATCH,
 )
-from pybatis.engine import url
-from pybatis.schema import CreateSequence
-from pybatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.testing import config
-from pybatis.testing import engines
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing.assertions import assert_raises
-from pybatis.testing.assertions import assert_raises_message
-from pybatis.testing.assertions import AssertsCompiledSQL
-from pybatis.testing.assertions import AssertsExecutionResults
-from pybatis.testing.assertions import eq_
-from pybatis.testing.assertions import eq_regex
-from pybatis.testing.assertions import expect_raises
-from pybatis.testing.assertions import in_
-from pybatis.testing.assertions import ne_
-from pybatis.testing.assertions import not_in
+from pbatis.engine import url
+from pbatis.schema import CreateSequence
+from pbatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.testing import config
+from pbatis.testing import engines
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing.assertions import assert_raises
+from pbatis.testing.assertions import assert_raises_message
+from pbatis.testing.assertions import AssertsCompiledSQL
+from pbatis.testing.assertions import AssertsExecutionResults
+from pbatis.testing.assertions import eq_
+from pbatis.testing.assertions import eq_regex
+from pbatis.testing.assertions import expect_raises
+from pbatis.testing.assertions import in_
+from pbatis.testing.assertions import ne_
+from pbatis.testing.assertions import not_in
 
 
 class DialectTest(fixtures.TestBase):
@@ -1287,7 +1287,7 @@ class MiscBackendTest(
     @testing.requires.no_coverage
     @testing.requires.any_psycopg_compatibility
     def test_notice_logging(self):
-        log = logging.getLogger("pybatis.dialects.postgresql")
+        log = logging.getLogger("pbatis.dialects.postgresql")
         buf = logging.handlers.BufferingHandler(100)
         lev = log.level
         log.addHandler(buf)
@@ -1469,7 +1469,7 @@ $$ LANGUAGE plpgsql;
         )
 
     def test_quoted_name_bindparam_ok(self):
-        from pybatis.sql.elements import quoted_name
+        from pbatis.sql.elements import quoted_name
 
         with testing.db.connect() as conn:
             eq_(

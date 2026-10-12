@@ -12,11 +12,11 @@ import typing
 
 import typing_extensions
 
-from pybatis.sql.functions import _registry
-from pybatis.sql.functions import ReturnTypeFromArgs
-from pybatis.sql.functions import ReturnTypeFromOptionalArgs
-from pybatis.types import TypeEngine
-from pybatis.util.tool_support import code_writer_cmd
+from pbatis.sql.functions import _registry
+from pbatis.sql.functions import ReturnTypeFromArgs
+from pbatis.sql.functions import ReturnTypeFromOptionalArgs
+from pbatis.types import TypeEngine
+from pbatis.util.tool_support import code_writer_cmd
 
 
 def _fns_in_deterministic_order():
@@ -292,7 +292,7 @@ def main(cmd: code_writer_cmd) -> None:
         cmd.write_output_file_from_tempfile(tempfile, destination_path)
 
 
-functions_py = "lib/pybatis/sql/functions.py"
+functions_py = "lib/pbatis/sql/functions.py"
 test_functions_py = "test/typing/plain_files/sql/functions.py"
 
 

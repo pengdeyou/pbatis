@@ -4,61 +4,61 @@ import inspect as _py_inspect
 import pickle
 from typing import TYPE_CHECKING
 
-import pybatis as sa
-from pybatis import delete
-from pybatis import event
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import insert
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import literal
-from pybatis import select
-from pybatis import Sequence
-from pybatis import String
-from pybatis import testing
-from pybatis import text
-from pybatis import update
-from pybatis.orm import attributes
-from pybatis.orm import backref
-from pybatis.orm import close_all_sessions
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import immediateload
-from pybatis.orm import make_transient
-from pybatis.orm import make_transient_to_detached
-from pybatis.orm import object_session
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
-from pybatis.orm import subqueryload
-from pybatis.orm import was_deleted
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assert_warns_message
-from pybatis.testing import assertions
-from pybatis.testing import config
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_not
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing import pickleable
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.provision import normalize_sequence
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import gc_collect
-from pybatis.util.compat import inspect_getfullargspec
+import pbatis as sa
+from pbatis import delete
+from pbatis import event
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import insert
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import literal
+from pbatis import select
+from pbatis import Sequence
+from pbatis import String
+from pbatis import testing
+from pbatis import text
+from pbatis import update
+from pbatis.orm import attributes
+from pbatis.orm import backref
+from pbatis.orm import close_all_sessions
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import immediateload
+from pbatis.orm import make_transient
+from pbatis.orm import make_transient_to_detached
+from pbatis.orm import object_session
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
+from pbatis.orm import subqueryload
+from pbatis.orm import was_deleted
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assert_warns_message
+from pbatis.testing import assertions
+from pbatis.testing import config
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_not
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing import pickleable
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.provision import normalize_sequence
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import gc_collect
+from pbatis.util.compat import inspect_getfullargspec
 from test.orm import _fixtures
 
 if TYPE_CHECKING:
-    from pybatis.orm import ORMExecuteState
+    from pbatis.orm import ORMExecuteState
 
 
 class ExecutionTest(_fixtures.FixtureTest):
@@ -2450,7 +2450,7 @@ class DisposedStates(fixtures.MappedTest):
         cls.mapper_registry.map_imperatively(T, cls.tables.t1)
 
     def teardown_test(self):
-        from pybatis.orm.session import _sessions
+        from pbatis.orm.session import _sessions
 
         _sessions.clear()
 
@@ -2740,14 +2740,14 @@ class SessionInterface(fixtures.MappedTest):
             )
 
             with mock.patch(
-                "pybatis.orm.session.loading._load_on_ident"
+                "pbatis.orm.session.loading._load_on_ident"
             ) as load_on_ident:
                 s.refresh(m1, with_for_update={"read": True})
                 s.refresh(m1, with_for_update=True)
                 s.refresh(m1, with_for_update=False)
                 s.refresh(m1)
 
-            from pybatis.orm.query import ForUpdateArg
+            from pbatis.orm.query import ForUpdateArg
 
             eq_(
                 [

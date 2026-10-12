@@ -169,8 +169,8 @@ from .. import util as _sa_util
 
 
 def __go(lcls: Any) -> None:
-    _sa_util.preloaded.import_prefix("pybatis.orm")
-    _sa_util.preloaded.import_prefix("pybatis.ext")
+    _sa_util.preloaded.import_prefix("pbatis.orm")
+    _sa_util.preloaded.import_prefix("pbatis.ext")
 
 
 __go(locals())

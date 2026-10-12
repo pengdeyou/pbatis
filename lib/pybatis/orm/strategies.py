@@ -7,7 +7,7 @@
 # mypy: ignore-errors
 
 
-"""pybatis.orm.interfaces.LoaderStrategy
+"""pbatis.orm.interfaces.LoaderStrategy
 implementations, and related MapperOptions."""
 
 from __future__ import annotations
@@ -1037,7 +1037,7 @@ class _LazyLoader(
             for pk in self.mapper.primary_key
         ]
 
-    @util.preload_module("pybatis.orm.strategy_options")
+    @util.preload_module("pbatis.orm.strategy_options")
     def _emit_lazyload(
         self,
         session,
@@ -1276,7 +1276,7 @@ class _LoadLazyAttribute:
 
     We can't reliably serialize that as it refers to mapped entities and
     AliasedClass objects that are local to the current process, which would
-    need to be matched up on deserialize e.g. the pybatis.ext.serializer
+    need to be matched up on deserialize e.g. the pbatis.ext.serializer
     approach.
 
     """

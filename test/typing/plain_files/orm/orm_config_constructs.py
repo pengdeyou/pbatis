@@ -1,11 +1,11 @@
-from pybatis import String
-from pybatis.orm import column_property
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import deferred
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import query_expression
-from pybatis.orm import validates
+from pbatis import String
+from pbatis.orm import column_property
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import deferred
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import query_expression
+from pbatis.orm import validates
 
 
 class Base(DeclarativeBase):

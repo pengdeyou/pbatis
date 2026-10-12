@@ -3,12 +3,12 @@ from __future__ import annotations
 from typing import assert_type
 from typing import Optional
 
-from pybatis.orm import column_property
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import MappedAsDataclass
-from pybatis.orm import query_expression
+from pbatis.orm import column_property
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import MappedAsDataclass
+from pbatis.orm import query_expression
 
 
 class Base(DeclarativeBase):

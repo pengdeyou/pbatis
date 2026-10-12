@@ -1,10 +1,10 @@
 from typing import assert_type
 
-from pybatis import Integer
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_as_dataclass
-from pybatis.orm import mapped_column
-from pybatis.orm import registry
+from pbatis import Integer
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_as_dataclass
+from pbatis.orm import mapped_column
+from pbatis.orm import registry
 
 some_target_tables_registry = registry()
 

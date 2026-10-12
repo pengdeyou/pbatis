@@ -21,7 +21,7 @@ from ...orm.decl_api import synonym_for as _synonym_for
 
 @util.moved_20(
     "The ``declarative_base()`` function is now available as "
-    ":func:`pybatis.orm.declarative_base`."
+    ":func:`pbatis.orm.declarative_base`."
 )
 def declarative_base(*arg, **kw):
     return _declarative_base(*arg, **kw)
@@ -29,7 +29,7 @@ def declarative_base(*arg, **kw):
 
 @util.moved_20(
     "The ``as_declarative()`` function is now available as "
-    ":func:`pybatis.orm.as_declarative`"
+    ":func:`pbatis.orm.as_declarative`"
 )
 def as_declarative(*arg, **kw):
     return _as_declarative(*arg, **kw)
@@ -37,7 +37,7 @@ def as_declarative(*arg, **kw):
 
 @util.moved_20(
     "The ``has_inherited_table()`` function is now available as "
-    ":func:`pybatis.orm.has_inherited_table`."
+    ":func:`pbatis.orm.has_inherited_table`."
 )
 def has_inherited_table(*arg, **kw):
     return _has_inherited_table(*arg, **kw)
@@ -45,7 +45,7 @@ def has_inherited_table(*arg, **kw):
 
 @util.moved_20(
     "The ``synonym_for()`` function is now available as "
-    ":func:`pybatis.orm.synonym_for`"
+    ":func:`pbatis.orm.synonym_for`"
 )
 def synonym_for(*arg, **kw):
     return _synonym_for(*arg, **kw)

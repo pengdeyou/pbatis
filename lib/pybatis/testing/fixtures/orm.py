@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
-import pybatis as sa
+import pbatis as sa
 from .base import TestBase
 from .sql import TablesTest
 from .. import assertions

@@ -527,7 +527,7 @@ def column_property(
         when True, the column property is "deferred", meaning that
         it does not load immediately, and is instead loaded when the
         attribute is first accessed on an instance.  See also
-        :func:`~pybatis.orm.deferred`.
+        :func:`~pbatis.orm.deferred`.
 
     :param doc:
         optional string that will be applied as the doc on the
@@ -783,7 +783,7 @@ def composite(
       When True, the column property is "deferred", meaning that it does
       not load immediately, and is instead loaded when the attribute is
       first accessed on an instance.  See also
-      :func:`~pybatis.orm.deferred`.
+      :func:`~pbatis.orm.deferred`.
 
     :param comparator_factory:  a class which extends
       :class:`.Composite.Comparator` which provides custom SQL
@@ -904,7 +904,7 @@ def with_loader_criteria(
     ``User.addresses`` collection is loaded, regardless of the kind
     of loading used::
 
-        from pybatis.orm import with_loader_criteria
+        from pbatis.orm import with_loader_criteria
 
         stmt = select(User).options(
             selectinload(User.addresses),
@@ -1508,14 +1508,14 @@ def relationship(
 
       * ``raise`` - lazy loading is disallowed; accessing
         the attribute, if its value were not already loaded via eager
-        loading, will raise an :exc:`~pybatis.exc.InvalidRequestError`.
+        loading, will raise an :exc:`~pbatis.exc.InvalidRequestError`.
         This strategy can be used when objects are to be detached from
         their attached :class:`.Session` after they are loaded.
 
       * ``raise_on_sql`` - lazy loading that emits SQL is disallowed;
         accessing the attribute, if its value were not already loaded via
         eager loading, will raise an
-        :exc:`~pybatis.exc.InvalidRequestError`, **if the lazy load
+        :exc:`~pbatis.exc.InvalidRequestError`, **if the lazy load
         needs to emit SQL**.  If the lazy load can pull the related value
         from the identity map or determine that it should be None, the
         value is loaded.  This strategy can be used when objects will
@@ -2080,7 +2080,7 @@ def synonym(
 
       When using Declarative, in order to provide a descriptor in
       conjunction with a synonym, use the
-      :func:`pybatis.ext.declarative.synonym_for` helper.  However,
+      :func:`pbatis.ext.declarative.synonym_for` helper.  However,
       note that the :ref:`hybrid properties <mapper_hybrids>` feature
       should usually be preferred, particularly when redefining attribute
       behavior.
@@ -2142,12 +2142,12 @@ def create_session(
 
     :param bind: optional, a single Connectable to use for all
       database access in the created
-      :class:`~pybatis.orm.session.Session`.
+      :class:`~pbatis.orm.session.Session`.
 
     :param \*\*kwargs: optional, passed through to the
       :class:`.Session` constructor.
 
-    :returns: an :class:`~pybatis.orm.session.Session` instance
+    :returns: an :class:`~pbatis.orm.session.Session` instance
 
     The defaults of create_session() are the opposite of that of
     :func:`sessionmaker`; ``autoflush`` and ``expire_on_commit`` are
@@ -2155,7 +2155,7 @@ def create_session(
 
     Usage::
 
-      >>> from pybatis.orm import create_session
+      >>> from pbatis.orm import create_session
       >>> session = create_session()
 
     It is recommended to use :func:`sessionmaker` instead of
@@ -2187,10 +2187,10 @@ def _mapper_fn(*arg: Any, **kw: Any) -> NoReturn:
 
     """
     raise InvalidRequestError(
-        "The 'pybatis.orm.mapper()' function is removed as of "
+        "The 'pbatis.orm.mapper()' function is removed as of "
         "PyBatis 2.0.  Use the "
-        "'pybatis.orm.registry.map_imperatively()` "
-        "method of the ``pybatis.orm.registry`` class to perform "
+        "'pbatis.orm.registry.map_imperatively()` "
+        "method of the ``pbatis.orm.registry`` class to perform "
         "classical mapping."
     )
 
@@ -2663,7 +2663,7 @@ def join(
     with ORM-enabled SELECT statements involves use of the
     :meth:`_sql.Select.select_from` method, as in::
 
-        from pybatis.orm import join
+        from pbatis.orm import join
 
         stmt = (
             select(User)

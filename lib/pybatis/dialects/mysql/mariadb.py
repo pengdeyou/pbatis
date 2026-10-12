@@ -47,7 +47,7 @@ class MariaDBDialect(MySQLDialect):
 
 def loader(driver: str) -> type[MariaDBDialect]:
     dialect_mod = __import__(
-        "pybatis.dialects.mysql.%s" % driver
+        "pbatis.dialects.mysql.%s" % driver
     ).dialects.mysql
 
     driver_mod = getattr(dialect_mod, driver)

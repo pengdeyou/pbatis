@@ -1,20 +1,20 @@
 """Generic mapping to Select statements"""
 
-import pybatis as sa
-from pybatis import column
-from pybatis import Integer
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import Session
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import column
+from pbatis import Integer
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import Session
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 # TODO: more tests mapping to selects
 

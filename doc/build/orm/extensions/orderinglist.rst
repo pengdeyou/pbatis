@@ -1,7 +1,7 @@
 Ordering List
 =============
 
-.. automodule:: pybatis.ext.orderinglist
+.. automodule:: pbatis.ext.orderinglist
 
 API Reference
 -------------

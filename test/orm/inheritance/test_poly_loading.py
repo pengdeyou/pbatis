@@ -1,40 +1,40 @@
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import literal
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import union
-from pybatis.orm import aliased
-from pybatis.orm import backref
-from pybatis.orm import column_property
-from pybatis.orm import composite
-from pybatis.orm import defaultload
-from pybatis.orm import immediateload
-from pybatis.orm import joinedload
-from pybatis.orm import lazyload
-from pybatis.orm import relationship
-from pybatis.orm import selectin_polymorphic
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.orm import subqueryload
-from pybatis.orm import with_polymorphic
-from pybatis.orm.interfaces import CompileStateOption
-from pybatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.testing import assertsql
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.assertsql import AllOf
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.assertsql import Conditional
-from pybatis.testing.assertsql import EachOf
-from pybatis.testing.assertsql import Or
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import literal
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import union
+from pbatis.orm import aliased
+from pbatis.orm import backref
+from pbatis.orm import column_property
+from pbatis.orm import composite
+from pbatis.orm import defaultload
+from pbatis.orm import immediateload
+from pbatis.orm import joinedload
+from pbatis.orm import lazyload
+from pbatis.orm import relationship
+from pbatis.orm import selectin_polymorphic
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.orm import subqueryload
+from pbatis.orm import with_polymorphic
+from pbatis.orm.interfaces import CompileStateOption
+from pbatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.testing import assertsql
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.assertsql import AllOf
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.assertsql import Conditional
+from pbatis.testing.assertsql import EachOf
+from pbatis.testing.assertsql import Or
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
 from ._poly_fixtures import _Polymorphic
 from ._poly_fixtures import Company
 from ._poly_fixtures import Engineer
@@ -871,7 +871,7 @@ class TestGeometries(GeometryFixtureBase):
         )
         sess.commit()
 
-        from pybatis import select
+        from pbatis import select
 
         a_table, c_table, d_table, e_table = self.tables("a", "c", "d", "e")
 

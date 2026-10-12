@@ -1,17 +1,17 @@
 import sys
 
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import Integer
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import Unicode
-from pybatis.engine.row import Row
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import profiling
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import Integer
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import Unicode
+from pbatis.engine.row import Row
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import profiling
 
 NUM_FIELDS = 10
 NUM_RECORDS = 1000

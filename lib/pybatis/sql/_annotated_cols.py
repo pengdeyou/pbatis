@@ -110,7 +110,7 @@ class TypedColumns(ReadOnlyColumnCollection[str, "Column[Any]"]):
 
     Example of the inference behavior::
 
-        from pybatis import Column, Integer, Named, String, TypedColumns
+        from pbatis import Column, Integer, Named, String, TypedColumns
 
 
         class tbl_cols(TypedColumns):
@@ -158,7 +158,7 @@ class TypedColumns(ReadOnlyColumnCollection[str, "Column[Any]"]):
     be optionally declared by specifying a :attr:`.HasRowPos.__row_pos__`
     annotation::
 
-        from pybatis import select
+        from pbatis import select
 
 
         class some_cols(TypedColumns):
@@ -244,7 +244,7 @@ class HasRowPos(Protocol[Unpack[_Ts]]):
     """
 
 
-@util.preload_module("pybatis.sql.schema")
+@util.preload_module("pbatis.sql.schema")
 def _extract_columns_from_class(
     table_columns_cls: type[TypedColumns],
 ) -> list[Column[Any]]:
@@ -356,7 +356,7 @@ def _extract_columns_from_class(
     return list(columns.values())
 
 
-@util.preload_module("pybatis.sql.schema")
+@util.preload_module("pbatis.sql.schema")
 def _collect_annotation(
     cls: type[Any], name: str, module: str, raw_annotation: _AnnotationScanType
 ) -> _AnnotationScanType | Literal[_NoArg.NO_ARG]:

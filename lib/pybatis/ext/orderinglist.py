@@ -54,7 +54,7 @@ The :class:`.OrderingList` object automates this task, managing the
 ``position`` attribute on all ``Bullet`` objects in the collection.  It is
 constructed using the :func:`.ordering_list` factory::
 
-    from pybatis.ext.orderinglist import ordering_list
+    from pbatis.ext.orderinglist import ordering_list
 
     Base = declarative_base()
 
@@ -163,7 +163,7 @@ def ordering_list(
     Returns an object suitable for use as an argument to a Mapper
     relationship's ``collection_class`` option.  e.g.::
 
-        from pybatis.ext.orderinglist import ordering_list
+        from pbatis.ext.orderinglist import ordering_list
 
 
         class Slide(Base):

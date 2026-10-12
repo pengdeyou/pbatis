@@ -9,7 +9,7 @@
 
 from __future__ import annotations
 
-import pybatis as sa
+import pbatis as sa
 from .. import exc as sa_exc
 from ..orm.writeonly import WriteOnlyCollection
 

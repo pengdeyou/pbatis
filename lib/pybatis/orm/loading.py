@@ -309,7 +309,7 @@ def instances(
     return result
 
 
-@util.preload_module("pybatis.orm.context")
+@util.preload_module("pbatis.orm.context")
 def merge_frozen_result(session, statement, frozen_result, load=True):
     """Merge a :class:`_engine.FrozenResult` back into a :class:`_orm.Session`,
     returning a new :class:`_engine.Result` object with :term:`persistent`
@@ -370,7 +370,7 @@ def merge_frozen_result(session, statement, frozen_result, load=True):
     alternative="The function as well as the method on :class:`_orm.Query` "
     "is superseded by the :func:`_orm.merge_frozen_result` function.",
 )
-@util.preload_module("pybatis.orm.context")
+@util.preload_module("pbatis.orm.context")
 def merge_result(
     query: Query[Any],
     iterator: Union[FrozenResult, Iterable[Sequence[Any]], Iterable[object]],

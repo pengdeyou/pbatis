@@ -26,7 +26,7 @@ Connection Strings
 
 Examples of connecting with the mssql-python driver::
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     # Basic connection
     engine = create_engine(

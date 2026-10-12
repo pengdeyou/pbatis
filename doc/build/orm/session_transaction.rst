@@ -27,7 +27,7 @@ the scope of the :class:`_orm.SessionTransaction`.
 
 Below, assume we start with a :class:`_orm.Session`::
 
-    from pybatis.orm import Session
+    from pbatis.orm import Session
 
     session = Session(engine)
 
@@ -181,7 +181,7 @@ a list of data is persisted into the database, with the occasional
 "duplicate primary key" record skipped, without rolling back the entire
 operation::
 
-    from pybatis import exc
+    from pbatis import exc
 
     with session.begin():
         for record in records:
@@ -485,8 +485,8 @@ isolation level globally, the first technique is that an
 in all cases, which is then used as the source of connectivity for a
 :class:`_orm.Session` and/or :class:`_orm.sessionmaker`::
 
-    from pybatis import create_engine
-    from pybatis.orm import sessionmaker
+    from pbatis import create_engine
+    from pbatis.orm import sessionmaker
 
     eng = create_engine(
         "postgresql+psycopg2://scott:tiger@localhost/test",
@@ -502,8 +502,8 @@ shares the same connection pool as the parent engine.  This is often preferable
 when operations will be separated into "transactional" and "autocommit"
 operations::
 
-    from pybatis import create_engine
-    from pybatis.orm import sessionmaker
+    from pbatis import create_engine
+    from pbatis.orm import sessionmaker
 
     eng = create_engine("postgresql+psycopg2://scott:tiger@localhost/test")
 
@@ -578,7 +578,7 @@ bound to an engine with the desired isolation level.  However, the isolation
 level on a per-connection basis can be affected by using the
 :meth:`_orm.Session.connection` method at the start of a transaction::
 
-    from pybatis.orm import Session
+    from pbatis.orm import Session
 
     # assume session just constructed
     sess = Session(bind=engine)
@@ -660,8 +660,8 @@ state in which it was passed.
 When the test tears down, the external transaction is rolled back so that any
 data changes throughout the test are reverted::
 
-    from pybatis.orm import sessionmaker
-    from pybatis import create_engine
+    from pbatis.orm import sessionmaker
+    from pbatis import create_engine
     from unittest import TestCase
 
     # global application scope.  create Session class, engine

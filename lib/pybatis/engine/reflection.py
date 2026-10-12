@@ -184,7 +184,7 @@ class Inspector(inspection.Inspectable["Inspector"]):
     """Performs database schema inspection.
 
     The Inspector acts as a proxy to the reflection methods of the
-    :class:`~pybatis.engine.interfaces.Dialect`, providing a
+    :class:`~pbatis.engine.interfaces.Dialect`, providing a
     consistent interface as well as caching support for previously
     fetched metadata.
 
@@ -200,12 +200,12 @@ class Inspector(inspection.Inspectable["Inspector"]):
     :class:`_engine.Engine`
     or a :class:`_engine.Connection`::
 
-        from pybatis import inspect, create_engine
+        from pbatis import inspect, create_engine
 
         engine = create_engine("...")
         insp = inspect(engine)
 
-    Where above, the :class:`~pybatis.engine.interfaces.Dialect` associated
+    Where above, the :class:`~pbatis.engine.interfaces.Dialect` associated
     with the engine may opt to return an :class:`_reflection.Inspector`
     subclass that
     provides additional methods specific to the dialect's target database.
@@ -223,7 +223,7 @@ class Inspector(inspection.Inspectable["Inspector"]):
         "The __init__() method on :class:`_reflection.Inspector` "
         "is deprecated and "
         "will be removed in a future release.  Please use the "
-        ":func:`.pybatis.inspect` "
+        ":func:`.pbatis.inspect` "
         "function on an :class:`_engine.Engine` or "
         ":class:`_engine.Connection` "
         "in order to "
@@ -232,10 +232,10 @@ class Inspector(inspection.Inspectable["Inspector"]):
     def __init__(self, bind: Union[Engine, Connection]):
         """Initialize a new :class:`_reflection.Inspector`.
 
-        :param bind: a :class:`~pybatis.engine.Connection`,
+        :param bind: a :class:`~pbatis.engine.Connection`,
           which is typically an instance of
-          :class:`~pybatis.engine.Engine` or
-          :class:`~pybatis.engine.Connection`.
+          :class:`~pbatis.engine.Engine` or
+          :class:`~pbatis.engine.Connection`.
 
         For a dialect-specific instance of :class:`_reflection.Inspector`, see
         :meth:`_reflection.Inspector.from_engine`
@@ -291,7 +291,7 @@ class Inspector(inspection.Inspectable["Inspector"]):
         "The from_engine() method on :class:`_reflection.Inspector` "
         "is deprecated and "
         "will be removed in a future release.  Please use the "
-        ":func:`.pybatis.inspect` "
+        ":func:`.pbatis.inspect` "
         "function on an :class:`_engine.Engine` or "
         ":class:`_engine.Connection` "
         "in order to "
@@ -301,12 +301,12 @@ class Inspector(inspection.Inspectable["Inspector"]):
         """Construct a new dialect-specific Inspector object from the given
         engine or connection.
 
-        :param bind: a :class:`~pybatis.engine.Connection`
-         or :class:`~pybatis.engine.Engine`.
+        :param bind: a :class:`~pbatis.engine.Connection`
+         or :class:`~pbatis.engine.Engine`.
 
         This method differs from direct a direct constructor call of
         :class:`_reflection.Inspector` in that the
-        :class:`~pybatis.engine.interfaces.Dialect` is given a chance to
+        :class:`~pbatis.engine.interfaces.Dialect` is given a chance to
         provide a dialect-specific :class:`_reflection.Inspector` instance,
         which may
         provide additional methods.
@@ -1523,8 +1523,8 @@ class Inspector(inspection.Inspectable["Inspector"]):
         This is the underlying method used by most dialects to produce
         table reflection.  Direct usage is like::
 
-            from pybatis import create_engine, MetaData, Table
-            from pybatis import inspect
+            from pbatis import create_engine, MetaData, Table
+            from pbatis import inspect
 
             engine = create_engine("...")
             meta = MetaData()
@@ -1535,7 +1535,7 @@ class Inspector(inspection.Inspectable["Inspector"]):
         .. versionchanged:: 1.4 Renamed from ``reflecttable`` to
            ``reflect_table``
 
-        :param table: a :class:`~pybatis.schema.Table` instance.
+        :param table: a :class:`~pbatis.schema.Table` instance.
         :param include_columns: a list of string column names to include
           in the reflection process.  If ``None``, all columns are reflected.
 

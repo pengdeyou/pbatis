@@ -206,7 +206,7 @@ class _SessionClassMethods:
     """Class-level methods for :class:`.Session`, :class:`.sessionmaker`."""
 
     @classmethod
-    @util.preload_module("pybatis.orm.util")
+    @util.preload_module("pbatis.orm.util")
     def identity_key(
         cls,
         class_: Optional[Type[Any]] = None,
@@ -1629,19 +1629,19 @@ class Session(_SessionClassMethods, EventTarget):
 
 
         :param \class_: Specify an alternate class other than
-           ``pybatis.orm.session.Session`` which should be used by the
+           ``pbatis.orm.session.Session`` which should be used by the
            returned class. This is the only argument that is local to the
            :class:`.sessionmaker` function, and is not sent directly to the
            constructor for ``Session``.
 
         :param enable_baked_queries: legacy; defaults to ``True``.
            A parameter consumed
-           by the :mod:`pybatis.ext.baked` extension to determine if
+           by the :mod:`pbatis.ext.baked` extension to determine if
            "baked queries" should be cached, as is the normal operation
            of this extension.  When set to ``False``, caching as used by
            this particular extension is disabled.
 
-           .. versionchanged:: 1.4 The ``pybatis.ext.baked`` extension is
+           .. versionchanged:: 1.4 The ``pbatis.ext.baked`` extension is
               legacy and is not used by any of PyBatis's internals. This
               flag therefore only affects applications that are making explicit
               use of this extension within their own code.
@@ -1862,7 +1862,7 @@ class Session(_SessionClassMethods, EventTarget):
 
         _sessions[self.hash_key] = self
 
-    # used by pybatis.engine.util.TransactionalContext
+    # used by pbatis.engine.util.TransactionalContext
     _trans_context_manager: Optional[TransactionalContext] = None
 
     connection_callable: Optional[_ConnectionCallableProto] = None
@@ -2098,11 +2098,11 @@ class Session(_SessionClassMethods, EventTarget):
         """Prepare the current transaction in progress for two phase commit.
 
         If no transaction is in progress, this method raises an
-        :exc:`~pybatis.exc.InvalidRequestError`.
+        :exc:`~pbatis.exc.InvalidRequestError`.
 
         Only root transactions of two phase sessions can be prepared. If the
         current transaction is not such, an
-        :exc:`~pybatis.exc.InvalidRequestError` is raised.
+        :exc:`~pbatis.exc.InvalidRequestError` is raised.
 
         """
         trans = self._transaction
@@ -2420,7 +2420,7 @@ class Session(_SessionClassMethods, EventTarget):
 
         E.g.::
 
-            from pybatis import select
+            from pbatis import select
 
             result = session.execute(select(User).where(User.id == 5))
 
@@ -2859,7 +2859,7 @@ class Session(_SessionClassMethods, EventTarget):
            linked to the :class:`_schema.MetaData` ultimately
            associated with the :class:`_schema.Table` or other
            selectable to which the mapper is mapped.
-        6. No bind can be found, :exc:`~pybatis.exc.UnboundExecutionError`
+        6. No bind can be found, :exc:`~pbatis.exc.UnboundExecutionError`
            is raised.
 
         Note that the :meth:`.Session.get_bind` method can be overridden on
@@ -3769,7 +3769,7 @@ class Session(_SessionClassMethods, EventTarget):
         marked as expired - a SELECT
         is emitted to refresh the object as well as to
         ensure that the row is still present.
-        If not, :class:`~pybatis.orm.exc.ObjectDeletedError` is raised.
+        If not, :class:`~pbatis.orm.exc.ObjectDeletedError` is raised.
 
         :param entity: a mapped class or :class:`.Mapper` indicating the
          type of entity to be loaded.
@@ -5131,8 +5131,8 @@ class sessionmaker(_SessionClassMethods, Generic[_S]):
 
     e.g.::
 
-        from pybatis import create_engine
-        from pybatis.orm import sessionmaker
+        from pbatis import create_engine
+        from pbatis.orm import sessionmaker
 
         # an Engine, which the Session will use for connection
         # resources

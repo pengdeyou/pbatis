@@ -107,8 +107,8 @@ class MONEY(sqltypes.TypeEngine[str]):
 
         import re
         import decimal
-        from pybatis import Dialect
-        from pybatis import TypeDecorator
+        from pbatis import Dialect
+        from pbatis import TypeDecorator
 
 
         class NumericMoney(TypeDecorator):
@@ -126,8 +126,8 @@ class MONEY(sqltypes.TypeEngine[str]):
     the :meth:`_types.TypeDecorator.column_expression` method as follows::
 
         import decimal
-        from pybatis import cast
-        from pybatis import TypeDecorator
+        from pbatis import cast
+        from pbatis import TypeDecorator
 
 
         class NumericMoney(TypeDecorator):

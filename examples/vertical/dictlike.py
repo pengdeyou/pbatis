@@ -37,18 +37,18 @@ can be used with many common vertical schemas as-is or with minor adaptations.
 
 """
 
-from pybatis import and_
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import Unicode
-from pybatis import UnicodeText
-from pybatis.ext.associationproxy import association_proxy
-from pybatis.ext.declarative import declarative_base
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm.collections import attribute_keyed_dict
+from pbatis import and_
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import Unicode
+from pbatis import UnicodeText
+from pbatis.ext.associationproxy import association_proxy
+from pbatis.ext.declarative import declarative_base
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm.collections import attribute_keyed_dict
 
 
 class ProxiedDictMixin:

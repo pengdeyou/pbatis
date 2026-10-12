@@ -2,42 +2,42 @@ import datetime
 import decimal
 import random
 
-from pybatis import Column
-from pybatis import DDL
-from pybatis import event
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import ForeignKeyConstraint
-from pybatis import Identity
-from pybatis import Index
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import PrimaryKeyConstraint
-from pybatis import schema
-from pybatis import Table
-from pybatis import testing
-from pybatis import types
-from pybatis import types as sqltypes
-from pybatis.dialects import mssql
-from pybatis.dialects.mssql import base
-from pybatis.dialects.mssql.information_schema import tables
-from pybatis.engine import ObjectKind
-from pybatis.engine import ObjectScope
-from pybatis.pool import NullPool
-from pybatis.schema import CreateIndex
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import ComparesTables
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import in_
-from pybatis.testing import is_
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing import provision
-from pybatis.testing.assertions import is_false
+from pbatis import Column
+from pbatis import DDL
+from pbatis import event
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import ForeignKeyConstraint
+from pbatis import Identity
+from pbatis import Index
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import PrimaryKeyConstraint
+from pbatis import schema
+from pbatis import Table
+from pbatis import testing
+from pbatis import types
+from pbatis import types as sqltypes
+from pbatis.dialects import mssql
+from pbatis.dialects.mssql import base
+from pbatis.dialects.mssql.information_schema import tables
+from pbatis.engine import ObjectKind
+from pbatis.engine import ObjectScope
+from pbatis.pool import NullPool
+from pbatis.schema import CreateIndex
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import ComparesTables
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import in_
+from pbatis.testing import is_
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing import provision
+from pbatis.testing.assertions import is_false
 
 
 class ReflectionTest(fixtures.TestBase, ComparesTables, AssertsCompiledSQL):

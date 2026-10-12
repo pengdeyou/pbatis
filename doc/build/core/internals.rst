@@ -5,67 +5,67 @@ Core Internals
 
 Some key internal constructs are listed here.
 
-.. currentmodule:: pybatis
+.. currentmodule:: pbatis
 
-.. autoclass:: pybatis.engine.BindTyping
+.. autoclass:: pbatis.engine.BindTyping
     :members:
 
-.. autoclass:: pybatis.engine.Compiled
+.. autoclass:: pbatis.engine.Compiled
     :members:
 
-.. autoclass:: pybatis.engine.interfaces.DBAPIConnection
-    :members:
-    :undoc-members:
-
-.. autoclass:: pybatis.engine.interfaces.DBAPICursor
+.. autoclass:: pbatis.engine.interfaces.DBAPIConnection
     :members:
     :undoc-members:
 
-.. autoclass:: pybatis.engine.interfaces.DBAPIType
+.. autoclass:: pbatis.engine.interfaces.DBAPICursor
     :members:
     :undoc-members:
 
-.. autoclass:: pybatis.sql.compiler.DDLCompiler
+.. autoclass:: pbatis.engine.interfaces.DBAPIType
+    :members:
+    :undoc-members:
+
+.. autoclass:: pbatis.sql.compiler.DDLCompiler
     :members:
     :inherited-members:
 
-.. autoclass:: pybatis.engine.default.DefaultDialect
+.. autoclass:: pbatis.engine.default.DefaultDialect
     :members:
     :inherited-members:
 
-.. autoclass:: pybatis.engine.Dialect
+.. autoclass:: pbatis.engine.Dialect
     :members:
 
-.. autoclass:: pybatis.engine.default.DefaultExecutionContext
+.. autoclass:: pbatis.engine.default.DefaultExecutionContext
     :members:
 
-.. autoclass:: pybatis.engine.ExecutionContext
+.. autoclass:: pbatis.engine.ExecutionContext
     :members:
 
-.. autoclass:: pybatis.sql.compiler.ExpandedState
+.. autoclass:: pbatis.sql.compiler.ExpandedState
     :members:
 
 
-.. autoclass:: pybatis.sql.compiler.GenericTypeCompiler
+.. autoclass:: pbatis.sql.compiler.GenericTypeCompiler
     :members:
     :inherited-members:
 
 
-.. autoclass:: pybatis.log.Identified
+.. autoclass:: pbatis.log.Identified
     :members:
 
 
-.. autoclass:: pybatis.sql.compiler.IdentifierPreparer
+.. autoclass:: pbatis.sql.compiler.IdentifierPreparer
     :members:
 
 
-.. autoclass:: pybatis.sql.compiler.SQLCompiler
+.. autoclass:: pbatis.sql.compiler.SQLCompiler
     :members:
 
-.. autoclass:: pybatis.sql.compiler.StrSQLCompiler
+.. autoclass:: pbatis.sql.compiler.StrSQLCompiler
     :members:
 
 
-.. autoclass:: pybatis.engine.AdaptedConnection
+.. autoclass:: pbatis.engine.AdaptedConnection
     :members:
 

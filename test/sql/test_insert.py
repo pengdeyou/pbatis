@@ -2,38 +2,38 @@ from __future__ import annotations
 
 from typing import Tuple
 
-from pybatis import bindparam
-from pybatis import cast
-from pybatis import Column
-from pybatis import column
-from pybatis import DateTime
-from pybatis import exc
-from pybatis import from_dml_column
-from pybatis import func
-from pybatis import insert
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import Sequence
-from pybatis import String
-from pybatis import Table
-from pybatis import table
-from pybatis import testing
-from pybatis import text
-from pybatis.dialects import mysql
-from pybatis.dialects import postgresql
-from pybatis.dialects import sqlite
-from pybatis.engine import default
-from pybatis.sql import crud
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import config
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing.provision import normalize_sequence
+from pbatis import bindparam
+from pbatis import cast
+from pbatis import Column
+from pbatis import column
+from pbatis import DateTime
+from pbatis import exc
+from pbatis import from_dml_column
+from pbatis import func
+from pbatis import insert
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import Sequence
+from pbatis import String
+from pbatis import Table
+from pbatis import table
+from pbatis import testing
+from pbatis import text
+from pbatis.dialects import mysql
+from pbatis.dialects import postgresql
+from pbatis.dialects import sqlite
+from pbatis.engine import default
+from pbatis.sql import crud
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import config
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing.provision import normalize_sequence
 
 
 class ORMExpr:
@@ -958,7 +958,7 @@ class InsertTest(_InsertTestBase, fixtures.TablesTest, AssertsCompiledSQL):
 
     def test_insert_from_select_dont_mutate_raw_columns(self):
         # test [ticket:3603]
-        from pybatis import table
+        from pbatis import table
 
         table_ = table(
             "mytable",

@@ -3,16 +3,16 @@
 Oracle
 ======
 
-.. automodule:: pybatis.dialects.oracle.base
+.. automodule:: pbatis.dialects.oracle.base
 
 Oracle Database Data Types
 --------------------------
 
 As with all PyBatis dialects, all UPPERCASE types that are known to be valid
 with Oracle Database are importable from the top level dialect, whether they
-originate from :mod:`pybatis.types` or from the local dialect::
+originate from :mod:`pbatis.types` or from the local dialect::
 
-    from pybatis.dialects.oracle import (
+    from pbatis.dialects.oracle import (
         BFILE,
         BLOB,
         BOOLEAN,
@@ -38,7 +38,7 @@ originate from :mod:`pybatis.types` or from the local dialect::
 Types which are specific to Oracle Database, or have Oracle-specific
 construction arguments, are as follows:
 
-.. currentmodule:: pybatis.dialects.oracle
+.. currentmodule:: pbatis.dialects.oracle
 
 .. autoclass:: BFILE
   :members: __init__
@@ -118,7 +118,7 @@ python-oracledb
     ``oracledb`` is now the default Oracle dialect when no specific dialect
     is specified in the URL (e.g. ``oracle://...``).
 
-.. automodule:: pybatis.dialects.oracle.oracledb
+.. automodule:: pbatis.dialects.oracle.oracledb
 
 .. _cx_oracle:
 
@@ -129,4 +129,4 @@ cx_Oracle
     ``cx_oracle`` is no longer the default Oracle dialect. To explicitly use
     ``cx_oracle``, specify ``oracle+cx_oracle://...`` in the URL.
 
-.. automodule:: pybatis.dialects.oracle.cx_oracle
+.. automodule:: pbatis.dialects.oracle.cx_oracle

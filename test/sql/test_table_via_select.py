@@ -1,23 +1,23 @@
-from pybatis import bindparam
-from pybatis import Column
-from pybatis import CreateTableAs
-from pybatis import CreateView
-from pybatis import Integer
-from pybatis import literal
-from pybatis import MetaData
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import text
-from pybatis.schema import CreateTable
-from pybatis.schema import DropView
-from pybatis.sql import column
-from pybatis.sql import select
-from pybatis.sql import table
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing.assertions import AssertsCompiledSQL
-from pybatis.testing.assertions import expect_warnings
+from pbatis import bindparam
+from pbatis import Column
+from pbatis import CreateTableAs
+from pbatis import CreateView
+from pbatis import Integer
+from pbatis import literal
+from pbatis import MetaData
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import text
+from pbatis.schema import CreateTable
+from pbatis.schema import DropView
+from pbatis.sql import column
+from pbatis.sql import select
+from pbatis.sql import table
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing.assertions import AssertsCompiledSQL
+from pbatis.testing.assertions import expect_warnings
 
 
 class TableViaSelectTest(fixtures.TestBase, AssertsCompiledSQL):
@@ -537,7 +537,7 @@ class TableViaSelectTest(fixtures.TestBase, AssertsCompiledSQL):
         )
 
         # Verify the created table uses the label name for its column
-        from pybatis.testing import eq_
+        from pbatis.testing import eq_
 
         eq_(list(stmt.table.c.keys()), ["aid"])
 

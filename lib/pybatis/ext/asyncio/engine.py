@@ -131,7 +131,7 @@ def create_async_engine(url: Union[str, URL], **kw: Any) -> AsyncEngine:
 
 
 def async_engine_from_config(
-    configuration: Dict[str, Any], prefix: str = "pybatis.", **kwargs: Any
+    configuration: Dict[str, Any], prefix: str = "pbatis.", **kwargs: Any
 ) -> AsyncEngine:
     """Create a new AsyncEngine instance using a configuration dictionary.
 
@@ -209,7 +209,7 @@ class AsyncConnection(  # type: ignore[misc]
     :meth:`_asyncio.AsyncEngine.connect`
     method of :class:`_asyncio.AsyncEngine`::
 
-        from pybatis.ext.asyncio import create_async_engine
+        from pbatis.ext.asyncio import create_async_engine
 
         engine = create_async_engine("postgresql+asyncpg://user:pass@host/dbname")
 
@@ -1023,7 +1023,7 @@ class AsyncEngine(ProxyComparable[Engine], AsyncConnectable):  # type: ignore[mi
     :class:`_asyncio.AsyncEngine` is acquired using the
     :func:`_asyncio.create_async_engine` function::
 
-        from pybatis.ext.asyncio import create_async_engine
+        from pbatis.ext.asyncio import create_async_engine
 
         engine = create_async_engine("postgresql+asyncpg://user:pass@host/dbname")
 
@@ -1295,7 +1295,7 @@ class AsyncEngine(ProxyComparable[Engine], AsyncConnectable):  # type: ignore[mi
 
     @property
     def name(self) -> str:
-        r"""String name of the :class:`~pybatis.engine.interfaces.Dialect`
+        r"""String name of the :class:`~pbatis.engine.interfaces.Dialect`
         in use by this :class:`Engine`.
 
         .. container:: class_bases
@@ -1310,7 +1310,7 @@ class AsyncEngine(ProxyComparable[Engine], AsyncConnectable):  # type: ignore[mi
 
     @property
     def driver(self) -> str:
-        r"""Driver name of the :class:`~pybatis.engine.interfaces.Dialect`
+        r"""Driver name of the :class:`~pbatis.engine.interfaces.Dialect`
         in use by this :class:`Engine`.
 
         .. container:: class_bases

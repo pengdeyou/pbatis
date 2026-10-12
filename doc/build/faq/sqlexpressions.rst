@@ -20,7 +20,7 @@ if we don't use it explicitly):
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import table, column, select
+    >>> from pbatis import table, column, select
     >>> t = table("my_table", column("x"))
     >>> statement = select(t)
     >>> print(str(statement))
@@ -34,7 +34,7 @@ as:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import column
+    >>> from pbatis import column
     >>> print(column("x") == "some value")
     {printsql}x = :x_1
 
@@ -53,7 +53,7 @@ or :class:`.Dialect` object that represents the target database.  Such as
 below, if we have a MySQL database engine, we can stringify a statement in
 terms of the MySQL dialect::
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     engine = create_engine("mysql+pymysql://scott:tiger@localhost/test")
     print(statement.compile(engine))
@@ -62,7 +62,7 @@ More directly, without building up an :class:`_engine.Engine` object we can
 instantiate a :class:`.Dialect` object directly, as below where we
 use a PostgreSQL dialect::
 
-    from pybatis.dialects import postgresql
+    from pbatis.dialects import postgresql
 
     print(statement.compile(dialect=postgresql.dialect()))
 
@@ -101,7 +101,7 @@ stringification in certain circumstances such as that of emitting DDL.
 In order to access this functionality one can use the ``literal_binds``
 flag, passed to ``compile_kwargs``::
 
-    from pybatis.sql import table, column, select
+    from pbatis.sql import table, column, select
 
     t = table("t", column("x"))
 
@@ -154,12 +154,12 @@ datatype::
 
     import uuid
 
-    from pybatis import Column
-    from pybatis import create_engine
-    from pybatis import Integer
-    from pybatis import select
-    from pybatis.dialects.postgresql import UUID
-    from pybatis.orm import declarative_base
+    from pbatis import Column
+    from pbatis import create_engine
+    from pbatis import Integer
+    from pbatis import select
+    from pbatis.dialects.postgresql import UUID
+    from pbatis.orm import declarative_base
 
     Base = declarative_base()
 
@@ -245,13 +245,13 @@ include:
     FROM a
     WHERE a.data = UUID('1bd70375-db17-4d8c-94f1-fc2ef3aada26')
 
-* Use the :ref:`pybatis.ext.compiler_toplevel` extension to render
+* Use the :ref:`pbatis.ext.compiler_toplevel` extension to render
   :class:`_sql.BindParameter` objects in a custom way when a user-defined
   flag is present.  This flag is sent through the ``compile_kwargs``
   dictionary like any other flag::
 
-    from pybatis.ext.compiler import compiles
-    from pybatis.sql.expression import BindParameter
+    from pbatis.ext.compiler import compiles
+    from pbatis.sql.expression import BindParameter
 
 
     @compiles(BindParameter)
@@ -280,7 +280,7 @@ include:
   :class:`_types.TypeDecorator` class may be used to provide custom stringification
   of any datatype using the :meth:`.TypeDecorator.process_literal_param` method::
 
-    from pybatis import TypeDecorator
+    from pbatis import TypeDecorator
 
 
     class UUIDStringify(TypeDecorator):
@@ -292,7 +292,7 @@ include:
   The above datatype needs to be used either explicitly within the model
   or locally within the statement using :func:`_sql.type_coerce`, such as ::
 
-    from pybatis import type_coerce
+    from pbatis import type_coerce
 
     stmt = select(A).where(type_coerce(A.data, UUIDStringify) == uuid.uuid4())
 
@@ -409,8 +409,8 @@ escaping behavior:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import table, column
-    >>> from pybatis.dialects import postgresql
+    >>> from pbatis import table, column
+    >>> from pbatis.dialects import postgresql
     >>> t = table("my_table", column("value % one"), column("value % two"))
     >>> print(t.select().compile(dialect=postgresql.dialect()))
     {printsql}SELECT my_table."value %% one", my_table."value %% two"

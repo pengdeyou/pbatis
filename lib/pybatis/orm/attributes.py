@@ -242,7 +242,7 @@ class QueryableAttribute(
 
     def __reduce__(self) -> Any:
         # this method is only used in terms of the
-        # pybatis.ext.serializer extension
+        # pbatis.ext.serializer extension
         return (
             _queryable_attribute_unreduce,
             (
@@ -505,7 +505,7 @@ def _queryable_attribute_unreduce(
     entity: _ExternalEntityType[Any],
 ) -> Any:
     # this method is only used in terms of the
-    # pybatis.ext.serializer extension
+    # pbatis.ext.serializer extension
     if insp_is_aliased_class(parententity):
         return entity._get_from_serialized(key, mapped_class, parententity)
     else:
@@ -2352,7 +2352,7 @@ class History(NamedTuple):
     The easiest way to get a :class:`.History` object for a particular
     attribute on an object is to use the :func:`_sa.inspect` function::
 
-        from pybatis import inspect
+        from pbatis import inspect
 
         hist = inspect(myobject).attrs.myattribute.history
 
@@ -2705,7 +2705,7 @@ def init_collection(obj: object, key: str) -> CollectionAdapter:
             collection_adapter.append_without_event(elem)
 
     For an easier way to do the above, see
-    :func:`~pybatis.orm.attributes.set_committed_value`.
+    :func:`~pbatis.orm.attributes.set_committed_value`.
 
     :param obj: a mapped object
 

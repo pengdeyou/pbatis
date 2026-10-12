@@ -5,41 +5,41 @@ import time
 from typing import List
 from typing import Optional
 
-from pybatis import exc
-from pybatis import testing
-from pybatis.future import select as future_select
-from pybatis.schema import Column
-from pybatis.schema import ForeignKey
-from pybatis.schema import Table
-from pybatis.sql import and_
-from pybatis.sql import bindparam
-from pybatis.sql import coercions
-from pybatis.sql import column
-from pybatis.sql import func
-from pybatis.sql import join
-from pybatis.sql import lambda_stmt
-from pybatis.sql import lambdas
-from pybatis.sql import literal
-from pybatis.sql import null
-from pybatis.sql import roles
-from pybatis.sql import select
-from pybatis.sql import table
-from pybatis.sql import util as sql_util
-from pybatis.sql.base import ExecutableOption
-from pybatis.sql.cache_key import HasCacheKey
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import ne_
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.types import ARRAY
-from pybatis.types import Boolean
-from pybatis.types import Integer
-from pybatis.types import JSON
-from pybatis.types import String
+from pbatis import exc
+from pbatis import testing
+from pbatis.future import select as future_select
+from pbatis.schema import Column
+from pbatis.schema import ForeignKey
+from pbatis.schema import Table
+from pbatis.sql import and_
+from pbatis.sql import bindparam
+from pbatis.sql import coercions
+from pbatis.sql import column
+from pbatis.sql import func
+from pbatis.sql import join
+from pbatis.sql import lambda_stmt
+from pbatis.sql import lambdas
+from pbatis.sql import literal
+from pbatis.sql import null
+from pbatis.sql import roles
+from pbatis.sql import select
+from pbatis.sql import table
+from pbatis.sql import util as sql_util
+from pbatis.sql.base import ExecutableOption
+from pbatis.sql.cache_key import HasCacheKey
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import ne_
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.types import ARRAY
+from pbatis.types import Boolean
+from pbatis.types import Integer
+from pbatis.types import JSON
+from pbatis.types import String
 
 
 class LambdaElementTest(
@@ -2177,7 +2177,7 @@ class ConcurrencyTest(fixtures.TestBase):
 
         decl_base.metadata.create_all(testing.db)
 
-        from pybatis.orm import Session
+        from pbatis.orm import Session
 
         with testing.db.connect() as conn:
             with Session(conn) as session:
@@ -2198,7 +2198,7 @@ class ConcurrencyTest(fixtures.TestBase):
         NUM_OF_LAMBDAS = 150
 
         code = """
-from pybatis import lambda_stmt, select
+from pbatis import lambda_stmt, select
 
 
 def generate_lambda_stmt(wanted):

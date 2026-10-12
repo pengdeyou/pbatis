@@ -3,68 +3,68 @@ import datetime
 import decimal
 import pickle
 
-from pybatis import ARRAY
-from pybatis import bindparam
-from pybatis import Boolean
-from pybatis import cast
-from pybatis import Column
-from pybatis import Date
-from pybatis import DateTime
-from pybatis import exc
-from pybatis import extract
-from pybatis import Float
-from pybatis import func
-from pybatis import Integer
-from pybatis import JSON
-from pybatis import literal
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import not_
-from pybatis import Numeric
-from pybatis import select
-from pybatis import Sequence
-from pybatis import sql
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import Text
-from pybatis import true
-from pybatis import Unicode
-from pybatis.dialects import mysql
-from pybatis.dialects import oracle
-from pybatis.dialects import postgresql
-from pybatis.dialects import sqlite
-from pybatis.dialects.postgresql import ARRAY as PG_ARRAY
-from pybatis.dialects.postgresql import array
-from pybatis.engine import default
-from pybatis.ext.compiler import compiles
-from pybatis.sql import aggregate_order_by
-from pybatis.sql import column
-from pybatis.sql import functions
-from pybatis.sql import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.sql import operators
-from pybatis.sql import quoted_name
-from pybatis.sql import sqltypes
-from pybatis.sql import table
-from pybatis.sql import util
-from pybatis.sql.compiler import AggregateOrderByStyle
-from pybatis.sql.compiler import BIND_TEMPLATES
-from pybatis.sql.elements import FrameClause
-from pybatis.sql.elements import FrameClauseType
-from pybatis.sql.functions import FunctionElement
-from pybatis.sql.functions import GenericFunction
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import config
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing.assertions import expect_deprecated
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.assertions import expect_warnings
-from pybatis.testing.engines import all_dialects
-from pybatis.testing.provision import normalize_sequence
+from pbatis import ARRAY
+from pbatis import bindparam
+from pbatis import Boolean
+from pbatis import cast
+from pbatis import Column
+from pbatis import Date
+from pbatis import DateTime
+from pbatis import exc
+from pbatis import extract
+from pbatis import Float
+from pbatis import func
+from pbatis import Integer
+from pbatis import JSON
+from pbatis import literal
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import not_
+from pbatis import Numeric
+from pbatis import select
+from pbatis import Sequence
+from pbatis import sql
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import Text
+from pbatis import true
+from pbatis import Unicode
+from pbatis.dialects import mysql
+from pbatis.dialects import oracle
+from pbatis.dialects import postgresql
+from pbatis.dialects import sqlite
+from pbatis.dialects.postgresql import ARRAY as PG_ARRAY
+from pbatis.dialects.postgresql import array
+from pbatis.engine import default
+from pbatis.ext.compiler import compiles
+from pbatis.sql import aggregate_order_by
+from pbatis.sql import column
+from pbatis.sql import functions
+from pbatis.sql import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.sql import operators
+from pbatis.sql import quoted_name
+from pbatis.sql import sqltypes
+from pbatis.sql import table
+from pbatis.sql import util
+from pbatis.sql.compiler import AggregateOrderByStyle
+from pbatis.sql.compiler import BIND_TEMPLATES
+from pbatis.sql.elements import FrameClause
+from pbatis.sql.elements import FrameClauseType
+from pbatis.sql.functions import FunctionElement
+from pbatis.sql.functions import GenericFunction
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import config
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing.assertions import expect_deprecated
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.assertions import expect_warnings
+from pbatis.testing.engines import all_dialects
+from pbatis.testing.provision import normalize_sequence
 
 table1 = table(
     "mytable",
@@ -1098,7 +1098,7 @@ class CompileTest(fixtures.TestBase, AssertsCompiledSQL):
         )
 
     def test_incorrect_none_type(self):
-        from pybatis.sql.expression import FunctionElement
+        from pbatis.sql.expression import FunctionElement
 
         class MissingType(FunctionElement):
             name = "mt"
@@ -1131,7 +1131,7 @@ class CompileTest(fixtures.TestBase, AssertsCompiledSQL):
     def test_as_comparison_annotate(self):
         fn = func.foobar("x", "y", "q", "p", "r").as_comparison(2, 5)
 
-        from pybatis.sql import annotation
+        from pbatis.sql import annotation
 
         fn_annotated = annotation._deep_annotate(fn, {"token": "yes"})
 
@@ -1155,7 +1155,7 @@ class CompileTest(fixtures.TestBase, AssertsCompiledSQL):
             checkparams={"some_comparison_1": "q"},
         )
 
-        from pybatis.sql import visitors
+        from pbatis.sql import visitors
 
         fn_2 = visitors.cloned_traverse(fn, {}, {})
         fn_2.right = literal_column("ABC")
@@ -1405,7 +1405,7 @@ class ReturnTypeTest(AssertsCompiledSQL, fixtures.TestBase):
         )
 
     def test_array_agg_array_literal_explicit_type(self):
-        from pybatis.dialects.postgresql import array
+        from pbatis.dialects.postgresql import array
 
         expr = array([column("data", Integer), column("d2", Integer)])
 
@@ -1455,8 +1455,8 @@ class ExecuteTest(fixtures.TestBase):
         pass
 
     def test_conn_execute(self, connection):
-        from pybatis.sql.expression import FunctionElement
-        from pybatis.ext.compiler import compiles
+        from pbatis.sql.expression import FunctionElement
+        from pbatis.ext.compiler import compiles
 
         class myfunc(FunctionElement):
             inherit_cache = True

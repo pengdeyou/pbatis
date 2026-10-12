@@ -1,60 +1,60 @@
-from pybatis import bindparam
-from pybatis import Column
-from pybatis import delete
-from pybatis import exc
-from pybatis import exists
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import insert
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import literal
-from pybatis import literal_column
-from pybatis import null
-from pybatis import or_
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import text
-from pybatis import true
-from pybatis import union
-from pybatis import update
-from pybatis import util
-from pybatis.dialects.postgresql import distinct_on
-from pybatis.orm import aliased
-from pybatis.orm import column_property
-from pybatis.orm import contains_eager
-from pybatis.orm import deferred
-from pybatis.orm import join as orm_join
-from pybatis.orm import joinedload
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import query_expression
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import undefer
-from pybatis.orm import with_expression
-from pybatis.orm import with_loader_criteria
-from pybatis.orm import with_polymorphic
-from pybatis.sql import and_
-from pybatis.sql import sqltypes
-from pybatis.sql import visitors
-from pybatis.sql.selectable import Join as core_join
-from pybatis.sql.selectable import LABEL_STYLE_DISAMBIGUATE_ONLY
-from pybatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import mock
-from pybatis.testing import Variation
-from pybatis.testing.assertions import expect_deprecated
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.util import resolve_lambda
-from pybatis.util.langhelpers import hybridproperty
+from pbatis import bindparam
+from pbatis import Column
+from pbatis import delete
+from pbatis import exc
+from pbatis import exists
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import insert
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import literal
+from pbatis import literal_column
+from pbatis import null
+from pbatis import or_
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import text
+from pbatis import true
+from pbatis import union
+from pbatis import update
+from pbatis import util
+from pbatis.dialects.postgresql import distinct_on
+from pbatis.orm import aliased
+from pbatis.orm import column_property
+from pbatis.orm import contains_eager
+from pbatis.orm import deferred
+from pbatis.orm import join as orm_join
+from pbatis.orm import joinedload
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import query_expression
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import undefer
+from pbatis.orm import with_expression
+from pbatis.orm import with_loader_criteria
+from pbatis.orm import with_polymorphic
+from pbatis.sql import and_
+from pbatis.sql import sqltypes
+from pbatis.sql import visitors
+from pbatis.sql.selectable import Join as core_join
+from pbatis.sql.selectable import LABEL_STYLE_DISAMBIGUATE_ONLY
+from pbatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import mock
+from pbatis.testing import Variation
+from pbatis.testing.assertions import expect_deprecated
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.util import resolve_lambda
+from pbatis.util.langhelpers import hybridproperty
 from .inheritance import _poly_fixtures
 from .test_query import QueryTest
 from ..sql import test_compiler
@@ -3205,7 +3205,7 @@ class CrudParamOverlapTest(test_compiler.CrudParamOverlapTest):
         type_ = request.param
 
         if type_.orm:
-            from pybatis.orm import declarative_base
+            from pbatis.orm import declarative_base
 
             Base = declarative_base()
 

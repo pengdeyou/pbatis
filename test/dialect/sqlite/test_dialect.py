@@ -3,45 +3,45 @@
 import os
 from tempfile import mkstemp
 
-from pybatis import and_
-from pybatis import Column
-from pybatis import Computed
-from pybatis import create_engine
-from pybatis import DefaultClause
-from pybatis import event
-from pybatis import exc
-from pybatis import func
-from pybatis import inspect
-from pybatis import MetaData
-from pybatis import pool
-from pybatis import schema
-from pybatis import select
-from pybatis import sql
-from pybatis import Table
-from pybatis import testing
-from pybatis import text
-from pybatis import types as sqltypes
-from pybatis import UniqueConstraint
-from pybatis.dialects.sqlite import aiosqlite as aiosqlite_dialect
-from pybatis.dialects.sqlite import base as sqlite
-from pybatis.dialects.sqlite import pysqlite as pysqlite_dialect
-from pybatis.engine.url import make_url
-from pybatis.schema import CreateTable
-from pybatis.schema import FetchedValue
-from pybatis.testing import assert_raises
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import combinations
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import expect_deprecated
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import mock
-from pybatis.types import Boolean
-from pybatis.types import Integer
-from pybatis.types import String
+from pbatis import and_
+from pbatis import Column
+from pbatis import Computed
+from pbatis import create_engine
+from pbatis import DefaultClause
+from pbatis import event
+from pbatis import exc
+from pbatis import func
+from pbatis import inspect
+from pbatis import MetaData
+from pbatis import pool
+from pbatis import schema
+from pbatis import select
+from pbatis import sql
+from pbatis import Table
+from pbatis import testing
+from pbatis import text
+from pbatis import types as sqltypes
+from pbatis import UniqueConstraint
+from pbatis.dialects.sqlite import aiosqlite as aiosqlite_dialect
+from pbatis.dialects.sqlite import base as sqlite
+from pbatis.dialects.sqlite import pysqlite as pysqlite_dialect
+from pbatis.engine.url import make_url
+from pbatis.schema import CreateTable
+from pbatis.schema import FetchedValue
+from pbatis.testing import assert_raises
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import combinations
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import expect_deprecated
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import mock
+from pbatis.types import Boolean
+from pbatis.types import Integer
+from pbatis.types import String
 
 
 def exec_sql(engine, sql, *args, **kwargs):

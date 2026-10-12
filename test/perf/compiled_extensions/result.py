@@ -7,12 +7,12 @@ from types import FunctionType
 from typing import Callable
 from typing import Optional
 
-import pybatis as sa
-from pybatis.dialects import sqlite
-from pybatis.engine import cursor
-from pybatis.engine import result
-from pybatis.engine.default import DefaultExecutionContext
-from pybatis.util.langhelpers import load_uncompiled_module
+import pbatis as sa
+from pbatis.dialects import sqlite
+from pbatis.engine import cursor
+from pbatis.engine import result
+from pbatis.engine.default import DefaultExecutionContext
+from pbatis.util.langhelpers import load_uncompiled_module
 from .base import Case
 from .base import test_case
 
@@ -21,7 +21,7 @@ class _CommonResult(Case):
 
     @staticmethod
     def _load_python_module():
-        from pybatis.engine import _result_cy
+        from pbatis.engine import _result_cy
 
         py_result = load_uncompiled_module(_result_cy)
         assert not py_result._is_compiled()
@@ -242,7 +242,7 @@ class IteratorResult(_CommonResult):
 
     @staticmethod
     def cython():
-        from pybatis.engine import _result_cy
+        from pbatis.engine import _result_cy
 
         assert _result_cy._is_compiled()
 
@@ -285,7 +285,7 @@ class CursorResult(_CommonResult):
 
     @staticmethod
     def cython():
-        from pybatis.engine import _result_cy
+        from pbatis.engine import _result_cy
 
         assert _result_cy._is_compiled()
 

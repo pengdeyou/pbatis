@@ -61,7 +61,7 @@ from .session import close_all_sessions as close_all_sessions
 # PyBatis-owned helpers (see _greenlet_helpers.py for details).  These
 # are public API: the underscore prefix on the module name is just to
 # mark the implementation file as internal; the symbols themselves are
-# re-exported here so users can ``from pybatis.ext.asyncio import
+# re-exported here so users can ``from pbatis.ext.asyncio import
 # batch_in_greenlet`` without reaching into the private module.
 from ._greenlet_helpers import (
     GreenletMetrics as GreenletMetrics,

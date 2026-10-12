@@ -6,7 +6,7 @@
 # the MIT License: https://www.opensource.org/licenses/mit-license.php
 # mypy: allow-untyped-defs, allow-untyped-calls
 
-"""Default implementations of per-dialect pybatis.engine classes.
+"""Default implementations of per-dialect pbatis.engine classes.
 
 These are semi-private implementation classes which are only of importance
 to database dialect authors; dialects will usually use the classes here

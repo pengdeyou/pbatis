@@ -3,32 +3,32 @@
 import datetime
 import json
 
-from pybatis import bindparam
-from pybatis import Column
-from pybatis import exc
-from pybatis import func
-from pybatis import MetaData
-from pybatis import select
-from pybatis import Table
-from pybatis import testing
-from pybatis import text
-from pybatis import types as sqltypes
-from pybatis.dialects.sqlite import base as sqlite
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import mock
-from pybatis.types import Boolean
-from pybatis.types import Date
-from pybatis.types import DateTime
-from pybatis.types import Integer
-from pybatis.types import String
-from pybatis.types import Time
+from pbatis import bindparam
+from pbatis import Column
+from pbatis import exc
+from pbatis import func
+from pbatis import MetaData
+from pbatis import select
+from pbatis import Table
+from pbatis import testing
+from pbatis import text
+from pbatis import types as sqltypes
+from pbatis.dialects.sqlite import base as sqlite
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import mock
+from pbatis.types import Boolean
+from pbatis.types import Date
+from pbatis.types import DateTime
+from pbatis.types import Integer
+from pbatis.types import String
+from pbatis.types import Time
 
 
 def exec_sql(engine, sql, *args, **kwargs):

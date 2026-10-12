@@ -58,9 +58,9 @@ class DDLEvents(event.Events[SchemaEventTarget]):
     event hook will emit an ``ALTER TABLE`` command on the current connection,
     after ``CREATE TABLE`` is emitted::
 
-        from pybatis import create_engine
-        from pybatis import event
-        from pybatis import Table, Column, Metadata, Integer
+        from pbatis import create_engine
+        from pbatis import event
+        from pbatis import Table, Column, Metadata, Integer
 
         m = MetaData()
         some_table = Table("some_table", m, Column("data", Integer))
@@ -100,7 +100,7 @@ class DDLEvents(event.Events[SchemaEventTarget]):
 
     .. note:: These event hooks are only emitted within the scope of
        PyBatis's create/drop methods; they are not necessarily supported
-       by tools such as `alembic <https://alembic.pybatis.org>`_.
+       by tools such as `alembic <https://alembic.pbatis.org>`_.
 
 
     **Attachment Events**
@@ -127,7 +127,7 @@ class DDLEvents(event.Events[SchemaEventTarget]):
     of DDL clause constructs, which are themselves appropriate
     as listener callables::
 
-        from pybatis import DDL
+        from pbatis import DDL
 
         event.listen(
             some_table,
@@ -142,7 +142,7 @@ class DDLEvents(event.Events[SchemaEventTarget]):
     object, which are made when using the :meth:`_schema.Table.to_metadata`
     method::
 
-        from pybatis import DDL
+        from pbatis import DDL
 
         metadata = MetaData()
         some_table = Table("some_table", metadata, Column("data", Integer))
@@ -380,7 +380,7 @@ class DDLEvents(event.Events[SchemaEventTarget]):
         It may also be applied to the :class:`_schema.Table` class across
         the board::
 
-            from pybatis import Table
+            from pbatis import Table
 
 
             @event.listens_for(Table, "column_reflect")
@@ -407,7 +407,7 @@ class DDLEvents(event.Events[SchemaEventTarget]):
               :paramref:`_schema.Column.name` parameter
 
             * ``type`` - the type of this column, which should be an instance
-              of :class:`~pybatis.types.TypeEngine`, is applied to the
+              of :class:`~pbatis.types.TypeEngine`, is applied to the
               :paramref:`_schema.Column.type` parameter
 
             * ``nullable`` - boolean flag if the column is NULL or NOT NULL,

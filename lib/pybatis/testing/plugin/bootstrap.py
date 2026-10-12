@@ -44,7 +44,7 @@ def load_file_as_module(name):
 
 if to_bootstrap == "pytest":
     sys.modules["sqla_plugin_base"] = load_file_as_module("plugin_base")
-    sys.modules["sqla_plugin_base"].bootstrapped_as_pybatis = True
+    sys.modules["sqla_plugin_base"].bootstrapped_as_pbatis = True
     sys.modules["sqla_pytestplugin"] = load_file_as_module("pytestplugin")
 else:
     raise Exception("unknown bootstrap: %s" % to_bootstrap)  # noqa

@@ -15,7 +15,7 @@ from dogpile.cache.api import CacheBackend
 from dogpile.cache.api import NO_VALUE
 from dogpile.cache.region import register_backend
 
-from pybatis import select
+from pbatis import select
 from . import environment
 from .caching_query import FromCache
 from .environment import regions
@@ -61,7 +61,7 @@ class ScopedSessionBackend(CacheBackend):
         return cache_dict
 
 
-register_backend("pybatis.session", __name__, "ScopedSessionBackend")
+register_backend("pbatis.session", __name__, "ScopedSessionBackend")
 
 
 if __name__ == "__main__":
@@ -69,7 +69,7 @@ if __name__ == "__main__":
     # pointing to the scoped_session declared in the example
     # environment.
     regions["local_session"] = make_region().configure(
-        "pybatis.session", arguments={"scoped_session": Session}
+        "pbatis.session", arguments={"scoped_session": Session}
     )
 
     from .model import Person

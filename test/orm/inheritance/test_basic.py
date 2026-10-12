@@ -1,57 +1,57 @@
-from pybatis import Boolean
-from pybatis import case
-from pybatis import column
-from pybatis import event
-from pybatis import exc as sa_exc
-from pybatis import ForeignKey
-from pybatis import ForeignKeyConstraint
-from pybatis import func
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import table
-from pybatis import testing
-from pybatis import util
-from pybatis.orm import attributes
-from pybatis.orm import class_mapper
-from pybatis.orm import clear_mappers
-from pybatis.orm import column_property
-from pybatis.orm import composite
-from pybatis.orm import declarative_base
-from pybatis.orm import deferred
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import joinedload
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import object_mapper
-from pybatis.orm import polymorphic_union
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import synonym
-from pybatis.orm.util import instance_str
-from pybatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import mock
-from pybatis.testing import provision
-from pybatis.testing.assertions import assert_warns_message
-from pybatis.testing.assertsql import AllOf
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.assertsql import Conditional
-from pybatis.testing.assertsql import Or
-from pybatis.testing.assertsql import RegexSQL
-from pybatis.testing.entities import BasicEntity
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import Boolean
+from pbatis import case
+from pbatis import column
+from pbatis import event
+from pbatis import exc as sa_exc
+from pbatis import ForeignKey
+from pbatis import ForeignKeyConstraint
+from pbatis import func
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import table
+from pbatis import testing
+from pbatis import util
+from pbatis.orm import attributes
+from pbatis.orm import class_mapper
+from pbatis.orm import clear_mappers
+from pbatis.orm import column_property
+from pbatis.orm import composite
+from pbatis.orm import declarative_base
+from pbatis.orm import deferred
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import joinedload
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import object_mapper
+from pbatis.orm import polymorphic_union
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import synonym
+from pbatis.orm.util import instance_str
+from pbatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import mock
+from pbatis.testing import provision
+from pbatis.testing.assertions import assert_warns_message
+from pbatis.testing.assertsql import AllOf
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.assertsql import Conditional
+from pbatis.testing.assertsql import Or
+from pbatis.testing.assertsql import RegexSQL
+from pbatis.testing.entities import BasicEntity
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class O2MTest(fixtures.MappedTest):
@@ -2941,7 +2941,7 @@ class OptimizedLoadTest(fixtures.MappedTest):
             raise KeyError(key)
 
         with mock.patch(
-            "pybatis.engine.result.ResultMetaData._key_fallback",
+            "pbatis.engine.result.ResultMetaData._key_fallback",
             _key_fallback,
         ):
             eq_(s1.sub, "s1sub")

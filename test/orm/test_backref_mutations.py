@@ -9,15 +9,15 @@ UPDATE in the database.
 
 """
 
-from pybatis import testing
-from pybatis import text
-from pybatis.orm import attributes
-from pybatis.orm import backref
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.testing import eq_
-from pybatis.testing import is_
-from pybatis.testing.fixtures import fixture_session
+from pbatis import testing
+from pbatis import text
+from pbatis.orm import attributes
+from pbatis.orm import backref
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.testing import eq_
+from pbatis.testing import is_
+from pbatis.testing.fixtures import fixture_session
 from test.orm import _fixtures
 
 

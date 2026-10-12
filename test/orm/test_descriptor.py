@@ -1,16 +1,16 @@
-from pybatis import Column
-from pybatis import func
-from pybatis import Integer
-from pybatis import String
-from pybatis.orm import aliased
-from pybatis.orm import declarative_base
-from pybatis.orm import descriptor_props
-from pybatis.orm.interfaces import PropComparator
-from pybatis.orm.properties import ColumnProperty
-from pybatis.sql import column
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.util import partial
+from pbatis import Column
+from pbatis import func
+from pbatis import Integer
+from pbatis import String
+from pbatis.orm import aliased
+from pbatis.orm import declarative_base
+from pbatis.orm import descriptor_props
+from pbatis.orm.interfaces import PropComparator
+from pbatis.orm.properties import ColumnProperty
+from pbatis.sql import column
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.util import partial
 
 
 class MockDescriptor(descriptor_props.DescriptorProperty):

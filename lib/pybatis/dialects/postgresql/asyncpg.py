@@ -22,7 +22,7 @@ extension package.
 This dialect should normally be used only with the
 :func:`_asyncio.create_async_engine` engine creation function::
 
-    from pybatis.ext.asyncio import create_async_engine
+    from pbatis.ext.asyncio import create_async_engine
 
     engine = create_async_engine(
         "postgresql+asyncpg://user:pass@hostname/dbname"
@@ -146,7 +146,7 @@ a prepared statement is prepared::
 
    https://gitee.com/MagicStack/asyncpg/issues/837
 
-   https://gitee.com/pybatis/pybatis-plus/issues/6467
+   https://gitee.com/pbatis/PBatis/issues/6467
 
 .. warning:: When using PGBouncer, to prevent a buildup of useless prepared statements in
    your application, it's important to use the :class:`.NullPool` pool

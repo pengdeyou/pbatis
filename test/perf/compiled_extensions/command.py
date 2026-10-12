@@ -3,7 +3,7 @@ from datetime import datetime
 import math
 import subprocess
 
-import pybatis as sa
+import pbatis as sa
 from .base import Case
 
 if True:

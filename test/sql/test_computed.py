@@ -1,16 +1,16 @@
-from pybatis import Column
-from pybatis import Computed
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import Table
-from pybatis.exc import ArgumentError
-from pybatis.schema import CreateTable
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import combinations
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_not
+from pbatis import Column
+from pbatis import Computed
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import Table
+from pbatis.exc import ArgumentError
+from pbatis.schema import CreateTable
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import combinations
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_not
 
 
 class DDLComputedTest(fixtures.TestBase, AssertsCompiledSQL):

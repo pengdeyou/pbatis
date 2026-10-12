@@ -8,7 +8,7 @@
 
 .. doctest-include _deferred_setup.rst
 
-.. currentmodule:: pybatis.orm
+.. currentmodule:: pbatis.orm
 
 .. _loading_columns:
 
@@ -59,8 +59,8 @@ columns ``.title``, ``.summary`` and ``.cover_photo``. Using
 :func:`_orm.load_only` we can instruct the ORM to only load the
 ``.title`` and ``.summary`` columns up front::
 
-    >>> from pybatis import select
-    >>> from pybatis.orm import load_only
+    >>> from pbatis import select
+    >>> from pbatis.orm import load_only
     >>> stmt = select(Book).options(load_only(Book.title, Book.summary))
     >>> books = session.scalars(stmt).all()
     {execsql}SELECT book.id, book.title, book.summary
@@ -150,7 +150,7 @@ option object, when objects are loaded for the relationship, the
 SELECT emitted will only refer to the ``title`` column
 in addition to primary key column::
 
-    >>> from pybatis.orm import selectinload
+    >>> from pbatis.orm import selectinload
     >>> stmt = select(User).options(selectinload(User.books).load_only(Book.title))
     >>> for user in session.scalars(stmt):
     ...     print(f"{user.fullname}   {[b.title for b in user.books]}")
@@ -177,7 +177,7 @@ option, which in this case will retain the default relationship loading
 style of ``"lazy"``, and applying our custom :func:`_orm.load_only` rule to
 the SELECT statement emitted for each ``User.books`` collection::
 
-    >>> from pybatis.orm import defaultload
+    >>> from pbatis.orm import defaultload
     >>> stmt = select(User).options(defaultload(User.books).load_only(Book.title))
     >>> for user in session.scalars(stmt):
     ...     print(f"{user.fullname}   {[b.title for b in user.books]}")
@@ -206,7 +206,7 @@ The :func:`_orm.defer` loader option is a more fine grained alternative to
 ``.cover_photo`` column, leaving the behavior of all other columns
 unchanged::
 
-    >>> from pybatis.orm import defer
+    >>> from pbatis.orm import defer
     >>> stmt = select(Book).where(Book.owner_id == 2).options(defer(Book.cover_photo))
     >>> books = session.scalars(stmt).all()
     {execsql}SELECT book.id, book.owner_id, book.title, book.summary
@@ -274,7 +274,7 @@ access::
   {stop}>>> book.cover_photo
   Traceback (most recent call last):
   ...
-  pybatis.exc.InvalidRequestError: 'Book.cover_photo' is not available due to raiseload=True
+  pbatis.exc.InvalidRequestError: 'Book.cover_photo' is not available due to raiseload=True
 
 When using :func:`_orm.load_only` to name a specific set of non-deferred
 columns, ``raiseload`` behavior may be applied to the remaining columns
@@ -292,7 +292,7 @@ to all deferred attributes::
   {stop}>>> book.summary
   Traceback (most recent call last):
   ...
-  pybatis.exc.InvalidRequestError: 'Book.summary' is not available due to raiseload=True
+  pbatis.exc.InvalidRequestError: 'Book.summary' is not available due to raiseload=True
 
 .. note::
 
@@ -385,14 +385,14 @@ to the :paramref:`_orm.registry.map_imperatively.properties` dictionary:
 
 .. sourcecode:: python
 
-    from pybatis import Blob
-    from pybatis import Column
-    from pybatis import ForeignKey
-    from pybatis import Integer
-    from pybatis import String
-    from pybatis import Table
-    from pybatis import Text
-    from pybatis.orm import registry
+    from pbatis import Blob
+    from pbatis import Column
+    from pbatis import ForeignKey
+    from pbatis import Integer
+    from pbatis import String
+    from pbatis import Table
+    from pbatis import Text
+    from pbatis.orm import registry
 
     mapper_registry = registry()
 
@@ -424,7 +424,7 @@ when mapped SQL expressions should be loaded on a deferred basis:
 
 .. sourcecode:: python
 
-    from pybatis.orm import deferred
+    from pbatis.orm import deferred
 
 
     class User(Base):
@@ -453,7 +453,7 @@ of the mapping.   For example we may apply :func:`_orm.undefer` to the
 ``Book.summary`` column, which is indicated in the previous mapping
 as deferred::
 
-    >>> from pybatis.orm import undefer
+    >>> from pbatis.orm import undefer
     >>> book = session.scalar(select(Book).where(Book.id == 2).options(undefer(Book.summary)))
     {execsql}SELECT book.id, book.owner_id, book.title, book.summary
     FROM book
@@ -524,7 +524,7 @@ as introduced in the preceding section, the
 entire group may be indicated to load eagerly using the :func:`_orm.undefer_group`
 option, passing the string name of the group to be eagerly loaded::
 
-    >>> from pybatis.orm import undefer_group
+    >>> from pbatis.orm import undefer_group
     >>> book = session.scalar(
     ...     select(Book).where(Book.id == 2).options(undefer_group("book_attrs"))
     ... )
@@ -593,7 +593,7 @@ by default not loadable::
     {stop}>>> book.summary
     Traceback (most recent call last):
     ...
-    pybatis.exc.InvalidRequestError: 'Book.summary' is not available due to raiseload=True
+    pbatis.exc.InvalidRequestError: 'Book.summary' is not available due to raiseload=True
 
 Only by overriding their behavior at query time, typically using
 :func:`_orm.undefer` or :func:`_orm.undefer_group`, or less commonly
@@ -656,7 +656,7 @@ column to a query which includes a JOIN to ``Book`` as well as a GROUP BY
 owner id.  This will yield :class:`.Row` objects that each contain two
 entries, one for ``User`` and one for ``func.count(Book.id)``::
 
-    >>> from pybatis import func
+    >>> from pbatis import func
     >>> stmt = select(User, func.count(Book.id)).join_from(User, Book).group_by(Book.owner_id)
     >>> for user, book_count in session.execute(stmt):
     ...     print(f"Username: {user.name}  Number of books: {book_count}")
@@ -703,7 +703,7 @@ we add a new attribute ``User.book_count`` to ``User``.  This ORM mapped attribu
 is read-only and has no default value; accessing it on a loaded instance will
 normally produce ``None``::
 
-    >>> from pybatis.orm import query_expression
+    >>> from pbatis.orm import query_expression
     >>> class User(Base):
     ...     __tablename__ = "user_account"
     ...     id: Mapped[int] = mapped_column(primary_key=True)
@@ -720,7 +720,7 @@ it with data from a SQL expression using the
 to each ``User`` object as it's loaded::
 
 
-    >>> from pybatis.orm import with_expression
+    >>> from pbatis.orm import with_expression
     >>> stmt = (
     ...     select(User)
     ...     .join_from(User, Book)
@@ -854,7 +854,7 @@ querying technique described at :ref:`orm_queryguide_unions`, adding an
 option with :func:`_orm.with_expression` to extract this SQL expression
 onto newly loaded instances of ``A``::
 
-    >>> from pybatis import union_all
+    >>> from pbatis import union_all
     >>> s1 = (
     ...     select(User, func.count(Book.id).label("book_count"))
     ...     .join_from(User, Book)

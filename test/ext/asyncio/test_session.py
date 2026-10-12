@@ -4,50 +4,50 @@ import contextlib
 from typing import List
 from typing import Optional
 
-from pybatis import event
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Identity
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import select
-from pybatis import Sequence
-from pybatis import String
-from pybatis import testing
-from pybatis import update
-from pybatis.ext.asyncio import async_object_session
-from pybatis.ext.asyncio import async_scoped_session
-from pybatis.ext.asyncio import async_sessionmaker
-from pybatis.ext.asyncio import AsyncAttrs
-from pybatis.ext.asyncio import AsyncSession
-from pybatis.ext.asyncio import close_all_sessions
-from pybatis.ext.asyncio import exc as async_exc
-from pybatis.ext.asyncio.base import ReversibleProxy
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
-from pybatis.testing import async_test
-from pybatis.testing import config
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_not
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing.assertions import expect_deprecated
-from pybatis.testing.assertions import in_
-from pybatis.testing.assertions import is_false
-from pybatis.testing.assertions import not_in
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.provision import normalize_sequence
-from pybatis.testing.schema import Column
+from pbatis import event
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Identity
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import select
+from pbatis import Sequence
+from pbatis import String
+from pbatis import testing
+from pbatis import update
+from pbatis.ext.asyncio import async_object_session
+from pbatis.ext.asyncio import async_scoped_session
+from pbatis.ext.asyncio import async_sessionmaker
+from pbatis.ext.asyncio import AsyncAttrs
+from pbatis.ext.asyncio import AsyncSession
+from pbatis.ext.asyncio import close_all_sessions
+from pbatis.ext.asyncio import exc as async_exc
+from pbatis.ext.asyncio.base import ReversibleProxy
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
+from pbatis.testing import async_test
+from pbatis.testing import config
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_not
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing.assertions import expect_deprecated
+from pbatis.testing.assertions import in_
+from pbatis.testing.assertions import is_false
+from pbatis.testing.assertions import not_in
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.provision import normalize_sequence
+from pbatis.testing.schema import Column
 from .test_engine import AsyncFixture as _AsyncFixture
 from ...orm import _fixtures
 from ...orm.test_bind import BindAttributeTest as _BindAttributeTest
@@ -1347,7 +1347,7 @@ class AsyncProxyTest(AsyncFixture):
         is_(inspect(u1).async_session, None)
 
     def test_inspect_session_no_asyncio_imported(self):
-        with mock.patch("pybatis.orm.state._async_provider", None):
+        with mock.patch("pbatis.orm.state._async_provider", None):
             User = self.classes.User
 
             s1 = Session(testing.db)

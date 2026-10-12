@@ -4,50 +4,50 @@ import dataclasses
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from pybatis import column
-from pybatis import delete
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import from_dml_column
-from pybatis import func
-from pybatis import insert
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import LABEL_STYLE_DISAMBIGUATE_ONLY
-from pybatis import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis import literal_column
-from pybatis import Numeric
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import tuple_
-from pybatis.ext import hybrid
-from pybatis.orm import aliased
-from pybatis.orm import column_property
-from pybatis.orm import declarative_base
-from pybatis.orm import declared_attr
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import synonym
-from pybatis.orm.context import _ORMSelectCompileState
-from pybatis.sql import coercions
-from pybatis.sql import operators
-from pybatis.sql import roles
-from pybatis.sql import update
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_not
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.assertsql import Conditional
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
+from pbatis import column
+from pbatis import delete
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import from_dml_column
+from pbatis import func
+from pbatis import insert
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import LABEL_STYLE_DISAMBIGUATE_ONLY
+from pbatis import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis import literal_column
+from pbatis import Numeric
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import tuple_
+from pbatis.ext import hybrid
+from pbatis.orm import aliased
+from pbatis.orm import column_property
+from pbatis.orm import declarative_base
+from pbatis.orm import declared_attr
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import synonym
+from pbatis.orm.context import _ORMSelectCompileState
+from pbatis.sql import coercions
+from pbatis.sql import operators
+from pbatis.sql import roles
+from pbatis.sql import update
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_not
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.assertsql import Conditional
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
 
 
 class PropertyComparatorTest(fixtures.TestBase, AssertsCompiledSQL):
@@ -1575,7 +1575,7 @@ class BulkUpdateTest(fixtures.DeclarativeMappedTest, AssertsCompiledSQL):
 
 
 if TYPE_CHECKING:
-    from pybatis.sql import SQLColumnExpression
+    from pbatis.sql import SQLColumnExpression
 
 
 @dataclasses.dataclass(eq=False)
@@ -1985,7 +1985,7 @@ class SpecialObjectTest(fixtures.TestBase, AssertsCompiledSQL):
 
     @classmethod
     def setup_test_class(cls):
-        from pybatis import literal
+        from pbatis import literal
 
         symbols = ("usd", "gbp", "cad", "eur", "aud")
         currency_lookup = {

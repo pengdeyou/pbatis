@@ -11,19 +11,19 @@ Each element within this module describes a database entity which can be
 created and dropped, or is otherwise part of such an entity.  Examples include
 tables, columns, sequences, and indexes.
 
-All entities are subclasses of :class:`~pybatis.schema.SchemaItem`, and as
+All entities are subclasses of :class:`~pbatis.schema.SchemaItem`, and as
 defined in this module they are intended to be agnostic of any vendor-specific
 constructs.
 
 A collection of entities are grouped into a unit called
-:class:`~pybatis.schema.MetaData`. MetaData serves as a logical grouping of
+:class:`~pbatis.schema.MetaData`. MetaData serves as a logical grouping of
 schema elements, and can also be associated with an actual database connection
 such that operations involving the contained elements can contact the database
 as needed.
 
 Two of the elements here also build upon their "syntactic" counterparts, which
-are defined in :class:`~pybatis.sql.expression.`, specifically
-:class:`~pybatis.schema.Table` and :class:`~pybatis.schema.Column`.
+are defined in :class:`~pbatis.sql.expression.`, specifically
+:class:`~pbatis.schema.Table` and :class:`~pbatis.schema.Column`.
 Since these objects are part of the SQL expression language, they are usable
 as components in SQL expressions.
 
@@ -341,7 +341,7 @@ class Table(
 
     e.g.::
 
-        from pybatis import Table, MetaData, Integer, String, Column
+        from pbatis import Table, MetaData, Integer, String, Column
 
         metadata = MetaData()
 
@@ -364,7 +364,7 @@ class Table(
     May also be defined as "typed table" by passing a subclass of
     :class:`_schema.TypedColumns` as the 3rd argument::
 
-        from pybatis import TypedColumns, select
+        from pbatis import TypedColumns, select
 
 
         class user_cols(TypedColumns):
@@ -386,7 +386,7 @@ class Table(
         stmt1 = user.select()
         stmt2 = sa.select(user)
 
-    The :attr:`pybatis.sql._annotated_cols.HasRowPos.__row_pos__`
+    The :attr:`pbatis.sql._annotated_cols.HasRowPos.__row_pos__`
     annotation is optional, and it's used to infer the types in a
     :class:`_sql.Select` when selecting the complete table.
     If a :class:`_schema.TypedColumns` does not define it,
@@ -1039,7 +1039,7 @@ class Table(
 
         E.g.::
 
-            from pybatis.schema import CreateTable
+            from pbatis.schema import CreateTable
 
             table.set_creator_ddl(CreateTable(table, if_not_exists=True))
 
@@ -1061,7 +1061,7 @@ class Table(
 
         E.g.::
 
-            from pybatis.schema import DropTable
+            from pbatis.schema import DropTable
 
             table.set_dropper_ddl(DropTable(table, if_exists=True))
 
@@ -1499,7 +1499,7 @@ class Table(
         :param replace_existing: When ``True``, allows replacing existing
             columns. When ``False``, the default, an warning will be raised
             if a column with the same ``.key`` already exists. A future
-            version of pybatis will instead rise a warning.
+            version of pbatis will instead rise a warning.
 
             .. versionadded:: 1.4.0
 
@@ -1836,10 +1836,10 @@ class Column(DialectKWArgs, SchemaItem, ColumnClause[_T], Named[_T]):
           The name field may be omitted at construction time and applied
           later, at any time before the Column is associated with a
           :class:`_schema.Table`.  This is to support convenient
-          usage within the :mod:`~pybatis.ext.declarative` extension.
+          usage within the :mod:`~pbatis.ext.declarative` extension.
 
         :param type\_: The column's type, indicated using an instance which
-          subclasses :class:`~pybatis.types.TypeEngine`.  If no arguments
+          subclasses :class:`~pbatis.types.TypeEngine`.  If no arguments
           are required for the type, the class of the type can be sent
           as well, e.g.::
 
@@ -2130,7 +2130,7 @@ class Column(DialectKWArgs, SchemaItem, ColumnClause[_T], Named[_T]):
                 setting this parameter to ``True`` explicitly.
 
         :param onupdate: A scalar, Python callable, or
-            :class:`~pybatis.sql.expression.ClauseElement` representing a
+            :class:`~pbatis.sql.expression.ClauseElement` representing a
             default value to be applied to the column within UPDATE
             statements, which will be invoked upon update if this column is not
             present in the SET clause of the update. This is a shortcut to
@@ -2148,7 +2148,7 @@ class Column(DialectKWArgs, SchemaItem, ColumnClause[_T], Named[_T]):
             :class:`.PrimaryKeyConstraint` object.
 
         :param server_default: A :class:`.FetchedValue` instance, str, Unicode
-            or :func:`~pybatis.sql.expression.text` construct representing
+            or :func:`~pbatis.sql.expression.text` construct representing
             the DDL DEFAULT value for the column.
 
             String types will be emitted as-is, surrounded by single quotes::
@@ -2161,7 +2161,7 @@ class Column(DialectKWArgs, SchemaItem, ColumnClause[_T], Named[_T]):
 
                 x TEXT DEFAULT 'val'
 
-            A :func:`~pybatis.sql.expression.text` expression will be
+            A :func:`~pbatis.sql.expression.text` expression will be
             rendered as-is, without quotes::
 
                 Column("y", DateTime, server_default=text("NOW()"))
@@ -2178,9 +2178,9 @@ class Column(DialectKWArgs, SchemaItem, ColumnClause[_T], Named[_T]):
             This parameter can also accept complex combinations of contextually
             valid PyBatis expressions or constructs::
 
-                from pybatis import create_engine
-                from pybatis import Table, Column, MetaData, ARRAY, Text
-                from pybatis.dialects.postgresql import array
+                from pbatis import create_engine
+                from pbatis import Table, Column, MetaData, ARRAY, Text
+                from pbatis.dialects.postgresql import array
 
                 engine = create_engine(
                     "postgresql+psycopg2://scott:tiger@localhost/mydatabase"
@@ -3552,7 +3552,7 @@ class ForeignKey(DialectKWArgs, SchemaItem):
         :attr:`_schema.ForeignKey.target_fullname` it is available in all
         cases, including when one of the names contains a dot::
 
-            >>> from pybatis import Column, ForeignKey, Integer, MetaData, Table
+            >>> from pbatis import Column, ForeignKey, Integer, MetaData, Table
             >>> m = MetaData()
             >>> r = Table("my.tbl", m, Column("z", Integer, primary_key=True))
             >>> t = Table("t", m, Column("a", Integer, ForeignKey(r.c.z)))
@@ -4238,7 +4238,7 @@ class ColumnElementColumnDefault(ColumnDefault):
         )
 
     @util.memoized_property
-    @util.preload_module("pybatis.sql.functions")
+    @util.preload_module("pbatis.sql.functions")
     def _is_monotonic_fn(self) -> bool:
         functions = util.preloaded.sql_functions
         return (
@@ -4247,7 +4247,7 @@ class ColumnElementColumnDefault(ColumnDefault):
         )
 
     @util.memoized_property
-    @util.preload_module("pybatis.sql.sqltypes")
+    @util.preload_module("pbatis.sql.sqltypes")
     def _arg_is_typed(self) -> bool:
         sqltypes = util.preloaded.sql_sqltypes
 
@@ -4640,7 +4640,7 @@ class Sequence(HasSchemaAttr, IdentityOptions, DefaultGenerator):
         else:
             self.metadata = None
 
-    @util.preload_module("pybatis.sql.functions")
+    @util.preload_module("pbatis.sql.functions")
     def next_value(self) -> Function[int]:
         """Return a :class:`.next_value` function element
         which will render the appropriate increment function
@@ -4800,7 +4800,7 @@ class DefaultClause(FetchedValue):
         self.reflected = _reflected
 
     @util.memoized_property
-    @util.preload_module("pybatis.sql.functions")
+    @util.preload_module("pbatis.sql.functions")
     def _is_monotonic_fn(self) -> bool:
         functions = util.preloaded.sql_functions
         return (
@@ -5964,7 +5964,7 @@ class Index(
     To support functional or expression-based indexes in this form, the
     :func:`_expression.text` construct may be used::
 
-        from pybatis import text
+        from pbatis import text
 
         Table(
             "sometable",
@@ -6487,7 +6487,7 @@ class MetaData(HasSchemaAttr):
         **dialect_kwargs: Any,
     ) -> None: ...
 
-    @util.preload_module("pybatis.engine.reflection")
+    @util.preload_module("pbatis.engine.reflection")
     def reflect(
         self,
         bind: Union[Engine, Connection],
@@ -6798,7 +6798,7 @@ class Computed(FetchedValue, SchemaItem):
     The :class:`.Computed` construct is an inline construct added to the
     argument list of a :class:`_schema.Column` object::
 
-        from pybatis import Computed
+        from pbatis import Computed
 
         Table(
             "square",
@@ -6905,7 +6905,7 @@ class Identity(IdentityOptions, FetchedValue, SchemaItem):
     The :class:`.Identity` construct is an inline construct added to the
     argument list of a :class:`_schema.Column` object::
 
-        from pybatis import Identity
+        from pbatis import Identity
 
         Table(
             "foo",

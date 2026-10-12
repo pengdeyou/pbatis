@@ -1,6 +1,6 @@
 """Illustrate how to load some data, and cache the results."""
 
-from pybatis import select
+from pbatis import select
 from .caching_query import FromCache
 from .environment import cache
 from .environment import Session

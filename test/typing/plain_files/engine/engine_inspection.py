@@ -1,11 +1,11 @@
 import typing
 from typing import assert_type
 
-from pybatis import create_engine
-from pybatis import inspect
-from pybatis.engine import Inspector
-from pybatis.engine.base import Engine
-from pybatis.engine.interfaces import ReflectedColumn
+from pbatis import create_engine
+from pbatis import inspect
+from pbatis.engine import Inspector
+from pbatis.engine.base import Engine
+from pbatis.engine.interfaces import ReflectedColumn
 
 e = create_engine("sqlite://")
 

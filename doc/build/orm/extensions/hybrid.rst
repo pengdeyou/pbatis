@@ -3,7 +3,7 @@
 Hybrid Attributes
 =================
 
-.. automodule:: pybatis.ext.hybrid
+.. automodule:: pbatis.ext.hybrid
 
 API Reference
 -------------

@@ -61,7 +61,7 @@ of the object, including:
 
 E.g.::
 
-  >>> from pybatis import inspect
+  >>> from pbatis import inspect
   >>> insp = inspect(my_object)
   >>> insp.persistent
   True
@@ -76,7 +76,7 @@ E.g.::
 Session Attributes
 ------------------
 
-The :class:`~pybatis.orm.session.Session` itself acts somewhat like a
+The :class:`~pbatis.orm.session.Session` itself acts somewhat like a
 set-like collection. All items present may be accessed using the iterator
 interface::
 
@@ -117,7 +117,7 @@ Session Referencing Behavior
 
 Objects within the session are *weakly referenced*. This
 means that when they are dereferenced in the outside application, they fall
-out of scope from within the :class:`~pybatis.orm.session.Session` as well
+out of scope from within the :class:`~pbatis.orm.session.Session` as well
 and are subject to garbage collection by the Python interpreter. The
 exceptions to this include objects which are pending, objects which are marked
 as deleted, or persistent objects which have pending changes on them. After a
@@ -137,7 +137,7 @@ An event based approach is also feasible.  A simple recipe that provides
 "strong referencing" behavior for all objects as they remain within
 the :term:`persistent` state is as follows::
 
-    from pybatis import event
+    from pbatis import event
 
 
     def strong_reference_session(session):
@@ -171,14 +171,14 @@ objects as they leave the persistent state.
 The above function may be called for any :class:`.Session` in order to
 provide strong-referencing behavior on a per-:class:`.Session` basis::
 
-    from pybatis.orm import Session
+    from pbatis.orm import Session
 
     my_session = Session()
     strong_reference_session(my_session)
 
 It may also be called for any :class:`.sessionmaker`::
 
-    from pybatis.orm import sessionmaker
+    from pbatis.orm import sessionmaker
 
     maker = sessionmaker()
     strong_reference_session(maker)
@@ -242,7 +242,7 @@ new session. Here's some examples:
   structure. Later, when the file has changed, the same
   process can be re-run, producing a slightly different
   object structure, which can then be ``merged`` in again,
-  and the :class:`~pybatis.orm.session.Session` will
+  and the :class:`~pbatis.orm.session.Session` will
   automatically update the database to reflect those
   changes, loading each object from the database by primary key and
   then updating its state with the new state given.
@@ -317,7 +317,7 @@ A surprise would occur if we said this::
     >>> a1.user = u1
     >>> a1 = session.merge(a1)
     >>> session.commit()
-    pybatis.orm.exc.FlushError: New instance <Address at 0x1298f50>
+    pbatis.orm.exc.FlushError: New instance <Address at 0x1298f50>
     with identity key (<class '__main__.Address'>, (1,)) conflicts with
     persistent instance <Address at 0x12a25d0>
 
@@ -357,7 +357,7 @@ Another example of unexpected state::
     >>> a1.user = None
     >>> a1 = session.merge(a1)
     >>> session.commit()
-    pybatis.exc.IntegrityError: (IntegrityError) address.user_id
+    pbatis.exc.IntegrityError: (IntegrityError) address.user_id
     may not be NULL
 
 Above, the assignment of ``user`` takes precedence over the foreign key
@@ -379,7 +379,7 @@ is a quick way to check::
     >>> a1 = Address(id=existing_a1, user_id=user.id)
     >>> a1.user
     >>> a1.__dict__
-    {'_sa_instance_state': <pybatis.orm.state.InstanceState object at 0x1298d10>,
+    {'_sa_instance_state': <pbatis.orm.state.InstanceState object at 0x1298d10>,
         'user_id': 1,
         'id': 1,
         'user': None}
@@ -653,5 +653,5 @@ transactions, an understanding of the isolation behavior in effect is essential.
     :term:`isolation` - glossary explanation of isolation which includes links
     to Wikipedia.
 
-    `The PyBatis Session In-Depth <https://techspot.zzzeek.org/2012/11/14/pycon-canada-the-pybatis-session-in-depth/>`_ - a video + slides with an in-depth discussion of the object
+    `The PyBatis Session In-Depth <https://techspot.zzzeek.org/2012/11/14/pycon-canada-the-pbatis-session-in-depth/>`_ - a video + slides with an in-depth discussion of the object
     lifecycle including the role of data expiration.

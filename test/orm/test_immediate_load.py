@@ -1,13 +1,13 @@
 """basic tests of lazy loaded attributes"""
 
-from pybatis import select
-from pybatis import testing
-from pybatis.orm import immediateload
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.testing import eq_
-from pybatis.testing import is_
-from pybatis.testing.fixtures import fixture_session
+from pbatis import select
+from pbatis import testing
+from pbatis.orm import immediateload
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.testing import eq_
+from pbatis.testing import is_
+from pbatis.testing.fixtures import fixture_session
 from test.orm import _fixtures
 from test.orm import _join_criteria_fixtures
 

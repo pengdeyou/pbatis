@@ -1,12 +1,12 @@
-from pybatis import dialects
-from pybatis.testing import fixtures
-from pybatis.testing import is_not
+from pbatis import dialects
+from pbatis.testing import fixtures
+from pbatis.testing import is_not
 
 
 class ImportStarTest(fixtures.TestBase):
     def _all_dialect_packages(self):
         return [
-            getattr(__import__("pybatis.dialects.%s" % d).dialects, d)
+            getattr(__import__("pbatis.dialects.%s" % d).dialects, d)
             for d in dialects.__all__
             if not d.startswith("_")
         ]

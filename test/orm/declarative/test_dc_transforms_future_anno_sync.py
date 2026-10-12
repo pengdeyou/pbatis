@@ -25,57 +25,57 @@ from typing import Type
 from typing import TypeVar
 from unittest import mock
 
-from pybatis import BigInteger
-from pybatis import Column
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import JSON
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import util
-from pybatis.ext.associationproxy import association_proxy
-from pybatis.orm import column_property
-from pybatis.orm import composite
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import declared_attr
-from pybatis.orm import deferred
-from pybatis.orm import DynamicMapped
-from pybatis.orm import interfaces
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_as_dataclass
-from pybatis.orm import mapped_column
-from pybatis.orm import MappedAsDataclass
-from pybatis.orm import MappedColumn
-from pybatis.orm import query_expression
-from pybatis.orm import registry
-from pybatis.orm import registry as _RegistryType
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import synonym
-from pybatis.orm import unmapped_dataclass
-from pybatis.orm import WriteOnlyMapped
-from pybatis.orm.attributes import LoaderCallableStatus
-from pybatis.orm.base import _DeclarativeMapped
-from pybatis.orm.base import _is_mapped_class
-from pybatis.sql.base import _NoArg
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import eq_regex
-from pybatis.testing import expect_deprecated
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_true
-from pybatis.testing import ne_
-from pybatis.testing import Variation
-from pybatis.util.typing import de_stringify_annotation
+from pbatis import BigInteger
+from pbatis import Column
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import JSON
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import util
+from pbatis.ext.associationproxy import association_proxy
+from pbatis.orm import column_property
+from pbatis.orm import composite
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import declared_attr
+from pbatis.orm import deferred
+from pbatis.orm import DynamicMapped
+from pbatis.orm import interfaces
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_as_dataclass
+from pbatis.orm import mapped_column
+from pbatis.orm import MappedAsDataclass
+from pbatis.orm import MappedColumn
+from pbatis.orm import query_expression
+from pbatis.orm import registry
+from pbatis.orm import registry as _RegistryType
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import synonym
+from pbatis.orm import unmapped_dataclass
+from pbatis.orm import WriteOnlyMapped
+from pbatis.orm.attributes import LoaderCallableStatus
+from pbatis.orm.base import _DeclarativeMapped
+from pbatis.orm.base import _is_mapped_class
+from pbatis.sql.base import _NoArg
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import eq_regex
+from pbatis.testing import expect_deprecated
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_true
+from pbatis.testing import ne_
+from pbatis.testing import Variation
+from pbatis.util.typing import de_stringify_annotation
 
 
 class DCTransformsTest(AssertsCompiledSQL, fixtures.TestBase):
@@ -188,18 +188,18 @@ class DCTransformsTest(AssertsCompiledSQL, fixtures.TestBase):
         else:
             eq_regex(
                 A.__doc__,
-                r"A\(data: pybatis.orm.base.Mapped\[str\], "
-                r"x: pybatis.orm.base.Mapped"
+                r"A\(data: pbatis.orm.base.Mapped\[str\], "
+                r"x: pbatis.orm.base.Mapped"
                 r"\[(?:typing.Optional\[int\]|int \| None)\] = "
                 r"<LoaderCallableStatus.DONT_SET: 5>, "
-                r"bs: pybatis.orm.base.Mapped"
+                r"bs: pbatis.orm.base.Mapped"
                 r"\[typing.List\[ForwardRef\('B'\)\]\] = "
                 r"<LoaderCallableStatus.DONT_SET: 5>\)",
             )
             eq_regex(
                 B.__doc__,
-                r"B\(data: pybatis.orm.base.Mapped\[str\], "
-                r"x: pybatis.orm.base.Mapped"
+                r"B\(data: pbatis.orm.base.Mapped\[str\], "
+                r"x: pbatis.orm.base.Mapped"
                 r"\[(?:typing.Optional\[int\]|int \| None)\] = "
                 r"<LoaderCallableStatus.DONT_SET: 5>\)",
             )

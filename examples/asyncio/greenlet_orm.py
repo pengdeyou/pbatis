@@ -1,4 +1,4 @@
-"""Illustrates use of the pybatis.ext.asyncio.AsyncSession object
+"""Illustrates use of the pbatis.ext.asyncio.AsyncSession object
 for asynchronous ORM use, including the optional run_sync() method.
 
 
@@ -6,16 +6,16 @@ for asynchronous ORM use, including the optional run_sync() method.
 
 import asyncio
 
-from pybatis import Column
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis.ext.asyncio import AsyncAttrs
-from pybatis.ext.asyncio import AsyncSession
-from pybatis.ext.asyncio import create_async_engine
-from pybatis.future import select
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import relationship
+from pbatis import Column
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis.ext.asyncio import AsyncAttrs
+from pbatis.ext.asyncio import AsyncSession
+from pbatis.ext.asyncio import create_async_engine
+from pbatis.future import select
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import relationship
 
 
 class Base(AsyncAttrs, DeclarativeBase):

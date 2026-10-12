@@ -2,65 +2,65 @@
 
 from itertools import zip_longest
 
-from pybatis import and_
-from pybatis import bindparam
-from pybatis import Boolean
-from pybatis import cast
-from pybatis import Column
-from pybatis import delete
-from pybatis import exc
-from pybatis import exists
-from pybatis import false
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import insert
-from pybatis import Integer
-from pybatis import join
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import not_
-from pybatis import null
-from pybatis import or_
-from pybatis import outerjoin
-from pybatis import select
-from pybatis import Sequence
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import text
-from pybatis import true
-from pybatis import type_coerce
-from pybatis import TypeDecorator
-from pybatis import union
-from pybatis import update
-from pybatis import util
-from pybatis.sql import Alias
-from pybatis.sql import annotation
-from pybatis.sql import base
-from pybatis.sql import column
-from pybatis.sql import elements
-from pybatis.sql import LABEL_STYLE_DISAMBIGUATE_ONLY
-from pybatis.sql import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.sql import operators
-from pybatis.sql import sqltypes
-from pybatis.sql import table
-from pybatis.sql import util as sql_util
-from pybatis.sql import visitors
-from pybatis.sql.dml import Insert
-from pybatis.sql.selectable import LABEL_STYLE_NONE
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import config
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import in_
-from pybatis.testing import is_
-from pybatis.testing import is_not
-from pybatis.testing import ne_
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.provision import normalize_sequence
+from pbatis import and_
+from pbatis import bindparam
+from pbatis import Boolean
+from pbatis import cast
+from pbatis import Column
+from pbatis import delete
+from pbatis import exc
+from pbatis import exists
+from pbatis import false
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import insert
+from pbatis import Integer
+from pbatis import join
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import not_
+from pbatis import null
+from pbatis import or_
+from pbatis import outerjoin
+from pbatis import select
+from pbatis import Sequence
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import text
+from pbatis import true
+from pbatis import type_coerce
+from pbatis import TypeDecorator
+from pbatis import union
+from pbatis import update
+from pbatis import util
+from pbatis.sql import Alias
+from pbatis.sql import annotation
+from pbatis.sql import base
+from pbatis.sql import column
+from pbatis.sql import elements
+from pbatis.sql import LABEL_STYLE_DISAMBIGUATE_ONLY
+from pbatis.sql import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.sql import operators
+from pbatis.sql import sqltypes
+from pbatis.sql import table
+from pbatis.sql import util as sql_util
+from pbatis.sql import visitors
+from pbatis.sql.dml import Insert
+from pbatis.sql.selectable import LABEL_STYLE_NONE
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import config
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import in_
+from pbatis.testing import is_
+from pbatis.testing import is_not
+from pbatis.testing import ne_
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.provision import normalize_sequence
 
 metadata = MetaData()
 table1 = Table(
@@ -581,7 +581,7 @@ class SelectableTest(
         assert c in s.c.bar.proxy_set
 
     def test_no_error_on_unsupported_expr_key(self):
-        from pybatis.sql.expression import BinaryExpression
+        from pbatis.sql.expression import BinaryExpression
 
         def myop(x, y):
             pass
@@ -1583,7 +1583,7 @@ class SelectableTest(
     def test_unusual_column_elements_clauselist(self):
         """Test that raw ClauseList is expanded into .c."""
 
-        from pybatis.sql.expression import ClauseList
+        from pbatis.sql.expression import ClauseList
 
         s = select(
             table1.c.col1, ClauseList(table1.c.col2, table1.c.col3)
@@ -2802,7 +2802,7 @@ class ReduceTest(fixtures.TestBase, AssertsExecutionResults):
             Column("id", Integer, primary_key=True),
             Column("child_name", String(255), default=None),
         )
-        from pybatis.orm.util import polymorphic_union
+        from pbatis.orm.util import polymorphic_union
 
         item_join = polymorphic_union(
             {
@@ -3111,7 +3111,7 @@ class AnnotationsTest(fixtures.TestBase):
             assert "inherit_cache" not in type(anno).__dict__
 
     def test_proxy_set_iteration_includes_annotated(self):
-        from pybatis.schema import Column
+        from pbatis.schema import Column
 
         c1 = Column("foo", Integer)
 
@@ -3132,7 +3132,7 @@ class AnnotationsTest(fixtures.TestBase):
         eq_(d, {"weight": 10})
 
     def test_proxy_set_iteration_includes_annotated_two(self):
-        from pybatis.schema import Column
+        from pbatis.schema import Column
 
         c1 = Column("foo", Integer)
 
@@ -3148,7 +3148,7 @@ class AnnotationsTest(fixtures.TestBase):
         eq_(d, {"weight": 10})
 
     def test_late_name_add(self):
-        from pybatis.schema import Column
+        from pbatis.schema import Column
 
         c1 = Column(Integer)
         c1_a = c1._annotate({"foo": "bar"})
@@ -3225,7 +3225,7 @@ class AnnotationsTest(fixtures.TestBase):
         eq_(t.c.x._anon_name_label, x_a._anon_name_label)
 
     def test_custom_constructions(self):
-        from pybatis.schema import Column
+        from pbatis.schema import Column
 
         class MyColumn(Column):
             def __init__(self):
@@ -3246,8 +3246,8 @@ class AnnotationsTest(fixtures.TestBase):
 
     def test_custom_construction_correct_anno_subclass(self):
         # [ticket:2918]
-        from pybatis.schema import Column
-        from pybatis.sql.elements import AnnotatedColumnElement
+        from pbatis.schema import Column
+        from pbatis.sql.elements import AnnotatedColumnElement
 
         class MyColumn(Column):
             pass
@@ -3259,7 +3259,7 @@ class AnnotationsTest(fixtures.TestBase):
 
     def test_custom_construction_correct_anno_expr(self):
         # [ticket:2918]
-        from pybatis.schema import Column
+        from pbatis.schema import Column
 
         class MyColumn(Column):
             pass

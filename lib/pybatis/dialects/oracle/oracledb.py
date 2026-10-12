@@ -30,7 +30,7 @@ selected depending on how the engine is created:
 * calling :func:`_sa.create_engine` with ``oracle+oracledb://...`` will
   automatically select the sync version::
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     sync_engine = create_engine(
         "oracle+oracledb://scott:tiger@localhost?service_name=FREEPDB1"
@@ -39,7 +39,7 @@ selected depending on how the engine is created:
 * calling :func:`_asyncio.create_async_engine` with ``oracle+oracledb://...``
   will automatically select the async version::
 
-    from pybatis.ext.asyncio import create_async_engine
+    from pbatis.ext.asyncio import create_async_engine
 
     asyncio_engine = create_async_engine(
         "oracle+oracledb://scott:tiger@localhost?service_name=FREEPDB1"
@@ -48,7 +48,7 @@ selected depending on how the engine is created:
   The asyncio version of the dialect may also be specified explicitly using the
   ``oracledb_async`` suffix::
 
-      from pybatis.ext.asyncio import create_async_engine
+      from pbatis.ext.asyncio import create_async_engine
 
       asyncio_engine = create_async_engine(
           "oracle+oracledb_async://scott:tiger@localhost?service_name=FREEPDB1"
@@ -254,9 +254,9 @@ returns a new connection, along with setting
 PyBatis's pooling::
 
     import oracledb
-    from pybatis import create_engine
-    from pybatis import text
-    from pybatis.pool import NullPool
+    from pbatis import create_engine
+    from pbatis import text
+    from pbatis.pool import NullPool
 
     # Uncomment to use the optional python-oracledb Thick mode.
     # Review the python-oracledb doc for the appropriate parameters
@@ -296,9 +296,9 @@ best practice is to specify a connection class and "purity". Refer to the
 For example::
 
     import oracledb
-    from pybatis import create_engine
-    from pybatis import text
-    from pybatis.pool import NullPool
+    from pbatis import create_engine
+    from pbatis import text
+    from pbatis.pool import NullPool
 
     # Uncomment to use the optional python-oracledb Thick mode.
     # Review the python-oracledb doc for the appropriate parameters
@@ -328,9 +328,9 @@ If you wish to use different connection classes or purities for different
 connections, then wrap ``pool.acquire()``::
 
     import oracledb
-    from pybatis import create_engine
-    from pybatis import text
-    from pybatis.pool import NullPool
+    from pbatis import create_engine
+    from pbatis import text
+    from pbatis.pool import NullPool
 
     # Uncomment to use python-oracledb Thick mode.
     # Review the python-oracledb doc for the appropriate parameters
@@ -460,7 +460,7 @@ PyBatis perspective before they are converted to the raw ``setinputsizes()``
 parameter dictionary.  The keys of the dictionary are :class:`.BindParameter`
 objects which have a ``.key`` and a ``.type`` attribute::
 
-    from pybatis import create_engine, event
+    from pbatis import create_engine, event
 
     engine = create_engine(
         "oracle+oracledb://scott:tiger@localhost:1521?service_name=freepdb1"
@@ -485,7 +485,7 @@ for the ``Text`` type within PyBatis.  This setting can be modified as
 follows::
 
 
-    from pybatis import create_engine, event
+    from pbatis import create_engine, event
     from oracledb import CLOB
 
     engine = create_engine(

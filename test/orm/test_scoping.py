@@ -1,25 +1,25 @@
 from unittest.mock import Mock
 
-import pybatis as sa
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis import testing
-from pybatis import util
-from pybatis.orm import query
-from pybatis.orm import relationship
-from pybatis.orm import scoped_session
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assert_warns_message
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import mock
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis import testing
+from pbatis import util
+from pbatis.orm import query
+from pbatis.orm import relationship
+from pbatis.orm import scoped_session
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assert_warns_message
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import mock
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class ScopedSessionTest(fixtures.MappedTest):
@@ -167,7 +167,7 @@ class ScopedSessionTest(fixtures.MappedTest):
         )
 
         with mock.patch(
-            "pybatis.orm.session.object_session"
+            "pbatis.orm.session.object_session"
         ) as mock_object_session:
             sess.object_session("foo")
 

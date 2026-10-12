@@ -1,13 +1,13 @@
 """test the inspection registry system."""
 
-from pybatis import Column
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import Table
-from pybatis.sql import ClauseElement
-from pybatis.testing import fixtures
-from pybatis.testing import is_
+from pbatis import Column
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import Table
+from pbatis.sql import ClauseElement
+from pbatis.testing import fixtures
+from pbatis.testing import is_
 
 
 class TestCoreInspection(fixtures.TestBase):

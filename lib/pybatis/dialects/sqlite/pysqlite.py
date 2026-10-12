@@ -266,7 +266,7 @@ Pooling may be disabled for a file based database by specifying the
 :class:`.NullPool` implementation for the :func:`_sa.create_engine.poolclass`
 parameter::
 
-    from pybatis import NullPool
+    from pbatis import NullPool
 
     engine = create_engine("sqlite:///myfile.db", poolclass=NullPool)
 
@@ -338,7 +338,7 @@ this kind requires ``mode=memory``, which presently causes a
 single-connection pool to be selected; :class:`.QueuePool` should
 therefore be requested explicitly::
 
-    from pybatis.pool import QueuePool
+    from pbatis.pool import QueuePool
 
     engine_a = create_engine(
         "sqlite:///file:db_a?mode=memory&cache=shared&uri=true",
@@ -406,7 +406,7 @@ is to force all checkouts to return the same DBAPI connection using
 concurrency** and is only useful when all access to the engine is
 fully serialized, such as in single-threaded test suites::
 
-    from pybatis.pool import StaticPool
+    from pbatis.pool import StaticPool
 
     engine = create_engine(
         "sqlite://",
@@ -440,13 +440,13 @@ only needed within the current thread, or :class:`.StaticPool` is scope is
 needed within multiple threads for this case::
 
     # maintain the same connection per thread
-    from pybatis.pool import SingletonThreadPool
+    from pbatis.pool import SingletonThreadPool
 
     engine = create_engine("sqlite:///mydb.db", poolclass=SingletonThreadPool)
 
 
     # maintain the same connection across all threads
-    from pybatis.pool import StaticPool
+    from pbatis.pool import StaticPool
 
     engine = create_engine("sqlite:///mydb.db", poolclass=StaticPool)
 
@@ -474,8 +474,8 @@ table will not be consistently readable because PyBatis's
 To deal with a SQLite table that has mixed string / binary data in the
 same column, use a custom type that will check each row individually::
 
-    from pybatis import String
-    from pybatis import TypeDecorator
+    from pbatis import String
+    from pbatis import TypeDecorator
 
 
     class MixedBinary(TypeDecorator):
@@ -515,9 +515,9 @@ These functions are registered with a specific DBAPI Connection.
 PyBatis uses connection pooling with file-based SQLite databases, so we need to ensure that the UDF is attached to the
 connection when it is created. That is accomplished with an event listener::
 
-    from pybatis import create_engine
-    from pybatis import event
-    from pybatis import text
+    from pbatis import create_engine
+    from pbatis import event
+    from pbatis import text
 
 
     def udf():

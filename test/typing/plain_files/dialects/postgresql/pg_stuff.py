@@ -8,33 +8,33 @@ from typing import Sequence
 from typing import Tuple
 from uuid import UUID as _py_uuid
 
-from pybatis import Column
-from pybatis import func
-from pybatis import Integer
-from pybatis import Select
-from pybatis import select
-from pybatis import TableValuedColumn
-from pybatis import Text
-from pybatis import UniqueConstraint
-from pybatis.dialects.postgresql import aggregate_order_by
-from pybatis.dialects.postgresql import ARRAY
-from pybatis.dialects.postgresql import array
-from pybatis.dialects.postgresql import DATERANGE
-from pybatis.dialects.postgresql import ExcludeConstraint
-from pybatis.dialects.postgresql import HSTORE
-from pybatis.dialects.postgresql import insert
-from pybatis.dialects.postgresql import INT4RANGE
-from pybatis.dialects.postgresql import INT8MULTIRANGE
-from pybatis.dialects.postgresql import JSON
-from pybatis.dialects.postgresql import JSONB
-from pybatis.dialects.postgresql import Range
-from pybatis.dialects.postgresql import TSTZMULTIRANGE
-from pybatis.dialects.postgresql import UUID
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.sql.functions import Function
-from pybatis.sql.sqltypes import _JSON_VALUE
+from pbatis import Column
+from pbatis import func
+from pbatis import Integer
+from pbatis import Select
+from pbatis import select
+from pbatis import TableValuedColumn
+from pbatis import Text
+from pbatis import UniqueConstraint
+from pbatis.dialects.postgresql import aggregate_order_by
+from pbatis.dialects.postgresql import ARRAY
+from pbatis.dialects.postgresql import array
+from pbatis.dialects.postgresql import DATERANGE
+from pbatis.dialects.postgresql import ExcludeConstraint
+from pbatis.dialects.postgresql import HSTORE
+from pbatis.dialects.postgresql import insert
+from pbatis.dialects.postgresql import INT4RANGE
+from pbatis.dialects.postgresql import INT8MULTIRANGE
+from pbatis.dialects.postgresql import JSON
+from pbatis.dialects.postgresql import JSONB
+from pbatis.dialects.postgresql import Range
+from pbatis.dialects.postgresql import TSTZMULTIRANGE
+from pbatis.dialects.postgresql import UUID
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.sql.functions import Function
+from pbatis.sql.sqltypes import _JSON_VALUE
 
 
 class Base(DeclarativeBase):

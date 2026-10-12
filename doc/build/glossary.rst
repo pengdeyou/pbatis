@@ -378,7 +378,7 @@ Glossary
             >>> m1.id = 5
             >>> m1.data = "some data"
 
-            >>> from pybatis import inspect
+            >>> from pbatis import inspect
             >>> inspect(m1).attrs.data.history.added
             "some data"
 
@@ -535,7 +535,7 @@ Glossary
         tracking object, then looking at the :attr:`_orm.InstanceState.key`
         attribute::
 
-            >>> from pybatis import inspect
+            >>> from pbatis import inspect
             >>> inspect(some_object).key
             (<class '__main__.MyTable'>, (1,), None)
 
@@ -1176,7 +1176,7 @@ Glossary
         that make use of RETURNING when available.
 
     one to many
-        A style of :func:`~pybatis.orm.relationship` which links
+        A style of :func:`~pbatis.orm.relationship` which links
         the primary key of the parent mapper's table to the foreign
         key of a related table.   Each unique parent object can
         then refer to zero or more unique related objects.
@@ -1227,7 +1227,7 @@ Glossary
             :term:`backref`
 
     many to one
-        A style of :func:`~pybatis.orm.relationship` which links
+        A style of :func:`~pbatis.orm.relationship` which links
         a foreign key in the parent mapper's table to the primary
         key of a related table.   Each parent object can
         then refer to exactly zero or one related object.
@@ -1281,13 +1281,13 @@ Glossary
     backref
     bidirectional relationship
         An extension to the :term:`relationship` system whereby two
-        distinct :func:`~pybatis.orm.relationship` objects can be
+        distinct :func:`~pbatis.orm.relationship` objects can be
         mutually associated with each other, such that they coordinate
         in memory as changes occur to either side.   The most common
         way these two relationships are constructed is by using
-        the :func:`~pybatis.orm.relationship` function explicitly
+        the :func:`~pbatis.orm.relationship` function explicitly
         for one side and specifying the ``backref`` keyword to it so that
-        the other :func:`~pybatis.orm.relationship` is created
+        the other :func:`~pbatis.orm.relationship` is created
         automatically.  We can illustrate this against the example we've
         used in :term:`one to many` as follows::
 
@@ -1318,7 +1318,7 @@ Glossary
             :term:`many to many`
 
     many to many
-        A style of :func:`pybatis.orm.relationship` which links two tables together
+        A style of :func:`pbatis.orm.relationship` which links two tables together
         via an intermediary table in the middle.   Using this configuration,
         any number of rows on the left side may refer to any number of
         rows on the right, and vice versa.
@@ -1348,7 +1348,7 @@ Glossary
         which naturally forms a composite primary key consisting
         of the primary key from each related table.
 
-        In PyBatis, the :func:`pybatis.orm.relationship` function
+        In PyBatis, the :func:`pbatis.orm.relationship` function
         can represent this style of relationship in a mostly
         transparent fashion, where the many-to-many table is
         specified using plain table metadata::
@@ -1403,7 +1403,7 @@ Glossary
         to some relationship between the two tables in the database.
 
         The relationship is defined using the PyBatis function
-        :func:`~pybatis.orm.relationship`.   Once created, PyBatis
+        :func:`~pbatis.orm.relationship`.   Once created, PyBatis
         inspects the arguments and underlying mappings involved
         in order to classify the relationship as one of three types:
         :term:`one to many`, :term:`many to one`, or :term:`many to many`.
@@ -1437,7 +1437,7 @@ Glossary
         association relationship differs from a :term:`many to many`
         relationship in that the many-to-many table is mapped
         by a full class, rather than invisibly handled by the
-        :func:`pybatis.orm.relationship` construct as in the case
+        :func:`pbatis.orm.relationship` construct as in the case
         with many-to-many, so that additional attributes are
         explicitly available.
 

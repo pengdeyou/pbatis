@@ -10,7 +10,7 @@
 
 Control of logging for SA can be performed from the regular python logging
 module.  The regular dotted module namespace is used, starting at
-'pybatis'.  For class-level logging, the class name is appended.
+'pbatis'.  For class-level logging, the class name is appended.
 
 The "echo" keyword parameter, available on SQLA :class:`_engine.Engine`
 and :class:`_pool.Pool` objects, corresponds to a logger specific to that
@@ -40,8 +40,8 @@ _EchoFlagType = Union[None, bool, Literal["debug"]]
 
 # set initial level to WARN.  This so that
 # log statements don't occur in the absence of explicit
-# logging being enabled for 'pybatis'.
-rootlogger = logging.getLogger("pybatis")
+# logging being enabled for 'pbatis'.
+rootlogger = logging.getLogger("pbatis")
 if rootlogger.level == logging.NOTSET:
     rootlogger.setLevel(logging.WARNING)
 

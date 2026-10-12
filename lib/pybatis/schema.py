@@ -5,7 +5,7 @@
 # This module is part of PyBatis and is released under
 # the MIT License: https://www.opensource.org/licenses/mit-license.php
 
-"""Compatibility namespace for pybatis.sql.schema and related."""
+"""Compatibility namespace for pbatis.sql.schema and related."""
 
 from __future__ import annotations
 

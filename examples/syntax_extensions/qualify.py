@@ -1,14 +1,14 @@
 from __future__ import annotations
 
-from pybatis.ext.compiler import compiles
-from pybatis.sql import ClauseElement
-from pybatis.sql import coercions
-from pybatis.sql import ColumnElement
-from pybatis.sql import ColumnExpressionArgument
-from pybatis.sql import roles
-from pybatis.sql import Select
-from pybatis.sql import SyntaxExtension
-from pybatis.sql import visitors
+from pbatis.ext.compiler import compiles
+from pbatis.sql import ClauseElement
+from pbatis.sql import coercions
+from pbatis.sql import ColumnElement
+from pbatis.sql import ColumnExpressionArgument
+from pbatis.sql import roles
+from pbatis.sql import Select
+from pbatis.sql import SyntaxExtension
+from pbatis.sql import visitors
 
 
 def qualify(predicate: ColumnExpressionArgument[bool]) -> Qualify:

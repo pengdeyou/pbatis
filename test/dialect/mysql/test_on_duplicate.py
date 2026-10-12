@@ -1,18 +1,18 @@
 import random
 
-from pybatis import Boolean
-from pybatis import Column
-from pybatis import exc
-from pybatis import func
-from pybatis import Integer
-from pybatis import literal
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis.dialects.mysql import insert
-from pybatis.testing import fixtures
-from pybatis.testing.assertions import assert_raises
-from pybatis.testing.assertions import eq_
+from pbatis import Boolean
+from pbatis import Column
+from pbatis import exc
+from pbatis import func
+from pbatis import Integer
+from pbatis import literal
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis.dialects.mysql import insert
+from pbatis.testing import fixtures
+from pbatis.testing.assertions import assert_raises
+from pbatis.testing.assertions import eq_
 
 
 class OnDuplicateTest(fixtures.TablesTest):

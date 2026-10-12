@@ -216,7 +216,7 @@ class scoped_session(Generic[_S]):
          :attr:`.scoped_session.session_factory` callable, if an existing
          :class:`.Session` is not present.  If the :class:`.Session` is present
          and keyword arguments have been passed,
-         :exc:`~pybatis.exc.InvalidRequestError` is raised.
+         :exc:`~pbatis.exc.InvalidRequestError` is raised.
 
         """
         if kw:
@@ -286,9 +286,9 @@ class scoped_session(Generic[_S]):
 
         e.g.::
 
-            from pybatis.orm import QueryPropertyDescriptor
-            from pybatis.orm import scoped_session
-            from pybatis.orm import sessionmaker
+            from pbatis.orm import QueryPropertyDescriptor
+            from pbatis.orm import scoped_session
+            from pbatis.orm import sessionmaker
 
             Session = scoped_session(sessionmaker())
 
@@ -752,7 +752,7 @@ class scoped_session(Generic[_S]):
 
         E.g.::
 
-            from pybatis import select
+            from pbatis import select
 
             result = session.execute(select(User).where(User.id == 5))
 
@@ -1012,7 +1012,7 @@ class scoped_session(Generic[_S]):
         marked as expired - a SELECT
         is emitted to refresh the object as well as to
         ensure that the row is still present.
-        If not, :class:`~pybatis.orm.exc.ObjectDeletedError` is raised.
+        If not, :class:`~pbatis.orm.exc.ObjectDeletedError` is raised.
 
         :param entity: a mapped class or :class:`.Mapper` indicating the
          type of entity to be loaded.
@@ -1196,7 +1196,7 @@ class scoped_session(Generic[_S]):
            linked to the :class:`_schema.MetaData` ultimately
            associated with the :class:`_schema.Table` or other
            selectable to which the mapper is mapped.
-        6. No bind can be found, :exc:`~pybatis.exc.UnboundExecutionError`
+        6. No bind can be found, :exc:`~pbatis.exc.UnboundExecutionError`
            is raised.
 
         Note that the :meth:`.Session.get_bind` method can be overridden on

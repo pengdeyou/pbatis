@@ -454,7 +454,7 @@ Python object ``sandy`` has no state left within its Python ``__dict__``,
 with the exception of a special PyBatis internal state object::
 
     >>> sandy.__dict__
-    {'_sa_instance_state': <pybatis.orm.state.InstanceState object at 0x...>}
+    {'_sa_instance_state': <pbatis.orm.state.InstanceState object at 0x...>}
 
 This is the ":term:`expired`" state; accessing the attribute again will autobegin
 a new transaction and refresh ``sandy`` with the current database row:
@@ -473,7 +473,7 @@ We may now observe that the full database row was also populated into the
 ``__dict__`` of the ``sandy`` object::
 
     >>> sandy.__dict__  # doctest: +SKIP
-    {'_sa_instance_state': <pybatis.orm.state.InstanceState object at 0x...>,
+    {'_sa_instance_state': <pbatis.orm.state.InstanceState object at 0x...>,
      'id': 2, 'name': 'sandy', 'fullname': 'Sandy Cheeks'}
 
 For deleted objects, when we earlier noted that ``patrick`` was no longer
@@ -534,7 +534,7 @@ a context manager as well, accomplishes the following things:
     >>> squidward.name
     Traceback (most recent call last):
       ...
-    pybatis.orm.exc.DetachedInstanceError: Instance <User at 0x...> is not bound to a Session; attribute refresh operation cannot proceed
+    pbatis.orm.exc.DetachedInstanceError: Instance <User at 0x...> is not bound to a Session; attribute refresh operation cannot proceed
 
   The detached objects can be re-associated with the same, or a new
   :class:`_orm.Session` using the :meth:`_orm.Session.add` method, which

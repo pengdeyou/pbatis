@@ -1,22 +1,22 @@
-import pybatis as sa
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import testing
-from pybatis import Text
-from pybatis.ext.indexable import index_property
-from pybatis.orm import declarative_base
-from pybatis.orm import Session
-from pybatis.sql.sqltypes import ARRAY
-from pybatis.sql.sqltypes import JSON
-from pybatis.testing import assert_raises
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import in_
-from pybatis.testing import is_
-from pybatis.testing import ne_
-from pybatis.testing import not_in
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.schema import Column
+import pbatis as sa
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import testing
+from pbatis import Text
+from pbatis.ext.indexable import index_property
+from pbatis.orm import declarative_base
+from pbatis.orm import Session
+from pbatis.sql.sqltypes import ARRAY
+from pbatis.sql.sqltypes import JSON
+from pbatis.testing import assert_raises
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import in_
+from pbatis.testing import is_
+from pbatis.testing import ne_
+from pbatis.testing import not_in
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.schema import Column
 
 
 class IndexPropertyTest(fixtures.TestBase):
@@ -230,7 +230,7 @@ class IndexPropertyArrayTest(fixtures.DeclarativeMappedTest):
         eq_(a.first, 2)
 
     def test_modified(self):
-        from pybatis import inspect
+        from pbatis import inspect
 
         Array = self.classes.Array
         s = Session(testing.db)
@@ -258,7 +258,7 @@ class IndexPropertyJsonTest(fixtures.DeclarativeMappedTest):
 
     @classmethod
     def setup_classes(cls):
-        from pybatis.dialects.postgresql import JSON
+        from pbatis.dialects.postgresql import JSON
 
         Base = cls.DeclarativeBasic
 

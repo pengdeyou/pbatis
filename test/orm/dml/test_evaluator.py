@@ -1,30 +1,30 @@
 """Evaluating SQL expressions on ORM objects"""
 
-from pybatis import and_
-from pybatis import bindparam
-from pybatis import ForeignKey
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import JSON
-from pybatis import not_
-from pybatis import or_
-from pybatis import String
-from pybatis import testing
-from pybatis import tuple_
-from pybatis.ext.hybrid import hybrid_property
-from pybatis.orm import evaluator
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import relationship
-from pybatis.sql.operators import OperatorClass
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import and_
+from pbatis import bindparam
+from pbatis import ForeignKey
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import JSON
+from pbatis import not_
+from pbatis import or_
+from pbatis import String
+from pbatis import testing
+from pbatis import tuple_
+from pbatis.ext.hybrid import hybrid_property
+from pbatis.orm import evaluator
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import relationship
+from pbatis.sql.operators import OperatorClass
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 compiler = evaluator._EvaluatorCompiler()
 

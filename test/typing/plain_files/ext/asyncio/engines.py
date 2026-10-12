@@ -2,17 +2,17 @@ from typing import Any
 from typing import assert_type
 from typing import Unpack
 
-from pybatis import Connection
-from pybatis import Enum
-from pybatis import MetaData
-from pybatis import select
-from pybatis import text
-from pybatis.engine.cursor import CursorResult
-from pybatis.ext.asyncio import create_async_engine
-from pybatis.ext.asyncio.engine import AsyncConnection
-from pybatis.ext.asyncio.engine import AsyncEngine
-from pybatis.ext.asyncio.result import AsyncResult
-from pybatis.ext.asyncio.result import AsyncScalarResult
+from pbatis import Connection
+from pbatis import Enum
+from pbatis import MetaData
+from pbatis import select
+from pbatis import text
+from pbatis.engine.cursor import CursorResult
+from pbatis.ext.asyncio import create_async_engine
+from pbatis.ext.asyncio.engine import AsyncConnection
+from pbatis.ext.asyncio.engine import AsyncEngine
+from pbatis.ext.asyncio.result import AsyncResult
+from pbatis.ext.asyncio.result import AsyncScalarResult
 
 
 def work_sync(conn: Connection, foo: int) -> Any:

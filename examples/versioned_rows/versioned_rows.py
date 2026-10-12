@@ -4,19 +4,19 @@ row is inserted with the new data, keeping the old row intact.
 
 """
 
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import event
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis.ext.declarative import declarative_base
-from pybatis.orm import attributes
-from pybatis.orm import backref
-from pybatis.orm import make_transient
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import event
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis.ext.declarative import declarative_base
+from pbatis.orm import attributes
+from pbatis.orm import backref
+from pbatis.orm import make_transient
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
 
 
 class Versioned:

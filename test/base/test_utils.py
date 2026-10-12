@@ -13,43 +13,43 @@ import sys
 import textwrap
 import types
 
-from pybatis import exc
-from pybatis import sql
-from pybatis import testing
-from pybatis import update
-from pybatis import util
-from pybatis.sql import column
-from pybatis.sql.base import DedupeColumnCollection
-from pybatis.sql.expression import table
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import combinations
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import in_
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_instance_of
-from pybatis.testing import is_none
-from pybatis.testing import is_not
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing import ne_
-from pybatis.testing import not_in
-from pybatis.testing.util import gc_collect
-from pybatis.testing.util import picklers
-from pybatis.util import classproperty
-from pybatis.util import compat
-from pybatis.util import FastIntFlag
-from pybatis.util import get_callable_argspec
-from pybatis.util import is_non_string_iterable
-from pybatis.util import langhelpers
-from pybatis.util import preloaded
-from pybatis.util import WeakSequence
-from pybatis.util._collections import merge_lists_w_ordering
-from pybatis.util._has_cython import _all_cython_modules
+from pbatis import exc
+from pbatis import sql
+from pbatis import testing
+from pbatis import update
+from pbatis import util
+from pbatis.sql import column
+from pbatis.sql.base import DedupeColumnCollection
+from pbatis.sql.expression import table
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import combinations
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import in_
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_instance_of
+from pbatis.testing import is_none
+from pbatis.testing import is_not
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing import ne_
+from pbatis.testing import not_in
+from pbatis.testing.util import gc_collect
+from pbatis.testing.util import picklers
+from pbatis.util import classproperty
+from pbatis.util import compat
+from pbatis.util import FastIntFlag
+from pbatis.util import get_callable_argspec
+from pbatis.util import is_non_string_iterable
+from pbatis.util import langhelpers
+from pbatis.util import preloaded
+from pbatis.util import WeakSequence
+from pbatis.util._collections import merge_lists_w_ordering
+from pbatis.util._has_cython import _all_cython_modules
 
 
 class WeakSequenceTest(fixtures.TestBase):
@@ -2690,7 +2690,7 @@ class SymbolTest(fixtures.TestBase):
         if native == "native":
             from enum import IntFlag
         else:
-            from pybatis.util import FastIntFlag as IntFlag
+            from pbatis.util import FastIntFlag as IntFlag
 
         class Enum(IntFlag):
             fi_sym1 = 1
@@ -3850,7 +3850,7 @@ class TestModuleRegistry(fixtures.TestBase):
             mr = preloaded._ModuleRegistry()
 
             ret = mr.preload_module(
-                "xml.dom", "wsgiref.simple_server", "pybatis.sql.util"
+                "xml.dom", "wsgiref.simple_server", "pbatis.sql.util"
             )
             o = object()
             is_(ret(o), o)
@@ -3865,8 +3865,8 @@ class TestModuleRegistry(fixtures.TestBase):
             is_true("wsgiref.simple_server" in sys.modules)
             is_(sys.modules["wsgiref.simple_server"], mr.wsgiref_simple_server)
 
-            mr.import_prefix("pybatis")
-            is_(sys.modules["pybatis.sql.util"], mr.sql_util)
+            mr.import_prefix("pbatis")
+            is_(sys.modules["pbatis.sql.util"], mr.sql_util)
         finally:
             for name, mod in to_restore:
                 if mod is not None:
@@ -3968,7 +3968,7 @@ class CyExtensionTest(fixtures.TestBase):
     def test_all_cyext_imported(self):
         ext = _all_cython_modules()
         lib_folder = (Path(__file__).parent / ".." / ".." / "lib").resolve()
-        sa_folder = lib_folder / "pybatis"
+        sa_folder = lib_folder / "pbatis"
         cython_files = [f.resolve() for f in sa_folder.glob("**/*_cy.py")]
         eq_(len(ext), len(cython_files))
         names = {
@@ -3994,12 +3994,12 @@ class CyExtensionTest(fixtures.TestBase):
             mock.patch("setuptools.setup", mock.MagicMock()),
             mock.patch.dict(
                 "os.environ",
-                {"DISABLE_PYBATIS_CEXT": "", "REQUIRE_PYBATIS_CEXT": ""},
+                {"DISABLE_PBATIS_CEXT": "", "REQUIRE_PBATIS_CEXT": ""},
             ),
         ):
             import setup
 
-            setup_modules = {f"pybatis.{m}" for m in setup.CYTHON_MODULES}
+            setup_modules = {f"pbatis.{m}" for m in setup.CYTHON_MODULES}
             expected = {e.__name__ for e in _all_cython_modules()}
             print(expected)
             print(setup_modules)
@@ -4070,7 +4070,7 @@ class FreethreadingNoGILTest(fixtures.TestBase):
                                 tuple(importlib.machinery.EXTENSION_SUFFIXES)
                             )
                         ),
-                        "pybatis_file": sys.modules["pybatis"].__file__,
+                        "pbatis_file": sys.modules["pbatis"].__file__,
                     }
                 )
             )
@@ -4096,7 +4096,7 @@ class FreethreadingNoGILTest(fixtures.TestBase):
         result = json.loads(proc.stdout)
 
         # make sure the subprocess tested the same PyBatis we're testing
-        eq_(result.pop("pybatis_file"), sys.modules["pybatis"].__file__)
+        eq_(result.pop("pbatis_file"), sys.modules["pbatis"].__file__)
         return result
 
     @testing.requires.freethreading
@@ -4115,9 +4115,9 @@ class FreethreadingNoGILTest(fixtures.TestBase):
         )
 
     @testing.requires.freethreading
-    def test_import_pybatis_doesnt_enable_gil(self):
+    def test_import_pbatis_doesnt_enable_gil(self):
         eq_(
-            self._run_imports(["pybatis", "pybatis.orm"]),
+            self._run_imports(["pbatis", "pbatis.orm"]),
             {
                 "initial_gil_enabled": False,
                 "final_gil_enabled": False,
@@ -4130,7 +4130,7 @@ class FreethreadingNoGILTest(fixtures.TestBase):
     @testing.requires.greenlet
     def test_import_asyncio_doesnt_enable_gil(self):
         eq_(
-            self._run_imports(["greenlet", "pybatis.ext.asyncio"]),
+            self._run_imports(["greenlet", "pbatis.ext.asyncio"]),
             {
                 "initial_gil_enabled": False,
                 "final_gil_enabled": False,
@@ -4213,7 +4213,7 @@ class GeneratedSourceTest(fixtures.TestBase):
         )
         eq_(
             fn.__code__.co_filename,
-            "<pybatis generated foo for testing>",
+            "<pbatis generated foo for testing>",
         )
 
     def test_registers_source(self):
@@ -4364,7 +4364,7 @@ class GeneratedSourceTest(fixtures.TestBase):
 
         eq_(
             some_function.__code__.co_filename,
-            "<pybatis generated my_deco() wrapper for "
+            "<pbatis generated my_deco() wrapper for "
             f"{__name__}.GeneratedSourceTest."
             "test_decorator_wrapper_source.<locals>.some_function>",
         )
@@ -4397,8 +4397,8 @@ class GeneratedSourceTest(fixtures.TestBase):
         inner_file = some_function.__wrapped__.__code__.co_filename
 
         ne_(outer_file, inner_file)
-        assert outer_file.startswith("<pybatis generated outer() wrapper")
-        assert inner_file.startswith("<pybatis generated inner() wrapper")
+        assert outer_file.startswith("<pbatis generated outer() wrapper")
+        assert inner_file.startswith("<pbatis generated inner() wrapper")
 
     def test_stacked_decorators_in_lib(self):
         """Update.values() is decorated by both @_generative and
@@ -4429,7 +4429,7 @@ class GeneratedSourceTest(fixtures.TestBase):
 
         eq_(
             Target.__set__.__code__.co_filename,
-            "<pybatis generated __set__ proxying to "
+            "<pbatis generated __set__ proxying to "
             f"{__name__}.GeneratedSourceTest."
             "test_proxied_specials_source.<locals>.Source>",
         )

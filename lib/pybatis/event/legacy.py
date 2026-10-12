@@ -147,7 +147,7 @@ def _standard_listen_example(
     else:
         current_since = None
     text = (
-        "from pybatis import event\n\n\n"
+        "from pbatis import event\n\n\n"
         "@event.listens_for(%(sample_target)s, '%(event_name)s')\n"
         "def receive_%(event_name)s("
         "%(named_event_arguments)s%(has_kw_arguments)s):\n"

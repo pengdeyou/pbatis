@@ -1,6 +1,6 @@
 :orphan:
 
-.. automodule:: pybatis.ext.declarative
+.. automodule:: pbatis.ext.declarative
 
 ===============
 Declarative API

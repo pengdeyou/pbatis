@@ -89,8 +89,8 @@ def insert(table: _DMLTableArgument) -> Insert:
 
     .. container:: inherited_member
 
-        The :func:`pybatis.dialects.mysql.insert` function creates
-        a :class:`pybatis.dialects.mysql.Insert`.  This class is based
+        The :func:`pbatis.dialects.mysql.insert` function creates
+        a :class:`pbatis.dialects.mysql.Insert`.  This class is based
         on the dialect-agnostic :class:`_sql.Insert` construct which may
         be constructed using the :func:`_sql.insert` function in
         PyBatis Core.
@@ -108,7 +108,7 @@ class Insert(StandardInsert):
     Adds methods for MySQL-specific syntaxes such as ON DUPLICATE KEY UPDATE.
 
     The :class:`~.mysql.Insert` object is created using the
-    :func:`pybatis.dialects.mysql.insert` function.
+    :func:`pbatis.dialects.mysql.insert` function.
 
     """
 

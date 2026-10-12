@@ -4,27 +4,27 @@ An asyncio task may be cancelled at any ``await``.  These tests cancel a
 simple, entirely reasonable piece of user code at each of its IO points in
 turn and assert that the connection pool comes out of it intact.
 
-See :mod:`pybatis.testing.cancellation` for how the cancellation point
+See :mod:`pbatis.testing.cancellation` for how the cancellation point
 is made deterministic and for what "intact" means precisely.
 
 """
 
 import asyncio
 
-from pybatis import select
-from pybatis import testing
-from pybatis.ext.asyncio import AsyncSession
-from pybatis.ext.asyncio.base import _run_to_completion
-from pybatis.pool import AsyncAdaptedQueuePool
-from pybatis.pool.base import _finalize_fairy
-from pybatis.testing import async_test
-from pybatis.testing import cancellation
-from pybatis.testing import config
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_true
+from pbatis import select
+from pbatis import testing
+from pbatis.ext.asyncio import AsyncSession
+from pbatis.ext.asyncio.base import _run_to_completion
+from pbatis.pool import AsyncAdaptedQueuePool
+from pbatis.pool.base import _finalize_fairy
+from pbatis.testing import async_test
+from pbatis.testing import cancellation
+from pbatis.testing import config
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_true
 
 
 async def _session_execute_commit(async_engine):

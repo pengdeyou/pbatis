@@ -2,91 +2,91 @@ import collections.abc as collections_abc
 import contextlib
 import functools
 
-import pybatis as sa
-from pybatis import and_
-from pybatis import asc
-from pybatis import between
-from pybatis import bindparam
-from pybatis import Boolean
-from pybatis import case
-from pybatis import cast
-from pybatis import collate
-from pybatis import column
-from pybatis import desc
-from pybatis import distinct
-from pybatis import event
-from pybatis import exc as sa_exc
-from pybatis import exists
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import LABEL_STYLE_DISAMBIGUATE_ONLY
-from pybatis import LABEL_STYLE_NONE
-from pybatis import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis import literal
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import null
-from pybatis import or_
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import text
-from pybatis import true
-from pybatis import type_coerce
-from pybatis import Unicode
-from pybatis import union
-from pybatis import util
-from pybatis.dialects import mssql
-from pybatis.engine import cursor as _cursor
-from pybatis.engine import default
-from pybatis.ext.compiler import compiles
-from pybatis.orm import aliased
-from pybatis.orm import attributes
-from pybatis.orm import backref
-from pybatis.orm import Bundle
-from pybatis.orm import column_property
-from pybatis.orm import contains_eager
-from pybatis.orm import defer
-from pybatis.orm import deferred
-from pybatis.orm import join
-from pybatis.orm import joinedload
-from pybatis.orm import lazyload
-from pybatis.orm import Query
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import subqueryload
-from pybatis.orm import synonym
-from pybatis.orm import undefer
-from pybatis.orm import with_parent
-from pybatis.orm.context import QueryContext
-from pybatis.sql import expression
-from pybatis.sql import operators
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing.assertions import assert_raises
-from pybatis.testing.assertions import assert_raises_message
-from pybatis.testing.assertions import assert_warns_message
-from pybatis.testing.assertions import eq_
-from pybatis.testing.assertions import eq_regex
-from pybatis.testing.assertions import expect_deprecated
-from pybatis.testing.assertions import expect_raises
-from pybatis.testing.assertions import expect_warnings
-from pybatis.testing.assertions import is_not_none
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import gc_collect
-from pybatis.types import NullType
-from pybatis.types import TypeDecorator
+import pbatis as sa
+from pbatis import and_
+from pbatis import asc
+from pbatis import between
+from pbatis import bindparam
+from pbatis import Boolean
+from pbatis import case
+from pbatis import cast
+from pbatis import collate
+from pbatis import column
+from pbatis import desc
+from pbatis import distinct
+from pbatis import event
+from pbatis import exc as sa_exc
+from pbatis import exists
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import LABEL_STYLE_DISAMBIGUATE_ONLY
+from pbatis import LABEL_STYLE_NONE
+from pbatis import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis import literal
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import null
+from pbatis import or_
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import text
+from pbatis import true
+from pbatis import type_coerce
+from pbatis import Unicode
+from pbatis import union
+from pbatis import util
+from pbatis.dialects import mssql
+from pbatis.engine import cursor as _cursor
+from pbatis.engine import default
+from pbatis.ext.compiler import compiles
+from pbatis.orm import aliased
+from pbatis.orm import attributes
+from pbatis.orm import backref
+from pbatis.orm import Bundle
+from pbatis.orm import column_property
+from pbatis.orm import contains_eager
+from pbatis.orm import defer
+from pbatis.orm import deferred
+from pbatis.orm import join
+from pbatis.orm import joinedload
+from pbatis.orm import lazyload
+from pbatis.orm import Query
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import subqueryload
+from pbatis.orm import synonym
+from pbatis.orm import undefer
+from pbatis.orm import with_parent
+from pbatis.orm.context import QueryContext
+from pbatis.sql import expression
+from pbatis.sql import operators
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing.assertions import assert_raises
+from pbatis.testing.assertions import assert_raises_message
+from pbatis.testing.assertions import assert_warns_message
+from pbatis.testing.assertions import eq_
+from pbatis.testing.assertions import eq_regex
+from pbatis.testing.assertions import expect_deprecated
+from pbatis.testing.assertions import expect_raises
+from pbatis.testing.assertions import expect_warnings
+from pbatis.testing.assertions import is_not_none
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import gc_collect
+from pbatis.types import NullType
+from pbatis.types import TypeDecorator
 from test.orm import _fixtures
 
 
@@ -2771,7 +2771,7 @@ class ColumnPropertyTest(_fixtures.FixtureTest, AssertsCompiledSQL):
 
 class ComparatorTest(QueryTest):
     def test_clause_element_query_resolve(self):
-        from pybatis.orm.properties import ColumnProperty
+        from pbatis.orm.properties import ColumnProperty
 
         User = self.classes.User
 
@@ -5279,7 +5279,7 @@ class DistinctOnTest(
                 User.id, User.name.label("foo"), Address.id
             ).distinct("not a label")
 
-        from pybatis.dialects import postgresql
+        from pbatis.dialects import postgresql
 
         assert_raises_message(
             sa_exc.CompileError,
@@ -5887,7 +5887,7 @@ class HintsTest(QueryTest, AssertsCompiledSQL):
     def test_hints(self):
         User = self.classes.User
 
-        from pybatis.dialects import mysql
+        from pbatis.dialects import mysql
 
         dialect = mysql.dialect()
 
@@ -7016,7 +7016,7 @@ class ExecutionOptionsTest(QueryTest):
 
         event.listen(s, "do_orm_execute", do_orm_execute)
 
-        from pybatis.orm import loading
+        from pbatis.orm import loading
 
         with mock.patch.object(loading, "instances") as m2:
             s.execute(stmt)

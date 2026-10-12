@@ -14,7 +14,7 @@ surface.
 
 Curated quick-start::
 
-    from pybatis import (
+    from pbatis import (
         create_engine, Column, Integer, String,
         Table, MetaData, ForeignKey,
         select, insert, update, delete,
@@ -31,8 +31,8 @@ from typing import Any
 
 from . import util as _util
 
-# Curated public API.  `from pybatis import *` will only import these
-# symbols.  Anything else is accessible via explicit ``from pybatis.X
+# Curated public API.  `from pbatis import *` will only import these
+# symbols.  Anything else is accessible via explicit ``from pbatis.X
 # import Y`` but is not advertised as part of the supported surface.
 __all__ = [
     # ---- Engine & Connection ----
@@ -385,10 +385,10 @@ from .types import VARCHAR as VARCHAR
 
 # ORM declarative ergonomics. The vendored upstream tree does not
 # re-export these at the top level; PyBatis does, so users can write
-# `from pybatis import relationship` without having to remember the
-# submodule path.  Only symbols that actually live in ``pybatis.orm``
+# `from pbatis import relationship` without having to remember the
+# submodule path.  Only symbols that actually live in ``pbatis.orm``
 # are re-exported here; for the rest, use the explicit submodule
-# import (e.g. ``from pybatis.orm import class_mapper``).
+# import (e.g. ``from pbatis.orm import class_mapper``).
 from .orm import relationship as relationship
 from .orm import backref as backref
 from .orm import deferred as deferred
@@ -397,11 +397,11 @@ from .orm import composite as composite
 from .orm import mapped_column as mapped_column
 from .orm import synonym as synonym
 
-__version__ = "1.0.1"
+__version__ = "1.1.0"
 
 
 def __go(lcls: Any) -> None:
-    _util.preloaded.import_prefix("pybatis")
+    _util.preloaded.import_prefix("pbatis")
 
     from . import exc
     from . import i18n  # noqa: F401  # ensure submodule imported
@@ -413,8 +413,8 @@ __go(locals())
 
 
 # ---- 公开 API 边界（#1 优化）----
-# dir(pybatis) 只显示 __all__ 里的符号，隐藏 vendored 上游的内部 re-export。
-# 用户仍可通过 `from pybatis.engine import X` 访问内部符号，但 tab 补全不会
+# dir(pbatis) 只显示 __all__ 里的符号，隐藏 vendored 上游的内部 re-export。
+# 用户仍可通过 `from pbatis.engine import X` 访问内部符号，但 tab 补全不会
 # 推荐这些内部符号。
 def __dir__() -> list[str]:
     return sorted(__all__) + ["annotations", "__version__", "__doc__"]

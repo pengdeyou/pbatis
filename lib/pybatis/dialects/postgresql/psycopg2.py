@@ -420,12 +420,12 @@ NOTICE logging
 ---------------
 
 The psycopg2 dialect will log PostgreSQL NOTICE messages
-via the ``pybatis.dialects.postgresql`` logger.  When this logger
+via the ``pbatis.dialects.postgresql`` logger.  When this logger
 is set to the ``logging.INFO`` level, notice messages will be logged::
 
     import logging
 
-    logging.getLogger("pybatis.dialects.postgresql").setLevel(logging.INFO)
+    logging.getLogger("pbatis.dialects.postgresql").setLevel(logging.INFO)
 
 Above, it is assumed that logging is configured externally.  If this is not
 the case, configuration such as ``logging.basicConfig()`` must be utilized::
@@ -433,7 +433,7 @@ the case, configuration such as ``logging.basicConfig()`` must be utilized::
     import logging
 
     logging.basicConfig()  # log messages to stdout
-    logging.getLogger("pybatis.dialects.postgresql").setLevel(logging.INFO)
+    logging.getLogger("pbatis.dialects.postgresql").setLevel(logging.INFO)
 
 .. seealso::
 
@@ -501,7 +501,7 @@ from ... import util
 from ...util import FastIntFlag
 from ...util import parse_user_argument_for_enum
 
-logger = logging.getLogger("pybatis.dialects.postgresql")
+logger = logging.getLogger("pbatis.dialects.postgresql")
 
 
 class _PGJSON(JSON):

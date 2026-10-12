@@ -1,85 +1,85 @@
 import contextlib
 import random
 
-from pybatis import BLOB
-from pybatis import BOOLEAN
-from pybatis import Boolean
-from pybatis import cast
-from pybatis import CHAR
-from pybatis import CheckConstraint
-from pybatis import CLOB
-from pybatis import Column
-from pybatis import Computed
-from pybatis import create_engine
-from pybatis import DATE
-from pybatis import Date
-from pybatis import DATETIME
-from pybatis import DateTime
-from pybatis import DECIMAL
-from pybatis import DOUBLE
-from pybatis import Double
-from pybatis import exc
-from pybatis import extract
-from pybatis import FLOAT
-from pybatis import Float
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Index
-from pybatis import INT
-from pybatis import Integer
-from pybatis import Interval
-from pybatis import JSON
-from pybatis import LargeBinary
-from pybatis import literal
-from pybatis import MetaData
-from pybatis import NCHAR
-from pybatis import NUMERIC
-from pybatis import Numeric
-from pybatis import NVARCHAR
-from pybatis import PrimaryKeyConstraint
-from pybatis import schema
-from pybatis import select
-from pybatis import Sequence
-from pybatis import SmallInteger
-from pybatis import sql
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import TEXT
-from pybatis import Text
-from pybatis import text
-from pybatis import TIME
-from pybatis import Time
-from pybatis import TIMESTAMP
-from pybatis import types as sqltypes
-from pybatis import Unicode
-from pybatis import UnicodeText
-from pybatis import VARCHAR
-from pybatis.dialects.mysql import base as mysql
-from pybatis.dialects.mysql import insert
-from pybatis.dialects.mysql import limit
-from pybatis.dialects.mysql import match
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.sql import column
-from pybatis.sql import delete
-from pybatis.sql import table
-from pybatis.sql import update
-from pybatis.sql.ddl import CreateSequence
-from pybatis.sql.expression import bindparam
-from pybatis.sql.expression import literal_column
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import eq_ignore_whitespace
-from pybatis.testing import expect_deprecated
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import mock
-from pybatis.testing import Variation
-from pybatis.testing.fixtures import CacheKeyFixture
+from pbatis import BLOB
+from pbatis import BOOLEAN
+from pbatis import Boolean
+from pbatis import cast
+from pbatis import CHAR
+from pbatis import CheckConstraint
+from pbatis import CLOB
+from pbatis import Column
+from pbatis import Computed
+from pbatis import create_engine
+from pbatis import DATE
+from pbatis import Date
+from pbatis import DATETIME
+from pbatis import DateTime
+from pbatis import DECIMAL
+from pbatis import DOUBLE
+from pbatis import Double
+from pbatis import exc
+from pbatis import extract
+from pbatis import FLOAT
+from pbatis import Float
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Index
+from pbatis import INT
+from pbatis import Integer
+from pbatis import Interval
+from pbatis import JSON
+from pbatis import LargeBinary
+from pbatis import literal
+from pbatis import MetaData
+from pbatis import NCHAR
+from pbatis import NUMERIC
+from pbatis import Numeric
+from pbatis import NVARCHAR
+from pbatis import PrimaryKeyConstraint
+from pbatis import schema
+from pbatis import select
+from pbatis import Sequence
+from pbatis import SmallInteger
+from pbatis import sql
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import TEXT
+from pbatis import Text
+from pbatis import text
+from pbatis import TIME
+from pbatis import Time
+from pbatis import TIMESTAMP
+from pbatis import types as sqltypes
+from pbatis import Unicode
+from pbatis import UnicodeText
+from pbatis import VARCHAR
+from pbatis.dialects.mysql import base as mysql
+from pbatis.dialects.mysql import insert
+from pbatis.dialects.mysql import limit
+from pbatis.dialects.mysql import match
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.sql import column
+from pbatis.sql import delete
+from pbatis.sql import table
+from pbatis.sql import update
+from pbatis.sql.ddl import CreateSequence
+from pbatis.sql.expression import bindparam
+from pbatis.sql.expression import literal_column
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import eq_ignore_whitespace
+from pbatis.testing import expect_deprecated
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import mock
+from pbatis.testing import Variation
+from pbatis.testing.fixtures import CacheKeyFixture
 
 
 class ReservedWordFixture(AssertsCompiledSQL):
@@ -104,7 +104,7 @@ class ReservedWordFixture(AssertsCompiledSQL):
             "rw_table.`mdb_reserved` FROM rw_table"
         )
 
-        from pybatis.dialects.mysql import reserved_words
+        from pbatis.dialects.mysql import reserved_words
 
         reserved_words.RESERVED_WORDS_MARIADB.add("mdb_reserved")
         reserved_words.RESERVED_WORDS_MYSQL.add("mysql_reserved")
@@ -240,7 +240,7 @@ class CompileTest(ReservedWordFixture, fixtures.TestBase, AssertsCompiledSQL):
         )
 
     def test_create_index_with_arbitrary_column_element(self):
-        from pybatis.ext.compiler import compiles
+        from pbatis.ext.compiler import compiles
 
         class _textual_index_element(sql.ColumnElement):
             """alembic's wrapper"""

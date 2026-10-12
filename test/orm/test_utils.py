@@ -2,45 +2,45 @@ import re
 import typing
 from typing import Optional
 
-from pybatis import Column
-from pybatis import event
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import Table
-from pybatis import testing
-from pybatis import true
-from pybatis import union
-from pybatis.engine import result
-from pybatis.exc import ArgumentError
-from pybatis.ext.hybrid import hybrid_method
-from pybatis.ext.hybrid import hybrid_property
-from pybatis.orm import aliased
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import synonym
-from pybatis.orm import util as orm_util
-from pybatis.orm import with_polymorphic
-from pybatis.orm import WriteOnlyMapped
-from pybatis.orm.path_registry import PathRegistry
-from pybatis.orm.path_registry import PathToken
-from pybatis.orm.path_registry import RootRegistry
-from pybatis.testing import assert_raises
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing.assertions import is_false
-from pybatis.testing.assertions import is_true
-from pybatis.testing.fixtures import fixture_session
+from pbatis import Column
+from pbatis import event
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import Table
+from pbatis import testing
+from pbatis import true
+from pbatis import union
+from pbatis.engine import result
+from pbatis.exc import ArgumentError
+from pbatis.ext.hybrid import hybrid_method
+from pbatis.ext.hybrid import hybrid_property
+from pbatis.orm import aliased
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import synonym
+from pbatis.orm import util as orm_util
+from pbatis.orm import with_polymorphic
+from pbatis.orm import WriteOnlyMapped
+from pbatis.orm.path_registry import PathRegistry
+from pbatis.orm.path_registry import PathToken
+from pbatis.orm.path_registry import RootRegistry
+from pbatis.testing import assert_raises
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing.assertions import is_false
+from pbatis.testing.assertions import is_true
+from pbatis.testing.fixtures import fixture_session
 from test.orm import _fixtures
 from .inheritance import _poly_fixtures
 
@@ -330,7 +330,7 @@ class AliasedClassTest(fixtures.MappedTest, AssertsCompiledSQL):
         assert alias.thing.method() == "method"
 
     def _assert_has_table(self, expr, table):
-        from pybatis import Column  # override testlib's override
+        from pbatis import Column  # override testlib's override
 
         for child in expr.get_children():
             if isinstance(child, Column):

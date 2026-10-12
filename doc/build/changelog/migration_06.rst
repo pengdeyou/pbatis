@@ -26,7 +26,7 @@ Platform Support
 * Jython 2.5.1 - using the zxJDBC DBAPI included with
   Jython.
 
-* cPython 3.x - see [source:pybatis/trunk/README.py3k]
+* cPython 3.x - see [source:pbatis/trunk/README.py3k]
   for information on how to build for python3.
 
 New Dialect System
@@ -35,13 +35,13 @@ New Dialect System
 Dialect modules are now broken up into distinct
 subcomponents, within the scope of a single database
 backend.   Dialect implementations are now in the
-``pybatis.dialects`` package.  The
-``pybatis.databases`` package still exists as a
+``pbatis.dialects`` package.  The
+``pbatis.databases`` package still exists as a
 placeholder to provide some level of backwards compatibility
 for simple imports.
 
 For each supported database, a sub-package exists within
-``pybatis.dialects`` where several files are contained.
+``pbatis.dialects`` where several files are contained.
 Each package contains a module called ``base.py`` which
 defines the specific SQL dialect used by that database.   It
 also contains one or more "driver" modules, each one
@@ -58,7 +58,7 @@ needed which override the default behavior to accommodate
 the additional features, behaviors, and quirks of that
 DBAPI.    For DBAPIs that support multiple backends (pyodbc,
 zxJDBC, mxODBC), the dialect module will use mixins from the
-``pybatis.connectors`` package, which provide
+``pbatis.connectors`` package, which provide
 functionality common to that DBAPI across all backends, most
 typically dealing with connect arguments.   This means that
 connecting using pyodbc, zxJDBC or mxODBC (when implemented)
@@ -86,10 +86,10 @@ sign "+":
 Important Dialect Links:
 
 * Documentation on connect arguments:
-  https://www.pybatis.org/docs/06/dbengine.html#create-engine-url-arguments.
+  https://www.pbatis.org/docs/06/dbengine.html#create-engine-url-arguments.
 
 * Reference documentation for individual dialects:
-  https://www.pybatis.org/docs/06/reference/dialects/index.html.
+  https://www.pbatis.org/docs/06/reference/dialects/index.html.
 
 * The tips and tricks at DatabaseNotes.
 
@@ -108,7 +108,7 @@ Other notes regarding dialects:
   now directly pickleable.
 
 * the setuptools entrypoint used to locate external dialects
-  is now called ``pybatis.dialects``.  An external
+  is now called ``pbatis.dialects``.  An external
   dialect written against 0.4 or 0.5 will need to be
   modified to work with 0.6 in any case so this change does
   not add any additional difficulties.
@@ -132,12 +132,12 @@ Dialect Imports
 The import structure of dialects has changed.  Each dialect
 now exports its base "dialect" class as well as the full set
 of SQL types supported on that dialect via
-``pybatis.dialects.<name>``.  For example, to import a
+``pbatis.dialects.<name>``.  For example, to import a
 set of PG types:
 
 ::
 
-    from pybatis.dialects.postgresql import (
+    from pbatis.dialects.postgresql import (
         INTEGER,
         BIGINT,
         SMALLINT,
@@ -148,7 +148,7 @@ set of PG types:
     )
 
 Above, ``INTEGER`` is actually the plain ``INTEGER`` type
-from ``pybatis.types``, but the PG dialect makes it
+from ``pbatis.types``, but the PG dialect makes it
 available in the same way as those types which are specific
 to PG, such as ``BYTEA`` and ``MACADDR``.
 
@@ -169,9 +169,9 @@ object returns another ``ClauseElement``:
 
 ::
 
-    >>> from pybatis.sql import column
+    >>> from pbatis.sql import column
     >>> column("foo") == 5
-    <pybatis.sql.expression._BinaryExpression object at 0x1252490>
+    <pbatis.sql.expression._BinaryExpression object at 0x1252490>
 
 This so that Python expressions produce SQL expressions when
 converted to strings:
@@ -319,7 +319,7 @@ using complex composites with SQLite, you now need to turn
 the first element into a subquery (which is also compatible
 on PG).   A new example is in the SQL expression tutorial at
 the end of
-[https://www.pybatis.org/docs/06/sqlexpression.html
+[https://www.pbatis.org/docs/06/sqlexpression.html
 #unions-and-other-set-operations].  See :ticket:`1665` and
 r6690 for more background.
 
@@ -365,18 +365,18 @@ ORM object:
 
     0.6 / C extension
 
-    pybatis.sql select: 0.360s
-    pybatis.orm fetch: 2.500s
+    pbatis.sql select: 0.360s
+    pbatis.orm fetch: 2.500s
 
     0.6 / Pure Python
 
-    pybatis.sql select: 0.600s
-    pybatis.orm fetch: 3.000s
+    pbatis.sql select: 0.600s
+    pbatis.orm fetch: 3.000s
 
     0.5 / Pure Python
 
-    pybatis.sql select: 0.790s
-    pybatis.orm fetch: 4.030s
+    pbatis.sql select: 0.790s
+    pbatis.orm fetch: 4.030s
 
 Above, the ORM fetches the rows 33% faster than 0.5 due to
 in-python performance enhancements.   With the C extensions
@@ -389,7 +389,7 @@ are occurring.
 New Schema Capabilities
 =======================
 
-The ``pybatis.schema`` package has received some long-
+The ``pbatis.schema`` package has received some long-
 needed attention.   The most visible change is the newly
 expanded DDL system.   In PyBatis, it was possible since
 version 0.5 to create custom DDL strings and associate them
@@ -397,7 +397,7 @@ with tables or metadata objects:
 
 ::
 
-    from pybatis.schema import DDL
+    from pbatis.schema import DDL
 
     DDL("CREATE TRIGGER users_trigger ...").execute_at("after-create", metadata)
 
@@ -407,7 +407,7 @@ CONSTRAINT, etc.:
 
 ::
 
-    from pybatis.schema import Constraint, AddConstraint
+    from pbatis.schema import Constraint, AddConstraint
 
     AddContraint(CheckConstraint("value > 5")).execute_at("after-create", mytable)
 
@@ -417,7 +417,7 @@ expression object:
 
 ::
 
-    from pybatis.schema import CreateTable
+    from pbatis.schema import CreateTable
 
     create = CreateTable(mytable)
 
@@ -427,13 +427,13 @@ expression object:
     # executes the CREATE TABLE statement
     engine.execute(create)
 
-and using the ``pybatis.ext.compiler`` extension you can
+and using the ``pbatis.ext.compiler`` extension you can
 make your own:
 
 ::
 
-    from pybatis.schema import DDLElement
-    from pybatis.ext.compiler import compiles
+    from pbatis.schema import DDLElement
+    from pbatis.ext.compiler import compiles
 
 
     class AlterColumn(DDLElement):
@@ -566,7 +566,7 @@ expresses return values as simple lists of strings,
 dictionaries, and ``TypeEngine`` objects.   The internals of
 ``autoload=True`` now build upon this system such that the
 translation of raw database information into
-``pybatis.schema`` constructs is centralized and the
+``pbatis.schema`` constructs is centralized and the
 contract of individual dialects greatly simplified, vastly
 reducing bugs and inconsistencies across different backends.
 
@@ -574,7 +574,7 @@ To use an inspector:
 
 ::
 
-    from pybatis.engine.reflection import Inspector
+    from pbatis.engine.reflection import Inspector
 
     insp = Inspector.from_engine(my_engine)
 
@@ -1173,7 +1173,7 @@ upon use.
   ``query.instances()``.
 
 * ``Query.query_from_parent()`` is removed.  Use the
-  pybatis.orm.with_parent() function to produce a
+  pbatis.orm.with_parent() function to produce a
   "parent" clause, or alternatively ``query.with_parent()``.
 
 * ``query._from_self()`` is removed, use
@@ -1186,7 +1186,7 @@ upon use.
 
 
 * the 'echo_uow' flag on Session is removed.  Use   logging
-  on the "pybatis.orm.unitofwork" name.
+  on the "pbatis.orm.unitofwork" name.
 
 * ``session.clear()`` is removed.  use
   ``session.expunge_all()``.
@@ -1202,7 +1202,7 @@ upon use.
   in favor of "load=False".
 
 * ``ScopedSession.mapper`` remains deprecated.  See the
-  usage recipe at   https://www.pybatis.org/trac/wiki/Usag
+  usage recipe at   https://www.pbatis.org/trac/wiki/Usag
   eRecipes/SessionAwareMapper
 
 * passing an ``InstanceState`` (internal PyBatis state
@@ -1223,7 +1223,7 @@ SQLSoup
 SQLSoup has been modernized and updated to reflect common
 0.5/0.6 capabilities, including well defined session
 integration.  Please read the new docs at
-[https://www.pybatis.org/docs/06/reference/ext/sqlsoup.html].
+[https://www.pbatis.org/docs/06/reference/ext/sqlsoup.html].
 
 Declarative
 -----------
@@ -1234,7 +1234,7 @@ modify ``dict_`` to add class attributes (e.g. columns).
 This no longer works, the ``DeclarativeMeta`` constructor
 now ignores ``dict_``. Instead, the class attributes should
 be assigned directly, e.g. ``cls.id=Column(...)``, or the
-`MixIn class <https://www.pybatis.org/docs/reference/ext/d
+`MixIn class <https://www.pbatis.org/docs/reference/ext/d
 eclarative.html#mix-in-classes>`_ approach should be used
 instead of the metaclass approach.
 

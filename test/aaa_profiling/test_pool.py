@@ -1,8 +1,8 @@
-from pybatis import event
-from pybatis.pool import QueuePool
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import fixtures
-from pybatis.testing import profiling
+from pbatis import event
+from pbatis.pool import QueuePool
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import fixtures
+from pbatis.testing import profiling
 
 pool = None
 

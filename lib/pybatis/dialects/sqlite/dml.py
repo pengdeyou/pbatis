@@ -46,8 +46,8 @@ def insert(table: _DMLTableArgument) -> Insert:
 
     .. container:: inherited_member
 
-        The :func:`pybatis.dialects.sqlite.insert` function creates
-        a :class:`pybatis.dialects.sqlite.Insert`.  This class is based
+        The :func:`pbatis.dialects.sqlite.insert` function creates
+        a :class:`pbatis.dialects.sqlite.Insert`.  This class is based
         on the dialect-agnostic :class:`_sql.Insert` construct which may
         be constructed using the :func:`_sql.insert` function in
         PyBatis Core.
@@ -66,7 +66,7 @@ class Insert(StandardInsert):
     Adds methods for SQLite-specific syntaxes such as ON CONFLICT.
 
     The :class:`_sqlite.Insert` object is created using the
-    :func:`pybatis.dialects.sqlite.insert` function.
+    :func:`pbatis.dialects.sqlite.insert` function.
 
     .. versionadded:: 1.4
 

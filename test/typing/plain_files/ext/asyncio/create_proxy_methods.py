@@ -1,10 +1,10 @@
-from pybatis import text
-from pybatis.ext.asyncio import async_scoped_session
-from pybatis.ext.asyncio import AsyncConnection
-from pybatis.ext.asyncio import AsyncEngine
-from pybatis.ext.asyncio import AsyncSession
-from pybatis.ext.asyncio import create_async_engine
-from pybatis.ext.asyncio.session import async_sessionmaker
+from pbatis import text
+from pbatis.ext.asyncio import async_scoped_session
+from pbatis.ext.asyncio import AsyncConnection
+from pbatis.ext.asyncio import AsyncEngine
+from pbatis.ext.asyncio import AsyncSession
+from pbatis.ext.asyncio import create_async_engine
+from pbatis.ext.asyncio.session import async_sessionmaker
 
 # async engine
 async_engine: AsyncEngine = create_async_engine("")

@@ -1,4 +1,4 @@
-.. currentmodule:: pybatis.orm
+.. currentmodule:: pbatis.orm
 
 Relationships API
 -----------------

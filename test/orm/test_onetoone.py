@@ -1,12 +1,12 @@
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import relationship
-from pybatis.testing import fixtures
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import relationship
+from pbatis.testing import fixtures
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class O2OTest(fixtures.MappedTest):

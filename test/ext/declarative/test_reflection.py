@@ -1,32 +1,32 @@
 from __future__ import annotations
 
-from pybatis import DDL
-from pybatis import event
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.ext.declarative import DeferredReflection
-from pybatis.orm import clear_mappers
-from pybatis.orm import decl_api as decl
-from pybatis.orm import declared_attr
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm.decl_base import _DeferredDeclarativeConfig
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import gc_collect
+from pbatis import DDL
+from pbatis import event
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.ext.declarative import DeferredReflection
+from pbatis.orm import clear_mappers
+from pbatis.orm import decl_api as decl
+from pbatis.orm import declared_attr
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm.decl_base import _DeferredDeclarativeConfig
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import gc_collect
 
 
 class DeclarativeReflectionBase(fixtures.TablesTest):

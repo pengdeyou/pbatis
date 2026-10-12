@@ -1,29 +1,29 @@
-from pybatis import and_
-from pybatis import Boolean
-from pybatis import Column
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import ForeignKeyConstraint
-from pybatis import func
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis.orm import foreign
-from pybatis.orm import relationship
-from pybatis.orm import relationships
-from pybatis.orm import remote
-from pybatis.orm.interfaces import MANYTOONE
-from pybatis.orm.interfaces import ONETOMANY
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assert_warns_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import mock
-from pybatis.testing.assertions import expect_raises_message
+from pbatis import and_
+from pbatis import Boolean
+from pbatis import Column
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import ForeignKeyConstraint
+from pbatis import func
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis.orm import foreign
+from pbatis.orm import relationship
+from pbatis.orm import relationships
+from pbatis.orm import remote
+from pbatis.orm.interfaces import MANYTOONE
+from pbatis.orm.interfaces import ONETOMANY
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assert_warns_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import mock
+from pbatis.testing.assertions import expect_raises_message
 
 
 class _JoinFixtures:
@@ -47,7 +47,7 @@ class _JoinFixtures:
             Column("y", Integer),
         )
 
-        from pybatis.orm import registry
+        from pbatis.orm import registry
 
         reg = registry()
 
@@ -1311,7 +1311,7 @@ class LazyClauseTest(_JoinFixtures, fixtures.TestBase, AssertsCompiledSQL):
 class DeannotateCorrectlyTest(fixtures.TestBase):
     def test_annotate_orm_join(self):
         """test for #10223"""
-        from pybatis.orm import declarative_base
+        from pbatis.orm import declarative_base
 
         Base = declarative_base()
 
@@ -1327,12 +1327,12 @@ class DeannotateCorrectlyTest(fixtures.TestBase):
 
         stmt = select(A).join(A.bs)
 
-        from pybatis.sql import util
+        from pbatis.sql import util
 
         util._deep_annotate(stmt, {"foo": "bar"})
 
     def test_pj_deannotates(self):
-        from pybatis.orm import declarative_base
+        from pbatis.orm import declarative_base
 
         Base = declarative_base()
 

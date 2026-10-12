@@ -8,16 +8,16 @@ PyBatis Core.
 For an introduction to the event listening API, see :ref:`event_toplevel`.
 ORM events are described in :ref:`orm_event_toplevel`.
 
-.. autoclass:: pybatis.event.base.Events
+.. autoclass:: pbatis.event.base.Events
    :members:
 
 Connection Pool Events
 ----------------------
 
-.. autoclass:: pybatis.events.PoolEvents
+.. autoclass:: pbatis.events.PoolEvents
    :members:
 
-.. autoclass:: pybatis.events.PoolResetState
+.. autoclass:: pbatis.events.PoolResetState
    :members:
 
 .. _core_sql_events:
@@ -25,18 +25,18 @@ Connection Pool Events
 SQL Execution and Connection Events
 -----------------------------------
 
-.. autoclass:: pybatis.events.ConnectionEvents
+.. autoclass:: pbatis.events.ConnectionEvents
     :members:
 
-.. autoclass:: pybatis.events.DialectEvents
+.. autoclass:: pbatis.events.DialectEvents
     :members:
 
 Schema Events
 -------------
 
-.. autoclass:: pybatis.events.DDLEvents
+.. autoclass:: pbatis.events.DDLEvents
     :members:
 
-.. autoclass:: pybatis.events.SchemaEventTarget
+.. autoclass:: pbatis.events.SchemaEventTarget
     :members:
 

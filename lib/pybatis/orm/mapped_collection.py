@@ -399,7 +399,7 @@ class KeyFuncDict(Dict[_KT, _VT]):
             ),
         )
 
-    @util.preload_module("pybatis.orm.attributes")
+    @util.preload_module("pbatis.orm.attributes")
     def _raise_for_unpopulated(
         self,
         value: _KT,

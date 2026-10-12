@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import Any, Optional
 
-from pybatis import BigInteger, TypeDecorator
+from pbatis import BigInteger, TypeDecorator
 
 from .generator import SnowflakeGenerator, TWITTER_EPOCH
 
@@ -33,7 +33,7 @@ def get_default_generator() -> SnowflakeGenerator:
 def set_default_generator(generator: SnowflakeGenerator) -> None:
     """替换进程默认的 SnowflakeGenerator。
 
-    通常在应用启动时根据 ``PYBATIS_SNOWFLAKE_WORKER_ID`` 等环境变量
+    通常在应用启动时根据 ``PBATIS_SNOWFLAKE_WORKER_ID`` 等环境变量
     调用一次，让进程内所有未指定 ``generator=`` 的主键使用同一实例。
     """
     global _default_generator
@@ -69,8 +69,8 @@ class SnowflakeID(TypeDecorator):
     --------
     用 Core API::
 
-        from pybatis import Table, Column, MetaData
-        from pybatis.ext.snowflake import SnowflakeID
+        from pbatis import Table, Column, MetaData
+        from pbatis.ext.snowflake import SnowflakeID
 
         users = Table("users", MetaData(),
             Column("id", SnowflakeID, primary_key=True),
@@ -79,8 +79,8 @@ class SnowflakeID(TypeDecorator):
 
     用 ORM::
 
-        from pybatis.orm import Base, Mapped, mapped_column
-        from pybatis.ext.snowflake import SnowflakeID
+        from pbatis.orm import Base, Mapped, mapped_column
+        from pbatis.ext.snowflake import SnowflakeID
 
         class User(Base):
             __tablename__ = "users"
@@ -124,14 +124,14 @@ def snowflake_column(*args: Any, **kwargs: Any):
 
     Examples
     --------
-    >>> from pybatis import Table, Column, MetaData, String
-    >>> from pybatis.ext.snowflake import snowflake_column
+    >>> from pbatis import Table, Column, MetaData, String
+    >>> from pbatis.ext.snowflake import snowflake_column
     >>> t = Table("users", MetaData(),
     ...     snowflake_column("id", primary_key=True),
     ...     Column("name", String(50)),
     ... )
     """
-    from pybatis import Column
+    from pbatis import Column
 
     kwargs.setdefault("primary_key", True)
     if "default" not in kwargs and "server_default" not in kwargs:

@@ -11,7 +11,7 @@ import itertools
 import random
 import re
 
-import pybatis as sa
+import pbatis as sa
 from .base import TestBase
 from .. import config
 from .. import mock
@@ -518,7 +518,7 @@ def insertmanyvalues_fixture(
 class DistinctOnFixture:
     @config.fixture(params=["legacy", "new"])
     def distinct_on_fixture(self, request):
-        from pybatis.dialects.postgresql import distinct_on
+        from pbatis.dialects.postgresql import distinct_on
 
         def go(query, *expr):
             if request.param == "legacy":

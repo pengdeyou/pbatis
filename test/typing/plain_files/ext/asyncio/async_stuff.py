@@ -1,10 +1,10 @@
 from asyncio import current_task
 
-from pybatis import text
-from pybatis.ext.asyncio import async_scoped_session
-from pybatis.ext.asyncio import async_sessionmaker
-from pybatis.ext.asyncio import AsyncSession
-from pybatis.ext.asyncio import create_async_engine
+from pbatis import text
+from pbatis.ext.asyncio import async_scoped_session
+from pbatis.ext.asyncio import async_sessionmaker
+from pbatis.ext.asyncio import AsyncSession
+from pbatis.ext.asyncio import create_async_engine
 
 engine = create_async_engine("")
 SM = async_sessionmaker(engine, class_=AsyncSession)

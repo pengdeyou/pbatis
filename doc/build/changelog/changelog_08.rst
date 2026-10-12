@@ -219,7 +219,7 @@
         If this keyword isn't present, the setup will still succeed
         with setuptools rather than falling back to distutils.  C extension
         building can be disabled now also by setting the
-        DISABLE_PYBATIS_CEXT environment variable.  This variable works
+        DISABLE_PBATIS_CEXT environment variable.  This variable works
         whether or not setuptools is even available.
 
     .. change::
@@ -260,7 +260,7 @@
         :versions: 0.9.4
         :tickets: 2975
 
-        Removed stale names from ``pybatis.orm.interfaces.__all__`` and
+        Removed stale names from ``pbatis.orm.interfaces.__all__`` and
         refreshed with current names, so that an ``import *`` from this
         module again works.
 
@@ -530,7 +530,7 @@
         the error handling specific to the ``connect()`` routine would both
         inappropriately run the exception through the dialect's
         :meth:`.Dialect.is_disconnect` routine as well as wrap it in
-        a :class:`pybatis.exc.DBAPIError`.  It is now propagated unchanged
+        a :class:`pbatis.exc.DBAPIError`.  It is now propagated unchanged
         in the same way as occurs within the execute process.
 
      .. change::
@@ -964,7 +964,7 @@
         will now interpret ORM entities as target tables to be operated upon,
         e.g.::
 
-            from pybatis import insert, update, delete
+            from pbatis import insert, update, delete
 
             ins = insert(SomeMappedClass).values(x=5)
 
@@ -1010,7 +1010,7 @@
         :tickets: 2764
         :versions: 0.9.0b1
 
-        Added :class:`pybatis.types.BIGINT` to the list of type names that can be
+        Added :class:`pbatis.types.BIGINT` to the list of type names that can be
         reflected by the SQLite dialect; courtesy Russell Stuart.
 
     .. change::
@@ -1042,7 +1042,7 @@
         is now required in order to run the unit test suite.  While part
         of the standard library as of Python 3.3, previous Python installations
         will need to install this in order to run unit tests or to
-        use the ``pybatis.testing`` package for external dialects.
+        use the ``pbatis.testing`` package for external dialects.
 
     .. change::
         :tags: bug, orm
@@ -1388,7 +1388,7 @@
       :tags: bug, orm
       :tickets: 2698
 
-      Fixes to the ``pybatis.ext.serializer`` extension, including
+      Fixes to the ``pbatis.ext.serializer`` extension, including
       that the "id" passed from the pickler is turned into a string
       to prevent against bytes being parsed on Py3K, as well as that
       ``relationship()`` and ``orm.join()`` constructs are now properly
@@ -1639,7 +1639,7 @@
       passed to Table(); since we want to support external dialects
       and also want to support args without a certain dialect
       being installed, it only checks the format of the arg now,
-      rather than looking for that dialect in pybatis.dialects.
+      rather than looking for that dialect in pbatis.dialects.
 
     .. change::
       :tags: bug, sql
@@ -2018,7 +2018,7 @@
     .. change::
         :tags: postgresql, bug
 
-      Fixed bug in :class:`~pybatis.dialects.postgresql.array()` construct whereby using it
+      Fixed bug in :class:`~pbatis.dialects.postgresql.array()` construct whereby using it
       inside of an :func:`_expression.insert` construct would produce an
       error regarding a parameter issue in the ``self_group()`` method.
 
@@ -2177,7 +2177,7 @@
         :tags: sql, bug
         :tickets: 2618
 
-      The :class:`~pybatis.types.DECIMAL` type now honors the "precision" and
+      The :class:`~pbatis.types.DECIMAL` type now honors the "precision" and
       "scale" arguments when rendering DDL.
 
     .. change::
@@ -2256,7 +2256,7 @@
     .. change::
         :tags: orm, extensions, feature
 
-      The :mod:`pybatis.ext.mutable` extension now includes the
+      The :mod:`pbatis.ext.mutable` extension now includes the
       example :class:`.MutableDict` class as part of the extension.
 
     .. change::
@@ -2293,7 +2293,7 @@
     .. change::
         :tags: engine
 
-      The "reflect=True" argument to :class:`~pybatis.schema.MetaData` is deprecated.
+      The "reflect=True" argument to :class:`~pbatis.schema.MetaData` is deprecated.
       Please use the :meth:`_schema.MetaData.reflect` method.
 
     .. change::
@@ -2451,8 +2451,8 @@
         :tags: removed, general
         :tickets: 2433
 
-      The "pybatis.exceptions"
-      synonym for "pybatis.exc" is removed
+      The "pbatis.exceptions"
+      synonym for "pbatis.exc" is removed
       fully.
 
     .. change::
@@ -2464,7 +2464,7 @@
       as the mutable=True flag on PickleType
       and postgresql.ARRAY has been removed.
       In-place mutations are detected by the ORM
-      using the pybatis.ext.mutable extension,
+      using the pbatis.ext.mutable extension,
       introduced in 0.7.   The removal of MutableType
       and associated constructs removes a great
       deal of complexity from PyBatis's internals.
@@ -2479,7 +2479,7 @@
       The InstrumentationManager interface
       and the entire related system of alternate
       class implementation is now moved out
-      to pybatis.ext.instrumentation.   This is
+      to pbatis.ext.instrumentation.   This is
       a seldom used system that adds significant
       complexity and overhead to the mechanics of
       class instrumentation.  The new architecture
@@ -2999,8 +2999,8 @@
       * dont_load argument to Session.merge()
         (use load=True)
 
-      * pybatis.orm.shard module
-        (use pybatis.ext.horizontal_shard)
+      * pbatis.orm.shard module
+        (use pbatis.ext.horizontal_shard)
 
     .. change::
         :tags: engine, feature
@@ -3031,7 +3031,7 @@
       have been moved around a bit so that they are
       part of the PyBatis install again.  In addition,
       a new suite of tests is present in the
-      new pybatis.testing.suite package.  This is
+      new pbatis.testing.suite package.  This is
       an under-development system that hopes to provide
       a universal testing suite for external dialects.
       Dialects which are maintained outside of PyBatis
@@ -3499,7 +3499,7 @@
       ready for general use yet, however
       it does have *extremely* rudimental
       functionality now.
-      https://gitee.com/gordthompson/pybatis-access
+      https://gitee.com/gordthompson/pbatis-access
 
     .. change::
         :tags: maxdb, moved
@@ -3509,7 +3509,7 @@
       functional for several years, is
       moved out to a pending bitbucket project, (deleted; to view
       the MaxDB code see the commit before it was removed at
-      https://gitee.com/pybatis/pybatis-plus/tree/ba67f7dbc5eb7a1ed2a3e1b56df72a837130f7bb/lib/pybatis/dialects/maxdb)
+      https://gitee.com/pbatis/PBatis/tree/ba67f7dbc5eb7a1ed2a3e1b56df72a837130f7bb/lib/pbatis/dialects/maxdb)
 
     .. change::
         :tags: sqlite, feature

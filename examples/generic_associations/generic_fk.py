@@ -24,19 +24,19 @@ from typing import Any
 from typing import cast
 from typing import TYPE_CHECKING
 
-from pybatis import and_
-from pybatis import create_engine
-from pybatis import event
-from pybatis.orm import backref
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import declared_attr
-from pybatis.orm import foreign
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import Mapper
-from pybatis.orm import relationship
-from pybatis.orm import remote
-from pybatis.orm import Session
+from pbatis import and_
+from pbatis import create_engine
+from pbatis import event
+from pbatis.orm import backref
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import declared_attr
+from pbatis.orm import foreign
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import Mapper
+from pbatis.orm import relationship
+from pbatis.orm import remote
+from pbatis.orm import Session
 
 
 class Base(DeclarativeBase):

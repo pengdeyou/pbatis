@@ -1,18 +1,18 @@
-from pybatis import Column
-from pybatis import column
-from pybatis import Integer
-from pybatis import String
-from pybatis import Table
-from pybatis import table
-from pybatis import tablesample
-from pybatis.engine import default
-from pybatis.sql import func
-from pybatis.sql import select
-from pybatis.sql import text
-from pybatis.sql.selectable import TableSample
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import fixtures
+from pbatis import Column
+from pbatis import column
+from pbatis import Integer
+from pbatis import String
+from pbatis import Table
+from pbatis import table
+from pbatis import tablesample
+from pbatis.engine import default
+from pbatis.sql import func
+from pbatis.sql import select
+from pbatis.sql import text
+from pbatis.sql.selectable import TableSample
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import fixtures
 
 
 class TableSampleTest(fixtures.TablesTest, AssertsCompiledSQL):

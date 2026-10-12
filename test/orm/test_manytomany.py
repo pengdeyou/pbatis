@@ -1,17 +1,17 @@
-import pybatis as sa
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import backref
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import relationship
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import backref
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import relationship
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class M2MTest(fixtures.MappedTest):

@@ -318,9 +318,9 @@ within the scope of queries.  Given a mapping as:
 
 .. sourcecode:: python
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -393,7 +393,7 @@ This is how the ``identity_token`` comes into play, which we can see in the
 inspection of each object, where we look at :attr:`_orm.InstanceState.key`
 to view the two distinct identity tokens::
 
-    >>> from pybatis import inspect
+    >>> from pbatis import inspect
     >>> inspect(obj1).key
     (<class '__main__.MyTable'>, (1,), 'test_schema')
     >>> inspect(obj2).key
@@ -482,7 +482,7 @@ two separate attributes. One is :attr:`.UpdateBase.entity_description` which
 returns information about the primary ORM entity and database table which the
 DML construct would be affecting::
 
-    >>> from pybatis import update
+    >>> from pbatis import update
     >>> stmt = update(User).values(name="somename").returning(User.id)
     >>> pprint(stmt.entity_description)
     {'entity': <class 'User'>,
@@ -505,7 +505,7 @@ in a manner roughly similar to that of :attr:`.Select.column_descriptions`::
     >>> pprint(stmt.returning_column_descriptions)
     [{'aliased': False,
       'entity': <class 'User'>,
-      'expr': <pybatis.orm.attributes.InstrumentedAttribute ...>,
+      'expr': <pbatis.orm.attributes.InstrumentedAttribute ...>,
       'name': 'id',
       'type': Integer()}]
 
@@ -521,24 +521,24 @@ Additional ORM API Constructs
 =============================
 
 
-.. autofunction:: pybatis.orm.aliased
+.. autofunction:: pbatis.orm.aliased
 
-.. autoclass:: pybatis.orm.util.AliasedClass
+.. autoclass:: pbatis.orm.util.AliasedClass
 
-.. autoclass:: pybatis.orm.util.AliasedInsp
+.. autoclass:: pbatis.orm.util.AliasedInsp
 
-.. autoclass:: pybatis.orm.Bundle
+.. autoclass:: pbatis.orm.Bundle
     :members:
 
-.. autoclass:: pybatis.orm.DictBundle
+.. autoclass:: pbatis.orm.DictBundle
 
-.. autofunction:: pybatis.orm.with_loader_criteria
+.. autofunction:: pbatis.orm.with_loader_criteria
 
-.. autofunction:: pybatis.orm.join
+.. autofunction:: pbatis.orm.join
 
-.. autofunction:: pybatis.orm.outerjoin
+.. autofunction:: pbatis.orm.outerjoin
 
-.. autofunction:: pybatis.orm.with_parent
+.. autofunction:: pbatis.orm.with_parent
 
 
 ..  Setup code, not for display

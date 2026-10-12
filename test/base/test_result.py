@@ -1,22 +1,22 @@
 import operator
 import sys
 
-from pybatis import exc
-from pybatis import testing
-from pybatis.engine import result
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import config
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_true
-from pybatis.testing.assertions import expect_deprecated
-from pybatis.testing.assertions import expect_raises
-from pybatis.testing.util import picklers
-from pybatis.util import compat
-from pybatis.util.langhelpers import load_uncompiled_module
+from pbatis import exc
+from pbatis import testing
+from pbatis.engine import result
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import config
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_true
+from pbatis.testing.assertions import expect_deprecated
+from pbatis.testing.assertions import expect_raises
+from pbatis.testing.util import picklers
+from pbatis.util import compat
+from pbatis.util.langhelpers import load_uncompiled_module
 
 
 class ResultTupleTest(fixtures.TestBase):
@@ -208,7 +208,7 @@ class ResultTupleTest(fixtures.TestBase):
 
     @testing.fixture
     def _load_module(self):
-        from pybatis.engine import _row_cy as _cy_row
+        from pbatis.engine import _row_cy as _cy_row
 
         _py_row = load_uncompiled_module(_cy_row)
 

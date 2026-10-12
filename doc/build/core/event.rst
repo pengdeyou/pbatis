@@ -22,8 +22,8 @@ a class bound specification method, which exists bound to a marker class that's 
 For example, the documentation for :meth:`_events.PoolEvents.connect` indicates that the event name is ``"connect"``
 and that a user-defined listener function should receive two positional arguments::
 
-    from pybatis.event import listen
-    from pybatis.pool import Pool
+    from pbatis.event import listen
+    from pbatis.pool import Pool
 
 
     def my_on_connect(dbapi_con, connection_record):
@@ -34,8 +34,8 @@ and that a user-defined listener function should receive two positional argument
 
 To listen with the :func:`.listens_for` decorator looks like::
 
-    from pybatis.event import listens_for
-    from pybatis.pool import Pool
+    from pbatis.event import listens_for
+    from pbatis.pool import Pool
 
 
     @listens_for(Pool, "connect")
@@ -54,8 +54,8 @@ We can opt to receive these arguments by name, by establishing a listener functi
 that accepts ``**keyword`` arguments, by passing ``named=True`` to either
 :func:`.listen` or :func:`.listens_for`::
 
-    from pybatis.event import listens_for
-    from pybatis.pool import Pool
+    from pbatis.event import listens_for
+    from pbatis.pool import Pool
 
 
     @listens_for(Pool, "connect", named=True)
@@ -69,8 +69,8 @@ Named style passes all arguments by name regardless of the function
 signature, so specific arguments may be listed as well, in any order,
 as long as the names match up::
 
-    from pybatis.event import listens_for
-    from pybatis.pool import Pool
+    from pbatis.event import listens_for
+    from pbatis.pool import Pool
 
 
     @listens_for(Pool, "connect", named=True)
@@ -91,10 +91,10 @@ For example, the above mentioned ``"connect"`` event accepts
 :class:`_engine.Engine` classes and objects as well as :class:`_pool.Pool` classes
 and objects::
 
-    from pybatis.event import listen
-    from pybatis.pool import Pool, QueuePool
-    from pybatis import create_engine
-    from pybatis.engine import Engine
+    from pbatis.event import listen
+    from pbatis.pool import Pool, QueuePool
+    from pbatis import create_engine
+    from pbatis.engine import Engine
     import psycopg2
 
 
@@ -187,10 +187,10 @@ Both PyBatis Core and PyBatis ORM feature a wide variety of event hooks:
 API Reference
 -------------
 
-.. autofunction:: pybatis.event.listen
+.. autofunction:: pbatis.event.listen
 
-.. autofunction:: pybatis.event.listens_for
+.. autofunction:: pbatis.event.listens_for
 
-.. autofunction:: pybatis.event.remove
+.. autofunction:: pbatis.event.remove
 
-.. autofunction:: pybatis.event.contains
+.. autofunction:: pbatis.event.contains

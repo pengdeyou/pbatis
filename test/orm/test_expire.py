@@ -2,40 +2,40 @@
 
 import re
 
-import pybatis as sa
-from pybatis import exc as sa_exc
-from pybatis import FetchedValue
-from pybatis import ForeignKey
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import attributes
-from pybatis.orm import contains_eager
-from pybatis.orm import defer
-from pybatis.orm import deferred
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import immediateload
-from pybatis.orm import joinedload
-from pybatis.orm import lazyload
-from pybatis.orm import make_transient_to_detached
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.orm import strategies
-from pybatis.orm import subqueryload
-from pybatis.orm import undefer
-from pybatis.sql import select
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.assertsql import CountStatements
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import gc_collect
+import pbatis as sa
+from pbatis import exc as sa_exc
+from pbatis import FetchedValue
+from pbatis import ForeignKey
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import attributes
+from pbatis.orm import contains_eager
+from pbatis.orm import defer
+from pbatis.orm import deferred
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import immediateload
+from pbatis.orm import joinedload
+from pbatis.orm import lazyload
+from pbatis.orm import make_transient_to_detached
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.orm import strategies
+from pbatis.orm import subqueryload
+from pbatis.orm import undefer
+from pbatis.sql import select
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.assertsql import CountStatements
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import gc_collect
 from test.orm import _fixtures
 
 

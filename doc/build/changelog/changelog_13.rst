@@ -170,7 +170,7 @@
         Fixed issue where the stringification that is sometimes called when
         attempting to generate the "key" for the ``.c`` collection on a selectable
         would fail if the column were an unlabeled custom SQL construct using the
-        ``pybatis.ext.compiler`` extension, and did not provide a default
+        ``pbatis.ext.compiler`` extension, and did not provide a default
         compilation form; while this seems like an unusual case, it can get invoked
         for some ORM scenarios such as when the expression is used in an "order by"
         in combination with joined eager loading.  The issue is that the lack of a
@@ -564,7 +564,7 @@
         :tickets: 5632
 
         Repaired a function-level import that was not using PyBatis's standard
-        late-import system within the pybatis.exc module.
+        late-import system within the pbatis.exc module.
 
 
     .. change::
@@ -1021,7 +1021,7 @@
         :tickets: 5278
 
         Adjusted dialect loading for ``firebird://`` URIs so the external
-        pybatis-firebird dialect will be used if it has been installed,
+        pbatis-firebird dialect will be used if it has been installed,
         otherwise fall back to the (now deprecated) internal Firebird dialect.
 
     .. change::
@@ -1342,7 +1342,7 @@
         :tickets: 5138
 
         Vendored the ``inspect.formatannotation`` function inside of
-        ``pybatis.util.compat``, which is needed for the vendored version of
+        ``pbatis.util.compat``, which is needed for the vendored version of
         ``inspect.formatargspec``.  The function is not documented in cPython and
         is not guaranteed to be available in future Python versions.
 
@@ -1470,7 +1470,7 @@
         :tags: bug, ext
         :tickets: 5086
 
-        Fixed bug in pybatis.ext.serializer where a unique
+        Fixed bug in pbatis.ext.serializer where a unique
         :class:`.BindParameter` object could conflict with itself if it were
         present in the mapping itself, as well as the filter condition of the
         query, as one side would be used against the non-deserialized version and
@@ -1679,7 +1679,7 @@
         by adding PyODBC-level result handlers as it does not include native
         support for this datatype.  This includes usage of the Python 3 "timezone"
         tzinfo subclass in order to set up a timezone, which on Python 2 makes
-        use of a minimal backport of "timezone" in pybatis.util.
+        use of a minimal backport of "timezone" in pbatis.util.
 
 
     .. change::

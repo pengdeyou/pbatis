@@ -1,40 +1,40 @@
 from contextlib import nullcontext
 
-from pybatis import and_
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Integer
-from pybatis import or_
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import aliased
-from pybatis.orm import backref
-from pybatis.orm import column_property
-from pybatis.orm import configure_mappers
-from pybatis.orm import contains_eager
-from pybatis.orm import foreign
-from pybatis.orm import joinedload
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
-from pybatis.orm import subqueryload
-from pybatis.orm import with_loader_criteria
-from pybatis.orm import with_polymorphic
-from pybatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import and_
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Integer
+from pbatis import or_
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import aliased
+from pbatis.orm import backref
+from pbatis.orm import column_property
+from pbatis.orm import configure_mappers
+from pbatis.orm import contains_eager
+from pbatis.orm import foreign
+from pbatis.orm import joinedload
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
+from pbatis.orm import subqueryload
+from pbatis.orm import with_loader_criteria
+from pbatis.orm import with_polymorphic
+from pbatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class Company(ComparableEntity):
@@ -936,7 +936,7 @@ class SelfReferentialM2MTest(fixtures.MappedTest, AssertsCompiledSQL):
 
         configure_mappers()
 
-        from pybatis.sql import join
+        from pbatis.sql import join
 
         C1 = aliased(Child1, flat=True)
 

@@ -4,22 +4,22 @@ from __future__ import annotations
 
 import datetime
 
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import ForeignKey
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import select
-from pybatis import Table
-from pybatis.ext.horizontal_shard import set_shard_id
-from pybatis.ext.horizontal_shard import ShardedSession
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import sessionmaker
-from pybatis.sql import operators
-from pybatis.sql import visitors
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import ForeignKey
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import select
+from pbatis import Table
+from pbatis.ext.horizontal_shard import set_shard_id
+from pbatis.ext.horizontal_shard import ShardedSession
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import sessionmaker
+from pbatis.sql import operators
+from pbatis.sql import visitors
 
 echo = True
 db1 = create_engine("sqlite://", echo=echo)

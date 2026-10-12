@@ -1,23 +1,23 @@
-import pybatis
-from pybatis import Column
-from pybatis import Enum
-from pybatis import ForeignKey
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import TypeDecorator
-from pybatis.ext.declarative import ConcreteBase
-from pybatis.orm import aliased
-from pybatis.orm import join as ormjoin
-from pybatis.orm import relationship
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import profiling
-from pybatis.util import classproperty
+import pbatis
+from pbatis import Column
+from pbatis import Enum
+from pbatis import ForeignKey
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import TypeDecorator
+from pbatis.ext.declarative import ConcreteBase
+from pbatis.orm import aliased
+from pbatis.orm import join as ormjoin
+from pbatis.orm import relationship
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import profiling
+from pbatis.util import classproperty
 
 
 class EnumTest(fixtures.TestBase):
@@ -63,7 +63,7 @@ class CacheKeyTest(fixtures.TestBase):
         # a whole new model of setup/teardown, since pytest "fixture"
         # sort of purposely works badly with setup/teardown
 
-        registry = pybatis.orm.registry()
+        registry = pbatis.orm.registry()
 
         metadata = MetaData()
         parent = Table(

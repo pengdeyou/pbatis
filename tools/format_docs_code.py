@@ -27,7 +27,7 @@ from black.mode import TargetVersion
 
 home = Path(__file__).parent.parent
 include_paths = (
-    re.compile(r"lib/pybatis"),
+    re.compile(r"lib/pbatis"),
     re.compile(r"examples/"),
     re.compile(r"test/"),
     re.compile(r"tools/"),

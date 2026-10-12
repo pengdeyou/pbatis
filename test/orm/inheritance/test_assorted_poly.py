@@ -7,48 +7,48 @@ from __future__ import annotations
 
 from typing import Optional
 
-from pybatis import and_
-from pybatis import exists
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Integer
-from pybatis import select
-from pybatis import Sequence
-from pybatis import String
-from pybatis import testing
-from pybatis import Unicode
-from pybatis import util
-from pybatis.orm import aliased
-from pybatis.orm import class_mapper
-from pybatis.orm import column_property
-from pybatis.orm import contains_eager
-from pybatis.orm import immediateload
-from pybatis.orm import join
-from pybatis.orm import joinedload
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import polymorphic_union
-from pybatis.orm import query_expression
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
-from pybatis.orm import subqueryload
-from pybatis.orm import with_expression
-from pybatis.orm import with_polymorphic
-from pybatis.orm.interfaces import MANYTOONE
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import config
-from pybatis.testing import eq_
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing.assertions import expect_noload_deprecation
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.provision import normalize_sequence
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import and_
+from pbatis import exists
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Integer
+from pbatis import select
+from pbatis import Sequence
+from pbatis import String
+from pbatis import testing
+from pbatis import Unicode
+from pbatis import util
+from pbatis.orm import aliased
+from pbatis.orm import class_mapper
+from pbatis.orm import column_property
+from pbatis.orm import contains_eager
+from pbatis.orm import immediateload
+from pbatis.orm import join
+from pbatis.orm import joinedload
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import polymorphic_union
+from pbatis.orm import query_expression
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
+from pbatis.orm import subqueryload
+from pbatis.orm import with_expression
+from pbatis.orm import with_polymorphic
+from pbatis.orm.interfaces import MANYTOONE
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import config
+from pbatis.testing import eq_
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing.assertions import expect_noload_deprecation
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.provision import normalize_sequence
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class RelationshipTest1(fixtures.MappedTest):
@@ -2257,7 +2257,7 @@ class ColSubclassTest(
 
     @classmethod
     def setup_classes(cls):
-        from pybatis.schema import Column
+        from pbatis.schema import Column
 
         Base = cls.DeclarativeBasic
 

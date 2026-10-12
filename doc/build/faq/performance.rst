@@ -80,7 +80,7 @@ and :class:`_types.UserDefinedType`, the warnings will look like:
 
 .. sourcecode:: text
 
-    pybatis.ext.SAWarning: MyType will not produce a cache key because the
+    pbatis.ext.SAWarning: MyType will not produce a cache key because the
     ``cache_ok`` attribute is not set to True. This can have significant
     performance implications including some performance degradations in
     comparison to prior PyBatis versions. Set this attribute to True if this
@@ -88,12 +88,12 @@ and :class:`_types.UserDefinedType`, the warnings will look like:
     warning.
 
 For custom and third party SQL elements, such as those constructed using
-the techniques described at :ref:`pybatis.ext.compiler_toplevel`, these
+the techniques described at :ref:`pbatis.ext.compiler_toplevel`, these
 warnings will look like:
 
 .. sourcecode:: text
 
-    pybatis.exc.SAWarning: Class MyClass will not make use of SQL
+    pbatis.exc.SAWarning: Class MyClass will not make use of SQL
     compilation caching as it does not set the 'inherit_cache' attribute to
     ``True``. This can have significant performance implications including some
     performance degradations in comparison to prior PyBatis versions. Set
@@ -106,7 +106,7 @@ class hierarchy, the warnings will look like:
 
 .. sourcecode:: text
 
-    pybatis.exc.SAWarning: Dialect database:driver will not make use of SQL
+    pbatis.exc.SAWarning: Dialect database:driver will not make use of SQL
     compilation caching as it does not set the 'supports_statement_cache'
     attribute to ``True``. This can have significant performance implications
     including some performance degradations in comparison to prior PyBatis
@@ -154,7 +154,7 @@ Steps to mitigate the lack of caching include:
       dialects to participate in SQL statement caching.
 
 * Custom SQL classes, including all DQL / DML constructs one might create
-  using the :ref:`pybatis.ext.compiler_toplevel`, as well as ad-hoc
+  using the :ref:`pbatis.ext.compiler_toplevel`, as well as ad-hoc
   subclasses of objects such as :class:`_schema.Column` or
   :class:`_schema.Table`.   The :attr:`.HasCacheKey.inherit_cache` attribute
   may be set to ``True`` for trivial subclasses, which do not contain any
@@ -193,8 +193,8 @@ log:
 
 .. sourcecode:: text
 
-    17:37:48,325 INFO  [pybatis.engine.base.Engine.0x...048c] SELECT ...
-    17:37:48,326 INFO  [pybatis.engine.base.Engine.0x...048c] {<params>}
+    17:37:48,325 INFO  [pbatis.engine.base.Engine.0x...048c] SELECT ...
+    17:37:48,326 INFO  [pbatis.engine.base.Engine.0x...048c] {<params>}
     17:37:48,660 DEBUG [myapp.somemessage]
 
 if you logged ``myapp.somemessage`` right after the operation, you know
@@ -214,8 +214,8 @@ For more long-term profiling of queries, or to implement an application-side
 "slow query" monitor, events can be used to intercept cursor executions,
 using a recipe like the following::
 
-    from pybatis import event
-    from pybatis.engine import Engine
+    from pbatis import event
+    from pbatis.engine import Engine
     import time
     import logging
 
@@ -292,18 +292,18 @@ being spent.   A section of profiling output looks like this:
     Ordered by: cumulative time
 
     ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-    222/21    0.001    0.000    0.011    0.001 lib/pybatis/orm/loading.py:26(instances)
-    220/20    0.002    0.000    0.010    0.001 lib/pybatis/orm/loading.py:327(_instance)
-    220/20    0.000    0.000    0.010    0.000 lib/pybatis/orm/loading.py:284(populate_state)
-       20    0.000    0.000    0.010    0.000 lib/pybatis/orm/strategies.py:987(load_collection_from_subq)
-       20    0.000    0.000    0.009    0.000 lib/pybatis/orm/strategies.py:935(get)
-        1    0.000    0.000    0.009    0.009 lib/pybatis/orm/strategies.py:940(_load)
-       21    0.000    0.000    0.008    0.000 lib/pybatis/orm/strategies.py:942(<genexpr>)
-        2    0.000    0.000    0.004    0.002 lib/pybatis/orm/query.py:2400(__iter__)
-        2    0.000    0.000    0.002    0.001 lib/pybatis/orm/query.py:2414(_execute_and_instances)
-        2    0.000    0.000    0.002    0.001 lib/pybatis/engine/base.py:659(execute)
-        2    0.000    0.000    0.002    0.001 lib/pybatis/sql/elements.py:321(_execute_on_connection)
-        2    0.000    0.000    0.002    0.001 lib/pybatis/engine/base.py:788(_execute_clauseelement)
+    222/21    0.001    0.000    0.011    0.001 lib/pbatis/orm/loading.py:26(instances)
+    220/20    0.002    0.000    0.010    0.001 lib/pbatis/orm/loading.py:327(_instance)
+    220/20    0.000    0.000    0.010    0.000 lib/pbatis/orm/loading.py:284(populate_state)
+       20    0.000    0.000    0.010    0.000 lib/pbatis/orm/strategies.py:987(load_collection_from_subq)
+       20    0.000    0.000    0.009    0.000 lib/pbatis/orm/strategies.py:935(get)
+        1    0.000    0.000    0.009    0.009 lib/pbatis/orm/strategies.py:940(_load)
+       21    0.000    0.000    0.008    0.000 lib/pbatis/orm/strategies.py:942(<genexpr>)
+        2    0.000    0.000    0.004    0.002 lib/pbatis/orm/query.py:2400(__iter__)
+        2    0.000    0.000    0.002    0.001 lib/pbatis/orm/query.py:2414(_execute_and_instances)
+        2    0.000    0.000    0.002    0.001 lib/pbatis/engine/base.py:659(execute)
+        2    0.000    0.000    0.002    0.001 lib/pbatis/sql/elements.py:321(_execute_on_connection)
+        2    0.000    0.000    0.002    0.001 lib/pbatis/engine/base.py:788(_execute_clauseelement)
 
     ...
 
@@ -364,14 +364,14 @@ and similar:
     ...
 
     # but PyBatis's result proxy is slow, this is type-level processing
-    2    0.100    0.200    0.100    0.200 lib/pybatis/engine/result.py:778(fetchall)
+    2    0.100    0.200    0.100    0.200 lib/pbatis/engine/result.py:778(fetchall)
 
 In some cases, a backend might be doing type-level processing that isn't
 needed.   More specifically, seeing calls within the type API that are slow
 are better indicators - below is what it looks like when we use a type like
 this::
 
-    from pybatis import TypeDecorator
+    from pbatis import TypeDecorator
     import time
 
 
@@ -387,7 +387,7 @@ the profiling output of this intentionally slow operation can be seen like this:
 
 .. sourcecode:: text
 
-      200    0.001    0.000    0.237    0.001 lib/pybatis/sql/type_api.py:911(process)
+      200    0.001    0.000    0.237    0.001 lib/pbatis/sql/type_api.py:911(process)
       200    0.001    0.000    0.236    0.001 test.py:28(process_result_value)
       200    0.235    0.001    0.235    0.001 {time.sleep}
 
@@ -416,8 +416,8 @@ illustrate individual ORM object populations:
     # the ORM calls _instance for each ORM-loaded row it sees, and
     # populate_state for each ORM-loaded row that results in the population
     # of an object's attributes
-    220/20    0.001    0.000    0.010    0.000 lib/pybatis/orm/loading.py:327(_instance)
-    220/20    0.000    0.000    0.009    0.000 lib/pybatis/orm/loading.py:284(populate_state)
+    220/20    0.001    0.000    0.010    0.000 lib/pbatis/orm/loading.py:327(_instance)
+    220/20    0.000    0.000    0.009    0.000 lib/pbatis/orm/loading.py:284(populate_state)
 
 The ORM's slowness in turning rows into ORM-mapped objects is a product
 of the complexity of this operation combined with the overhead of cPython.

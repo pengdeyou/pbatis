@@ -30,7 +30,7 @@ from typing import TypeGuard
 from typing import TypeVar
 from typing import Union
 
-from pybatis.util.typing import _MatchedOnType
+from pbatis.util.typing import _MatchedOnType
 from .base import SchemaEventTarget
 from .cache_key import CacheConst
 from .cache_key import NO_CACHE
@@ -194,7 +194,7 @@ class TypeEngine(Visitable, Generic[_T]):
         def __reduce__(self) -> Any:
             return self.__class__, (self.expr,)
 
-        @util.preload_module("pybatis.sql.default_comparator")
+        @util.preload_module("pbatis.sql.default_comparator")
         def _resolve_operator_lookup(self, op: OperatorType) -> Tuple[
             Callable[..., "ColumnElement[Any]"],
             util.immutabledict[
@@ -713,8 +713,8 @@ class TypeEngine(Visitable, Generic[_T]):
 
         e.g.::
 
-            from pybatis.types import String
-            from pybatis.dialects import mysql
+            from pbatis.types import String
+            from pbatis.dialects import mysql
 
             string_type = String()
 
@@ -870,8 +870,8 @@ class TypeEngine(Visitable, Generic[_T]):
             if (
                 t.__module__
                 in (
-                    "pybatis.sql.sqltypes",
-                    "pybatis.sql.type_api",
+                    "pbatis.sql.sqltypes",
+                    "pbatis.sql.type_api",
                 )
                 and issubclass(t, TypeEngine)
                 and TypeEngineMixin not in t.__bases__
@@ -895,11 +895,11 @@ class TypeEngine(Visitable, Generic[_T]):
         using heuristic rule. The method may be overridden if this
         heuristic rule is not sufficient.
 
-        >>> from pybatis.dialects.mysql import INTEGER
+        >>> from pbatis.dialects.mysql import INTEGER
         >>> INTEGER(display_width=4).as_generic()
         Integer()
 
-        >>> from pybatis.dialects.mysql import NVARCHAR
+        >>> from pbatis.dialects.mysql import NVARCHAR
         >>> NVARCHAR(length=100).as_generic()
         Unicode(length=100)
 
@@ -1148,7 +1148,7 @@ class TypeEngine(Visitable, Generic[_T]):
 
         return dialect.type_compiler_instance.process(self)
 
-    @util.preload_module("pybatis.engine.default")
+    @util.preload_module("pbatis.engine.default")
     def _default_dialect(self) -> Dialect:
         default = util.preloaded.engine_default
 
@@ -1389,7 +1389,7 @@ class UserDefinedType(
     for most cases, :class:`.TypeDecorator` is probably
     more appropriate::
 
-      import pybatis.types as types
+      import pbatis.types as types
 
 
       class MyType(types.UserDefinedType):
@@ -1594,7 +1594,7 @@ class TypeDecorator(SchemaEventTarget, ExternalType, TypeEngine[_T]):
 
     Typical usage::
 
-      import pybatis.types as types
+      import pbatis.types as types
 
 
       class MyType(types.TypeDecorator):
@@ -1689,8 +1689,8 @@ class TypeDecorator(SchemaEventTarget, ExternalType, TypeEngine[_T]):
        the default rules of :meth:`.TypeEngine.coerce_compared_value` should
        be used in order to deal with operators like index operations::
 
-            from pybatis import JSON
-            from pybatis import TypeDecorator
+            from pbatis import JSON
+            from pbatis import TypeDecorator
 
 
             class MyJsonType(TypeDecorator):
@@ -1710,8 +1710,8 @@ class TypeDecorator(SchemaEventTarget, ExternalType, TypeEngine[_T]):
        again a simple override is sufficient unless special rules are needed
        for particular operators::
 
-            from pybatis import ARRAY
-            from pybatis import TypeDecorator
+            from pbatis import ARRAY
+            from pbatis import TypeDecorator
 
 
             class MyArrayType(TypeDecorator):

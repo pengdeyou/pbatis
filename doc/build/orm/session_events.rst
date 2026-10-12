@@ -82,7 +82,7 @@ by making use of the :func:`_orm.with_loader_criteria` query option, which
 may be used on its own, or is ideally suited to be used within the
 :meth:`_orm.SessionEvents.do_orm_execute` event::
 
-    from pybatis.orm import with_loader_criteria
+    from pbatis.orm import with_loader_criteria
 
     Session = sessionmaker(engine)
 
@@ -200,7 +200,7 @@ that of other :class:`_engine.Result` objects.
 
 E.g., using :meth:`_orm.SessionEvents.do_orm_execute` to implement a cache::
 
-    from pybatis.orm import loading
+    from pbatis.orm import loading
 
     cache = {}
 
@@ -416,8 +416,8 @@ exception of the initial transient event, all the events are in terms of
 the :class:`.Session` object or class, meaning they can be associated either
 with a specific :class:`.Session` object::
 
-    from pybatis import event
-    from pybatis.orm import Session
+    from pbatis import event
+    from pbatis.orm import Session
 
     session = Session()
 
@@ -429,8 +429,8 @@ with a specific :class:`.Session` object::
 Or with the :class:`.Session` class itself, as well as with a specific
 :class:`.sessionmaker`, which is likely the most useful form::
 
-    from pybatis import event
-    from pybatis.orm import sessionmaker
+    from pbatis import event
+    from pbatis.orm import sessionmaker
 
     maker = sessionmaker()
 
@@ -462,8 +462,8 @@ wanted to intercept when any transient object is created, the
 event is applied to a specific class or superclass.  For example, to
 intercept all new objects for a particular declarative base::
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis import event
+    from pbatis.orm import DeclarativeBase
+    from pbatis import event
 
 
     class Base(DeclarativeBase):
@@ -654,7 +654,7 @@ objects.
   logical transaction scopes of the :class:`.Session` in a way that is
   not specific to individual database connections.  These events are
   intended to help with integration of transaction-tracking systems such as
-  ``zope.pybatis``.  Use these
+  ``zope.pbatis``.  Use these
   events when the application needs to align some external scope with the
   transactional scope of the :class:`.Session`.  These hooks mirror
   the "nested" transactional behavior of the :class:`.Session`, in that they

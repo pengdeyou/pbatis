@@ -1,16 +1,16 @@
 .. highlight:: pycon+sql
 
-.. module:: pybatis.sql.operators
+.. module:: pbatis.sql.operators
 
 Operator Reference
 ===============================
 
 ..  Setup code, not for display
 
-    >>> from pybatis import column, select
-    >>> from pybatis import create_engine
+    >>> from pbatis import column, select
+    >>> from pbatis import create_engine
     >>> engine = create_engine("sqlite+pysqlite:///:memory:", echo=True)
-    >>> from pybatis import MetaData, Table, Column, Integer, String, Numeric
+    >>> from pbatis import MetaData, Table, Column, Integer, String, Numeric
     >>> metadata_obj = MetaData()
     >>> user_table = Table(
     ...     "user_account",
@@ -19,7 +19,7 @@ Operator Reference
     ...     Column("name", String(30)),
     ...     Column("fullname", String),
     ... )
-    >>> from pybatis import ForeignKey
+    >>> from pbatis import ForeignKey
     >>> address_table = Table(
     ...     "address",
     ...     metadata_obj,
@@ -30,9 +30,9 @@ Operator Reference
     >>> metadata_obj.create_all(engine)
     BEGIN (implicit)
     ...
-    >>> from pybatis.orm import declarative_base
+    >>> from pbatis.orm import declarative_base
     >>> Base = declarative_base()
-    >>> from pybatis.orm import relationship
+    >>> from pbatis.orm import relationship
     >>> class User(Base):
     ...     __tablename__ = "user_account"
     ...
@@ -57,20 +57,20 @@ Operator Reference
     ...     def __repr__(self):
     ...         return f"Address(id={self.id!r}, email_address={self.email_address!r})"
     >>> conn = engine.connect()
-    >>> from pybatis.orm import Session
+    >>> from pbatis.orm import Session
     >>> session = Session(conn)
     >>> session.add_all(
     ...     [
     ...         User(
     ...             name="spongebob",
     ...             fullname="Spongebob Squarepants",
-    ...             addresses=[Address(email_address="spongebob@pybatis.org")],
+    ...             addresses=[Address(email_address="spongebob@pbatis.org")],
     ...         ),
     ...         User(
     ...             name="sandy",
     ...             fullname="Sandy Cheeks",
     ...             addresses=[
-    ...                 Address(email_address="sandy@pybatis.org"),
+    ...                 Address(email_address="sandy@pbatis.org"),
     ...                 Address(email_address="squirrel@squirrelpower.org"),
     ...             ],
     ...         ),
@@ -82,7 +82,7 @@ Operator Reference
     ...         User(
     ...             name="squidward",
     ...             fullname="Squidward Tentacles",
-    ...             addresses=[Address(email_address="stentcl@pybatis.org")],
+    ...             addresses=[Address(email_address="stentcl@pbatis.org")],
     ...         ),
     ...         User(name="ehkrabs", fullname="Eugene H. Krabs"),
     ...     ]
@@ -239,7 +239,7 @@ primary key values.  The :func:`_sql.tuple_` construct provides the basic
 building block for tuple comparisons.  The :meth:`_sql.Tuple.in_` operator
 then receives a list of tuples::
 
-    >>> from pybatis import tuple_
+    >>> from pbatis import tuple_
     >>> tup = tuple_(column("x", Integer), column("y", Integer))
     >>> expr = tup.in_([(1, 2), (3, 4)])
     >>> print(expr)
@@ -297,7 +297,7 @@ databases support:
   SQL NULL is also explicitly available, if needed, using the
   :func:`_sql.null` construct::
 
-    >>> from pybatis import null
+    >>> from pbatis import null
     >>> print(column("x").is_(null()))
     {printsql}x IS NULL
 
@@ -425,13 +425,13 @@ behaviors and results on different databases:
   This operator is dialect specific.  We can illustrate it in terms of
   for example the PostgreSQL dialect::
 
-    >>> from pybatis.dialects import postgresql
+    >>> from pbatis.dialects import postgresql
     >>> print(column("x").regexp_match("word").compile(dialect=postgresql.dialect()))
     {printsql}x ~ %(x_1)s::VARCHAR
 
   Or MySQL::
 
-    >>> from pybatis.dialects import mysql
+    >>> from pbatis.dialects import mysql
     >>> print(column("x").regexp_match("word").compile(dialect=mysql.dialect()))
     {printsql}x REGEXP %s
 
@@ -491,7 +491,7 @@ String Alteration
   To use COLLATE against a literal value, use the :func:`_sql.literal` construct::
 
 
-    >>> from pybatis import literal
+    >>> from pbatis import literal
     >>> print(
     ...     (literal("Müller").collate("latin1_german2_ci") == column("x")).compile(
     ...         dialect=mysql.dialect()
@@ -608,7 +608,7 @@ boolean operators.
   This operator is also available as a column-expression-level method, applying
   bitwise NOT to an individual column expression::
 
-    >>> from pybatis import bitwise_not
+    >>> from pbatis import bitwise_not
     >>> print(bitwise_not(column("x")))
     ~x
 
@@ -636,7 +636,7 @@ boolean operators.
   For PostgreSQL dialects, "#" is used to represent bitwise XOR; this emits
   automatically when using one of these backends::
 
-    >>> from pybatis.dialects import postgresql
+    >>> from pbatis.dialects import postgresql
     >>> print(column("x").bitwise_xor(5).compile(dialect=postgresql.dialect()))
     x # %(x_1)s::INTEGER
 
@@ -683,7 +683,7 @@ The most common conjunction, "AND", is automatically applied if we make repeated
 The "AND" conjunction, as well as its partner "OR", are both available directly using the :func:`_sql.and_` and :func:`_sql.or_` functions::
 
 
-    >>> from pybatis import and_, or_
+    >>> from pbatis import and_, or_
     >>> print(
     ...     select(address_table.c.email_address).where(
     ...         and_(
@@ -700,13 +700,13 @@ The "AND" conjunction, as well as its partner "OR", are both available directly 
 A negation is available using the :func:`_sql.not_` function.  This will
 typically invert the operator in a boolean expression::
 
-    >>> from pybatis import not_
+    >>> from pbatis import not_
     >>> print(not_(column("x") == 5))
     {printsql}x != :x_1
 
 It also may apply a keyword such as ``NOT`` when appropriate::
 
-    >>> from pybatis import Boolean
+    >>> from pbatis import Boolean
     >>> print(not_(column("x", Boolean)))
     {printsql}NOT x
 
@@ -753,7 +753,7 @@ The above conjunction functions :func:`_sql.and_`, :func:`_sql.or_`,
     >>> print(~(column("x") == 5))
     {printsql}x != :x_1{stop}
 
-    >>> from pybatis import Boolean
+    >>> from pbatis import Boolean
     >>> print(~column("x", Boolean))
     {printsql}NOT x{stop}
 

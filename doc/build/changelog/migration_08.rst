@@ -166,7 +166,7 @@ entities.  The new system includes these features:
   or to directly inject an exact configuration, bypassing
   the usual join-inspection heuristics::
 
-    from pybatis.orm import foreign, remote
+    from pbatis.orm import foreign, remote
 
 
     class HostEntry(Base):
@@ -259,20 +259,20 @@ A walkthrough of some key capabilities follows:
     ['id', 'name']
 
     >>> list(b.relationships)
-    [<pybatis.orm.properties.RelationshipProperty object at 0x1015212d0>]
+    [<pbatis.orm.properties.RelationshipProperty object at 0x1015212d0>]
 
     >>> # they are also namespaces
     >>> b.column_attrs.id
-    <pybatis.orm.properties.ColumnProperty object at 0x101525090>
+    <pbatis.orm.properties.ColumnProperty object at 0x101525090>
 
     >>> b.relationships.addresses
-    <pybatis.orm.properties.RelationshipProperty object at 0x1015212d0>
+    <pbatis.orm.properties.RelationshipProperty object at 0x1015212d0>
 
     >>> # point inspect() at a mapped, class level attribute,
     >>> # returns the attribute itself
     >>> b = inspect(User.addresses)
     >>> b
-    <pybatis.orm.attributes.InstrumentedAttribute object at 0x101521fd0>
+    <pbatis.orm.attributes.InstrumentedAttribute object at 0x101521fd0>
 
     >>> # From here we can get the mapper:
     >>> b.mapper
@@ -292,7 +292,7 @@ A walkthrough of some key capabilities follows:
 
     >>> # it returns the InstanceState
     >>> b
-    <pybatis.orm.state.InstanceState object at 0x10152bed0>
+    <pbatis.orm.state.InstanceState object at 0x10152bed0>
 
     >>> # similar attrs accessor refers to the
     >>> b.attrs.keys()
@@ -300,7 +300,7 @@ A walkthrough of some key capabilities follows:
 
     >>> # attribute interface - from attrs, you get a state object
     >>> b.attrs.id
-    <pybatis.orm.state.AttributeState object at 0x10152bf90>
+    <pbatis.orm.state.AttributeState object at 0x10152bf90>
 
     >>> # this object can give you, current value...
     >>> b.attrs.id.value
@@ -331,7 +331,7 @@ A walkthrough of some key capabilities follows:
 
     >>> # owning session
     >>> b.session
-    <pybatis.orm.session.Session object at 0x101701150>
+    <pbatis.orm.session.Session object at 0x101701150>
 
 .. seealso::
 
@@ -355,7 +355,7 @@ usable anywhere:
 
 ::
 
-    from pybatis.orm import with_polymorphic
+    from pbatis.orm import with_polymorphic
 
     palias = with_polymorphic(Person, [Engineer, Manager])
     session.query(Company).join(palias, Company.employees).filter(
@@ -432,7 +432,7 @@ as those subclasses are mapped.   The ``propagate=True`` flag
 should be used.  This feature allows events to be associated
 with a declarative base class::
 
-    from pybatis.ext.declarative import declarative_base
+    from pbatis.ext.declarative import declarative_base
 
     Base = declarative_base()
 
@@ -531,7 +531,7 @@ class itself would not be recognized when passed to :func:`_expression.select`,
 A new SQL registration system allows a mapped class to be
 accepted as a FROM clause within the core::
 
-    from pybatis import select
+    from pbatis import select
 
     stmt = select([User]).where(User.id == 5)
 
@@ -661,8 +661,8 @@ For example, to add logarithm support to :class:`.Numeric` types:
 ::
 
 
-    from pybatis.types import Numeric
-    from pybatis.sql import func
+    from pbatis.types import Numeric
+    from pbatis.sql import func
 
 
     class CustomNumeric(Numeric):
@@ -737,8 +737,8 @@ them through a Python side conversion function on the way to/back from
 the database.   The new feature allows similar
 functionality, except on the database side::
 
-    from pybatis.types import String
-    from pybatis import func, Table, Column, MetaData
+    from pbatis.types import String
+    from pbatis import func, Table, Column, MetaData
 
 
     class LowerString(String):
@@ -779,8 +779,8 @@ The :func:`_sa.inspect` function introduced in :ref:`feature_orminspection_08`
 also applies to the core.  Applied to an :class:`_engine.Engine` it produces
 an :class:`_reflection.Inspector` object::
 
-    from pybatis import inspect
-    from pybatis import create_engine
+    from pbatis import inspect
+    from pbatis import create_engine
 
     engine = create_engine("postgresql://scott:tiger@localhost/test")
     insp = inspect(engine)
@@ -836,7 +836,7 @@ and containment methods such as
 :meth:`~.HSTORE.comparator_factory.has_any`, and
 :meth:`~.HSTORE.comparator_factory.matrix`::
 
-    from pybatis.dialects.postgresql import HSTORE
+    from pbatis.dialects.postgresql import HSTORE
 
     data = Table(
         "data_table",
@@ -890,7 +890,7 @@ slice updates in UPDATE::
 
 freestanding array literals::
 
-    >>> from pybatis.dialects import postgresql
+    >>> from pbatis.dialects import postgresql
     >>> conn.scalar(select([postgresql.array([1, 2]) + postgresql.array([3, 4, 5])]))
     [1, 2, 3, 4, 5]
 
@@ -1054,9 +1054,9 @@ option.
 
 The new behavior allows the following test case to work::
 
-    from pybatis import Column, Integer, String, ForeignKey
-    from pybatis.orm import relationship, backref
-    from pybatis.ext.declarative import declarative_base
+    from pbatis import Column, Integer, String, ForeignKey
+    from pbatis.orm import relationship, backref
+    from pbatis.ext.declarative import declarative_base
 
     Base = declarative_base()
 
@@ -1090,8 +1090,8 @@ The new behavior allows the following test case to work::
         keyword = Column("keyword", String(64))
 
 
-    from pybatis import create_engine
-    from pybatis.orm import Session
+    from pbatis import create_engine
+    from pbatis.orm import Session
 
     # note we're using PostgreSQL to ensure that referential integrity
     # is enforced, for demonstration purposes.
@@ -1199,7 +1199,7 @@ This change only makes things better as far as rendering SQL, in that it's no
 longer possible to render illegal SQL where there are insufficient FROM
 objects relative to what's being selected::
 
-    from pybatis.sql import table, column, select
+    from pbatis.sql import table, column, select
 
     t1 = table("t1", column("x"))
     t2 = table("t2", column("y"))
@@ -1471,9 +1471,9 @@ requested from the row must match as far as casing.
 ``InstrumentationManager`` and alternate class instrumentation is now an extension
 ----------------------------------------------------------------------------------
 
-The ``pybatis.orm.interfaces.InstrumentationManager``
+The ``pbatis.orm.interfaces.InstrumentationManager``
 class is moved to
-``pybatis.ext.instrumentation.InstrumentationManager``.
+``pbatis.ext.instrumentation.InstrumentationManager``.
 The "alternate instrumentation" system was built for the
 benefit of a very small number of installations that needed
 to work with existing or unusual class instrumentation
@@ -1481,7 +1481,7 @@ systems, and generally is very seldom used.   The complexity
 of this system has been exported to an ``ext.`` module.  It
 remains unused until once imported, typically when a third
 party library imports ``InstrumentationManager``, at which
-point it is injected back into ``pybatis.orm`` by
+point it is injected back into ``pbatis.orm`` by
 replacing the default ``InstrumentationFactory`` with
 ``ExtendedInstrumentationRegistry``.
 
@@ -1514,7 +1514,7 @@ structures and pickled objects.   However, the
 implementation was never reasonable and forced a very
 inefficient mode of usage on the unit-of-work which caused
 an expensive scan of all objects to take place during flush.
-In 0.7, the `pybatis.ext.mutable <https://docs.pybatis.
+In 0.7, the `pbatis.ext.mutable <https://docs.pbatis.
 org/en/latest/orm/extensions/mutable.html>`_ extension was
 introduced so that user-defined datatypes can appropriately
 send events to the unit of work as changes occur.
@@ -1525,12 +1525,12 @@ inefficiency.
 
 :ticket:`2442`
 
-pybatis.exceptions (has been pybatis.exc for years)
+pbatis.exceptions (has been pbatis.exc for years)
 ---------------------------------------------------------
 
-We had left in an alias ``pybatis.exceptions`` to attempt
+We had left in an alias ``pbatis.exceptions`` to attempt
 to make it slightly easier for some very old libraries that
-hadn't yet been upgraded to use ``pybatis.exc``.  Some
+hadn't yet been upgraded to use ``pbatis.exc``.  Some
 users are still being confused by it however so in 0.8 we're
 taking it out entirely to eliminate any of that confusion.
 

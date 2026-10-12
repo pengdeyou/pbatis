@@ -1,22 +1,22 @@
 from __future__ import annotations
 
-from pybatis import delete
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import update
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
+from pbatis import delete
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import update
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
 
 
 class InheritTest(fixtures.DeclarativeMappedTest):

@@ -4,7 +4,7 @@ including front-end loading, cache invalidation and collection caching.
 
 """
 
-from pybatis import select
+from pbatis import select
 from .caching_query import FromCache
 from .caching_query import RelationshipCache
 from .environment import cache

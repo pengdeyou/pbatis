@@ -1,44 +1,44 @@
-from pybatis import bindparam
-from pybatis import Column
-from pybatis import Computed
-from pybatis import delete
-from pybatis import exc
-from pybatis import extract
-from pybatis import Float
-from pybatis import func
-from pybatis import Identity
-from pybatis import Index
-from pybatis import insert
-from pybatis import Integer
-from pybatis import literal
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import PrimaryKeyConstraint
-from pybatis import schema
-from pybatis import select
-from pybatis import sql
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import text
-from pybatis import try_cast
-from pybatis import union
-from pybatis import UniqueConstraint
-from pybatis import update
-from pybatis.dialects import mssql
-from pybatis.dialects.mssql import base as mssql_base
-from pybatis.sql import column
-from pybatis.sql import quoted_name
-from pybatis.sql import table
-from pybatis.sql.ddl import CreateView
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import eq_ignore_whitespace
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import resolve_lambda
-from pybatis.types import TypeEngine
+from pbatis import bindparam
+from pbatis import Column
+from pbatis import Computed
+from pbatis import delete
+from pbatis import exc
+from pbatis import extract
+from pbatis import Float
+from pbatis import func
+from pbatis import Identity
+from pbatis import Index
+from pbatis import insert
+from pbatis import Integer
+from pbatis import literal
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import PrimaryKeyConstraint
+from pbatis import schema
+from pbatis import select
+from pbatis import sql
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import text
+from pbatis import try_cast
+from pbatis import union
+from pbatis import UniqueConstraint
+from pbatis import update
+from pbatis.dialects import mssql
+from pbatis.dialects.mssql import base as mssql_base
+from pbatis.sql import column
+from pbatis.sql import quoted_name
+from pbatis.sql import table
+from pbatis.sql.ddl import CreateView
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import eq_ignore_whitespace
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import resolve_lambda
+from pbatis.types import TypeEngine
 
 tbl = table("t", column("a"))
 
@@ -429,7 +429,7 @@ class CompileTest(fixtures.TestBase, AssertsCompiledSQL):
     def test_strict_binds(self, expr, compiled, kw):
         """test the 'strict' compiler binds."""
 
-        from pybatis.dialects.mssql.base import MSSQLStrictCompiler
+        from pbatis.dialects.mssql.base import MSSQLStrictCompiler
 
         mssql_dialect = mssql.dialect()
         mssql_dialect.statement_compiler = MSSQLStrictCompiler

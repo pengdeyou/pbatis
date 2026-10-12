@@ -17,29 +17,29 @@ from typing import TYPE_CHECKING
 from typing import TypeVar
 import uuid
 
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import select
-from pybatis import testing
-from pybatis import Uuid
-import pybatis.orm
-from pybatis.orm import attribute_keyed_dict
-from pybatis.orm import DynamicMapped
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import KeyFuncDict
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import WriteOnlyMapped
-from pybatis.orm.util import _cleanup_mapped_str_annotation
-from pybatis.sql import sqltypes
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_true
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import select
+from pbatis import testing
+from pbatis import Uuid
+import pbatis.orm
+from pbatis.orm import attribute_keyed_dict
+from pbatis.orm import DynamicMapped
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import KeyFuncDict
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import WriteOnlyMapped
+from pbatis.orm.util import _cleanup_mapped_str_annotation
+from pbatis.sql import sqltypes
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_true
 from .test_typed_mapping import expect_annotation_syntax_error
 from .test_typed_mapping import MappedColumnTest as _MappedColumnTest
 from .test_typed_mapping import RelationshipLHSTest as _RelationshipLHSTest
@@ -148,11 +148,11 @@ class MappedColumnTest(_MappedColumnTest):
         class Foo(decl_base):
             __tablename__ = "foo"
 
-            id: pybatis.orm.Mapped[int] = mapped_column(primary_key=True)
+            id: pbatis.orm.Mapped[int] = mapped_column(primary_key=True)
 
-            data: pybatis.orm.Mapped[int] = mapped_column()
+            data: pbatis.orm.Mapped[int] = mapped_column()
 
-            data2: pybatis.orm.Mapped[int]
+            data2: pbatis.orm.Mapped[int]
 
         self.assert_compile(
             select(Foo), "SELECT foo.id, foo.data, foo.data2 FROM foo"

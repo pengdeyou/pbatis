@@ -4,15 +4,15 @@ from typing import Dict
 from typing import List
 from typing import Tuple
 
-from pybatis import Column
-from pybatis import func
-from pybatis import Integer
-from pybatis.dialects.mysql import insert
-from pybatis.dialects.mysql import JSON
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.sql.functions import Function
+from pbatis import Column
+from pbatis import func
+from pbatis import Integer
+from pbatis.dialects.mysql import insert
+from pbatis.dialects.mysql import JSON
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.sql.functions import Function
 
 
 class Base(DeclarativeBase):

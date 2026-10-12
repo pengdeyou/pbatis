@@ -1,37 +1,37 @@
 from unittest.mock import Mock
 
-import pybatis as sa
-from pybatis import delete
-from pybatis import ForeignKey
-from pybatis import insert
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import table
-from pybatis import testing
-from pybatis import true
-from pybatis import union_all
-from pybatis import update
-from pybatis import util
-from pybatis.orm import aliased
-from pybatis.orm import backref
-from pybatis.orm import relationship
-from pybatis.orm import scoped_session
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
-from pybatis.orm.query import Query
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import mock
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import delete
+from pbatis import ForeignKey
+from pbatis import insert
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import table
+from pbatis import testing
+from pbatis import true
+from pbatis import union_all
+from pbatis import update
+from pbatis import util
+from pbatis.orm import aliased
+from pbatis.orm import backref
+from pbatis.orm import relationship
+from pbatis.orm import scoped_session
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
+from pbatis.orm.query import Query
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import mock
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 from test.orm import _fixtures
 
 
@@ -504,18 +504,18 @@ class BindIntegrationTest(_fixtures.FixtureTest):
 
         with (
             mock.patch(
-                "pybatis.orm.context._ORMCompileState."
+                "pbatis.orm.context._ORMCompileState."
                 "orm_setup_cursor_result"
             ),
             mock.patch(
-                "pybatis.orm.context._ORMCompileState.orm_execute_statement"
+                "pbatis.orm.context._ORMCompileState.orm_execute_statement"
             ),
             mock.patch(
-                "pybatis.orm.bulk_persistence."
+                "pbatis.orm.bulk_persistence."
                 "_BulkORMInsert.orm_execute_statement"
             ),
             mock.patch(
-                "pybatis.orm.bulk_persistence."
+                "pbatis.orm.bulk_persistence."
                 "_BulkUDCompileState.orm_setup_cursor_result"
             ),
         ):

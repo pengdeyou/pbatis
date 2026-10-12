@@ -73,13 +73,13 @@ class HSTORE(
 
         For usage with the PyBatis ORM, it may be desirable to combine the
         usage of :class:`.HSTORE` with :class:`.MutableDict` dictionary now
-        part of the :mod:`pybatis.ext.mutable` extension. This extension
+        part of the :mod:`pbatis.ext.mutable` extension. This extension
         will allow "in-place" changes to the dictionary, e.g. addition of new
         keys or replacement/removal of existing keys to/from the current
         dictionary, to produce events which will be detected by the unit of
         work::
 
-            from pybatis.ext.mutable import MutableDict
+            from pbatis.ext.mutable import MutableDict
 
 
             class MyClass(Base):
@@ -97,7 +97,7 @@ class HSTORE(
 
             session.commit()
 
-        When the :mod:`pybatis.ext.mutable` extension is not used, the ORM
+        When the :mod:`pbatis.ext.mutable` extension is not used, the ORM
         will not be alerted to any changes to the contents of an existing
         dictionary, unless that dictionary value is re-assigned to the
         HSTORE-attribute itself, thus generating a change event.
@@ -244,7 +244,7 @@ class hstore(sqlfunc.GenericFunction[_HSTORE_VAL]):
 
     E.g.::
 
-        from pybatis.dialects.postgresql import array, hstore
+        from pbatis.dialects.postgresql import array, hstore
 
         select(hstore("key1", "value1"))
 

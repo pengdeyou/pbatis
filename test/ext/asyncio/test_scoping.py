@@ -1,12 +1,12 @@
-import pybatis as sa
-from pybatis import func
-from pybatis import select
-from pybatis.ext.asyncio import async_scoped_session
-from pybatis.ext.asyncio import AsyncSession as _AsyncSession
-from pybatis.orm import sessionmaker
-from pybatis.testing import async_test
-from pybatis.testing import eq_
-from pybatis.testing import is_
+import pbatis as sa
+from pbatis import func
+from pbatis import select
+from pbatis.ext.asyncio import async_scoped_session
+from pbatis.ext.asyncio import AsyncSession as _AsyncSession
+from pbatis.orm import sessionmaker
+from pbatis.testing import async_test
+from pbatis.testing import eq_
+from pbatis.testing import is_
 from .test_session import AsyncFixture
 
 

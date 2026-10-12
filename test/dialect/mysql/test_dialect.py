@@ -1,32 +1,32 @@
 import datetime
 
-from pybatis import bindparam
-from pybatis import Column
-from pybatis import DateTime
-from pybatis import event
-from pybatis import exc
-from pybatis import func
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import Table
-from pybatis import testing
-from pybatis.dialects import mysql
-from pybatis.dialects.mysql import mysqldb
-from pybatis.dialects.mysql import pymysql
-from pybatis.dialects.mysql.pymysql import _connection_ping_reconnects_true
-from pybatis.engine.url import make_url
-from pybatis.testing import assert_raises_message
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import in_
-from pybatis.testing import is_
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing.assertions import AssertsCompiledSQL
+from pbatis import bindparam
+from pbatis import Column
+from pbatis import DateTime
+from pbatis import event
+from pbatis import exc
+from pbatis import func
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import Table
+from pbatis import testing
+from pbatis.dialects import mysql
+from pbatis.dialects.mysql import mysqldb
+from pbatis.dialects.mysql import pymysql
+from pbatis.dialects.mysql.pymysql import _connection_ping_reconnects_true
+from pbatis.engine.url import make_url
+from pbatis.testing import assert_raises_message
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import in_
+from pbatis.testing import is_
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing.assertions import AssertsCompiledSQL
 from .test_compiler import ReservedWordFixture
 
 
@@ -420,7 +420,7 @@ class DialectTest(fixtures.TestBase):
         eq_(connect_args[1][kwarg], value)
 
     def test_mysqlconnector_buffered_arg(self):
-        from pybatis.dialects.mysql import mysqlconnector
+        from pbatis.dialects.mysql import mysqlconnector
 
         dialect = mysqlconnector.dialect()
         kw = dialect.create_connect_args(
@@ -443,7 +443,7 @@ class DialectTest(fixtures.TestBase):
             eq_(kw.get("buffered"), None)
 
     def test_mysqlconnector_raise_on_warnings_arg(self):
-        from pybatis.dialects.mysql import mysqlconnector
+        from pbatis.dialects.mysql import mysqlconnector
 
         dialect = mysqlconnector.dialect()
         kw = dialect.create_connect_args(

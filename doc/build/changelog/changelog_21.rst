@@ -1179,7 +1179,7 @@
         The ``greenlet`` dependency used for asyncio support no longer installs
         by default.  This dependency does not publish wheel files for every architecture
         and is not needed for applications that aren't using asyncio features.
-        Use the ``pybatis[asyncio]`` install target to include this dependency.
+        Use the ``pbatis[asyncio]`` install target to include this dependency.
 
         .. seealso::
 
@@ -1232,7 +1232,7 @@
         :tickets: 10296
 
         Added an initialize step to the import of
-        ``pybatis.ext.asyncio`` so that ``greenlet`` will
+        ``pbatis.ext.asyncio`` so that ``greenlet`` will
         be imported only when the asyncio extension is first imported.
         Alternatively, the ``greenlet`` library is still imported lazily on
         first use to support use case that don't make direct use of the
@@ -1836,7 +1836,7 @@
         construct along with the new :class:`_sql.FrameClauseType` enum to specify
         the frame boundaries. For example::
 
-            from pybatis import FrameClause, FrameClauseType
+            from pbatis import FrameClause, FrameClauseType
 
             select(
                 func.sum(table.c.value).over(

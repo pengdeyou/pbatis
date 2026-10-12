@@ -1,18 +1,18 @@
-from pybatis import cast
-from pybatis import Column
-from pybatis import func
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import TypeDecorator
-from pybatis import union
-from pybatis.sql import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.sql.type_api import UserDefinedType
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
+from pbatis import cast
+from pbatis import Column
+from pbatis import func
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import TypeDecorator
+from pbatis import union
+from pbatis.sql import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.sql.type_api import UserDefinedType
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
 
 
 class _ExprFixture:
@@ -103,7 +103,7 @@ class _ExprFixture:
             def column_expression(self, col):
                 return func.dialect_colexpr(col)
 
-        from pybatis.engine import default
+        from pbatis.engine import default
 
         dialect = default.DefaultDialect()
         dialect.colspecs = {String: ImplString}

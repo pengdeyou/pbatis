@@ -1,5 +1,5 @@
 .. _plugins:
-.. _pybatis.ext:
+.. _pbatis.ext:
 
 ORM Extensions
 ==============

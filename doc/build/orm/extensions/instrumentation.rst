@@ -3,14 +3,14 @@
 Alternate Class Instrumentation
 ===============================
 
-.. automodule:: pybatis.ext.instrumentation
+.. automodule:: pbatis.ext.instrumentation
 
 API Reference
 -------------
 
 .. autodata:: INSTRUMENTATION_MANAGER
 
-.. autoclass:: pybatis.orm.instrumentation.InstrumentationFactory
+.. autoclass:: pbatis.orm.instrumentation.InstrumentationFactory
 
 .. autoclass:: InstrumentationManager
     :members:

@@ -8,53 +8,53 @@ from typing import List
 from unittest.mock import call
 from unittest.mock import Mock
 
-from pybatis import cast
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import or_
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.engine import default
-from pybatis.ext.associationproxy import _AssociationList
-from pybatis.ext.associationproxy import association_proxy
-from pybatis.ext.associationproxy import AssociationProxy
-from pybatis.orm import aliased
-from pybatis.orm import clear_mappers
-from pybatis.orm import collections
-from pybatis.orm import composite
-from pybatis.orm import configure_mappers
-from pybatis.orm import declarative_base
-from pybatis.orm import declared_attr
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import mapper
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm.collections import attribute_keyed_dict
-from pybatis.orm.collections import collection
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_none
-from pybatis.testing import is_not_none
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.entities import ComparableEntity  # noqa
-from pybatis.testing.entities import ComparableMixin  # noqa
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import gc_collect
+from pbatis import cast
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import or_
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.engine import default
+from pbatis.ext.associationproxy import _AssociationList
+from pbatis.ext.associationproxy import association_proxy
+from pbatis.ext.associationproxy import AssociationProxy
+from pbatis.orm import aliased
+from pbatis.orm import clear_mappers
+from pbatis.orm import collections
+from pbatis.orm import composite
+from pbatis.orm import configure_mappers
+from pbatis.orm import declarative_base
+from pbatis.orm import declared_attr
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import mapper
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm.collections import attribute_keyed_dict
+from pbatis.orm.collections import collection
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_none
+from pbatis.testing import is_not_none
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.entities import ComparableEntity  # noqa
+from pbatis.testing.entities import ComparableMixin  # noqa
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import gc_collect
 
 
 class DictCollection(dict):
@@ -3437,7 +3437,7 @@ class ProxyOfSynonymTest(AssertsCompiledSQL, fixtures.DeclarativeMappedTest):
 
     @classmethod
     def setup_classes(cls):
-        from pybatis.orm import synonym
+        from pbatis.orm import synonym
 
         Base = cls.DeclarativeBasic
 
@@ -3489,7 +3489,7 @@ class SynonymOfProxyTest(AssertsCompiledSQL, fixtures.DeclarativeMappedTest):
 
     @classmethod
     def setup_classes(cls):
-        from pybatis.orm import synonym
+        from pbatis.orm import synonym
 
         Base = cls.DeclarativeBasic
 
@@ -3537,8 +3537,8 @@ class ProxyHybridTest(fixtures.DeclarativeMappedTest, AssertsCompiledSQL):
 
     @classmethod
     def setup_classes(cls):
-        from pybatis.ext.hybrid import hybrid_property
-        from pybatis.orm.interfaces import PropComparator
+        from pbatis.ext.hybrid import hybrid_property
+        from pbatis.orm.interfaces import PropComparator
 
         Base = cls.DeclarativeBasic
 

@@ -26,28 +26,28 @@ date.
 
 """
 
-from pybatis import and_
-from pybatis import Boolean
-from pybatis import case
-from pybatis import cast
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import event
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import literal_column
-from pybatis import null
-from pybatis import or_
-from pybatis import String
-from pybatis import Unicode
-from pybatis import UnicodeText
-from pybatis.ext.associationproxy import association_proxy
-from pybatis.ext.declarative import declarative_base
-from pybatis.ext.hybrid import hybrid_property
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm.collections import attribute_keyed_dict
-from pybatis.orm.interfaces import PropComparator
+from pbatis import and_
+from pbatis import Boolean
+from pbatis import case
+from pbatis import cast
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import event
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import literal_column
+from pbatis import null
+from pbatis import or_
+from pbatis import String
+from pbatis import Unicode
+from pbatis import UnicodeText
+from pbatis.ext.associationproxy import association_proxy
+from pbatis.ext.declarative import declarative_base
+from pbatis.ext.hybrid import hybrid_property
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm.collections import attribute_keyed_dict
+from pbatis.orm.interfaces import PropComparator
 from .dictlike import ProxiedDictMixin
 
 

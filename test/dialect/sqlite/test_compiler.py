@@ -4,43 +4,43 @@ from collections import OrderedDict
 import contextlib
 import random
 
-from pybatis import and_
-from pybatis import CheckConstraint
-from pybatis import Column
-from pybatis import column
-from pybatis import create_engine
-from pybatis import CreateView
-from pybatis import event
-from pybatis import exc
-from pybatis import extract
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Index
-from pybatis import literal
-from pybatis import MetaData
-from pybatis import PrimaryKeyConstraint
-from pybatis import schema
-from pybatis import select
-from pybatis import sql
-from pybatis import Table
-from pybatis import table
-from pybatis import testing
-from pybatis import text
-from pybatis import tuple_
-from pybatis import UniqueConstraint
-from pybatis.dialects.sqlite import base as sqlite
-from pybatis.dialects.sqlite import insert
-from pybatis.schema import CreateTable
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import eq_ignore_whitespace
-from pybatis.testing import expect_raises
-from pybatis.testing import fixtures
-from pybatis.testing import mock
-from pybatis.types import Boolean
-from pybatis.types import Integer
-from pybatis.types import String
+from pbatis import and_
+from pbatis import CheckConstraint
+from pbatis import Column
+from pbatis import column
+from pbatis import create_engine
+from pbatis import CreateView
+from pbatis import event
+from pbatis import exc
+from pbatis import extract
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Index
+from pbatis import literal
+from pbatis import MetaData
+from pbatis import PrimaryKeyConstraint
+from pbatis import schema
+from pbatis import select
+from pbatis import sql
+from pbatis import Table
+from pbatis import table
+from pbatis import testing
+from pbatis import text
+from pbatis import tuple_
+from pbatis import UniqueConstraint
+from pbatis.dialects.sqlite import base as sqlite
+from pbatis.dialects.sqlite import insert
+from pbatis.schema import CreateTable
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import eq_ignore_whitespace
+from pbatis.testing import expect_raises
+from pbatis.testing import fixtures
+from pbatis.testing import mock
+from pbatis.types import Boolean
+from pbatis.types import Integer
+from pbatis.types import String
 
 
 def exec_sql(engine, sql, *args, **kwargs):

@@ -23,13 +23,13 @@ except ImportError:
     HAS_CYTHON = False
 
 IS_CPYTHON = platform.python_implementation() == "CPython"
-DISABLE_EXTENSION = bool(os.environ.get("DISABLE_PYBATIS_CEXT"))
-REQUIRE_EXTENSION = bool(os.environ.get("REQUIRE_PYBATIS_CEXT"))
+DISABLE_EXTENSION = bool(os.environ.get("DISABLE_PBATIS_CEXT"))
+REQUIRE_EXTENSION = bool(os.environ.get("REQUIRE_PBATIS_CEXT"))
 
 if DISABLE_EXTENSION and REQUIRE_EXTENSION:
     raise RuntimeError(
-        "Cannot set both 'DISABLE_PYBATIS_CEXT' and "
-        "'REQUIRE_PYBATIS_CEXT' environment variables"
+        "Cannot set both 'DISABLE_PBATIS_CEXT' and "
+        "'REQUIRE_PBATIS_CEXT' environment variables"
     )
 
 # when adding a cython module, also update the imports in _has_cython
@@ -61,8 +61,8 @@ if HAS_CYTHON and IS_CPYTHON and not DISABLE_EXTENSION:
     if sys.version_info >= (3, 13):
         cython_directives["freethreading_compatible"] = True
 
-    module_prefix = "pybatis."
-    source_prefix = "lib/pybatis/"
+    module_prefix = "pbatis."
+    source_prefix = "lib/pbatis/"
 
     ext_modules = cast(
         "list[Extension]",
@@ -86,7 +86,7 @@ elif REQUIRE_EXTENSION:
     if not IS_CPYTHON:
         reasons.append("Not CPython, build is supported only on it")
     raise RuntimeError(
-        "Cython extension build is required because REQUIRE_PYBATIS_CEXT "
+        "Cython extension build is required because REQUIRE_PBATIS_CEXT "
         f"is set but it was deselected because: {'; '.join(reasons)}; "
         "will not degrade to pure python install"
     )

@@ -4,31 +4,31 @@ import time
 from unittest.mock import Mock
 from unittest.mock import patch
 
-from pybatis import create_engine
-from pybatis import exc as sa_exc
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.ext.automap import automap_base
-from pybatis.ext.automap import AutomapBase
-from pybatis.ext.automap import generate_relationship
-from pybatis.orm import configure_mappers
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import interfaces
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import config
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import create_engine
+from pbatis import exc as sa_exc
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.ext.automap import automap_base
+from pbatis.ext.automap import AutomapBase
+from pbatis.ext.automap import generate_relationship
+from pbatis.orm import configure_mappers
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import interfaces
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import config
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 from ..orm._fixtures import FixtureTest
 
 
@@ -418,10 +418,10 @@ class MultipleSchemaTest(AssertsCompiledSQL, fixtures.MappedTest):
             reflect_method.fail()
 
         # only class with None for __module__ gets placed in .classes
-        is_(Base.classes.user, Base.by_module.pybatis.ext.automap.user)
+        is_(Base.classes.user, Base.by_module.pbatis.ext.automap.user)
 
         self.assert_compile(
-            select(Base.by_module.pybatis.ext.automap.user),
+            select(Base.by_module.pbatis.ext.automap.user),
             'SELECT "user".id, "user".name FROM "user"',
         )
 

@@ -7,18 +7,18 @@ test and the number of statements it is expected to emit.
 
 """
 
-from pybatis import and_
-from pybatis import Boolean
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import select
-from pybatis import testing
-from pybatis.orm import relationship
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import and_
+from pbatis import Boolean
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import select
+from pbatis import testing
+from pbatis.orm import relationship
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class _JoinCriteriaLoaderTest(fixtures.MappedTest):

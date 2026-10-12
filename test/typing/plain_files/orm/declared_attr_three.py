@@ -6,10 +6,10 @@ from typing import Protocol
 from uuid import UUID
 from uuid import uuid4
 
-import pybatis as sa
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import declared_attr
-from pybatis.orm import Mapped
+import pbatis as sa
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import declared_attr
+from pbatis.orm import Mapped
 
 
 class ModelBase(DeclarativeBase):

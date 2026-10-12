@@ -12,7 +12,7 @@
         :tickets: 2851
         :versions: 0.8.3, 0.9.0b1
 
-      The regexp used by the :func:`~pybatis.engine.url.make_url` function now parses
+      The regexp used by the :func:`~pbatis.engine.url.make_url` function now parses
       ipv6 addresses, e.g. surrounded by brackets.
 
     .. change::
@@ -667,7 +667,7 @@
         :tickets: 2499
 
       added BIGINT to types.__all__,
-      BIGINT, BINARY, VARBINARY to pybatis
+      BIGINT, BINARY, VARBINARY to pbatis
       module namespace, plus test to ensure
       this breakage doesn't occur again.
 
@@ -1460,7 +1460,7 @@
         :tickets:
 
       Added "false()" and "true()" expression
-      constructs to pybatis.sql namespace, though
+      constructs to pbatis.sql namespace, though
       not part of __all__ as of yet.
 
     .. change::
@@ -2139,7 +2139,7 @@
       Adjusted the "importlater" mechanism, which is
       used internally to resolve import cycles,
       such that the usage of __import__ is completed
-      when the import of pybatis or pybatis.orm
+      when the import of pbatis or pbatis.orm
       is done, thereby avoiding any usage of __import__
       after the application starts new threads,
       fixes.  Also in 0.6.9.
@@ -2585,7 +2585,7 @@
       you want to emit IN) and now emits a deprecation warning.
       To get the 0.8 behavior immediately and remove the warning,
       a compiler recipe is given at
-      https://www.pybatis.org/docs/07/dialects/mssql.html#scalar-select-comparisons
+      https://www.pbatis.org/docs/07/dialects/mssql.html#scalar-select-comparisons
       to override the behavior of visit_binary().
 
     .. change::
@@ -2925,7 +2925,7 @@
         :tags: engine
         :tickets:
 
-      Added mixin class pybatis.ext.DontWrapMixin.
+      Added mixin class pbatis.ext.DontWrapMixin.
       User-defined exceptions of this type are never
       wrapped in StatementException when they
       occur in the context of a statement
@@ -3223,7 +3223,7 @@
       This section documents those changes from 0.7b4
       to 0.7.0.  For an overview of what's new in
       PyBatis 0.7, see
-      https://docs.pybatis.org/en/latest/changelog/migration_07.html
+      https://docs.pbatis.org/en/latest/changelog/migration_07.html
 
     .. change::
         :tags: orm
@@ -3469,7 +3469,7 @@
         :tags: ext
         :tickets: 2143
 
-      Fixed bugs in pybatis.ext.mutable extension where
+      Fixed bugs in pbatis.ext.mutable extension where
       `None` was not appropriately handled, replacement
       events were not appropriately handled.
 
@@ -4128,7 +4128,7 @@
 
       Detailed descriptions of each change below are
       described at:
-      https://docs.pybatis.org/en/latest/changelog/migration_07.html
+      https://docs.pbatis.org/en/latest/changelog/migration_07.html
 
     .. change::
         :tags: general
@@ -4153,11 +4153,11 @@
         :tags: general
         :tickets:
 
-      The "pybatis.exceptions" alias in sys.modules
+      The "pbatis.exceptions" alias in sys.modules
       has been removed.   Base SQLA exceptions are
-      available via "from pybatis import exc".
+      available via "from pbatis import exc".
       The "exceptions" alias for "exc" remains in
-      "pybatis" for now, it's just not patched into
+      "pbatis" for now, it's just not patched into
       sys.modules.
 
     .. change::
@@ -4580,14 +4580,14 @@
         :tags: sql
         :tickets:
 
-      TypeDecorator is present in the "pybatis" import space.
+      TypeDecorator is present in the "pbatis" import space.
 
     .. change::
         :tags: sql
         :tickets: 2015
 
       Non-DBAPI errors which occur in the scope of an `execute()`
-      call are now wrapped in pybatis.exc.StatementError,
+      call are now wrapped in pbatis.exc.StatementError,
       and the text of the SQL statement and repr() of params
       is included.  This makes it easier to identify statement
       executions which fail before the DBAPI becomes

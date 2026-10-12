@@ -22,7 +22,7 @@ def insert(table: _DMLTableArgument) -> Insert:
 
     E.g.::
 
-        from pybatis import insert
+        from pbatis import insert
 
         stmt = insert(user_table).values(name="username", fullname="Full Username")
 
@@ -60,7 +60,7 @@ def insert(table: _DMLTableArgument) -> Insert:
     per-key basis.
 
     The keys within :paramref:`_expression.Insert.values` can be either
-    :class:`~pybatis.schema.Column` objects or their string
+    :class:`~pbatis.schema.Column` objects or their string
     identifiers. Each key may reference one of:
 
     * a literal data value (i.e. string, number, etc.);
@@ -84,7 +84,7 @@ def update(table: _DMLTableArgument) -> Update:
 
     E.g.::
 
-        from pybatis import update
+        from pbatis import update
 
         stmt = (
             update(user_table).where(user_table.c.id == 5).values(name="user #5")
@@ -113,7 +113,7 @@ def delete(table: _DMLTableArgument) -> Delete:
 
     E.g.::
 
-        from pybatis import delete
+        from pbatis import delete
 
         stmt = delete(user_table).where(user_table.c.id == 5)
 

@@ -183,10 +183,10 @@ still continue to function normally.
 
 The change is illustrated as follows::
 
-    from pybatis import Column, Integer, ForeignKey, create_engine
-    from pybatis.orm import backref, relationship, Session
-    from pybatis.ext.declarative import declarative_base
-    from pybatis import inspect
+    from pbatis import Column, Integer, ForeignKey, create_engine
+    from pbatis.orm import backref, relationship, Session
+    from pbatis.ext.declarative import declarative_base
+    from pbatis import inspect
 
     Base = declarative_base()
 
@@ -340,10 +340,10 @@ An association proxy from a scalar attribute to a scalar will now return
 fact that missing many-to-ones return None in PyBatis, so should the
 proxied value.  E.g.::
 
-    from pybatis import *
-    from pybatis.orm import *
-    from pybatis.ext.declarative import declarative_base
-    from pybatis.ext.associationproxy import association_proxy
+    from pbatis import *
+    from pbatis.orm import *
+    from pbatis.ext.declarative import declarative_base
+    from pbatis.ext.associationproxy import association_proxy
 
     Base = declarative_base()
 
@@ -391,9 +391,9 @@ will emit loader callables for an unloaded attribute.
 
 This is a small change demonstrated as follows::
 
-    from pybatis import Column, Integer, String, create_engine, inspect
-    from pybatis.orm import Session, attributes
-    from pybatis.ext.declarative import declarative_base
+    from pbatis import Column, Integer, String, create_engine, inspect
+    from pbatis.orm import Session, attributes
+    from pbatis.ext.declarative import declarative_base
 
     Base = declarative_base()
 
@@ -448,7 +448,7 @@ Type objects no longer accept ignored keyword arguments
 Up through the 0.8 series, most type objects accepted arbitrary keyword
 arguments which were silently ignored::
 
-    from pybatis import Date, Integer
+    from pbatis import Date, Integer
 
     # storage_format argument here has no effect on any backend;
     # it needs to be on the SQLite-specific type
@@ -464,12 +464,12 @@ was mostly never seen:
 
 .. sourcecode:: text
 
-    $ python -W always::DeprecationWarning ~/dev/pybatis/test.py
-    /Users/classic/dev/pybatis/test.py:5: SADeprecationWarning: Passing arguments to
-    type object constructor <class 'pybatis.types.Date'> is deprecated
+    $ python -W always::DeprecationWarning ~/dev/pbatis/test.py
+    /Users/classic/dev/pbatis/test.py:5: SADeprecationWarning: Passing arguments to
+    type object constructor <class 'pbatis.types.Date'> is deprecated
       d = Date(storage_format="%(day)02d.%(month)02d.%(year)04d")
-    /Users/classic/dev/pybatis/test.py:9: SADeprecationWarning: Passing arguments to
-    type object constructor <class 'pybatis.types.Integer'> is deprecated
+    /Users/classic/dev/pbatis/test.py:9: SADeprecationWarning: Passing arguments to
+    type object constructor <class 'pbatis.types.Integer'> is deprecated
       i = Integer(display_width=5)
 
 As of the 0.9 series the "catch all" constructor is removed from
@@ -479,8 +479,8 @@ The correct way to make use of dialect-specific arguments such as
 ``storage_format`` and ``display_width`` is to use the appropriate
 dialect-specific types::
 
-    from pybatis.dialects.sqlite import DATE
-    from pybatis.dialects.mysql import INTEGER
+    from pbatis.dialects.sqlite import DATE
+    from pbatis.dialects.mysql import INTEGER
 
     d = DATE(storage_format="%(day)02d.%(month)02d.%(year)04d")
 
@@ -489,9 +489,9 @@ dialect-specific types::
 What about the case where we want the dialect-agnostic type also?  We
 use the :meth:`.TypeEngine.with_variant` method::
 
-    from pybatis import Date, Integer
-    from pybatis.dialects.sqlite import DATE
-    from pybatis.dialects.mysql import INTEGER
+    from pbatis import Date, Integer
+    from pbatis.dialects.sqlite import DATE
+    from pbatis.dialects.mysql import INTEGER
 
     d = Date().with_variant(
         DATE(storage_format="%(day)02d.%(month)02d.%(year)04d"), "sqlite"
@@ -525,7 +525,7 @@ contexts besides that of a conjunction.
 
 The correct code for both 0.8 and 0.9 should read::
 
-    from pybatis.sql import and_
+    from pbatis.sql import and_
 
     if conditions:
         stmt = stmt.where(and_(*conditions))
@@ -533,7 +533,7 @@ The correct code for both 0.8 and 0.9 should read::
 Another variant that works on all backends on 0.9, but on 0.8 only works on
 backends that support boolean constants::
 
-    from pybatis.sql import true
+    from pbatis.sql import true
 
     condition = true()
 
@@ -655,9 +655,9 @@ signs within the enumerated values:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.dialects import postgresql
+    >>> from pbatis.dialects import postgresql
     >>> type = postgresql.ENUM("one", "two", "three's", name="myenum")
-    >>> from pybatis.dialects.postgresql import base
+    >>> from pbatis.dialects.postgresql import base
     >>> print(base.CreateEnumType(type).compile(dialect=postgresql.dialect()))
     {printsql}CREATE TYPE myenum AS ENUM ('one','two','three''s')
 
@@ -797,7 +797,7 @@ The Load Class
 The :class:`_orm.Load` class can be used directly to provide a "bound" target,
 especially when multiple parent entities are present::
 
-    from pybatis.orm import Load
+    from pbatis.orm import Load
 
     query(User, Address).options(Load(Address).joinedload("entries"))
 
@@ -807,7 +807,7 @@ Load Only
 A new option :func:`.load_only` achieves a "defer everything but" style of load,
 loading only the given columns and deferring the rest::
 
-    from pybatis.orm import load_only
+    from pbatis.orm import load_only
 
     query(User).options(load_only("name", "fullname"))
 
@@ -896,7 +896,7 @@ where it will be used to render an ``INSERT .. SELECT`` construct:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.sql import table, column
+    >>> from pbatis.sql import table, column
     >>> t1 = table("t1", column("a"), column("b"))
     >>> t2 = table("t2", column("x"), column("y"))
     >>> print(t1.insert().from_select(["a", "b"], t2.select().where(t2.c.y == 5)))
@@ -968,7 +968,7 @@ for ``.decimal_return_scale`` if it is not otherwise specified.   If both
 ``.scale`` and ``.decimal_return_scale`` are absent, then the default of
 10 takes place.  E.g.::
 
-    from pybatis.dialects.mysql import DOUBLE
+    from pbatis.dialects.mysql import DOUBLE
     import decimal
 
     data = Table(
@@ -1049,9 +1049,9 @@ The :func:`.validates` function now accepts an option ``include_backrefs=True``,
 which will bypass firing the validator for the case where the event initiated
 from a backref::
 
-    from pybatis import Column, Integer, ForeignKey
-    from pybatis.orm import relationship, validates
-    from pybatis.ext.declarative import declarative_base
+    from pbatis import Column, Integer, ForeignKey
+    from pbatis.orm import relationship, validates
+    from pbatis.ext.declarative import declarative_base
 
     Base = declarative_base()
 
@@ -1103,7 +1103,7 @@ complement the :class:`_postgresql.HSTORE` type.
 Automap Extension
 -----------------
 
-A new extension is added in **0.9.1** known as :mod:`pybatis.ext.automap`.  This is an
+A new extension is added in **0.9.1** known as :mod:`pbatis.ext.automap`.  This is an
 **experimental** extension which expands upon the functionality of Declarative
 as well as the :class:`.DeferredReflection` class.  Essentially, the extension
 provides a base class :class:`.AutomapBase` which automatically generates
@@ -1111,12 +1111,12 @@ mapped classes and relationships between them based on given table metadata.
 
 The :class:`_schema.MetaData` in use normally might be produced via reflection, but
 there is no requirement that reflection is used.   The most basic usage
-illustrates how :mod:`pybatis.ext.automap` is able to deliver mapped
+illustrates how :mod:`pbatis.ext.automap` is able to deliver mapped
 classes, including relationships, based on a reflected schema::
 
-    from pybatis.ext.automap import automap_base
-    from pybatis.orm import Session
-    from pybatis import create_engine
+    from pbatis.ext.automap import automap_base
+    from pbatis.orm import Session
+    from pbatis import create_engine
 
     Base = automap_base()
 
@@ -1598,7 +1598,7 @@ with these types, boolean types overall, and the :func:`.null` constant.
 
 Starting with a table such as this::
 
-    from pybatis import Table, Boolean, Integer, Column, MetaData
+    from pbatis import Table, Boolean, Integer, Column, MetaData
 
     t1 = Table("t", MetaData(), Column("x", Boolean()), Column("y", Integer))
 
@@ -1607,8 +1607,8 @@ on backends that don't feature ``true``/``false`` constant behavior:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select, and_, false, true
-    >>> from pybatis.dialects import mysql, postgresql
+    >>> from pbatis import select, and_, false, true
+    >>> from pbatis.dialects import mysql, postgresql
 
     >>> print(select([t1]).where(t1.c.x).compile(dialect=mysql.dialect()))
     {printsql}SELECT t.x, t.y  FROM t WHERE t.x = 1
@@ -1669,7 +1669,7 @@ reports support of this feature.
 
 E.g. an example like::
 
-    from pybatis.sql import table, column, select, func
+    from pbatis.sql import table, column, select, func
 
     t = table("t", column("c1"), column("c2"))
     expr = (func.foo(t.c.c1) + t.c.c2).label("expr")
@@ -1819,7 +1819,7 @@ Scenarios which now work correctly include:
    target :class:`_schema.Column` becomes associated with the same :class:`_schema.MetaData`;
    this works no matter which side is configured first::
 
-    >>> from pybatis import Table, MetaData, Column, Integer, ForeignKey
+    >>> from pbatis import Table, MetaData, Column, Integer, ForeignKey
     >>> metadata = MetaData()
     >>> t2 = Table("t2", metadata, Column("t1id", ForeignKey("t1.id")))
     >>> t2.c.t1id.type
@@ -1830,7 +1830,7 @@ Scenarios which now work correctly include:
 
 2. The system now works with :class:`_schema.ForeignKeyConstraint` as well::
 
-    >>> from pybatis import Table, MetaData, Column, Integer, ForeignKeyConstraint
+    >>> from pbatis import Table, MetaData, Column, Integer, ForeignKeyConstraint
     >>> metadata = MetaData()
     >>> t2 = Table(
     ...     "t2",
@@ -1857,7 +1857,7 @@ Scenarios which now work correctly include:
 3. It even works for "multiple hops" - that is, a :class:`_schema.ForeignKey` that refers to a
    :class:`_schema.Column` that refers to another :class:`_schema.Column`::
 
-    >>> from pybatis import Table, MetaData, Column, Integer, ForeignKey
+    >>> from pbatis import Table, MetaData, Column, Integer, ForeignKey
     >>> metadata = MetaData()
     >>> t2 = Table("t2", metadata, Column("t1id", ForeignKey("t1.id")))
     >>> t3 = Table("t3", metadata, Column("t2t1id", ForeignKey("t2.t1id")))
@@ -1907,9 +1907,9 @@ as desired.
 
 .. seealso::
 
-    :mod:`pybatis.dialects.firebird.fdb`
+    :mod:`pbatis.dialects.firebird.fdb`
 
-    :mod:`pybatis.dialects.firebird.kinterbasdb`
+    :mod:`pbatis.dialects.firebird.kinterbasdb`
 
     https://pythonhosted.org/fdb/usage-guide.html#retaining-transactions - information
     on the "retaining" flag.

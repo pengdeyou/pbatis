@@ -46,10 +46,10 @@ The base class in a joined inheritance hierarchy is configured with
 additional arguments that will indicate to the polymorphic discriminator
 column, and optionally a polymorphic identifier for the base class itself::
 
-    from pybatis import ForeignKey
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis import ForeignKey
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -180,7 +180,7 @@ and ``Employee``::
 
     from __future__ import annotations
 
-    from pybatis.orm import relationship
+    from pbatis.orm import relationship
 
 
     class Company(Base):
@@ -369,7 +369,7 @@ will result in an error:
 .. sourcecode:: text
 
 
-    pybatis.exc.ArgumentError: Column 'start_date' on class Manager conflicts
+    pbatis.exc.ArgumentError: Column 'start_date' on class Manager conflicts
     with existing column 'employee.start_date'.  If using Declarative,
     consider using the use_existing_column parameter of mapped_column() to
     resolve conflicts.
@@ -381,7 +381,7 @@ to look on the inheriting superclass present and use the column that's already
 mapped, if already present, else to map a new column::
 
 
-    from pybatis import DateTime
+    from pbatis import DateTime
 
 
     class Employee(Base):
@@ -846,8 +846,8 @@ Declarative provides helper classes :class:`.ConcreteBase` and
 Using :class:`.ConcreteBase`, we can set up our concrete mapping in
 almost the same way as we do other forms of inheritance mappings::
 
-    from pybatis.ext.declarative import ConcreteBase
-    from pybatis.orm import DeclarativeBase
+    from pbatis.ext.declarative import ConcreteBase
+    from pbatis.orm import DeclarativeBase
 
 
     class Base(DeclarativeBase):
@@ -958,7 +958,7 @@ tables, and leave the base class unmapped, this can be achieved very easily.
 When using Declarative, just declare the
 base class with the ``__abstract__`` indicator::
 
-    from pybatis.orm import DeclarativeBase
+    from pbatis.orm import DeclarativeBase
 
 
     class Base(DeclarativeBase):
@@ -1000,8 +1000,8 @@ table, however the ``Employee`` mapper will be mapped directly to the
 To help with this, Declarative offers a variant of the :class:`.ConcreteBase`
 class called :class:`.AbstractConcreteBase` which achieves this automatically::
 
-    from pybatis.ext.declarative import AbstractConcreteBase
-    from pybatis.orm import DeclarativeBase
+    from pbatis.ext.declarative import AbstractConcreteBase
+    from pbatis.orm import DeclarativeBase
 
 
     class Base(DeclarativeBase):
@@ -1138,7 +1138,7 @@ establishes the :class:`_schema.Table` objects separately::
 
 Next, the UNION is produced using :func:`.polymorphic_union`::
 
-    from pybatis.orm import polymorphic_union
+    from pbatis.orm import polymorphic_union
 
     pjoin = polymorphic_union(
         {
@@ -1224,7 +1224,7 @@ to the :paramref:`_orm.Mapper.with_polymorphic` parameter, we apply it directly
 as the mapped selectable on our basemost mapper.  The semi-classical
 mapping is illustrated below::
 
-    from pybatis.orm import polymorphic_union
+    from pbatis.orm import polymorphic_union
 
     pjoin = polymorphic_union(
         {
@@ -1285,7 +1285,7 @@ have polymorphic loading capabilities and also that each table to be related
 must have a foreign key back to the ``company`` table.  An example of
 such a configuration is as follows::
 
-    from pybatis.ext.declarative import ConcreteBase
+    from pbatis.ext.declarative import ConcreteBase
 
 
     class Company(Base):
@@ -1345,7 +1345,7 @@ serve as the opposite of ``Company.employees``, the
 :paramref:`_orm.relationship.back_populates` parameter is used between
 each of the relationships::
 
-    from pybatis.ext.declarative import ConcreteBase
+    from pbatis.ext.declarative import ConcreteBase
 
 
     class Company(Base):

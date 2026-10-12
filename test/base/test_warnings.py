@@ -1,11 +1,11 @@
-from pybatis import testing
-from pybatis.exc import SADeprecationWarning
-from pybatis.testing import eq_
-from pybatis.testing import expect_deprecated
-from pybatis.testing import fixtures
-from pybatis.util.deprecations import _decorate_cls_with_warning
-from pybatis.util.deprecations import warn_deprecated_limited
-from pybatis.util.langhelpers import _hash_limit_string
+from pbatis import testing
+from pbatis.exc import SADeprecationWarning
+from pbatis.testing import eq_
+from pbatis.testing import expect_deprecated
+from pbatis.testing import fixtures
+from pbatis.util.deprecations import _decorate_cls_with_warning
+from pbatis.util.deprecations import warn_deprecated_limited
+from pbatis.util.langhelpers import _hash_limit_string
 
 
 class WarnDeprecatedLimitedTest(fixtures.TestBase):

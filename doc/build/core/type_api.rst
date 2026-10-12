@@ -1,4 +1,4 @@
-.. currentmodule:: pybatis.types
+.. currentmodule:: pbatis.types
 
 .. _types_api:
 

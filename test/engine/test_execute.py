@@ -11,56 +11,56 @@ from unittest.mock import Mock
 from unittest.mock import patch
 import weakref
 
-import pybatis as tsa
-from pybatis import bindparam
-from pybatis import create_engine
-from pybatis import create_mock_engine
-from pybatis import event
-from pybatis import func
-from pybatis import inspect
-from pybatis import INT
-from pybatis import Integer
-from pybatis import LargeBinary
-from pybatis import MetaData
-from pybatis import select
-from pybatis import Sequence
-from pybatis import String
-from pybatis import testing
-from pybatis import text
-from pybatis import TypeDecorator
-from pybatis import util
-from pybatis import VARCHAR
-from pybatis.connectors.asyncio import AsyncAdapt_dbapi_module
-from pybatis.engine import BindTyping
-from pybatis.engine.base import Connection
-from pybatis.engine.base import Engine
-from pybatis.engine.interfaces import ExecuteStyle
-from pybatis.pool import AsyncAdaptedQueuePool
-from pybatis.pool import NullPool
-from pybatis.pool import QueuePool
-from pybatis.sql import column
-from pybatis.sql import literal
-from pybatis.sql.elements import literal_column
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import config
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_not
-from pybatis.testing import is_true
-from pybatis.testing import ne_
-from pybatis.testing import provision
-from pybatis.testing.assertions import expect_deprecated
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.provision import normalize_sequence
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import gc_collect
-from pybatis.testing.util import picklers
+import pbatis as tsa
+from pbatis import bindparam
+from pbatis import create_engine
+from pbatis import create_mock_engine
+from pbatis import event
+from pbatis import func
+from pbatis import inspect
+from pbatis import INT
+from pbatis import Integer
+from pbatis import LargeBinary
+from pbatis import MetaData
+from pbatis import select
+from pbatis import Sequence
+from pbatis import String
+from pbatis import testing
+from pbatis import text
+from pbatis import TypeDecorator
+from pbatis import util
+from pbatis import VARCHAR
+from pbatis.connectors.asyncio import AsyncAdapt_dbapi_module
+from pbatis.engine import BindTyping
+from pbatis.engine.base import Connection
+from pbatis.engine.base import Engine
+from pbatis.engine.interfaces import ExecuteStyle
+from pbatis.pool import AsyncAdaptedQueuePool
+from pbatis.pool import NullPool
+from pbatis.pool import QueuePool
+from pbatis.sql import column
+from pbatis.sql import literal
+from pbatis.sql.elements import literal_column
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import config
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_not
+from pbatis.testing import is_true
+from pbatis.testing import ne_
+from pbatis.testing import provision
+from pbatis.testing.assertions import expect_deprecated
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.provision import normalize_sequence
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import gc_collect
+from pbatis.testing.util import picklers
 
 
 class SomeException(Exception):
@@ -701,7 +701,7 @@ class ExecuteDriverTest(fixtures.TablesTest):
         top_level_dbapi_module = driver_module.__name__.split(".")[0]
 
         # check that it's not us
-        ne_(top_level_dbapi_module, "pybatis")
+        ne_(top_level_dbapi_module, "pbatis")
 
         # then make sure driver_exception is from that module
         assert type(de.driver_exception).__module__.startswith(
@@ -2460,7 +2460,7 @@ class EngineEventsTest(fixtures.TestBase):
         eq_(canary, ["l2"])
 
     def test_cant_listen_to_option_engine(self):
-        from pybatis.engine import base
+        from pbatis.engine import base
 
         def evt(*arg, **kw):
             pass
@@ -2468,7 +2468,7 @@ class EngineEventsTest(fixtures.TestBase):
         assert_raises_message(
             tsa.exc.InvalidRequestError,
             r"Can't assign an event directly to the "
-            "<class 'pybatis.engine.base.OptionEngine'> class",
+            "<class 'pbatis.engine.base.OptionEngine'> class",
             event.listen,
             base.OptionEngine,
             "before_cursor_execute",
@@ -2895,7 +2895,7 @@ class HandleErrorTest(fixtures.TestBase):
                 ctx = canary.mock_calls[0][1][0]
 
                 eq_(ctx.original_exception, e.orig)
-                is_(ctx.pybatis_exception, e)
+                is_(ctx.pbatis_exception, e)
                 eq_(ctx.statement, "SELECT FOO FROM I_DONT_EXIST")
 
     def test_exception_event_reraise(self):
@@ -3305,7 +3305,7 @@ class HandleErrorTest(fixtures.TestBase):
             the_conn.append(connection)
 
         with mock.patch(
-            "pybatis.engine.cursor.CursorResult.__init__",
+            "pbatis.engine.cursor.CursorResult.__init__",
             Mock(side_effect=tsa.exc.InvalidRequestError("duplicate col")),
         ):
             with engine.connect() as conn:
@@ -3341,7 +3341,7 @@ class HandleErrorTest(fixtures.TestBase):
         conn = engine.connect()
 
         with mock.patch(
-            "pybatis.engine.cursor.CursorResult.__init__",
+            "pbatis.engine.cursor.CursorResult.__init__",
             Mock(side_effect=tsa.exc.InvalidRequestError("duplicate col")),
         ):
             assert_raises(
@@ -3646,7 +3646,7 @@ class OnConnectTest(fixtures.TestBase):
             assert ctx.engine is eng
             assert ctx.connection is conn
             assert isinstance(
-                ctx.pybatis_exception, tsa.exc.ProgrammingError
+                ctx.pbatis_exception, tsa.exc.ProgrammingError
             )
             raise MySpecialException("failed operation")
 
@@ -3670,7 +3670,7 @@ class OnConnectTest(fixtures.TestBase):
             assert ctx.engine is eng
             assert ctx.connection is conn
             assert isinstance(
-                ctx.pybatis_exception, tsa.exc.ProgrammingError
+                ctx.pbatis_exception, tsa.exc.ProgrammingError
             )
             raise MySpecialException("failed operation")
 
@@ -4425,7 +4425,7 @@ class SetInputSizesTest(fixtures.TablesTest):
     def test_set_input_sizes_expanding_tuple_param(self, input_sizes_fixture):
         engine, canary = input_sizes_fixture
 
-        from pybatis import tuple_
+        from pbatis import tuple_
 
         with engine.connect() as conn:
             conn.execute(
@@ -4530,9 +4530,9 @@ class DialectDoesntSupportCachingTest(fixtures.TestBase):
 
     @testing.fixture()
     def sqlite_no_cache_dialect(self, testing_engine):
-        from pybatis.dialects.sqlite.pysqlite import SQLiteDialect_pysqlite
-        from pybatis.dialects.sqlite.base import SQLiteCompiler
-        from pybatis.sql import visitors
+        from pbatis.dialects.sqlite.pysqlite import SQLiteDialect_pysqlite
+        from pbatis.dialects.sqlite.base import SQLiteCompiler
+        from pbatis.sql import visitors
 
         class MyCompiler(SQLiteCompiler):
             def translate_select_structure(self, select_stmt, **kwargs):
@@ -4555,7 +4555,7 @@ class DialectDoesntSupportCachingTest(fixtures.TestBase):
             statement_compiler = MyCompiler
             supports_statement_cache = False
 
-        from pybatis.dialects import registry
+        from pbatis.dialects import registry
 
         def go(name):
             return MyDialect

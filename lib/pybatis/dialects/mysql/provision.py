@@ -108,7 +108,7 @@ def _upsert(
     sort_by_parameter_order=False,
     index_elements=None,
 ):
-    from pybatis.dialects.mysql import insert
+    from pbatis.dialects.mysql import insert
 
     stmt = insert(table)
 

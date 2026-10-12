@@ -26,8 +26,8 @@ and other directives:
 .. sourcecode:: python
 
 
-    from pybatis.orm import Mapped
-    from pybatis.orm import relationship
+    from pbatis.orm import Mapped
+    from pbatis.orm import relationship
 
 
     class User(Base):
@@ -397,8 +397,8 @@ the :paramref:`_orm.relationship.lazy` option, e.g.:
 
 .. sourcecode:: python
 
-    from pybatis.orm import Mapped
-    from pybatis.orm import relationship
+    from pbatis.orm import Mapped
+    from pbatis.orm import relationship
 
 
     class User(Base):
@@ -445,7 +445,7 @@ related ``Address`` objects:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.orm import selectinload
+    >>> from pbatis.orm import selectinload
     >>> stmt = select(User).options(selectinload(User.addresses)).order_by(User.id)
     >>> for row in session.execute(stmt):
     ...     print(
@@ -458,8 +458,8 @@ related ``Address`` objects:
     FROM address
     WHERE address.user_id IN (?, ?, ?, ?, ?, ?)
     [...] (1, 2, 3, 4, 5, 6){stop}
-    spongebob  (spongebob@pybatis.org)
-    sandy  (sandy@pybatis.org, sandy@squirrelpower.org)
+    spongebob  (spongebob@pbatis.org)
+    sandy  (sandy@pbatis.org, sandy@squirrelpower.org)
     patrick  ()
     squidward  ()
     ehkrabs  ()
@@ -487,7 +487,7 @@ as below where we know that all ``Address`` objects have an associated
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.orm import joinedload
+    >>> from pbatis.orm import joinedload
     >>> stmt = (
     ...     select(Address)
     ...     .options(joinedload(Address.user, innerjoin=True))
@@ -501,8 +501,8 @@ as below where we know that all ``Address`` objects have an associated
     JOIN user_account AS user_account_1 ON user_account_1.id = address.user_id
     ORDER BY address.id
     [...] (){stop}
-    spongebob@pybatis.org spongebob
-    sandy@pybatis.org sandy
+    spongebob@pbatis.org spongebob
+    sandy@pbatis.org sandy
     sandy@squirrelpower.org sandy
     pearl.krabs@gmail.com pkrabs
     pearl@aol.com pkrabs
@@ -556,7 +556,7 @@ example:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.orm import contains_eager
+    >>> from pbatis.orm import contains_eager
     >>> stmt = (
     ...     select(Address)
     ...     .join(Address.user)
@@ -625,8 +625,8 @@ relationship will never try to emit SQL:
 
 ::
 
-    >>> from pybatis.orm import Mapped
-    >>> from pybatis.orm import relationship
+    >>> from pbatis.orm import Mapped
+    >>> from pbatis.orm import relationship
 
 
     >>> class User(Base):
@@ -652,7 +652,7 @@ indicating that a particular query would need to specify a loader strategy::
     {stop}>>> u1.addresses
     Traceback (most recent call last):
     ...
-    pybatis.exc.InvalidRequestError: 'User.addresses' is not available due to lazy='raise_on_sql'
+    pbatis.exc.InvalidRequestError: 'User.addresses' is not available due to lazy='raise_on_sql'
 
 
 The exception would indicate that this collection should be loaded up front

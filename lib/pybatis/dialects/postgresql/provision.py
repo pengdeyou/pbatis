@@ -104,7 +104,7 @@ def drop_all_schema_objects_pre_tables(cfg, eng):
 
 @drop_all_schema_objects_post_tables.for_db("postgresql")
 def drop_all_schema_objects_post_tables(cfg, eng):
-    from pybatis.dialects import postgresql
+    from pbatis.dialects import postgresql
 
     inspector = inspect(eng)
     with eng.begin() as conn:
@@ -147,7 +147,7 @@ def _upsert(
     sort_by_parameter_order=False,
     index_elements=None,
 ):
-    from pybatis.dialects.postgresql import insert
+    from pbatis.dialects.postgresql import insert
 
     stmt = insert(table)
 

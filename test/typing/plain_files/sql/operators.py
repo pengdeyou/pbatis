@@ -4,20 +4,20 @@ from typing import Any
 from typing import assert_type
 from typing import List
 
-from pybatis import ARRAY
-from pybatis import BigInteger
-from pybatis import column
-from pybatis import ColumnElement
-from pybatis import func
-from pybatis import Integer
-from pybatis import select
-from pybatis import String
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.sql import operators
-from pybatis.sql.elements import Grouping
-from pybatis.sql.expression import BinaryExpression
+from pbatis import ARRAY
+from pbatis import BigInteger
+from pbatis import column
+from pbatis import ColumnElement
+from pbatis import func
+from pbatis import Integer
+from pbatis import select
+from pbatis import String
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.sql import operators
+from pbatis.sql.elements import Grouping
+from pbatis.sql.expression import BinaryExpression
 
 
 class Base(DeclarativeBase):

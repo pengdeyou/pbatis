@@ -5,20 +5,20 @@ from typing import assert_type
 from typing import TYPE_CHECKING
 from typing import Unpack
 
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import Integer
-from pybatis import lambda_stmt
-from pybatis import MetaData
-from pybatis import Result
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis.engine.cursor import CursorResult
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.sql.lambdas import StatementLambdaElement
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import Integer
+from pbatis import lambda_stmt
+from pbatis import MetaData
+from pbatis import Result
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis.engine.cursor import CursorResult
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.sql.lambdas import StatementLambdaElement
 
 
 class Base(DeclarativeBase):

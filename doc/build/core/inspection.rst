@@ -4,9 +4,9 @@
 Runtime Inspection API
 ======================
 
-.. automodule:: pybatis.inspection
+.. automodule:: pbatis.inspection
 
-.. autofunction:: pybatis.inspect
+.. autofunction:: pbatis.inspect
 
 
 Available Inspection Targets

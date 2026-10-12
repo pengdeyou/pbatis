@@ -581,7 +581,7 @@ def select(
        column arguments positionally.   The top-level :func:`_sql.select`
        function will automatically use the 1.x or 2.x style API based on
        the incoming arguments; using :func:`_sql.select` from the
-       ``pybatis.future`` module will enforce that only the 2.x style
+       ``pbatis.future`` module will enforce that only the 2.x style
        constructor is used.
 
     Similar functionality is also available via the
@@ -659,7 +659,7 @@ def tablesample(
 
     e.g.::
 
-        from pybatis import func
+        from pbatis import func
 
         selectable = people.tablesample(
             func.bernoulli(1), name="alias", seed=func.random()
@@ -765,10 +765,10 @@ def values(
     data is then passed via the :meth:`_expression.Values.data` method as a
     list, which can be called multiple times to add more data, e.g.::
 
-        from pybatis import column
-        from pybatis import values
-        from pybatis import Integer
-        from pybatis import String
+        from pbatis import column
+        from pbatis import values
+        from pbatis import Integer
+        from pbatis import String
 
         value_expr = (
             values(

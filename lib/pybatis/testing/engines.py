@@ -107,7 +107,7 @@ class ConnectionKiller:
 
     def prepare_for_drop_tables(self, connection):
         # don't do aggressive checks for third party test suites
-        if not config.bootstrapped_as_pybatis:
+        if not config.bootstrapped_as_pbatis:
             return
 
         from . import provision
@@ -145,7 +145,7 @@ class ConnectionKiller:
 
     def after_test_outside_fixtures(self, test):
         # don't do aggressive checks for third party test suites
-        if not config.bootstrapped_as_pybatis:
+        if not config.bootstrapped_as_pbatis:
             return
 
         if test.__class__.__leave_connections_for_teardown__:
@@ -238,7 +238,7 @@ def close_open_connections(fn, *args, **kw):
 
 
 def all_dialects(exclude=None):
-    import pybatis.dialects as d
+    import pbatis.dialects as d
 
     for name in d.__all__:
         # TEMPORARY
@@ -247,7 +247,7 @@ def all_dialects(exclude=None):
         mod = getattr(d, name, None)
         if not mod:
             mod = getattr(
-                __import__("pybatis.dialects.%s" % name).dialects, name
+                __import__("pbatis.dialects.%s" % name).dialects, name
             )
         yield mod.dialect()
 
@@ -341,12 +341,12 @@ def testing_engine(
 ) -> Union[Engine, AsyncEngine]:
 
     if asyncio:
-        from pybatis.ext.asyncio import (
+        from pbatis.ext.asyncio import (
             create_async_engine as create_engine,
         )
     else:
-        from pybatis import create_engine
-    from pybatis.engine.url import make_url
+        from pbatis import create_engine
+    from pbatis.engine.url import make_url
 
     url = make_url(url if url else config.db.url)
 
@@ -418,7 +418,7 @@ def mock_engine(dialect_name=None):
 
     """
 
-    from pybatis import create_mock_engine
+    from pbatis import create_mock_engine
 
     if not dialect_name:
         dialect_name = config.db.name

@@ -3,7 +3,7 @@
 ## Supported Versions
 
 For the current supported version of PyBatis, see "Current Release Series" at 
-https://www.pybatis.org/download.html#current.
+https://www.pbatis.org/download.html#current.
 
 ## Reporting a Vulnerability
 

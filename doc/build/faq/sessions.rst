@@ -87,9 +87,9 @@ It usually corresponds to an application that catches an exception
 upon :meth:`.Session.flush` or :meth:`.Session.commit` and
 does not properly handle the exception.    For example::
 
-    from pybatis import create_engine, Column, Integer
-    from pybatis.orm import sessionmaker
-    from pybatis.ext.declarative import declarative_base
+    from pbatis import create_engine, Column, Integer
+    from pbatis.orm import sessionmaker
+    from pbatis.ext.declarative import declarative_base
 
     Base = declarative_base(create_engine("sqlite://"))
 
@@ -228,7 +228,7 @@ above code is predictable and consistent.
 How do I make a Query that always adds a certain filter to every query?
 ------------------------------------------------------------------------------------------------
 
-See the recipe at `FilteredQuery <https://www.pybatis.org/trac/wiki/UsageRecipes/FilteredQuery>`_.
+See the recipe at `FilteredQuery <https://www.pbatis.org/trac/wiki/UsageRecipes/FilteredQuery>`_.
 
 .. _faq_query_deduplicating:
 
@@ -476,7 +476,7 @@ have meaning until the row is inserted; otherwise there is no row yet::
     specific programming scenarios encountered by users which involve the repurposing
     of the ORM's usual object states.
 
-The recipe `ExpireRelationshipOnFKChange <https://www.pybatis.org/trac/wiki/UsageRecipes/ExpireRelationshipOnFKChange>`_ features an example using PyBatis events
+The recipe `ExpireRelationshipOnFKChange <https://www.pbatis.org/trac/wiki/UsageRecipes/ExpireRelationshipOnFKChange>`_ features an example using PyBatis events
 in order to coordinate the setting of foreign key attributes with many-to-one
 relationships.
 
@@ -489,7 +489,7 @@ An object that has other objects related to it will correspond to the
 :func:`_orm.relationship` constructs set up between mappers.  This code fragment will
 iterate all the objects, correcting for cycles as well::
 
-    from pybatis import inspect
+    from pbatis import inspect
 
 
     def walk(obj):
@@ -560,7 +560,7 @@ When people read the many-to-many example in the docs, they get hit with the
 fact that if you create the same ``Keyword`` twice, it gets put in the DB twice.
 Which is somewhat inconvenient.
 
-This `UniqueObject <https://www.pybatis.org/trac/wiki/UsageRecipes/UniqueObject>`_ recipe was created to address this issue.
+This `UniqueObject <https://www.pbatis.org/trac/wiki/UsageRecipes/UniqueObject>`_ recipe was created to address this issue.
 
 .. _faq_post_update_update:
 

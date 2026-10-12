@@ -25,8 +25,8 @@ class match(Generative, elements.BinaryExpression[Any]):
 
     E.g.::
 
-        from pybatis import desc
-        from pybatis.dialects.mysql import match
+        from pbatis import desc
+        from pbatis.dialects.mysql import match
 
         match_expr = match(
             users_table.c.firstname,

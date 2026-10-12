@@ -1,18 +1,18 @@
-import pybatis as sa
-from pybatis import inspect
-from pybatis.ext import declarative as legacy_decl
-from pybatis.testing import eq_
-from pybatis.testing import expect_deprecated_20
-from pybatis.testing import fixtures
-from pybatis.testing import is_false
-from pybatis.testing import is_true
+import pbatis as sa
+from pbatis import inspect
+from pbatis.ext import declarative as legacy_decl
+from pbatis.testing import eq_
+from pbatis.testing import expect_deprecated_20
+from pbatis.testing import fixtures
+from pbatis.testing import is_false
+from pbatis.testing import is_true
 
 
 class DeprecatedImportsTest(fixtures.TestBase):
     def _expect_warning(self, name):
         return expect_deprecated_20(
             r"The ``%s\(\)`` function is now available as "
-            r"pybatis.orm.%s\(\)" % (name, name)
+            r"pbatis.orm.%s\(\)" % (name, name)
         )
 
     def test_declarative_base(self):

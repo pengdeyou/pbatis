@@ -64,12 +64,12 @@ from typing import Tuple
 from typing import Type
 from typing import TypeVar
 
-from pybatis import util
-from pybatis.util import compat
-from pybatis.util import langhelpers
-from pybatis.util.langhelpers import format_argspec_plus
-from pybatis.util.langhelpers import inject_docstring_text
-from pybatis.util.tool_support import code_writer_cmd
+from pbatis import util
+from pbatis.util import compat
+from pbatis.util import langhelpers
+from pbatis.util.langhelpers import format_argspec_plus
+from pbatis.util.langhelpers import inject_docstring_text
+from pbatis.util.tool_support import code_writer_cmd
 
 is_posix = os.name == "posix"
 
@@ -509,8 +509,8 @@ def run_module(modname: str, cmd: code_writer_cmd) -> None:
 
 
 def main(cmd: code_writer_cmd) -> None:
-    from pybatis import util
-    from pybatis.util import langhelpers
+    from pbatis import util
+    from pbatis.util import langhelpers
 
     util.create_proxy_methods = langhelpers.create_proxy_methods = (
         create_proxy_methods
@@ -522,10 +522,10 @@ def main(cmd: code_writer_cmd) -> None:
 
 
 entries = [
-    "pybatis.orm.scoping",
-    "pybatis.ext.asyncio.engine",
-    "pybatis.ext.asyncio.session",
-    "pybatis.ext.asyncio.scoping",
+    "pbatis.orm.scoping",
+    "pbatis.ext.asyncio.engine",
+    "pbatis.ext.asyncio.session",
+    "pbatis.ext.asyncio.scoping",
 ]
 
 if __name__ == "__main__":

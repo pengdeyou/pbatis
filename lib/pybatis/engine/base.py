@@ -115,9 +115,9 @@ class Connection(ConnectionEventsTarget, inspection.Inspectable["Inspector"]):
     dialect: Dialect
     dispatch: dispatcher[ConnectionEventsTarget]
 
-    _sqla_logger_namespace = "pybatis.engine.Connection"
+    _sqla_logger_namespace = "pbatis.engine.Connection"
 
-    # used by pybatis.engine.util.TransactionalContext
+    # used by pbatis.engine.util.TransactionalContext
     _trans_context_manager: Optional[TransactionalContext] = None
 
     # legacy as of 2.0, should be eventually deprecated and
@@ -309,7 +309,7 @@ class Connection(ConnectionEventsTarget, inspection.Inspectable["Inspector"]):
           Adds the specified string token surrounded by brackets in log
           messages logged by the connection, i.e. the logging that's enabled
           either via the :paramref:`_sa.create_engine.echo` flag or via the
-          ``logging.getLogger("pybatis.engine")`` logger. This allows a
+          ``logging.getLogger("pbatis.engine")`` logger. This allows a
           per-connection or per-sub-engine token to be available which is
           useful for debugging concurrent connection scenarios.
 
@@ -731,7 +731,7 @@ class Connection(ConnectionEventsTarget, inspection.Inspectable["Inspector"]):
         :class:`.Transaction` object is ended, by calling the
         :meth:`.Transaction.rollback` method; until that point, any attempt at
         continuing to use the :class:`_engine.Connection` will raise an
-        :class:`~pybatis.exc.InvalidRequestError`.
+        :class:`~pbatis.exc.InvalidRequestError`.
         This is to prevent applications from accidentally
         continuing an ongoing transactional operations despite the
         fact that the transaction has been lost due to an
@@ -908,7 +908,7 @@ class Connection(ConnectionEventsTarget, inspection.Inspectable["Inspector"]):
         run operations within a transaction that may fail, while continuing the
         outer transaction. E.g.::
 
-            from pybatis import exc
+            from pbatis import exc
 
             with engine.begin() as connection:
                 trans = connection.begin_nested()
@@ -2254,7 +2254,7 @@ class Connection(ConnectionEventsTarget, inspection.Inspectable["Inspector"]):
             )
 
             if should_wrap:
-                pybatis_exception = exc.DBAPIError.instance(
+                pbatis_exception = exc.DBAPIError.instance(
                     statement,
                     parameters,
                     cast(Exception, e),
@@ -2265,7 +2265,7 @@ class Connection(ConnectionEventsTarget, inspection.Inspectable["Inspector"]):
                     ismulti=ismulti,
                 )
             else:
-                pybatis_exception = None
+                pbatis_exception = None
 
             newraise = None
 
@@ -2274,7 +2274,7 @@ class Connection(ConnectionEventsTarget, inspection.Inspectable["Inspector"]):
             ):
                 ctx = ExceptionContextImpl(
                     e,
-                    pybatis_exception,
+                    pbatis_exception,
                     self.engine,
                     self.dialect,
                     self,
@@ -2301,8 +2301,8 @@ class Connection(ConnectionEventsTarget, inspection.Inspectable["Inspector"]):
 
                 if self._is_disconnect != ctx.is_disconnect:
                     self._is_disconnect = ctx.is_disconnect
-                    if pybatis_exception:
-                        pybatis_exception.connection_invalidated = (
+                    if pbatis_exception:
+                        pbatis_exception.connection_invalidated = (
                             ctx.is_disconnect
                         )
 
@@ -2331,8 +2331,8 @@ class Connection(ConnectionEventsTarget, inspection.Inspectable["Inspector"]):
             if newraise:
                 raise newraise.with_traceback(exc_info[2]) from e
             elif should_wrap:
-                assert pybatis_exception is not None
-                raise pybatis_exception.with_traceback(exc_info[2]) from e
+                assert pbatis_exception is not None
+                raise pbatis_exception.with_traceback(exc_info[2]) from e
             else:
                 assert exc_info[1] is not None
                 raise exc_info[1].with_traceback(exc_info[2])
@@ -2367,7 +2367,7 @@ class Connection(ConnectionEventsTarget, inspection.Inspectable["Inspector"]):
         should_wrap = isinstance(e, dialect.loaded_dbapi.Error)
 
         if should_wrap:
-            pybatis_exception = exc.DBAPIError.instance(
+            pbatis_exception = exc.DBAPIError.instance(
                 None,
                 None,
                 cast(Exception, e),
@@ -2379,14 +2379,14 @@ class Connection(ConnectionEventsTarget, inspection.Inspectable["Inspector"]):
                 dialect=dialect,
             )
         else:
-            pybatis_exception = None
+            pbatis_exception = None
 
         newraise = None
 
         if dialect._has_events:
             ctx = ExceptionContextImpl(
                 e,
-                pybatis_exception,
+                pbatis_exception,
                 engine,
                 dialect,
                 None,
@@ -2410,14 +2410,14 @@ class Connection(ConnectionEventsTarget, inspection.Inspectable["Inspector"]):
                     newraise = _raised
                     break
 
-            if pybatis_exception and is_disconnect != ctx.is_disconnect:
-                pybatis_exception.connection_invalidated = ctx.is_disconnect
+            if pbatis_exception and is_disconnect != ctx.is_disconnect:
+                pbatis_exception.connection_invalidated = ctx.is_disconnect
 
         if newraise:
             raise newraise.with_traceback(exc_info[2]) from e
         elif should_wrap:
-            assert pybatis_exception is not None
-            raise pybatis_exception.with_traceback(exc_info[2]) from e
+            assert pbatis_exception is not None
+            raise pbatis_exception.with_traceback(exc_info[2]) from e
         else:
             assert exc_info[1] is not None
             raise exc_info[1].with_traceback(exc_info[2])
@@ -2450,7 +2450,7 @@ class ExceptionContextImpl(ExceptionContext):
         "statement",
         "parameters",
         "original_exception",
-        "pybatis_exception",
+        "pbatis_exception",
         "chained_exception",
         "execution_context",
         "is_disconnect",
@@ -2461,7 +2461,7 @@ class ExceptionContextImpl(ExceptionContext):
     def __init__(
         self,
         exception: BaseException,
-        pybatis_exception: Optional[exc.StatementError],
+        pbatis_exception: Optional[exc.StatementError],
         engine: Optional[Engine],
         dialect: Dialect,
         connection: Optional[Connection],
@@ -2476,7 +2476,7 @@ class ExceptionContextImpl(ExceptionContext):
         self.engine = engine
         self.dialect = dialect
         self.connection = connection
-        self.pybatis_exception = pybatis_exception
+        self.pbatis_exception = pbatis_exception
         self.original_exception = exception
         self.execution_context = context
         self.statement = statement
@@ -2493,7 +2493,7 @@ class Transaction(TransactionalContext):
     calling the :meth:`_engine.Connection.begin` method of
     :class:`_engine.Connection`::
 
-        from pybatis import create_engine
+        from pbatis import create_engine
 
         engine = create_engine("postgresql+psycopg2://scott:tiger@localhost/test")
         connection = engine.connect()
@@ -2897,12 +2897,12 @@ class Engine(
     ConnectionEventsTarget, log.Identified, inspection.Inspectable["Inspector"]
 ):
     """
-    Connects a :class:`~pybatis.pool.Pool` and
-    :class:`~pybatis.engine.interfaces.Dialect` together to provide a
+    Connects a :class:`~pbatis.pool.Pool` and
+    :class:`~pbatis.engine.interfaces.Dialect` together to provide a
     source of database connectivity and behavior.
 
     An :class:`_engine.Engine` object is instantiated publicly using the
-    :func:`~pybatis.create_engine` function.
+    :func:`~pbatis.create_engine` function.
 
     .. seealso::
 
@@ -2919,7 +2919,7 @@ class Engine(
     _execution_options: _ExecuteOptions = _EMPTY_EXECUTION_OPTS
     _has_events: bool = False
     _connection_cls: Type[Connection] = Connection
-    _sqla_logger_namespace: str = "pybatis.engine.Engine"
+    _sqla_logger_namespace: str = "pbatis.engine.Engine"
     _is_future: bool = False
 
     _schema_translate_map: Optional[SchemaTranslateMapType] = None
@@ -3063,8 +3063,8 @@ class Engine(
         uses a custom option ``shard_id`` which is consumed by an event
         to change the current schema on a database connection::
 
-            from pybatis import event
-            from pybatis.engine import Engine
+            from pbatis import event
+            from pbatis.engine import Engine
 
             primary_engine = create_engine("mysql+mysqldb://")
             shard1 = primary_engine.execution_options(shard_id="shard1")
@@ -3118,7 +3118,7 @@ class Engine(
 
     @property
     def name(self) -> str:
-        """String name of the :class:`~pybatis.engine.interfaces.Dialect`
+        """String name of the :class:`~pbatis.engine.interfaces.Dialect`
         in use by this :class:`Engine`.
 
         """
@@ -3127,7 +3127,7 @@ class Engine(
 
     @property
     def driver(self) -> str:
-        """Driver name of the :class:`~pybatis.engine.interfaces.Dialect`
+        """Driver name of the :class:`~pbatis.engine.interfaces.Dialect`
         in use by this :class:`Engine`.
 
         """

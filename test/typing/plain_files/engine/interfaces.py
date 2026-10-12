@@ -1,4 +1,4 @@
-from pybatis.engine.interfaces import ExceptionContext
+from pbatis.engine.interfaces import ExceptionContext
 
 
 def handle_error(context: ExceptionContext) -> None:

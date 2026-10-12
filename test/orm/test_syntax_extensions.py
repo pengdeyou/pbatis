@@ -2,23 +2,23 @@ from __future__ import annotations
 
 from typing import Any
 
-from pybatis import insert
-from pybatis import inspect
-from pybatis import select
-from pybatis import testing
-from pybatis import update
-from pybatis.ext.compiler import compiles
-from pybatis.sql import ClauseElement
-from pybatis.sql import coercions
-from pybatis.sql import roles
-from pybatis.sql._typing import _ColumnExpressionArgument
-from pybatis.sql.base import SyntaxExtension
-from pybatis.sql.dml import Delete
-from pybatis.sql.dml import Update
-from pybatis.sql.visitors import _TraverseInternalsType
-from pybatis.sql.visitors import InternalTraversal
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
+from pbatis import insert
+from pbatis import inspect
+from pbatis import select
+from pbatis import testing
+from pbatis import update
+from pbatis.ext.compiler import compiles
+from pbatis.sql import ClauseElement
+from pbatis.sql import coercions
+from pbatis.sql import roles
+from pbatis.sql._typing import _ColumnExpressionArgument
+from pbatis.sql.base import SyntaxExtension
+from pbatis.sql.dml import Delete
+from pbatis.sql.dml import Update
+from pbatis.sql.visitors import _TraverseInternalsType
+from pbatis.sql.visitors import InternalTraversal
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
 from .test_query import QueryTest
 
 

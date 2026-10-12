@@ -1932,7 +1932,7 @@ class RelationshipProperty(
                     f"{expected_default_factory}"
                 )
 
-    @util.preload_module("pybatis.orm.mapper")
+    @util.preload_module("pbatis.orm.mapper")
     def _setup_entity(self, __argument: Any = None, /) -> None:
         if "entity" in self.__dict__:
             return
@@ -2023,7 +2023,7 @@ class RelationshipProperty(
         return self._clsregistry_resolvers[0]
 
     @util.memoized_property
-    @util.preload_module("pybatis.orm.clsregistry")
+    @util.preload_module("pbatis.orm.clsregistry")
     def _clsregistry_resolvers(
         self,
     ) -> Tuple[
@@ -2223,7 +2223,7 @@ class RelationshipProperty(
 
             self._add_reverse_property(back_populates)
 
-    @util.preload_module("pybatis.orm.dependency")
+    @util.preload_module("pbatis.orm.dependency")
     def _post_init(self) -> None:
         dependency = util.preloaded.orm_dependency
 

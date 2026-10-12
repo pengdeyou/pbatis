@@ -3,33 +3,33 @@
 import random
 import textwrap
 
-from pybatis import Column
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import Table
-from pybatis import testing
-from pybatis.ext.associationproxy import association_proxy
-from pybatis.ext.associationproxy import AssociationProxyExtensionType
-from pybatis.ext.hybrid import hybrid_method
-from pybatis.ext.hybrid import hybrid_property
-from pybatis.ext.hybrid import HybridExtensionType
-from pybatis.orm import aliased
-from pybatis.orm import class_mapper
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import synonym
-from pybatis.orm.attributes import instance_state
-from pybatis.orm.attributes import NO_VALUE
-from pybatis.orm.base import InspectionAttr
-from pybatis.orm.interfaces import NotExtension
-from pybatis.orm.util import identity_key
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import is_
-from pybatis.testing.fixtures import fixture_session
+from pbatis import Column
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import Table
+from pbatis import testing
+from pbatis.ext.associationproxy import association_proxy
+from pbatis.ext.associationproxy import AssociationProxyExtensionType
+from pbatis.ext.hybrid import hybrid_method
+from pbatis.ext.hybrid import hybrid_property
+from pbatis.ext.hybrid import HybridExtensionType
+from pbatis.orm import aliased
+from pbatis.orm import class_mapper
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import synonym
+from pbatis.orm.attributes import instance_state
+from pbatis.orm.attributes import NO_VALUE
+from pbatis.orm.base import InspectionAttr
+from pbatis.orm.interfaces import NotExtension
+from pbatis.orm.util import identity_key
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import is_
+from pbatis.testing.fixtures import fixture_session
 from test.orm import _fixtures
 
 
@@ -412,8 +412,8 @@ class TestORMInspection(_fixtures.FixtureTest):
             __foo__ = "bar"
             __bat__ = Thing()
 
-        from pybatis.orm import column_property
-        from pybatis.ext.hybrid import hybrid_property
+        from pbatis.orm import column_property
+        from pbatis.ext.hybrid import hybrid_property
 
         m = self.mapper_registry.map_imperatively(AnonClass, self.tables.users)
 
@@ -494,9 +494,9 @@ class TestORMInspection(_fixtures.FixtureTest):
             glbls["MyOtherClass"] = MyOtherClass
         code = """
 
-from pybatis import Column, Integer, ForeignKey
-from pybatis.orm import relationship
-from pybatis.ext.hybrid import hybrid_property
+from pbatis import Column, Integer, ForeignKey
+from pbatis.orm import relationship
+from pbatis.ext.hybrid import hybrid_property
 
 class %s(SuperCls):
     %s
@@ -514,7 +514,7 @@ class %s(SuperCls):
         return names, glbls[clsname]
 
     def test_all_orm_descriptors_pep520_noinh(self):
-        from pybatis.orm import declarative_base
+        from pbatis.orm import declarative_base
 
         Base = declarative_base()
 
@@ -526,7 +526,7 @@ class %s(SuperCls):
         eq_(MyClass.__mapper__.all_orm_descriptors.keys(), names)
 
     def test_all_orm_descriptors_pep520_onelevel_inh(self):
-        from pybatis.orm import declarative_base
+        from pbatis.orm import declarative_base
 
         Base = declarative_base()
 

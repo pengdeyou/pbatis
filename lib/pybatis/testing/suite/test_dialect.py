@@ -65,7 +65,7 @@ class ArgSignatureTest(fixtures.TestBase):
     def _all_subclasses():  # type: ignore  # noqa
         for d in dialects.__all__:
             if not d.startswith("_"):
-                importlib.import_module("pybatis.dialects.%s" % d)
+                importlib.import_module("pbatis.dialects.%s" % d)
 
         stack = [Compiled]
 

@@ -1,9 +1,9 @@
-from pybatis import Integer
-from pybatis import UniqueConstraint
-from pybatis.dialects.sqlite import insert
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
+from pbatis import Integer
+from pbatis import UniqueConstraint
+from pbatis.dialects.sqlite import insert
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
 
 
 class Base(DeclarativeBase):

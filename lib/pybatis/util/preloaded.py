@@ -23,39 +23,39 @@ _FN = TypeVar("_FN", bound=Callable[..., Any])
 
 
 if TYPE_CHECKING:
-    from pybatis import dialects as _dialects
-    from pybatis import orm as _orm
-    from pybatis.engine import cursor as _engine_cursor
-    from pybatis.engine import default as _engine_default
-    from pybatis.engine import reflection as _engine_reflection
-    from pybatis.engine import result as _engine_result
-    from pybatis.engine import url as _engine_url
-    from pybatis.orm import attributes as _orm_attributes
-    from pybatis.orm import base as _orm_base
-    from pybatis.orm import clsregistry as _orm_clsregistry
-    from pybatis.orm import decl_api as _orm_decl_api
-    from pybatis.orm import decl_base as _orm_decl_base
-    from pybatis.orm import dependency as _orm_dependency
-    from pybatis.orm import descriptor_props as _orm_descriptor_props
-    from pybatis.orm import mapperlib as _orm_mapper
-    from pybatis.orm import properties as _orm_properties
-    from pybatis.orm import relationships as _orm_relationships
-    from pybatis.orm import session as _orm_session
-    from pybatis.orm import state as _orm_state
-    from pybatis.orm import strategies as _orm_strategies
-    from pybatis.orm import strategy_options as _orm_strategy_options
-    from pybatis.orm import util as _orm_util
-    from pybatis.sql import ddl as _sql_ddl
-    from pybatis.sql import default_comparator as _sql_default_comparator
-    from pybatis.sql import dml as _sql_dml
-    from pybatis.sql import elements as _sql_elements
-    from pybatis.sql import functions as _sql_functions
-    from pybatis.sql import naming as _sql_naming
-    from pybatis.sql import schema as _sql_schema
-    from pybatis.sql import selectable as _sql_selectable
-    from pybatis.sql import sqltypes as _sql_sqltypes
-    from pybatis.sql import traversals as _sql_traversals
-    from pybatis.sql import util as _sql_util
+    from pbatis import dialects as _dialects
+    from pbatis import orm as _orm
+    from pbatis.engine import cursor as _engine_cursor
+    from pbatis.engine import default as _engine_default
+    from pbatis.engine import reflection as _engine_reflection
+    from pbatis.engine import result as _engine_result
+    from pbatis.engine import url as _engine_url
+    from pbatis.orm import attributes as _orm_attributes
+    from pbatis.orm import base as _orm_base
+    from pbatis.orm import clsregistry as _orm_clsregistry
+    from pbatis.orm import decl_api as _orm_decl_api
+    from pbatis.orm import decl_base as _orm_decl_base
+    from pbatis.orm import dependency as _orm_dependency
+    from pbatis.orm import descriptor_props as _orm_descriptor_props
+    from pbatis.orm import mapperlib as _orm_mapper
+    from pbatis.orm import properties as _orm_properties
+    from pbatis.orm import relationships as _orm_relationships
+    from pbatis.orm import session as _orm_session
+    from pbatis.orm import state as _orm_state
+    from pbatis.orm import strategies as _orm_strategies
+    from pbatis.orm import strategy_options as _orm_strategy_options
+    from pbatis.orm import util as _orm_util
+    from pbatis.sql import ddl as _sql_ddl
+    from pbatis.sql import default_comparator as _sql_default_comparator
+    from pbatis.sql import dml as _sql_dml
+    from pbatis.sql import elements as _sql_elements
+    from pbatis.sql import functions as _sql_functions
+    from pbatis.sql import naming as _sql_naming
+    from pbatis.sql import schema as _sql_schema
+    from pbatis.sql import selectable as _sql_selectable
+    from pbatis.sql import sqltypes as _sql_sqltypes
+    from pbatis.sql import traversals as _sql_traversals
+    from pbatis.sql import util as _sql_util
 
     # sigh, appease mypy 0.971 which does not accept imports as instance
     # variables of a module
@@ -110,11 +110,11 @@ class _ModuleRegistry:
     While the modules are loaded in the global module cache, it's advisable
     to access them using :attr:`.preloaded` to ensure that it was actually
     registered. Each registered module is added to the instance ``__dict__``
-    in the form `<package>_<module>`, omitting ``pybatis`` from the package
-    name. Example: ``pybatis.sql.util`` becomes ``preloaded.sql_util``.
+    in the form `<package>_<module>`, omitting ``pbatis`` from the package
+    name. Example: ``pbatis.sql.util`` becomes ``preloaded.sql_util``.
     """
 
-    def __init__(self, prefix="pybatis."):
+    def __init__(self, prefix="pbatis."):
         self.module_registry = set()
         self.prefix = prefix
 

@@ -3,12 +3,12 @@
 Microsoft SQL Server
 ====================
 
-.. automodule:: pybatis.dialects.mssql.base
+.. automodule:: pbatis.dialects.mssql.base
 
 SQL Server SQL Constructs
 -------------------------
 
-.. currentmodule:: pybatis.dialects.mssql
+.. currentmodule:: pbatis.dialects.mssql
 
 .. autofunction:: try_cast
 
@@ -17,9 +17,9 @@ SQL Server Data Types
 
 As with all PyBatis dialects, all UPPERCASE types that are known to be
 valid with SQL server are importable from the top level dialect, whether
-they originate from :mod:`pybatis.types` or from the local dialect::
+they originate from :mod:`pbatis.types` or from the local dialect::
 
-    from pybatis.dialects.mssql import (
+    from pbatis.dialects.mssql import (
         BIGINT,
         BINARY,
         BIT,
@@ -60,7 +60,7 @@ construction arguments, are as follows:
    in the dialect module, just imported from sqltypes.  this avoids warnings
    in the sphinx build
 
-.. currentmodule:: pybatis.dialects.mssql
+.. currentmodule:: pbatis.dialects.mssql
 
 .. autoclass:: BIT
    :members: __init__
@@ -161,17 +161,17 @@ construction arguments, are as follows:
 
 PyODBC
 ------
-.. automodule:: pybatis.dialects.mssql.pyodbc
+.. automodule:: pbatis.dialects.mssql.pyodbc
 
 .. _mssql_python:
 
 mssql-python
 ------------
-.. automodule:: pybatis.dialects.mssql.mssqlpython
+.. automodule:: pbatis.dialects.mssql.mssqlpython
 
 pymssql
 -------
-.. automodule:: pybatis.dialects.mssql.pymssql
+.. automodule:: pbatis.dialects.mssql.pymssql
 
 
 .. _mssql_aioodbc:
@@ -179,4 +179,4 @@ pymssql
 aioodbc
 -------
 
-.. automodule:: pybatis.dialects.mssql.aioodbc
+.. automodule:: pbatis.dialects.mssql.aioodbc

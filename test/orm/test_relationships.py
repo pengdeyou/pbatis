@@ -2,54 +2,54 @@ import datetime
 from typing import List
 from typing import Optional
 
-import pybatis as sa
-from pybatis import and_
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import ForeignKeyConstraint
-from pybatis import func
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import aliased
-from pybatis.orm import attributes
-from pybatis.orm import backref
-from pybatis.orm import clear_mappers
-from pybatis.orm import column_property
-from pybatis.orm import composite
-from pybatis.orm import configure_mappers
-from pybatis.orm import declarative_base
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import foreign
-from pybatis.orm import joinedload
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import remote
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.orm import subqueryload
-from pybatis.orm import synonym
-from pybatis.orm.interfaces import MANYTOONE
-from pybatis.orm.interfaces import ONETOMANY
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing.assertsql import assert_engine
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.entities import BasicEntity
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import and_
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import ForeignKeyConstraint
+from pbatis import func
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import aliased
+from pbatis.orm import attributes
+from pbatis.orm import backref
+from pbatis.orm import clear_mappers
+from pbatis.orm import column_property
+from pbatis.orm import composite
+from pbatis.orm import configure_mappers
+from pbatis.orm import declarative_base
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import foreign
+from pbatis.orm import joinedload
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import remote
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.orm import subqueryload
+from pbatis.orm import synonym
+from pbatis.orm.interfaces import MANYTOONE
+from pbatis.orm.interfaces import ONETOMANY
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing.assertsql import assert_engine
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.entities import BasicEntity
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 from test.orm import _fixtures
 
 
@@ -5979,7 +5979,7 @@ class SecondaryCanBeUsedForRelatedJoinTest(fixtures.DeclarativeMappedTest):
 
     def test_viewonly_association_table(self):
         """
-        Example pulled from PYBatis documentation, with the only
+        Example pulled from PBatis documentation, with the only
         changes was to include "viewonly=True" to the secondary
         relationship.
         """

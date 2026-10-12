@@ -10,15 +10,15 @@ PyBatis 中文速查表
 
 .. code-block:: bash
 
-    pip install pybatis-plus
-    pip install pybatis-plus[postgresql]      # psycopg 3
-    pip install pybatis-plus[postgresql-asyncpg]
-    pip install pybatis-plus[mysql]
-    pip install pybatis-plus[sqlite-async]
-    pip install pybatis-plus[mssql]
-    pip install pybatis-plus[oracle]
-    pip install pybatis-plus[sqlcipher]       # 加密 SQLite
-    pip install pybatis-plus[asyncio]          # 异步支持
+    pip install PBatis
+    pip install PBatis[postgresql]      # psycopg 3
+    pip install PBatis[postgresql-asyncpg]
+    pip install PBatis[mysql]
+    pip install PBatis[sqlite-async]
+    pip install PBatis[mssql]
+    pip install PBatis[oracle]
+    pip install PBatis[sqlcipher]       # 加密 SQLite
+    pip install PBatis[asyncio]          # 异步支持
 
 ----
 
@@ -27,7 +27,7 @@ PyBatis 中文速查表
 
 .. code-block:: python
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     # 同步
     engine = create_engine(
@@ -40,7 +40,7 @@ PyBatis 中文速查表
     )
 
     # 异步
-    from pybatis.ext.asyncio import create_async_engine
+    from pbatis.ext.asyncio import create_async_engine
     engine = create_async_engine("postgresql+asyncpg://user:pwd@host/db")
 
     # 事务
@@ -58,7 +58,7 @@ Schema
 
 .. code-block:: python
 
-    from pybatis import (
+    from pbatis import (
         MetaData, Table, Column, Integer, String, Numeric,
         Boolean, DateTime, ForeignKey, UniqueConstraint, Index, func,
     )
@@ -82,7 +82,7 @@ Schema
 
 .. code-block:: python
 
-    from pybatis import select, and_, or_, not_, func, between
+    from pbatis import select, and_, or_, not_, func, between
 
     # 基础
     stmt = select(users).where(users.c.age > 18)
@@ -131,7 +131,7 @@ Schema
 
 .. code-block:: python
 
-    from pybatis import insert, update, delete
+    from pbatis import insert, update, delete
 
     # INSERT
     with engine.begin() as conn:
@@ -180,11 +180,11 @@ ORM 关系
 
 .. code-block:: python
 
-    from pybatis.orm import (
+    from pbatis.orm import (
         declarative_base, Mapped, mapped_column, relationship,
         selectinload, Session, sessionmaker,
     )
-    from pybatis import Integer, String, ForeignKey
+    from pbatis import Integer, String, ForeignKey
 
     Base = declarative_base()
 
@@ -256,7 +256,7 @@ Session 用法
 
 .. code-block:: python
 
-    from pybatis.ext.asyncio import (
+    from pbatis.ext.asyncio import (
         create_async_engine, AsyncSession, async_sessionmaker,
     )
 
@@ -274,8 +274,8 @@ Session 用法
 
 .. code-block:: python
 
-    from pybatis import Column, BigInteger
-    from pybatis.ext.snowflake import SnowflakeID, snowflake_id
+    from pbatis import Column, BigInteger
+    from pbatis.ext.snowflake import SnowflakeID, snowflake_id
 
     # 1) 用类型 + default
     users = Table("users", MetaData(),
@@ -283,25 +283,25 @@ Session 用法
     )
 
     # 2) 用工厂
-    from pybatis.ext.snowflake import snowflake_column
+    from pbatis.ext.snowflake import snowflake_column
     orders = Table("orders", MetaData(),
         snowflake_column("id", primary_key=True),
     )
 
     # 3) 直接生成
-    from pybatis.ext.snowflake import snowflake_id, configure_default
+    from pbatis.ext.snowflake import snowflake_id, configure_default
     configure_default(worker_id=1, datacenter_id=1)
     uid = snowflake_id()
 
     # 4) 解析
-    from pybatis.ext.snowflake import SnowflakeGenerator
+    from pbatis.ext.snowflake import SnowflakeGenerator
     info = SnowflakeGenerator().parse(uid)
     info["datetime"]    # 生成时间
     info["worker_id"]   # 节点 ID
     info["sequence"]    # 毫秒内序号
 
     # 5) FastAPI
-    from pybatis.ext.snowflake.fastapi import get_snowflake_id
+    from pbatis.ext.snowflake.fastapi import get_snowflake_id
     @app.post("/orders")
     def create(oid: int = Depends(get_snowflake_id)):
         return {"id": oid}
@@ -313,8 +313,8 @@ Session 用法
 
 .. code-block:: python
 
-    from pybatis import exc
-    from pybatis.i18n import explain, explain_batch
+    from pbatis import exc
+    from pbatis.i18n import explain, explain_batch
 
     try:
         s.execute(...)
@@ -330,8 +330,8 @@ JSON 加速（orjson）
 
 .. code-block:: python
 
-    from pybatis import create_engine
-    from pybatis.util.fastjson import json_serializer, json_deserializer
+    from pbatis import create_engine
+    from pbatis.util.fastjson import json_serializer, json_deserializer
 
     engine = create_engine(
         url,
@@ -410,7 +410,7 @@ JSON 加速（orjson）
     engine = create_engine(url, echo=True)
 
     # 2. 慢查询
-    from pybatis import event
+    from pbatis import event
     import time
     @event.listens_for(engine, "before_execute")
     def before(conn, clauseelement, *a, **kw):
@@ -421,7 +421,7 @@ JSON 加速（orjson）
             log.warning(f"slow: {clauseelement}")
 
     # 3. EXPLAIN
-    from pybatis import text
+    from pbatis import text
     plan = conn.execute(text("EXPLAIN ANALYZE SELECT ...")).fetchall()
 
 ----
@@ -431,7 +431,7 @@ JSON 加速（orjson）
 
 .. code-block:: python
 
-    from pybatis import MetaData, Table, create_engine, inspect
+    from pbatis import MetaData, Table, create_engine, inspect
 
     engine = create_engine("postgresql+psycopg://localhost/db")
     meta = MetaData()

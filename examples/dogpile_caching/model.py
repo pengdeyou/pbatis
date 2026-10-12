@@ -8,11 +8,11 @@ City --(has a)--> Country
 
 """
 
-from pybatis import Column
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis.orm import relationship
+from pbatis import Column
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis.orm import relationship
 from .caching_query import RelationshipCache
 from .environment import Base
 from .environment import bootstrap

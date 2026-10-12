@@ -40,7 +40,7 @@ The insert() SQL Expression Construct
 A simple example of :class:`_sql.Insert` illustrating the target table
 and the VALUES clause at once::
 
-    >>> from pybatis import insert
+    >>> from pbatis import insert
     >>> stmt = insert(user_table).values(name="spongebob", fullname="Spongebob Squarepants")
 
 The above ``stmt`` variable is an instance of :class:`_sql.Insert`.  Most
@@ -198,7 +198,7 @@ construct automatically.
 
     .. sourcecode:: pycon+sql
 
-        >>> from pybatis import select, bindparam
+        >>> from pbatis import select, bindparam
         >>> scalar_subq = (
         ...     select(user_table.c.id)
         ...     .where(user_table.c.name == bindparam("username"))
@@ -211,9 +211,9 @@ construct automatically.
         ...         [
         ...             {
         ...                 "username": "spongebob",
-        ...                 "email_address": "spongebob@pybatis.org",
+        ...                 "email_address": "spongebob@pbatis.org",
         ...             },
-        ...             {"username": "sandy", "email_address": "sandy@pybatis.org"},
+        ...             {"username": "sandy", "email_address": "sandy@pbatis.org"},
         ...             {"username": "sandy", "email_address": "sandy@squirrelpower.org"},
         ...         ],
         ...     )
@@ -222,7 +222,7 @@ construct automatically.
         INSERT INTO address (user_id, email_address) VALUES ((SELECT user_account.id
         FROM user_account
         WHERE user_account.name = ?), ?)
-        [...] [('spongebob', 'spongebob@pybatis.org'), ('sandy', 'sandy@pybatis.org'),
+        [...] [('spongebob', 'spongebob@pbatis.org'), ('sandy', 'sandy@pbatis.org'),
         ('sandy', 'sandy@squirrelpower.org')]
         COMMIT{stop}
 

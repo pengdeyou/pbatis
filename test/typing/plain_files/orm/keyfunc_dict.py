@@ -3,12 +3,12 @@ from typing import assert_type
 from typing import Dict
 from typing import Optional
 
-from pybatis import ForeignKey
-from pybatis.orm import attribute_keyed_dict
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
+from pbatis import ForeignKey
+from pbatis.orm import attribute_keyed_dict
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
 
 
 class Base(DeclarativeBase):

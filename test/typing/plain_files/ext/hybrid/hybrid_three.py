@@ -5,15 +5,15 @@ from typing import cast
 from typing import List
 from typing import Optional
 
-from pybatis import ForeignKey
-from pybatis import Numeric
-from pybatis import SQLColumnExpression
-from pybatis import String
-from pybatis.ext.hybrid import hybrid_property
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
+from pbatis import ForeignKey
+from pbatis import Numeric
+from pbatis import SQLColumnExpression
+from pbatis import String
+from pbatis.ext.hybrid import hybrid_property
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
 
 
 class Base(DeclarativeBase):

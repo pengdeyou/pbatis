@@ -12,7 +12,7 @@ at the same time, or to accommodate a :class:`_schema.Table` or other
 
 The following examples assume a declarative base class as::
 
-    from pybatis.orm import DeclarativeBase
+    from pbatis.orm import DeclarativeBase
 
 
     class Base(DeclarativeBase):
@@ -40,9 +40,9 @@ example below illustrates the most basic use of this construct within a
 Declarative mapping::
 
 
-    from pybatis import Integer, String
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import mapped_column
+    from pbatis import Integer, String
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -147,10 +147,10 @@ within it.
 Using this technique, the example in the previous section can be written
 more succinctly as below::
 
-    from pybatis import String
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis import String
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -209,7 +209,7 @@ The above table is ultimately the same one that corresponds to the
 :attr:`_orm.Mapper.local_table` attribute, which we can see through the
 :ref:`runtime inspection system <inspection_toplevel>`::
 
-    from pybatis import inspect
+    from pbatis import inspect
 
     user_table = inspect(User).local_table
 
@@ -282,7 +282,7 @@ using the :paramref:`_schema.Table.schema` argument.   When using Declarative
 tables, this option is passed like any other to the ``__table_args__``
 dictionary::
 
-    from pybatis.orm import DeclarativeBase
+    from pbatis.orm import DeclarativeBase
 
 
     class Base(DeclarativeBase):
@@ -299,8 +299,8 @@ at :ref:`schema_metadata_schema_name`.   The :class:`_schema.MetaData` object
 may be constructed separately and associated with a :class:`_orm.DeclarativeBase`
 subclass by assigning to the ``metadata`` attribute directly::
 
-    from pybatis import MetaData
-    from pybatis.orm import DeclarativeBase
+    from pbatis import MetaData
+    from pbatis.orm import DeclarativeBase
 
     metadata_obj = MetaData(schema="some_schema")
 
@@ -394,7 +394,7 @@ and will see the SQL names generated:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
+    >>> from pbatis import select
     >>> print(select(User.id, User.name).where(User.name == "x"))
     {printsql}SELECT "user".user_id, "user".user_name
     FROM "user"
@@ -473,10 +473,10 @@ Python type within it.
 Using this technique, the ``User`` example from previous sections may be
 written as below::
 
-    from pybatis import String
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis import String
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -528,7 +528,7 @@ The two qualities that :func:`_orm.mapped_column` derives from the
       import decimal
       import uuid
 
-      from pybatis import types
+      from pbatis import types
 
       # default type mapping, deriving the type for mapped_column()
       # from a Mapped[] annotation
@@ -572,9 +572,9 @@ The two qualities that :func:`_orm.mapped_column` derives from the
 
       from typing import Optional
 
-      from pybatis.orm import DeclarativeBase
-      from pybatis.orm import Mapped
-      from pybatis.orm import mapped_column
+      from pbatis.orm import DeclarativeBase
+      from pbatis.orm import Mapped
+      from pbatis.orm import mapped_column
 
 
       class Base(DeclarativeBase):
@@ -626,7 +626,7 @@ Customizing the Type Map
 
 The mapping of Python types to PyBatis :class:`_types.TypeEngine` types
 described in the previous section defaults to a hardcoded dictionary
-present in the ``pybatis.sql.sqltypes`` module.  However, the :class:`_orm.registry`
+present in the ``pbatis.sql.sqltypes`` module.  However, the :class:`_orm.registry`
 object that coordinates the Declarative mapping process will first consult
 a local, user defined dictionary of types which may be passed
 as the :paramref:`_orm.registry.type_annotation_map` parameter when
@@ -642,8 +642,8 @@ configured as::
 
     import datetime
 
-    from pybatis import BIGINT, NVARCHAR, String, TIMESTAMP
-    from pybatis.orm import DeclarativeBase, Mapped, mapped_column
+    from pbatis import BIGINT, NVARCHAR, String, TIMESTAMP
+    from pbatis.orm import DeclarativeBase, Mapped, mapped_column
 
 
     class Base(DeclarativeBase):
@@ -671,8 +671,8 @@ first on the Microsoft SQL Server backend, illustrating the ``NVARCHAR`` datatyp
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.schema import CreateTable
-    >>> from pybatis.dialects import mssql, mysql, postgresql
+    >>> from pbatis.schema import CreateTable
+    >>> from pbatis.dialects import mssql, mysql, postgresql
     >>> print(CreateTable(SomeClass.__table__).compile(dialect=mssql.dialect()))
     {printsql}CREATE TABLE some_table (
       id BIGINT NOT NULL IDENTITY,
@@ -731,10 +731,10 @@ allow mapping database types that can support multiple Python types, such as
 :class:`_types.JSON` or :class:`_postgresql.JSONB`::
 
     from typing import Union, Optional
-    from pybatis import JSON
-    from pybatis.dialects import postgresql
-    from pybatis.orm import DeclarativeBase, Mapped, mapped_column
-    from pybatis.schema import CreateTable
+    from pbatis import JSON
+    from pbatis.dialects import postgresql
+    from pbatis.orm import DeclarativeBase, Mapped, mapped_column
+    from pbatis.schema import CreateTable
 
     # new style Union using a pipe operator
     json_list = list[int] | list[str]
@@ -864,7 +864,7 @@ types using the following rules:
   :paramref:`_orm.registry.type_annotation_map`, it will resolve directly::
 
     from typing import NewType
-    from pybatis import String, BigInteger
+    from pbatis import String, BigInteger
 
     nstr30 = NewType("nstr30", str)
     type BigInt = int
@@ -878,11 +878,11 @@ types using the following rules:
         __tablename__ = "some_table"
 
         # BigInt is in the type_annotation_map.  So this
-        # will resolve to pybatis.BigInteger
+        # will resolve to pbatis.BigInteger
         id: Mapped[BigInt] = mapped_column(primary_key=True)
 
         # nstr30 is in the type_annotation_map.  So this
-        # will resolve to pybatis.String(30)
+        # will resolve to pbatis.String(30)
         data: Mapped[nstr30]
 
 * A ``TypeAliasType`` that refers **directly** to another type present
@@ -900,7 +900,7 @@ types using the following rules:
 
         # PlainInt refers to int, which is one of the default types
         # already in the type_annotation_map.   So this
-        # will resolve to pybatis.Integer via the int type
+        # will resolve to pbatis.Integer via the int type
         id: Mapped[PlainInt] = mapped_column(primary_key=True)
 
 * A ``TypeAliasType`` that refers to another pep-695 ``TypeAliasType``
@@ -981,12 +981,12 @@ declare two variants of :class:`.String` and :class:`.Numeric`::
 
     from typing_extensions import Annotated
 
-    from pybatis import Numeric
-    from pybatis import String
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import registry
+    from pbatis import Numeric
+    from pbatis import String
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import registry
 
     str_30 = Annotated[str, 30]
     str_50 = Annotated[str, 50]
@@ -1029,7 +1029,7 @@ of ``VARCHAR`` and ``NUMERIC`` we've configured, and looks like:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.schema import CreateTable
+    >>> from pbatis.schema import CreateTable
     >>> print(CreateTable(SomeClass.__table__))
     {printsql}CREATE TABLE some_table (
       short_name VARCHAR(30) NOT NULL,
@@ -1101,9 +1101,9 @@ and ``required_name`` which is a :class:`.String` of length 30 that's
 
     from typing_extensions import Annotated
 
-    from pybatis import func
-    from pybatis import String
-    from pybatis.orm import mapped_column
+    from pbatis import func
+    from pbatis import String
+    from pbatis.orm import mapped_column
 
     intpk = Annotated[int, mapped_column(primary_key=True)]
     timestamp = Annotated[
@@ -1132,7 +1132,7 @@ specific to each attribute::
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.schema import CreateTable
+    >>> from pbatis.schema import CreateTable
     >>> print(CreateTable(SomeClass.__table__))
     {printsql}CREATE TABLE some_table (
       id INTEGER NOT NULL,
@@ -1153,7 +1153,7 @@ of the ``NULL`` / ``NOT NULL`` setting that takes place in the database::
     import datetime
     from typing import Optional
 
-    from pybatis.orm import DeclarativeBase
+    from pbatis.orm import DeclarativeBase
 
     timestamp = Annotated[
         datetime.datetime,
@@ -1182,12 +1182,12 @@ default for the ``created_at`` column::
 
     from typing_extensions import Annotated
 
-    from pybatis import ForeignKey
-    from pybatis import func
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.schema import CreateTable
+    from pbatis import ForeignKey
+    from pbatis import func
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.schema import CreateTable
 
     intpk = Annotated[int, mapped_column(primary_key=True)]
     timestamp = Annotated[
@@ -1221,7 +1221,7 @@ adding a ``FOREIGN KEY`` constraint as well as substituting
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.schema import CreateTable
+    >>> from pbatis.schema import CreateTable
     >>> print(CreateTable(SomeClass.__table__))
     {printsql}CREATE TABLE some_table (
       id INTEGER NOT NULL,
@@ -1311,9 +1311,9 @@ a custom ``enum.Enum`` within the ``Mapped[]`` constructor::
 
     import enum
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -1353,9 +1353,9 @@ a ``typing.Literal`` that consists of all strings::
 
     from typing import Literal
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -1381,14 +1381,14 @@ would be indicated explicitly as::
     import enum
     import typing
 
-    import pybatis
-    from pybatis.orm import DeclarativeBase
+    import pbatis
+    from pbatis.orm import DeclarativeBase
 
 
     class Base(DeclarativeBase):
         type_annotation_map = {
-            enum.Enum: pybatis.Enum(enum.Enum),
-            typing.Literal: pybatis.Enum(enum.Enum),
+            enum.Enum: pbatis.Enum(enum.Enum),
+            typing.Literal: pbatis.Enum(enum.Enum),
         }
 
 The resolution logic within Declarative is able to resolve subclasses
@@ -1412,11 +1412,11 @@ so it must be placed in the ``type_annotation_map`` for it to be looked up
 successfully, keyed to the :class:`.Enum` type as follows::
 
     import enum
-    import pybatis
+    import pbatis
 
 
     class Base(DeclarativeBase):
-        type_annotation_map = {Status: pybatis.Enum(enum.Enum)}
+        type_annotation_map = {Status: pbatis.Enum(enum.Enum)}
 
 Since PyBatis supports mapping different ``typing.TypeAliasType``
 objects that are otherwise structurally equivalent individually,
@@ -1454,15 +1454,15 @@ type map::
     import enum
     import typing
 
-    import pybatis
-    from pybatis.orm import DeclarativeBase
+    import pbatis
+    from pbatis.orm import DeclarativeBase
 
     Status = Literal["pending", "received", "completed"]
 
 
     class Base(DeclarativeBase):
         type_annotation_map = {
-            Status: pybatis.Enum("pending", "received", "completed", name="status_enum"),
+            Status: pbatis.Enum("pending", "received", "completed", name="status_enum"),
         }
 
 Or alternatively within :func:`_orm.mapped_column`::
@@ -1470,8 +1470,8 @@ Or alternatively within :func:`_orm.mapped_column`::
     import enum
     import typing
 
-    import pybatis
-    from pybatis.orm import DeclarativeBase
+    import pbatis
+    from pbatis.orm import DeclarativeBase
 
     Status = Literal["pending", "received", "completed"]
 
@@ -1485,7 +1485,7 @@ Or alternatively within :func:`_orm.mapped_column`::
 
         id: Mapped[int] = mapped_column(primary_key=True)
         status: Mapped[Status] = mapped_column(
-            pybatis.Enum("pending", "received", "completed", name="status_enum")
+            pbatis.Enum("pending", "received", "completed", name="status_enum")
         )
 
 Altering the Configuration of the Default Enum
@@ -1499,14 +1499,14 @@ For example, to use "non native enumerations" unconditionally, the
 
     import enum
     import typing
-    import pybatis
-    from pybatis.orm import DeclarativeBase
+    import pbatis
+    from pbatis.orm import DeclarativeBase
 
 
     class Base(DeclarativeBase):
         type_annotation_map = {
-            enum.Enum: pybatis.Enum(enum.Enum, native_enum=False),
-            typing.Literal: pybatis.Enum(enum.Enum, native_enum=False),
+            enum.Enum: pbatis.Enum(enum.Enum, native_enum=False),
+            typing.Literal: pbatis.Enum(enum.Enum, native_enum=False),
         }
 
 .. versionchanged:: 2.0.1  Implemented support for overriding parameters
@@ -1520,8 +1520,8 @@ as setting the string length to 50 when using the example ``Status``
 datatype::
 
     import enum
-    import pybatis
-    from pybatis.orm import DeclarativeBase
+    import pbatis
+    from pbatis.orm import DeclarativeBase
 
 
     class Status(enum.Enum):
@@ -1532,7 +1532,7 @@ datatype::
 
     class Base(DeclarativeBase):
         type_annotation_map = {
-            Status: pybatis.Enum(Status, length=50, native_enum=False)
+            Status: pbatis.Enum(Status, length=50, native_enum=False)
         }
 
 By default :class:`_sqltypes.Enum` that are automatically generated are not
@@ -1542,8 +1542,8 @@ enum. To automatically associate the enum with the schema in the metadata or
 table they belong to the :paramref:`_sqltypes.Enum.inherit_schema` can be set::
 
     from enum import Enum
-    import pybatis as sa
-    from pybatis.orm import DeclarativeBase
+    import pbatis as sa
+    from pbatis.orm import DeclarativeBase
 
 
     class Base(DeclarativeBase):
@@ -1564,8 +1564,8 @@ types is linked to the :class:`_sqltypes.JSON` datatype::
 
     from typing import Literal
 
-    from pybatis import JSON
-    from pybatis.orm import DeclarativeBase
+    from pbatis import JSON
+    from pbatis.orm import DeclarativeBase
 
     my_literal = Literal[0, 1, True, False, "true", "false"]
 
@@ -1613,15 +1613,15 @@ to appropriate SQL types::
    from typing import Any
    from typing import get_args
 
-   from pybatis import create_engine
-   from pybatis import event
-   from pybatis import Integer
-   from pybatis import String
-   from pybatis.orm import DeclarativeBase
-   from pybatis.orm import Mapped
-   from pybatis.orm import mapped_column
-   from pybatis.orm import TypeResolve
-   from pybatis.types import TypeEngine
+   from pbatis import create_engine
+   from pbatis import event
+   from pbatis import Integer
+   from pbatis import String
+   from pbatis.orm import DeclarativeBase
+   from pbatis.orm import Mapped
+   from pbatis.orm import mapped_column
+   from pbatis.orm import TypeResolve
+   from pbatis.types import TypeEngine
 
    # Define some custom type aliases
    type UserId = int
@@ -1683,13 +1683,13 @@ to list individually in the type annotation map::
    from typing import Any
    from typing import NewType
 
-   from pybatis import event
-   from pybatis import String
-   from pybatis.orm import DeclarativeBase
-   from pybatis.orm import Mapped
-   from pybatis.orm import mapped_column
-   from pybatis.orm import TypeResolve
-   from pybatis.types import TypeEngine
+   from pbatis import event
+   from pbatis import String
+   from pbatis.orm import DeclarativeBase
+   from pbatis.orm import Mapped
+   from pbatis.orm import mapped_column
+   from pbatis.orm import TypeResolve
+   from pbatis.types import TypeEngine
 
    # Multiple NewType instances
    IntPK = NewType("IntPK", int)
@@ -1760,8 +1760,8 @@ object is produced separately and passed to the declarative process
 directly::
 
 
-    from pybatis import Column, ForeignKey, Integer, String
-    from pybatis.orm import DeclarativeBase
+    from pbatis import Column, ForeignKey, Integer, String
+    from pbatis.orm import DeclarativeBase
 
 
     class Base(DeclarativeBase):
@@ -1826,7 +1826,7 @@ The "imperative table" form is also used when a non-:class:`_schema.Table`
 construct, such as a :class:`_sql.Join` or :class:`_sql.Subquery` object,
 is to be mapped.  An example below::
 
-    from pybatis import func, select
+    from pbatis import func, select
 
     subq = (
         select(
@@ -1903,8 +1903,8 @@ object for its internal use automatically, by naming it in the class
 declaration, typing tools will be able to match the attribute to the
 :class:`_orm.Mapped` annotation::
 
-    from pybatis.orm import column_property
-    from pybatis.orm import Mapped
+    from pbatis.orm import column_property
+    from pbatis.orm import Mapped
 
 
     class User(Base):
@@ -1941,7 +1941,7 @@ associate additional parameters with the column.   Options include:
   below, the ``User.bio`` column will not be loaded by default, but only
   when accessed::
 
-    from pybatis.orm import deferred
+    from pbatis.orm import deferred
 
     user_table = Table(
         "user",
@@ -1967,7 +1967,7 @@ associate additional parameters with the column.   Options include:
   collection when inspecting the history of the attribute.   This may incur
   additional SQL statements::
 
-    from pybatis.orm import column_property
+    from pbatis.orm import column_property
 
     user_table = Table(
         "user",
@@ -2015,9 +2015,9 @@ use a declarative hybrid mapping, passing the
 :paramref:`_schema.Table.autoload_with` parameter to the constructor for
 :class:`_schema.Table`::
 
-    from pybatis import create_engine
-    from pybatis import Table
-    from pybatis.orm import DeclarativeBase
+    from pbatis import create_engine
+    from pbatis import Table
+    from pbatis.orm import DeclarativeBase
 
     engine = create_engine("postgresql+psycopg2://user:pass@hostname/my_existing_database")
 
@@ -2038,9 +2038,9 @@ A variant on the above pattern that scales for many tables is to use the
 objects at once, then refer to them from the :class:`.MetaData`::
 
 
-    from pybatis import create_engine
-    from pybatis import Table
-    from pybatis.orm import DeclarativeBase
+    from pbatis import create_engine
+    from pbatis import Table
+    from pbatis.orm import DeclarativeBase
 
     engine = create_engine("postgresql+psycopg2://user:pass@hostname/my_existing_database")
 
@@ -2078,8 +2078,8 @@ the reflection process against a target database, and will integrate the
 results with the declarative table mapping process, that is, classes which
 use the ``__tablename__`` attribute::
 
-    from pybatis.ext.declarative import DeferredReflection
-    from pybatis.orm import DeclarativeBase
+    from pbatis.ext.declarative import DeferredReflection
+    from pbatis.orm import DeclarativeBase
 
 
     class Base(DeclarativeBase):
@@ -2161,8 +2161,8 @@ The event hook is most easily
 associated with the :class:`_schema.MetaData` object that's in use
 as illustrated below::
 
-    from pybatis import event
-    from pybatis.orm import DeclarativeBase
+    from pbatis import event
+    from pbatis.orm import DeclarativeBase
 
 
     class Base(DeclarativeBase):
@@ -2218,12 +2218,12 @@ mapping against an existing :class:`.Table` object where the table does not
 have any declared primary key (as may occur in reflection scenarios), we may
 map such a table as in the following example::
 
-    from pybatis import Column
-    from pybatis import MetaData
-    from pybatis import String
-    from pybatis import Table
-    from pybatis import UniqueConstraint
-    from pybatis.orm import DeclarativeBase
+    from pbatis import Column
+    from pbatis import MetaData
+    from pbatis import String
+    from pbatis import Table
+    from pbatis import UniqueConstraint
+    from pbatis.orm import DeclarativeBase
 
     metadata = MetaData()
     group_users = Table(

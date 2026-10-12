@@ -1,12 +1,12 @@
-from pybatis import testing
-from pybatis.dialects.postgresql import BitString
-from pybatis.testing import fixtures
-from pybatis.testing.assertions import assert_raises
-from pybatis.testing.assertions import eq_
-from pybatis.testing.assertions import is_
-from pybatis.testing.assertions import is_false
-from pybatis.testing.assertions import is_not
-from pybatis.testing.assertions import is_true
+from pbatis import testing
+from pbatis.dialects.postgresql import BitString
+from pbatis.testing import fixtures
+from pbatis.testing.assertions import assert_raises
+from pbatis.testing.assertions import eq_
+from pbatis.testing.assertions import is_
+from pbatis.testing.assertions import is_false
+from pbatis.testing.assertions import is_not
+from pbatis.testing.assertions import is_true
 
 
 class BitStringTests(fixtures.TestBase):

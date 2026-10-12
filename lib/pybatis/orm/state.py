@@ -74,7 +74,7 @@ else:
 
 
 if not TYPE_CHECKING:
-    # optionally late-provided by pybatis.ext.asyncio.session
+    # optionally late-provided by pbatis.ext.asyncio.session
 
     _async_provider = None  # noqa
 
@@ -119,7 +119,7 @@ class InstanceState(interfaces.InspectionAttrInfo, Generic[_O]):
     in order to acquire a :class:`.InstanceState` object
     is to use the :func:`_sa.inspect` system::
 
-        >>> from pybatis import inspect
+        >>> from pbatis import inspect
         >>> insp = inspect(some_mapped_object)
         >>> insp.attrs.nickname.history
         History(added=['new nickname'], unchanged=(), deleted=['nickname'])
@@ -324,7 +324,7 @@ class InstanceState(interfaces.InspectionAttrInfo, Generic[_O]):
         return self.key is not None and not self._attached
 
     @util.non_memoized_property
-    @util.preload_module("pybatis.orm.session")
+    @util.preload_module("pbatis.orm.session")
     def _attached(self) -> bool:
         return (
             self.session_id is not None
@@ -372,7 +372,7 @@ class InstanceState(interfaces.InspectionAttrInfo, Generic[_O]):
         """Return the owning :class:`_asyncio.AsyncSession` for this instance,
         or ``None`` if none available.
 
-        This attribute is only non-None when the :mod:`pybatis.ext.asyncio`
+        This attribute is only non-None when the :mod:`pbatis.ext.asyncio`
         API is in use for this ORM object. The returned
         :class:`_asyncio.AsyncSession` object will be a proxy for the
         :class:`_orm.Session` object that would be returned from the
@@ -1048,7 +1048,7 @@ class AttributeState:
     via the :attr:`.InstanceState.attrs` collection
     of a particular :class:`.InstanceState`::
 
-        from pybatis import inspect
+        from pbatis import inspect
 
         insp = inspect(some_mapped_object)
         attr_state = insp.attrs.some_attribute

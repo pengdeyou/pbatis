@@ -1,16 +1,16 @@
 from types import MethodType
 from types import SimpleNamespace
 
-import pybatis as sa
-from pybatis import orm
-from pybatis.dialects.oracle.base import OracleDialect
-from pybatis.dialects.postgresql.base import PGDialect
-from pybatis.engine import ObjectKind
-from pybatis.engine import ObjectScope
-from pybatis.sql import cache_key
-from pybatis.sql.cache_key import HasCacheKey
-from pybatis.util.langhelpers import load_uncompiled_module
-from pybatis.util.langhelpers import walk_subclasses
+import pbatis as sa
+from pbatis import orm
+from pbatis.dialects.oracle.base import OracleDialect
+from pbatis.dialects.postgresql.base import PGDialect
+from pbatis.engine import ObjectKind
+from pbatis.engine import ObjectScope
+from pbatis.sql import cache_key
+from pbatis.sql.cache_key import HasCacheKey
+from pbatis.util.langhelpers import load_uncompiled_module
+from pbatis.util.langhelpers import walk_subclasses
 from .base import Case
 from .base import test_case
 
@@ -20,7 +20,7 @@ class CacheKey(Case):
 
     @staticmethod
     def python():
-        from pybatis.sql import _cache_key_cy
+        from pbatis.sql import _cache_key_cy
 
         py_mod = load_uncompiled_module(_cache_key_cy)
         assert not py_mod._is_compiled()
@@ -31,7 +31,7 @@ class CacheKey(Case):
 
     @staticmethod
     def cython():
-        from pybatis.sql import _cache_key_cy
+        from pbatis.sql import _cache_key_cy
 
         assert _cache_key_cy._is_compiled()
         return (HasCacheKey._generate_cache_key, _cache_key_cy)

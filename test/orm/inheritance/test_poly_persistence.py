@@ -1,21 +1,21 @@
 """tests basic polymorphic mapper loading/saving, minimal relationships"""
 
-from pybatis import exc as sa_exc
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis.orm import polymorphic_union
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.testing import assert_raises
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
+from pbatis import exc as sa_exc
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis.orm import polymorphic_union
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.testing import assert_raises
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
 
 
 class Person(ComparableEntity):

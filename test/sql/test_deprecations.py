@@ -1,32 +1,32 @@
-from pybatis import and_
-from pybatis import CHAR
-from pybatis import column
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Integer
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import or_
-from pybatis import schema
-from pybatis import select
-from pybatis import Sequence
-from pybatis import String
-from pybatis import table
-from pybatis import testing
-from pybatis.engine import default
-from pybatis.sql import operators
-from pybatis.testing import assertions
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import config
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing.provision import normalize_sequence
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import and_
+from pbatis import CHAR
+from pbatis import column
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Integer
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import or_
+from pbatis import schema
+from pbatis import select
+from pbatis import Sequence
+from pbatis import String
+from pbatis import table
+from pbatis import testing
+from pbatis.engine import default
+from pbatis.sql import operators
+from pbatis.testing import assertions
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import config
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing.provision import normalize_sequence
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class ToMetaDataTest(fixtures.TestBase):
@@ -410,7 +410,7 @@ class LegacyOperatorTest(AssertsCompiledSQL, fixtures.TestBase):
 
     def test_issue_5429_assertions(self):
         """
-        2) ensure compatibility across pybatis.testing.assertions
+        2) ensure compatibility across pbatis.testing.assertions
         """
         # functions
         # is_not

@@ -2,9 +2,9 @@ from datetime import date
 from pathlib import Path
 import re
 
-from pybatis.util.tool_support import code_writer_cmd
+from pbatis.util.tool_support import code_writer_cmd
 
-sa_path = Path(__file__).parent.parent / "lib/pybatis"
+sa_path = Path(__file__).parent.parent / "lib/pbatis"
 
 
 file_re = re.compile(r"^# [\w+/]+.(?:pyx?|pxd)$", re.MULTILINE)

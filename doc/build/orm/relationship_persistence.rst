@@ -38,9 +38,9 @@ In the first case, a row points to itself. Technically, a database that uses
 sequences such as PostgreSQL or Oracle Database can INSERT the row at once
 using a previously generated value, but databases which rely upon
 autoincrement-style primary key identifiers cannot. The
-:func:`~pybatis.orm.relationship` always assumes a "parent/child" model of
+:func:`~pbatis.orm.relationship` always assumes a "parent/child" model of
 row population during flush, so unless you are populating the primary
-key/foreign key columns directly, :func:`~pybatis.orm.relationship` needs to
+key/foreign key columns directly, :func:`~pbatis.orm.relationship` needs to
 use two statements.
 
 In the second case, the "widget" row must be inserted before any referring
@@ -51,7 +51,7 @@ INSERT statements; an UPDATE must be performed in order to keep foreign key
 constraints fulfilled. The exception is if the foreign keys are configured as
 "deferred until commit" (a feature some databases support) and if the
 identifiers were populated manually (again essentially bypassing
-:func:`~pybatis.orm.relationship`).
+:func:`~pbatis.orm.relationship`).
 
 To enable the usage of a supplementary UPDATE statement,
 we use the :paramref:`_orm.relationship.post_update` option
@@ -63,10 +63,10 @@ be placed on just *one* of the relationships, preferably the
 many-to-one side.  Below we illustrate
 a complete example, including two :class:`_schema.ForeignKey` constructs::
 
-    from pybatis import Integer, ForeignKey
-    from pybatis.orm import mapped_column
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import relationship
+    from pbatis import Integer, ForeignKey
+    from pbatis.orm import mapped_column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -123,16 +123,16 @@ it's guaranteed that ``favorite_entry_id`` refers to an ``Entry``
 that also refers to this ``Widget``.  We can use a composite foreign key,
 as illustrated below::
 
-    from pybatis import (
+    from pbatis import (
         Integer,
         ForeignKey,
         String,
         UniqueConstraint,
         ForeignKeyConstraint,
     )
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):

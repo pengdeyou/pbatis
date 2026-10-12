@@ -35,7 +35,7 @@ as that of :func:`_sql.insert`, using a :term:`generative` approach where
 each method builds more state onto the object.  Like the other SQL constructs,
 it can be stringified in place::
 
-    >>> from pybatis import select
+    >>> from pbatis import select
     >>> stmt = select(user_table).where(user_table.c.name == "spongebob")
     >>> print(stmt)
     {printsql}SELECT user_account.id, user_account.name, user_account.fullname
@@ -215,8 +215,8 @@ it with full ``Address`` entities in the second element::
     FROM user_account, address
     WHERE user_account.id = address.user_id ORDER BY address.id
     [...] (){stop}
-    [('spongebob', Address(id=1, email_address='spongebob@pybatis.org')),
-    ('sandy', Address(id=2, email_address='sandy@pybatis.org')),
+    [('spongebob', Address(id=1, email_address='spongebob@pbatis.org')),
+    ('sandy', Address(id=2, email_address='sandy@pbatis.org')),
     ('sandy', Address(id=3, email_address='sandy@squirrelpower.org'))]
 
 Approaches towards selecting ORM entities and columns as well as common methods
@@ -236,7 +236,7 @@ when referring to arbitrary SQL expressions in a result row by name:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import func, cast
+    >>> from pbatis import func, cast
     >>> stmt = select(
     ...     ("Username: " + user_table.c.name).label("username"),
     ... ).order_by(user_table.c.name)
@@ -277,7 +277,7 @@ The :func:`_sql.text` construct introduced at
 a hardcoded string literal ``'some phrase'`` and embed it within the
 SELECT statement::
 
-  >>> from pybatis import text
+  >>> from pbatis import text
   >>> stmt = select(text("'some phrase'"), user_table.c.name).order_by(user_table.c.name)
   >>> with engine.connect() as conn:
   ...     print(conn.execute(stmt).all())
@@ -299,7 +299,7 @@ it explicitly represents a single "column" and can then be labeled and referred
 towards in subqueries and other expressions::
 
 
-  >>> from pybatis import literal_column
+  >>> from pbatis import literal_column
   >>> stmt = select(literal_column("'some phrase'").label("p"), user_table.c.name).order_by(
   ...     user_table.c.name
   ... )
@@ -378,7 +378,7 @@ with the same effect::
 :func:`_sql.and_` and :func:`_sql.or_` functions, illustrated below in terms
 of ORM entities::
 
-    >>> from pybatis import and_, or_
+    >>> from pbatis import and_, or_
     >>> print(
     ...     select(Address.email_address).where(
     ...         and_(
@@ -498,7 +498,7 @@ FROM clause.  For example, to SELECT from the common SQL expression
 ``count(*)``, we use a PyBatis element known as :attr:`_sql.func` to
 produce the SQL ``count()`` function::
 
-    >>> from pybatis import func
+    >>> from pbatis import func
     >>> print(select(func.count("*")).select_from(user_table))
     {printsql}SELECT count(:count_2) AS count_1
     FROM user_account
@@ -626,7 +626,7 @@ SQL Expression constructs.   For example, to
 render the SQL COUNT() function against the ``user_account.id`` column,
 we call upon the ``count()`` name::
 
-    >>> from pybatis import func
+    >>> from pbatis import func
     >>> count_fn = func.count(user_table.c.id)
     >>> print(count_fn)
     {printsql}count(user_account.id)
@@ -684,7 +684,7 @@ error if no match is found.   The unary modifiers
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import func, desc
+    >>> from pbatis import func, desc
     >>> stmt = (
     ...     select(Address.user_id, func.count(Address.id).label("num_addresses"))
     ...     .group_by("user_id")
@@ -736,7 +736,7 @@ internally that's against the original mapped :class:`_schema.Table` object,
 while maintaining ORM functionality.  The SELECT below selects from the
 ``User`` entity all objects that include two particular email addresses::
 
-    >>> from pybatis.orm import aliased
+    >>> from pbatis.orm import aliased
     >>> address_alias_1 = aliased(Address)
     >>> address_alias_2 = aliased(Address)
     >>> print(
@@ -921,8 +921,8 @@ each ``Address`` object ultimately came from a subquery against the
     WHERE address.email_address NOT LIKE ?) AS anon_1 ON user_account.id = anon_1.user_id
     ORDER BY user_account.id, anon_1.id
     [...] ('%@aol.com',){stop}
-    User(id=1, name='spongebob', fullname='Spongebob Squarepants') Address(id=1, email_address='spongebob@pybatis.org')
-    User(id=2, name='sandy', fullname='Sandy Cheeks') Address(id=2, email_address='sandy@pybatis.org')
+    User(id=1, name='spongebob', fullname='Spongebob Squarepants') Address(id=1, email_address='spongebob@pbatis.org')
+    User(id=2, name='sandy', fullname='Sandy Cheeks') Address(id=2, email_address='sandy@pbatis.org')
     User(id=2, name='sandy', fullname='Sandy Cheeks') Address(id=3, email_address='sandy@squirrelpower.org')
     {execsql}ROLLBACK{stop}
 
@@ -952,8 +952,8 @@ Another example follows, which is exactly the same except it makes use of the
     JOIN anon_1 ON user_account.id = anon_1.user_id
     ORDER BY user_account.id, anon_1.id
     [...] ('%@aol.com',){stop}
-    User(id=1, name='spongebob', fullname='Spongebob Squarepants') Address(id=1, email_address='spongebob@pybatis.org')
-    User(id=2, name='sandy', fullname='Sandy Cheeks') Address(id=2, email_address='sandy@pybatis.org')
+    User(id=1, name='spongebob', fullname='Spongebob Squarepants') Address(id=1, email_address='spongebob@pbatis.org')
+    User(id=2, name='sandy', fullname='Sandy Cheeks') Address(id=2, email_address='sandy@pbatis.org')
     User(id=2, name='sandy', fullname='Sandy Cheeks') Address(id=3, email_address='sandy@squirrelpower.org')
     {execsql}ROLLBACK{stop}
 
@@ -1069,7 +1069,7 @@ The statement then can return the data for this column like any other:
     WHERE user_account.id = address.user_id) AS address_count
     FROM user_account JOIN address ON user_account.id = address.user_id ORDER BY user_account.id, address.id
     [...] (){stop}
-    [('spongebob', 'spongebob@pybatis.org', 1), ('sandy', 'sandy@pybatis.org', 2),
+    [('spongebob', 'spongebob@pbatis.org', 1), ('sandy', 'sandy@pbatis.org', 2),
      ('sandy', 'sandy@squirrelpower.org', 2)]
     {execsql}ROLLBACK{stop}
 
@@ -1163,7 +1163,7 @@ that it has fewer methods.   The :class:`_sql.CompoundSelect` produced by
 :func:`_sql.union_all` for example may be invoked directly using
 :meth:`_engine.Connection.execute`::
 
-    >>> from pybatis import union_all
+    >>> from pbatis import union_all
     >>> stmt1 = select(user_table).where(user_table.c.name == "sandy")
     >>> stmt2 = select(user_table).where(user_table.c.name == "spongebob")
     >>> u = union_all(stmt1, stmt2)
@@ -1208,7 +1208,7 @@ collection that may be referenced in an enclosing :func:`_sql.select`::
     AS anon_1 ON anon_1.id = address.user_id
     ORDER BY anon_1.name, address.email_address
     [generated in ...] ('sandy', 'spongebob')
-    {stop}[('sandy', 'sandy@pybatis.org'), ('sandy', 'sandy@squirrelpower.org'), ('spongebob', 'spongebob@pybatis.org')]
+    {stop}[('sandy', 'sandy@pbatis.org'), ('sandy', 'sandy@squirrelpower.org'), ('spongebob', 'spongebob@pbatis.org')]
     {execsql}ROLLBACK{stop}
 
 .. _tutorial_orm_union:
@@ -1412,10 +1412,10 @@ generation in some cases.  The example below contrasts the SQL generation that
 occurs for the PostgreSQL dialect compared to the Oracle Database dialect for
 the :class:`_functions.now` function::
 
-    >>> from pybatis.dialects import postgresql
+    >>> from pbatis.dialects import postgresql
     >>> print(select(func.now()).compile(dialect=postgresql.dialect()))
     {printsql}SELECT now() AS now_1{stop}
-    >>> from pybatis.dialects import oracle
+    >>> from pbatis.dialects import oracle
     >>> print(select(func.now()).compile(dialect=oracle.dialect()))
     {printsql}SELECT CURRENT_TIMESTAMP AS now_1 FROM DUAL{stop}
 
@@ -1467,7 +1467,7 @@ below we pass the :class:`_types.JSON` class to generate the PostgreSQL
 ``json_object()`` function, noting that the SQL return type will be of
 type JSON::
 
-    >>> from pybatis import JSON
+    >>> from pbatis import JSON
     >>> function_expr = func.json_object('{a, 1, b, "def", c, 3.5}', type_=JSON)
 
 By creating our JSON function with the :class:`_types.JSON` datatype, the
@@ -1610,7 +1610,7 @@ number the email addresses of individual users:
     user_account.name, address.email_address
     FROM user_account JOIN address ON user_account.id = address.user_id
     [...] ()
-    {stop}[(1, 'sandy', 'sandy@pybatis.org'), (2, 'sandy', 'sandy@squirrelpower.org'), (1, 'spongebob', 'spongebob@pybatis.org')]
+    {stop}[(1, 'sandy', 'sandy@pbatis.org'), (2, 'sandy', 'sandy@squirrelpower.org'), (1, 'spongebob', 'spongebob@pbatis.org')]
     {printsql}ROLLBACK{stop}
 
 Above, the :paramref:`_functions.FunctionElement.over.partition_by` parameter
@@ -1636,7 +1636,7 @@ We also may make use of the ``ORDER BY`` clause using :paramref:`_functions.Func
     user_account.name, address.email_address
     FROM user_account JOIN address ON user_account.id = address.user_id
     [...] ()
-    {stop}[(2, 'sandy', 'sandy@pybatis.org'), (2, 'sandy', 'sandy@squirrelpower.org'), (3, 'spongebob', 'spongebob@pybatis.org')]
+    {stop}[(2, 'sandy', 'sandy@pbatis.org'), (2, 'sandy', 'sandy@squirrelpower.org'), (3, 'spongebob', 'spongebob@pbatis.org')]
     {printsql}ROLLBACK{stop}
 
 Further options for window functions include usage of ranges; see
@@ -1798,7 +1798,7 @@ PyBatis refers to this as a "column valued" function and is available
 by applying the :meth:`_functions.FunctionElement.column_valued` modifier
 to a :class:`_functions.Function` construct::
 
-    >>> from pybatis import select, func
+    >>> from pbatis import select, func
     >>> stmt = select(func.json_array_elements('["one", "two"]').column_valued("x"))
     >>> print(stmt)
     {printsql}SELECT x
@@ -1807,7 +1807,7 @@ to a :class:`_functions.Function` construct::
 The "column valued" form is also supported by the Oracle Database dialects,
 where it is usable for custom SQL functions::
 
-    >>> from pybatis.dialects import oracle
+    >>> from pbatis.dialects import oracle
     >>> stmt = select(func.scalar_strings(5).column_valued("s"))
     >>> print(stmt.compile(dialect=oracle.dialect()))
     {printsql}SELECT s.COLUMN_VALUE
@@ -1835,7 +1835,7 @@ object as arguments, as demonstrated below where we produce a SQL expression
 ``CAST(user_account.id AS VARCHAR)`` from the ``user_table.c.id`` column
 object::
 
-    >>> from pybatis import cast
+    >>> from pbatis import cast
     >>> stmt = select(cast(user_table.c.id, String))
     >>> with engine.connect() as conn:
     ...     result = conn.execute(stmt)
@@ -1852,7 +1852,7 @@ produces a PyBatis column expression that will act as the given datatype on
 the Python side as well. A string expression that is :func:`.cast` to
 :class:`_sqltypes.JSON` will gain JSON subscript and comparison operators, for example::
 
-    >>> from pybatis import JSON
+    >>> from pbatis import JSON
     >>> print(cast("{'a': 'b'}", JSON)["a"])
     {printsql}CAST(:param_1 AS JSON)[:param_2]
 
@@ -1877,9 +1877,9 @@ string into one of MySQL's JSON functions:
 .. sourcecode:: pycon+sql
 
     >>> import json
-    >>> from pybatis import JSON
-    >>> from pybatis import type_coerce
-    >>> from pybatis.dialects import mysql
+    >>> from pbatis import JSON
+    >>> from pbatis import type_coerce
+    >>> from pbatis.dialects import mysql
     >>> s = select(type_coerce({"some_key": {"foo": "bar"}}, JSON)["some_key"])
     >>> print(s.compile(dialect=mysql.dialect()))
     {printsql}SELECT JSON_EXTRACT(%s, %s) AS anon_1

@@ -2,37 +2,37 @@ import itertools
 import random
 import re
 
-from pybatis import bindparam
-from pybatis import cast
-from pybatis import column
-from pybatis import DateTime
-from pybatis import exc
-from pybatis import exists
-from pybatis import ForeignKey
-from pybatis import from_dml_column
-from pybatis import func
-from pybatis import Integer
-from pybatis import literal
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import table
-from pybatis import testing
-from pybatis import text
-from pybatis import update
-from pybatis import util
-from pybatis.dialects import mysql
-from pybatis.engine import default
-from pybatis.sql import operators
-from pybatis.sql.elements import BooleanClauseList
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import bindparam
+from pbatis import cast
+from pbatis import column
+from pbatis import DateTime
+from pbatis import exc
+from pbatis import exists
+from pbatis import ForeignKey
+from pbatis import from_dml_column
+from pbatis import func
+from pbatis import Integer
+from pbatis import literal
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import table
+from pbatis import testing
+from pbatis import text
+from pbatis import update
+from pbatis import util
+from pbatis.dialects import mysql
+from pbatis.engine import default
+from pbatis.sql import operators
+from pbatis.sql.elements import BooleanClauseList
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class _UpdateFromTestBase:
@@ -862,7 +862,7 @@ class UpdateTest(_UpdateFromTestBase, fixtures.TablesTest, AssertsCompiledSQL):
         )
 
     def random_update_order_parameters():
-        from pybatis import ARRAY
+        from pbatis import ARRAY
 
         t = table(
             "foo",

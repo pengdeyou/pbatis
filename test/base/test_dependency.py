@@ -1,9 +1,9 @@
-from pybatis import exc
-from pybatis.testing import assert_raises
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.util import conforms_partial_ordering
-from pybatis.util import topological
+from pbatis import exc
+from pbatis.testing import assert_raises
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.util import conforms_partial_ordering
+from pbatis.util import topological
 
 
 class DependencySortTest(fixtures.TestBase):

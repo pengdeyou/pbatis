@@ -1878,7 +1878,7 @@ class CursorResult(Result[Unpack[_Ts]]):
         supports "returning" and the insert statement executed with the
         "implicit returning" enabled.
 
-        Raises :class:`~pybatis.exc.InvalidRequestError` if the executed
+        Raises :class:`~pbatis.exc.InvalidRequestError` if the executed
         statement is not a compiled expression construct
         or is not an insert() construct.
 
@@ -1905,7 +1905,7 @@ class CursorResult(Result[Unpack[_Ts]]):
         """Return the collection of updated parameters from this
         execution.
 
-        Raises :class:`~pybatis.exc.InvalidRequestError` if the executed
+        Raises :class:`~pbatis.exc.InvalidRequestError` if the executed
         statement is not a compiled expression construct
         or is not an update() construct.
 
@@ -1931,7 +1931,7 @@ class CursorResult(Result[Unpack[_Ts]]):
         """Return the collection of inserted parameters from this
         execution.
 
-        Raises :class:`~pybatis.exc.InvalidRequestError` if the executed
+        Raises :class:`~pbatis.exc.InvalidRequestError` if the executed
         statement is not a compiled expression construct
         or is not an insert() construct.
 
@@ -2153,7 +2153,7 @@ class CursorResult(Result[Unpack[_Ts]]):
 
         See :class:`.ExecutionContext` for details.
 
-        Raises :class:`~pybatis.exc.InvalidRequestError` if the executed
+        Raises :class:`~pbatis.exc.InvalidRequestError` if the executed
         statement is not a compiled expression construct
         or is not an insert() or update() construct.
 
@@ -2176,7 +2176,7 @@ class CursorResult(Result[Unpack[_Ts]]):
 
         See :class:`.ExecutionContext` for details.
 
-        Raises :class:`~pybatis.exc.InvalidRequestError` if the executed
+        Raises :class:`~pbatis.exc.InvalidRequestError` if the executed
         statement is not a compiled expression construct
         or is not an insert() or update() construct.
 

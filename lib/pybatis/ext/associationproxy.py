@@ -116,7 +116,7 @@ def association_proxy(
 
     :param target_collection: Name of the attribute that is the immediate
       target.  This attribute is typically mapped by
-      :func:`~pybatis.orm.relationship` to link to a target collection, but
+      :func:`~pbatis.orm.relationship` to link to a target collection, but
       can also be a many-to-one or non-scalar relationship.
 
     :param attr: Attribute on the associated instance or instances that

@@ -102,7 +102,7 @@ def _sqlite_follower_url_from_main(url, ident):
 
 @post_configure_engine.for_db("sqlite")
 def _sqlite_post_configure_engine(url, engine, follower_ident):
-    from pybatis import event
+    from pbatis import event
 
     if follower_ident:
         attach_path = f"{follower_ident}_{engine.driver}_test_schema.db"
@@ -215,7 +215,7 @@ def _upsert(
     sort_by_parameter_order=False,
     index_elements=None,
 ):
-    from pybatis.dialects.sqlite import insert
+    from pbatis.dialects.sqlite import insert
 
     stmt = insert(table)
 

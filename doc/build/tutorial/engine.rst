@@ -32,7 +32,7 @@ set up.  The :class:`_engine.Engine` is created by using the
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import create_engine
+    >>> from pbatis import create_engine
     >>> engine = create_engine("sqlite+pysqlite:///:memory:", echo=True)
 
 The main argument to :class:`_sa.create_engine`

@@ -14,7 +14,7 @@ database in process.
 import logging
 import sys
 
-from pybatis.testing import provision
+from pbatis.testing import provision
 
 logging.basicConfig()
 logging.getLogger(provision.__name__).setLevel(logging.INFO)

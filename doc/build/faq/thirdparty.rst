@@ -49,7 +49,7 @@ expressions from Python equality comparisons:
 .. sourcecode:: pycon+sql
 
     >>> import numpy
-    >>> from pybatis import column, Integer
+    >>> from pbatis import column, Integer
     >>> print(column("x", Integer) == numpy.int64(10))  # works
     {printsql}x = :x_1{stop}
     >>> print(numpy.int64(10) == column("x", Integer))  # breaks

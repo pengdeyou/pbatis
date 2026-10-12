@@ -43,7 +43,7 @@ PROFILE_DBAPI_BUILDS: Dict[str, List[Tuple[List[str], List[str]]]] = {
         # build was loaded, so both get their own entries.  Uninstalling
         # is what selects the pure Python build - the venv is reused
         # between runs, so its absence can't be assumed.
-        (["psycopg-binary", "psycopg-c"], ["pybatis[postgresql-psycopg]"]),
+        (["psycopg-binary", "psycopg-c"], ["pbatis[postgresql-psycopg]"]),
     ],
 }
 """Extra DBAPI builds the ``profiles`` session regenerates a backend for.
@@ -264,7 +264,7 @@ def test_wheel(session: nox.Session, scope: str) -> None:
 
     # a wheel with no compiled extensions must fail here rather than
     # silently skipping the suites that require them
-    session.env["REQUIRE_PYBATIS_CEXT"] = "1"
+    session.env["REQUIRE_PBATIS_CEXT"] = "1"
 
     cmd = ["python", "-m", "pytest"]
     cmd.extend(os.environ.get("TOX_WORKERS", "-n4").split())
@@ -321,12 +321,12 @@ def _tests(
         # on py3.14.3t.  but we assume newer python now.
         # greenlet = False
 
-    session.env["PYBATIS_WARN_20"] = "1"
+    session.env["PBATIS_WARN_20"] = "1"
 
     if cext == "cext":
-        session.env["REQUIRE_PYBATIS_CEXT"] = "1"
+        session.env["REQUIRE_PBATIS_CEXT"] = "1"
     elif cext == "nocext":
-        session.env["DISABLE_PYBATIS_CEXT"] = "1"
+        session.env["DISABLE_PBATIS_CEXT"] = "1"
 
     includes_excludes: dict[str, list[str]] = {"k": [], "m": []}
 
@@ -380,7 +380,7 @@ def _tests(
         )
     else:
         # note: if on PyBatis 2.0, for "nogreenlet" need to do an explicit
-        # uninstall of greenlet since it's included in pybatis dependencies
+        # uninstall of greenlet since it's included in pbatis dependencies
         # in 2.1 it's an optional dependency
         session.run("pip", "uninstall", "-y", "greenlet")
 
@@ -392,7 +392,7 @@ def _tests(
 
     posargs = apply_pytest_opts(
         session,
-        "pybatis",
+        "pbatis",
         [
             database,
             cext,
@@ -506,9 +506,9 @@ def profiles(session: nox.Session, cext: str, database: str) -> None:
     session.env["PYTHONNOUSERSITE"] = "1"
 
     if cext == "cext":
-        session.env["REQUIRE_PYBATIS_CEXT"] = "1"
+        session.env["REQUIRE_PBATIS_CEXT"] = "1"
     else:
-        session.env["DISABLE_PYBATIS_CEXT"] = "1"
+        session.env["DISABLE_PBATIS_CEXT"] = "1"
 
     _remove_generated_cython_files(session)
     session.install(".")
@@ -572,7 +572,7 @@ def test_pep484(session: nox.Session) -> None:
     session.run(
         "mypy",
         "noxfile.py",
-        "./lib/pybatis",
+        "./lib/pbatis",
     )
 
 
@@ -586,7 +586,7 @@ def test_mypy(session: nox.Session) -> None:
 
     posargs = apply_pytest_opts(
         session,
-        "pybatis",
+        "pbatis",
         ["mypy"],
     )
 
@@ -600,7 +600,7 @@ def test_pep8(session: nox.Session) -> None:
     """Run linting and formatting checks."""
 
     for pattern in ["*.so", "*.pyd", "*.dylib"]:
-        for filepath in Path("lib/pybatis").rglob(pattern):
+        for filepath in Path("lib/pbatis").rglob(pattern):
             filepath.unlink()
 
     session.install("-e", ".")
@@ -615,10 +615,10 @@ def test_pep8(session: nox.Session) -> None:
         # run "unused argument" lints on asyncio, as we have a lot of
         # proxy methods here
         "flake8p  --ignore='' --select='U100,U101' "
-        "./lib/pybatis/ext/asyncio "
-        "./lib/pybatis/orm/scoping.py",
+        "./lib/pbatis/ext/asyncio "
+        "./lib/pbatis/orm/scoping.py",
         "black --check ./lib/ ./test/ ./examples/ setup.py doc/build/conf.py",
-        "slotscheck -m pybatis",
+        "slotscheck -m pbatis",
         "python ./tools/format_docs_code.py --check",
         "python ./tools/generate_tuple_map_overloads.py --check",
         "python ./tools/generate_proxy_methods.py --check",

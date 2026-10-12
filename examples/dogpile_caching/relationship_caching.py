@@ -9,8 +9,8 @@ term cache.
 
 import os
 
-from pybatis import select
-from pybatis.orm import joinedload
+from pbatis import select
+from pbatis.orm import joinedload
 from .environment import root
 from .environment import Session
 from .model import cache_address_bits

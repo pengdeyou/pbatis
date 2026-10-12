@@ -1,11 +1,11 @@
 """test the inspection registry system."""
 
-from pybatis import exc
-from pybatis import inspect
-from pybatis import inspection
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
+from pbatis import exc
+from pbatis import inspect
+from pbatis import inspection
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
 
 
 class TestFixture:

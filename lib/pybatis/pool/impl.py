@@ -90,7 +90,7 @@ class QueuePool(Pool):
           begins with no connections; once this number of connections
           is requested, that number of connections will remain.
           ``pool_size`` can be set to 0 to indicate no size limit; to
-          disable pooling, use a :class:`~pybatis.pool.NullPool`
+          disable pooling, use a :class:`~pbatis.pool.NullPool`
           instead.
 
         :param max_overflow: The maximum overflow size of the

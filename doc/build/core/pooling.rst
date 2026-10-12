@@ -3,7 +3,7 @@
 Connection Pooling
 ==================
 
-.. module:: pybatis.pool
+.. module:: pbatis.pool
 
 A connection pool is a standard technique used to maintain
 long running connections in memory for efficient reuse,
@@ -25,13 +25,13 @@ Connection Pool Configuration
 -----------------------------
 
 The :class:`_engine.Engine` returned by the
-:func:`~pybatis.create_engine` function in most cases has a :class:`.QueuePool`
+:func:`~pbatis.create_engine` function in most cases has a :class:`.QueuePool`
 integrated, pre-configured with reasonable pooling defaults.  If
 you're reading this section only to learn how to enable pooling - congratulations!
 You're already done.
 
 The most common :class:`.QueuePool` tuning parameters can be passed
-directly to :func:`~pybatis.create_engine` as keyword arguments:
+directly to :func:`~pbatis.create_engine` as keyword arguments:
 ``pool_size``, ``max_overflow``, ``pool_recycle`` and
 ``pool_timeout``.  For example::
 
@@ -64,12 +64,12 @@ Switching Pool Implementations
 
 The usual way to use a different kind of pool with :func:`_sa.create_engine`
 is to use the ``poolclass`` argument.   This argument accepts a class
-imported from the ``pybatis.pool`` module, and handles the details
+imported from the ``pbatis.pool`` module, and handles the details
 of building the pool for you.   A common use case here is when
 connection pooling is to be disabled, which can be achieved by using
 the :class:`.NullPool` implementation::
 
-    from pybatis.pool import NullPool
+    from pbatis.pool import NullPool
 
     engine = create_engine(
         "postgresql+psycopg2://scott:tiger@localhost/test", poolclass=NullPool
@@ -90,7 +90,7 @@ To use a :class:`_pool.Pool` by itself, the ``creator`` function is
 the only argument that's required and is passed first, followed
 by any additional options::
 
-    import pybatis.pool as pool
+    import pbatis.pool as pool
     import psycopg2
 
 
@@ -215,8 +215,8 @@ custom hook implementation calls ``.rollback()`` in any case, as it's usually
 important that the DBAPI's own tracking of commit/rollback will remain
 consistent with the state of the transaction::
 
-    from pybatis import create_engine
-    from pybatis import event
+    from pbatis import create_engine
+    from pbatis import event
 
     mssql_engine = create_engine(
         "mssql+pyodbc://scott:tiger^5HHH@mssql2017:1433/test?driver=ODBC+Driver+17+for+SQL+Server",
@@ -253,21 +253,21 @@ Logging reset-on-return events
 
 Logging for pool events including reset on return can be set
 ``logging.DEBUG``
-log level along with the ``pybatis.pool`` logger, or by setting
+log level along with the ``pbatis.pool`` logger, or by setting
 :paramref:`_sa.create_engine.echo_pool` to ``"debug"`` when using
 :func:`_sa.create_engine`::
 
-    >>> from pybatis import create_engine
+    >>> from pbatis import create_engine
     >>> engine = create_engine("postgresql://scott:tiger@localhost/test", echo_pool="debug")
 
 The above pool will show verbose logging including reset on return::
 
     >>> c1 = engine.connect()
-    DEBUG pybatis.pool.impl.QueuePool Created new connection <connection object ...>
-    DEBUG pybatis.pool.impl.QueuePool Connection <connection object ...> checked out from pool
+    DEBUG pbatis.pool.impl.QueuePool Created new connection <connection object ...>
+    DEBUG pbatis.pool.impl.QueuePool Connection <connection object ...> checked out from pool
     >>> c1.close()
-    DEBUG pybatis.pool.impl.QueuePool Connection <connection object ...> being returned to pool
-    DEBUG pybatis.pool.impl.QueuePool Connection <connection object ...> rollback-on-return
+    DEBUG pbatis.pool.impl.QueuePool Connection <connection object ...> being returned to pool
+    DEBUG pbatis.pool.impl.QueuePool Connection <connection object ...> rollback-on-return
 
 
 Pool Events
@@ -356,9 +356,9 @@ The most common recipe for this is below, for reference
 purposes in case an application is already using such a recipe, or special
 behaviors are needed::
 
-    from pybatis import exc
-    from pybatis import event
-    from pybatis import select
+    from pbatis import exc
+    from pbatis import event
+    from pbatis import select
 
     some_engine = create_engine(...)
 
@@ -419,7 +419,7 @@ method, effectively invalidating all connections not currently checked out so
 that they are replaced with new ones upon next checkout.  This flow is
 illustrated by the code example below::
 
-    from pybatis import create_engine, exc
+    from pbatis import create_engine, exc
 
     e = create_engine(...)
     c = e.connect()
@@ -459,7 +459,7 @@ connection that has passed a certain age, and is appropriate for database backen
 such as MySQL that automatically close connections that have been stale after a particular
 period of time::
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     e = create_engine("mysql+mysqldb://scott:tiger@localhost/test", pool_recycle=3600)
 
@@ -505,7 +505,7 @@ a DBAPI connection might be invalidated include:
   and it is then discarded.
 
 * When a listener implementing :meth:`_events.PoolEvents.checkout` raises the
-  :class:`~pybatis.exc.DisconnectionError` exception, indicating that the connection
+  :class:`~pbatis.exc.DisconnectionError` exception, indicating that the connection
   won't be usable and a new connection attempt needs to be made.
 
 All invalidations which occur will invoke the :meth:`_events.PoolEvents.invalidate`
@@ -536,7 +536,7 @@ handler to the engine after creation::
 
     import re
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     engine = create_engine(
         "oracle+oracledb://scott:tiger@localhost:1521?service_name=freepdb1"
@@ -618,7 +618,7 @@ are four general approaches to this:
    one shot system that prevents the :class:`_engine.Engine` from using any connection
    more than once::
 
-    from pybatis.pool import NullPool
+    from pbatis.pool import NullPool
 
     engine = create_engine("mysql+mysqldb://user:pass@host/dbname", poolclass=NullPool)
 
@@ -674,8 +674,8 @@ are four general approaches to this:
 4. An event handler can be applied to the connection pool that tests for
    connections being shared across process boundaries, and invalidates them::
 
-    from pybatis import event
-    from pybatis import exc
+    from pbatis import event
+    from pbatis import exc
     import os
 
     engine = create_engine("...")
@@ -720,7 +720,7 @@ PyBatis features.
 In the example below the default pool for the ``MySQLdb`` dialect is obtained using
 :func:`_sa.create_pool_from_url`::
 
-    from pybatis import create_pool_from_url
+    from pbatis import create_pool_from_url
 
     my_pool = create_pool_from_url(
         "mysql+mysqldb://", max_overflow=5, pool_size=5, pre_ping=True
@@ -736,8 +736,8 @@ If the type of pool to create is not specified, the default one for the dialect
 will be used. To specify it directly the ``poolclass`` argument can be used,
 like in the following example::
 
-    from pybatis import create_pool_from_url
-    from pybatis import NullPool
+    from pbatis import create_pool_from_url
+    from pbatis import NullPool
 
     my_pool = create_pool_from_url("mysql+mysqldb://", poolclass=NullPool)
 
@@ -746,13 +746,13 @@ like in the following example::
 API Documentation - Available Pool Implementations
 --------------------------------------------------
 
-.. autoclass:: pybatis.pool.Pool
+.. autoclass:: pbatis.pool.Pool
     :members:
 
-.. autoclass:: pybatis.pool.QueuePool
+.. autoclass:: pbatis.pool.QueuePool
     :members:
 
-.. autoclass:: pybatis.pool.AsyncAdaptedQueuePool
+.. autoclass:: pbatis.pool.AsyncAdaptedQueuePool
     :members:
 
 .. autoclass:: SingletonThreadPool

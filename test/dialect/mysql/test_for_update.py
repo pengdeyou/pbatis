@@ -6,25 +6,25 @@ See #4246
 
 import contextlib
 
-from pybatis import Column
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import literal_column
-from pybatis import Table
-from pybatis import testing
-from pybatis import text
-from pybatis import update
-from pybatis.dialects.mysql import base as mysql
-from pybatis.exc import ProgrammingError
-from pybatis.orm import joinedload
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.sql import column
-from pybatis.sql import table
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
+from pbatis import Column
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import literal_column
+from pbatis import Table
+from pbatis import testing
+from pbatis import text
+from pbatis import update
+from pbatis.dialects.mysql import base as mysql
+from pbatis.exc import ProgrammingError
+from pbatis.orm import joinedload
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.sql import column
+from pbatis.sql import table
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
 
 
 class MySQLForUpdateLockingTest(fixtures.DeclarativeMappedTest):

@@ -49,7 +49,7 @@ class ConcreteBase:
 
     Example::
 
-        from pybatis.ext.declarative import ConcreteBase
+        from pbatis.ext.declarative import ConcreteBase
 
 
         class Employee(ConcreteBase, Base):
@@ -165,8 +165,8 @@ class AbstractConcreteBase(ConcreteBase):
 
     Example::
 
-        from pybatis.orm import DeclarativeBase
-        from pybatis.ext.declarative import AbstractConcreteBase
+        from pbatis.orm import DeclarativeBase
+        from pbatis.ext.declarative import AbstractConcreteBase
 
 
         class Base(DeclarativeBase):
@@ -202,7 +202,7 @@ class AbstractConcreteBase(ConcreteBase):
     that will take place on mapped subclasses, in the way that
     we normally do as in :ref:`declarative_mixins`::
 
-        from pybatis.ext.declarative import AbstractConcreteBase
+        from pbatis.ext.declarative import AbstractConcreteBase
 
 
         class Company(Base):
@@ -345,7 +345,7 @@ class AbstractConcreteBase(ConcreteBase):
             cls,
             msg="Class %s is a subclass of AbstractConcreteBase and "
             "has a mapping pending until all subclasses are defined. "
-            "Call the pybatis.orm.configure_mappers() function after "
+            "Call the pbatis.orm.configure_mappers() function after "
             "all subclasses have been defined to "
             "complete the mapping of this class."
             % orm_exc._safe_cls_name(cls),
@@ -370,8 +370,8 @@ class DeferredReflection:
     method is called which first reflects all :class:`_schema.Table`
     objects created so far.   Classes can define it as such::
 
-        from pybatis.ext.declarative import declarative_base
-        from pybatis.ext.declarative import DeferredReflection
+        from pbatis.ext.declarative import declarative_base
+        from pbatis.ext.declarative import DeferredReflection
 
         Base = declarative_base()
 

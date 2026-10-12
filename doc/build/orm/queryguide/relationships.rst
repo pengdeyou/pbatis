@@ -7,7 +7,7 @@
 
 .. _loading_toplevel:
 
-.. currentmodule:: pybatis.orm
+.. currentmodule:: pbatis.orm
 
 Relationship Loading Techniques
 ===============================
@@ -126,11 +126,11 @@ statement for ``Parent`` objects is emitted::
 
     from typing import List
 
-    from pybatis import ForeignKey
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -171,13 +171,13 @@ the most common are
 and :func:`_orm.lazyload`.   The option accepts a class-bound attribute
 referring to the specific class/attribute that should be targeted::
 
-    from pybatis import select
-    from pybatis.orm import lazyload
+    from pbatis import select
+    from pbatis.orm import lazyload
 
     # set children to load lazily
     stmt = select(Parent).options(lazyload(Parent.children))
 
-    from pybatis.orm import joinedload
+    from pbatis.orm import joinedload
 
     # set children to load eagerly with a join
     stmt = select(Parent).options(joinedload(Parent.children))
@@ -185,8 +185,8 @@ referring to the specific class/attribute that should be targeted::
 The loader options can also be "chained" using **method chaining**
 to specify how loading should occur further levels deep::
 
-    from pybatis import select
-    from pybatis.orm import joinedload
+    from pbatis import select
+    from pbatis.orm import joinedload
 
     stmt = select(Parent).options(
         joinedload(Parent.children).subqueryload(Child.subelements)
@@ -196,8 +196,8 @@ Chained loader options can be applied against a "lazy" loaded collection.
 This means that when a collection or association is lazily loaded upon
 access, the specified option will then take effect::
 
-    from pybatis import select
-    from pybatis.orm import lazyload
+    from pbatis import select
+    from pbatis.orm import lazyload
 
     stmt = select(Parent).options(lazyload(Parent.children).subqueryload(Child.subelements))
 
@@ -220,8 +220,8 @@ strategy.  This can be achieved using the :meth:`.PropComparator.and_`
 method which will pass through an option such that loaded results are limited
 to the given filter criteria::
 
-    from pybatis import select
-    from pybatis.orm import lazyload
+    from pbatis import select
+    from pbatis.orm import lazyload
 
     stmt = select(A).options(lazyload(A.bs.and_(B.id > 5)))
 
@@ -229,8 +229,8 @@ When using limiting criteria, if a particular collection is already loaded
 it won't be refreshed; to ensure the new criteria takes place, apply
 the :ref:`orm_queryguide_populate_existing` execution option::
 
-    from pybatis import select
-    from pybatis.orm import lazyload
+    from pbatis import select
+    from pbatis.orm import lazyload
 
     stmt = (
         select(A)
@@ -252,17 +252,17 @@ Using method chaining, the loader style of each link in the path is explicitly
 stated.  To navigate along a path without changing the existing loader style
 of a particular attribute, the :func:`.defaultload` method/function may be used::
 
-    from pybatis import select
-    from pybatis.orm import defaultload
+    from pbatis import select
+    from pbatis.orm import defaultload
 
     stmt = select(A).options(defaultload(A.atob).joinedload(B.btoc))
 
 A similar approach can be used to specify multiple sub-options at once, using
 the :meth:`_orm.Load.options` method::
 
-    from pybatis import select
-    from pybatis.orm import defaultload
-    from pybatis.orm import joinedload
+    from pbatis import select
+    from pbatis.orm import defaultload
+    from pbatis.orm import joinedload
 
     stmt = select(A).options(
         defaultload(A.atob).options(joinedload(B.btoc), joinedload(B.btod))
@@ -347,8 +347,8 @@ when the attribute is first accessed.
 Lazy loading can be enabled for a given attribute that is normally
 configured in some other way using the :func:`.lazyload` loader option::
 
-    from pybatis import select
-    from pybatis.orm import lazyload
+    from pbatis import select
+    from pbatis.orm import lazyload
 
     # force lazy loading for an attribute that is set to
     # load some other way normally
@@ -372,8 +372,8 @@ addressed using the :func:`.raiseload` strategy; this loader strategy
 replaces the behavior of lazy loading with an informative error being
 raised::
 
-    from pybatis import select
-    from pybatis.orm import raiseload
+    from pbatis import select
+    from pbatis.orm import raiseload
 
     stmt = select(User).options(raiseload(User.addresses))
 
@@ -385,9 +385,9 @@ access this attribute, an ORM exception is raised.
 indicate that all relationships should use this strategy.  For example,
 to set up only one attribute as eager loading, and all the rest as raise::
 
-    from pybatis import select
-    from pybatis.orm import joinedload
-    from pybatis.orm import raiseload
+    from pbatis import select
+    from pbatis.orm import joinedload
+    from pbatis.orm import raiseload
 
     stmt = select(Order).options(joinedload(Order.items), raiseload("*"))
 
@@ -396,9 +396,9 @@ besides ``items``, but all those on the ``Item`` objects as well.  To set up
 :func:`.raiseload` for only the ``Order`` objects, specify a full
 path with :class:`_orm.Load`::
 
-    from pybatis import select
-    from pybatis.orm import joinedload
-    from pybatis.orm import Load
+    from pbatis import select
+    from pbatis.orm import joinedload
+    from pbatis.orm import Load
 
     stmt = select(Order).options(joinedload(Order.items), Load(Order).raiseload("*"))
 
@@ -447,8 +447,8 @@ using the :func:`_orm.joinedload` loader option:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
-    >>> from pybatis.orm import joinedload
+    >>> from pbatis import select
+    >>> from pbatis.orm import joinedload
     >>> stmt = select(User).options(joinedload(User.addresses)).filter_by(name="spongebob")
     >>> spongebob = session.scalars(stmt).unique().all()
     {execsql}SELECT
@@ -494,8 +494,8 @@ at the mapping level via the :paramref:`_orm.relationship.innerjoin` flag::
 
 At the query option level, via the :paramref:`_orm.joinedload.innerjoin` flag::
 
-    from pybatis import select
-    from pybatis.orm import joinedload
+    from pbatis import select
+    from pbatis.orm import joinedload
 
     stmt = select(Address).options(joinedload(Address.user, innerjoin=True))
 
@@ -504,8 +504,8 @@ an OUTER JOIN:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
-    >>> from pybatis.orm import joinedload
+    >>> from pbatis import select
+    >>> from pbatis.orm import joinedload
     >>> stmt = select(User).options(
     ...     joinedload(User.addresses).joinedload(Address.widgets, innerjoin=True)
     ... )
@@ -573,8 +573,8 @@ named in the query:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
-    >>> from pybatis.orm import joinedload
+    >>> from pbatis import select
+    >>> from pbatis.orm import joinedload
     >>> stmt = (
     ...     select(User)
     ...     .options(joinedload(User.addresses))
@@ -603,7 +603,7 @@ address is to use :meth:`_sql.Select.join`:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
+    >>> from pbatis import select
     >>> stmt = (
     ...     select(User)
     ...     .join(User.addresses)
@@ -759,8 +759,8 @@ order to load related associations:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
-    >>> from pybatis.orm import selectinload
+    >>> from pbatis import select
+    >>> from pbatis.orm import selectinload
     >>> stmt = (
     ...     select(User)
     ...     .options(selectinload(User.addresses))
@@ -797,8 +797,8 @@ value from the parent object is used:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
-    >>> from pybatis.orm import selectinload
+    >>> from pbatis import select
+    >>> from pbatis.orm import selectinload
     >>> stmt = select(Address).options(selectinload(Address.user))
     >>> result = session.scalars(stmt).all()
     {execsql}SELECT
@@ -880,8 +880,8 @@ the collection members to load them at once:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
-    >>> from pybatis.orm import subqueryload
+    >>> from pbatis import select
+    >>> from pbatis.orm import subqueryload
     >>> stmt = select(User).options(subqueryload(User.addresses)).filter_by(name="spongebob")
     >>> results = session.scalars(stmt).all()
     {execsql}SELECT
@@ -1008,8 +1008,8 @@ attributes not otherwise
 specified in the statement.   This feature is available by passing
 the string ``'*'`` as the argument to any of these options::
 
-    from pybatis import select
-    from pybatis.orm import lazyload
+    from pbatis import select
+    from pbatis.orm import lazyload
 
     stmt = select(MyClass).options(lazyload("*"))
 
@@ -1029,9 +1029,9 @@ query, such as :func:`.joinedload`,
 :func:`.selectinload`, etc.  The query below will still use joined loading
 for the ``widget`` relationship::
 
-    from pybatis import select
-    from pybatis.orm import lazyload
-    from pybatis.orm import joinedload
+    from pbatis import select
+    from pbatis.orm import lazyload
+    from pbatis.orm import joinedload
 
     stmt = select(MyClass).options(lazyload("*"), joinedload(MyClass.widget))
 
@@ -1052,8 +1052,8 @@ while leaving the loader strategies for ``User`` unaffected,
 by first applying the :class:`_orm.Load` object, then specifying the ``*`` as a
 chained option::
 
-    from pybatis import select
-    from pybatis.orm import Load
+    from pbatis import select
+    from pbatis.orm import Load
 
     stmt = select(User, Address).options(Load(Address).lazyload("*"))
 
@@ -1082,7 +1082,7 @@ typically using methods like :meth:`_sql.Select.join`.
 Below, we specify a join between ``User`` and ``Address``
 and additionally establish this as the basis for eager loading of ``User.addresses``::
 
-    from pybatis.orm import contains_eager
+    from pbatis.orm import contains_eager
 
     stmt = select(User).join(User.addresses).options(contains_eager(User.addresses))
 
@@ -1202,7 +1202,7 @@ Relationship Loader API
 
 .. autofunction:: lazyload
 
-.. autoclass:: pybatis.orm.Load
+.. autoclass:: pbatis.orm.Load
     :members:
     :inherited-members: Generative
 

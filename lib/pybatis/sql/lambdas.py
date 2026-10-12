@@ -96,7 +96,7 @@ def lambda_stmt(
 
     E.g.::
 
-        from pybatis import lambda_stmt
+        from pbatis import lambda_stmt
 
         stmt = lambda_stmt(lambda: table.select())
         stmt += lambda s: s.where(table.c.id == 5)
@@ -507,7 +507,7 @@ class StatementLambdaElement(
     :func:`_sql.lambda_stmt` function::
 
 
-        from pybatis import lambda_stmt
+        from pbatis import lambda_stmt
 
         stmt = lambda_stmt(lambda: select(table))
 

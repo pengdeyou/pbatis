@@ -1,4 +1,4 @@
-.. currentmodule:: pybatis.types
+.. currentmodule:: pbatis.types
 
 .. _types_custom:
 
@@ -21,8 +21,8 @@ preferred for most use cases.  But to control
 types more accurately, a compilation directive that is per-dialect
 can be associated with any type::
 
-    from pybatis.ext.compiler import compiles
-    from pybatis.types import BINARY
+    from pbatis.ext.compiler import compiles
+    from pbatis.types import BINARY
 
 
     @compiles(BINARY, "sqlite")
@@ -34,7 +34,7 @@ will produce the string ``BINARY`` against all backends except SQLite,
 in which case it will produce ``BLOB``.
 
 See the section :ref:`type_compilation_extension`, a subsection of
-:ref:`pybatis.ext.compiler_toplevel`, for additional examples.
+:ref:`pbatis.ext.compiler_toplevel`, for additional examples.
 
 .. _types_typedecorator:
 
@@ -92,7 +92,7 @@ that is strings that contain non-ASCII characters and are not ``u''``
 objects in Python 2, can be achieved using a :class:`.TypeDecorator`
 which coerces as needed::
 
-    from pybatis.types import TypeDecorator, Unicode
+    from pbatis.types import TypeDecorator, Unicode
 
 
     class CoerceUTF8(TypeDecorator):
@@ -112,7 +112,7 @@ Rounding Numerics
 Some database connectors like those of SQL Server choke if a Decimal is passed with too
 many decimal places.   Here's a recipe that rounds them down::
 
-    from pybatis.types import TypeDecorator, Numeric
+    from pbatis.types import TypeDecorator, Numeric
     from decimal import Decimal
 
 
@@ -183,9 +183,9 @@ The ``GUIDHyphens`` version stores the value with hyphens instead of just the he
 string, using a CHAR(36) type::
 
     from operator import attrgetter
-    from pybatis.types import TypeDecorator, CHAR
-    from pybatis.dialects.mssql import UNIQUEIDENTIFIER
-    from pybatis.dialects.postgresql import UUID
+    from pbatis.types import TypeDecorator, CHAR
+    from pbatis.dialects.mssql import UNIQUEIDENTIFIER
+    from pbatis.dialects.postgresql import UUID
     import uuid
 
 
@@ -249,7 +249,7 @@ the Python ``uuid.UUID`` datatype by adding it to the
 which is typically defined on the :class:`_orm.DeclarativeBase` class::
 
     import uuid
-    from pybatis.orm import DeclarativeBase, Mapped, mapped_column
+    from pbatis.orm import DeclarativeBase, Mapped, mapped_column
 
 
     class Base(DeclarativeBase):
@@ -276,7 +276,7 @@ Marshal JSON Strings
 This type uses ``simplejson`` to marshal Python data structures
 to/from JSON.   Can be modified to use Python's builtin json encoder::
 
-    from pybatis.types import TypeDecorator, VARCHAR
+    from pbatis.types import TypeDecorator, VARCHAR
     import json
 
 
@@ -319,7 +319,7 @@ value with a new one on each parent object to detect changes::
 The above limitation may be
 fine, as many applications may not require that the values are ever mutated
 once created.  For those which do have this requirement, support for mutability
-is best applied using the ``pybatis.ext.mutable`` extension.  For a
+is best applied using the ``pbatis.ext.mutable`` extension.  For a
 dictionary-oriented JSON structure, we can apply this as::
 
     json_type = MutableDict.as_mutable(JSONEncodedDict)
@@ -348,7 +348,7 @@ get at this with a type like ``JSONEncodedDict``, we need to
 **coerce** the column to a textual form using :func:`.cast` or
 :func:`.type_coerce` before attempting to use this operator::
 
-    from pybatis import type_coerce, String
+    from pbatis import type_coerce, String
 
     stmt = select(my_table).where(type_coerce(my_table.c.json_data, String).like("%foo%"))
 
@@ -358,8 +358,8 @@ LIKE operator with our JSON object interpreted as a string, we can build it
 into the type by overriding the :meth:`.TypeDecorator.coerce_compared_value`
 method::
 
-    from pybatis.sql import operators
-    from pybatis import String
+    from pbatis.sql import operators
+    from pbatis import String
 
 
     class JSONEncodedDict(TypeDecorator):
@@ -430,10 +430,10 @@ For example, to build a ``Geometry`` type which will apply the PostGIS function
 ``ST_GeomFromText`` to all outgoing values and the function ``ST_AsText`` to
 all incoming data, we can create our own subclass of :class:`.UserDefinedType`
 which provides these methods in conjunction with
-:data:`~.pybatis.sql.expression.func`::
+:data:`~.pbatis.sql.expression.func`::
 
-    from pybatis import func
-    from pybatis.types import UserDefinedType
+    from pbatis import func
+    from pbatis.types import UserDefinedType
 
 
     class Geometry(UserDefinedType):
@@ -493,7 +493,7 @@ Another example is we decorate
 PostgreSQL ``pgcrypto`` extension to encrypt/decrypt values
 transparently::
 
-    from pybatis import (
+    from pbatis import (
         create_engine,
         String,
         select,
@@ -505,7 +505,7 @@ transparently::
         TypeDecorator,
     )
 
-    from pybatis.dialects.postgresql import BYTEA
+    from pbatis.dialects.postgresql import BYTEA
 
 
     class PGPString(TypeDecorator):
@@ -590,7 +590,7 @@ is a Python callable that accepts any arbitrary right-hand side expression:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import column
+    >>> from pbatis import column
     >>> expr = column("x").op(">>")(column("y"))
     >>> print(expr)
     {printsql}x >> y
@@ -614,7 +614,7 @@ type in order to override or define new operations. Below, we create a
 operator, which in turn uses :meth:`_sql.Operators.op` to produce the custom
 SQL itself::
 
-    from pybatis import Integer
+    from pbatis import Integer
 
 
     class MyInt(Integer):
@@ -641,7 +641,7 @@ itself as the ``expr`` attribute.  This attribute may be used when the
 implementation needs to refer to the originating :class:`_sql.ColumnElement`
 object directly::
 
-    from pybatis import Integer
+    from pbatis import Integer
 
 
     class MyInt(Integer):
@@ -655,7 +655,7 @@ owning SQL expression object using a dynamic lookup scheme, which exposes method
 expression construct.  For example, to add a ``log()`` function
 to integers::
 
-    from pybatis import Integer, func
+    from pbatis import Integer, func
 
 
     class MyInt(Integer):
@@ -684,9 +684,9 @@ are also possible.  For example, to add an implementation of the
 PostgreSQL factorial operator, we combine the :class:`.UnaryExpression` construct
 along with a :class:`.custom_op` to produce the factorial expression::
 
-    from pybatis import Integer
-    from pybatis.sql.expression import UnaryExpression
-    from pybatis.sql import operators
+    from pbatis import Integer
+    from pbatis.sql.expression import UnaryExpression
+    from pbatis.sql import operators
 
 
     class MyInteger(Integer):
@@ -700,7 +700,7 @@ Using the above type:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.sql import column
+    >>> from pbatis.sql import column
     >>> print(column("x", MyInteger).factorial())
     {printsql}x !
 
@@ -753,7 +753,7 @@ datatype. For example:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import (
+    >>> from pbatis import (
     ...     Table,
     ...     Column,
     ...     MetaData,
@@ -767,7 +767,7 @@ datatype. For example:
     ... )
     >>> engine = create_engine("sqlite://", echo="debug")
     >>> my_table.create(engine)
-    {execsql}INFO pybatis.engine.base.Engine
+    {execsql}INFO pbatis.engine.base.Engine
     CREATE TABLE my_table (
         id INTEGER,
         data BLOB
@@ -793,11 +793,11 @@ created; we instead get back :class:`.BLOB`:
 
     >>> metadata_two = MetaData()
     >>> my_reflected_table = Table("my_table", metadata_two, autoload_with=engine)
-    {execsql}INFO pybatis.engine.base.Engine PRAGMA main.table_info("my_table")
-    INFO pybatis.engine.base.Engine ()
-    DEBUG pybatis.engine.base.Engine Col ('cid', 'name', 'type', 'notnull', 'dflt_value', 'pk')
-    DEBUG pybatis.engine.base.Engine Row (0, 'id', 'INTEGER', 0, None, 0)
-    DEBUG pybatis.engine.base.Engine Row (1, 'data', 'BLOB', 0, None, 0)
+    {execsql}INFO pbatis.engine.base.Engine PRAGMA main.table_info("my_table")
+    INFO pbatis.engine.base.Engine ()
+    DEBUG pbatis.engine.base.Engine Col ('cid', 'name', 'type', 'notnull', 'dflt_value', 'pk')
+    DEBUG pbatis.engine.base.Engine Row (0, 'id', 'INTEGER', 0, None, 0)
+    DEBUG pbatis.engine.base.Engine Row (1, 'data', 'BLOB', 0, None, 0)
 
     >>> my_reflected_table.c.data.type
     BLOB()
@@ -841,10 +841,10 @@ for example we knew that we wanted all :class:`.BLOB` datatypes to in fact be
 :class:`.PickleType`, we could set up a rule across the board::
 
 
-    from pybatis import BLOB
-    from pybatis import event
-    from pybatis import PickleType
-    from pybatis import Table
+    from pbatis import BLOB
+    from pbatis import event
+    from pbatis import PickleType
+    from pbatis import Table
 
 
     @event.listens_for(Table, "column_reflect")

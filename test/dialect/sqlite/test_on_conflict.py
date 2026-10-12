@@ -1,23 +1,23 @@
 """SQLite-specific tests."""
 
-from pybatis import bindparam
-from pybatis import Column
-from pybatis import exc
-from pybatis import MetaData
-from pybatis import schema
-from pybatis import sql
-from pybatis import Table
-from pybatis import testing
-from pybatis import types as sqltypes
-from pybatis import UniqueConstraint
-from pybatis.dialects.sqlite import insert
-from pybatis.testing import assert_raises
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import fixtures
-from pybatis.types import Integer
-from pybatis.types import String
+from pbatis import bindparam
+from pbatis import Column
+from pbatis import exc
+from pbatis import MetaData
+from pbatis import schema
+from pbatis import sql
+from pbatis import Table
+from pbatis import testing
+from pbatis import types as sqltypes
+from pbatis import UniqueConstraint
+from pbatis.dialects.sqlite import insert
+from pbatis.testing import assert_raises
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import fixtures
+from pbatis.types import Integer
+from pbatis.types import String
 
 
 class OnConflictTest(fixtures.TablesTest):

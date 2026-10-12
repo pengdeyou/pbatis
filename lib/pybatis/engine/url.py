@@ -5,11 +5,11 @@
 # This module is part of PyBatis and is released under
 # the MIT License: https://www.opensource.org/licenses/mit-license.php
 
-"""Provides the :class:`~pybatis.engine.url.URL` class which encapsulates
+"""Provides the :class:`~pbatis.engine.url.URL` class which encapsulates
 information about a database connection specification.
 
 The URL object is created automatically when
-:func:`~pybatis.engine.create_engine` is called with a string
+:func:`~pbatis.engine.create_engine` is called with a string
 argument; alternatively, the URL is a public-facing construct which can
 be used directly and is also accepted directly by ``create_engine()``.
 """
@@ -121,7 +121,7 @@ class URL(NamedTuple):
     """an immutable mapping representing the query string.  contains strings
        for keys and either strings or tuples of strings for values, e.g.::
 
-            >>> from pybatis.engine import make_url
+            >>> from pbatis.engine import make_url
             >>> url = make_url(
             ...     "postgresql+psycopg2://user:pass@host/dbname?alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt"
             ... )
@@ -167,7 +167,7 @@ class URL(NamedTuple):
             :ref:`database_urls`
 
         :param drivername: the name of the database backend. This name will
-          correspond to a module in pybatis/databases or a third party
+          correspond to a module in pbatis/databases or a third party
           plug-in.
         :param username: The user name.
         :param password: database password.  Is typically a string, but may
@@ -371,7 +371,7 @@ class URL(NamedTuple):
 
         E.g.::
 
-            >>> from pybatis.engine import make_url
+            >>> from pbatis.engine import make_url
             >>> url = make_url("postgresql+psycopg2://user:pass@host/dbname")
             >>> url = url.update_query_string(
             ...     "alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt"
@@ -409,7 +409,7 @@ class URL(NamedTuple):
 
         E.g.::
 
-            >>> from pybatis.engine import make_url
+            >>> from pbatis.engine import make_url
             >>> url = make_url("postgresql+psycopg2://user:pass@host/dbname")
             >>> url = url.update_query_pairs(
             ...     [
@@ -497,7 +497,7 @@ class URL(NamedTuple):
         E.g.::
 
 
-            >>> from pybatis.engine import make_url
+            >>> from pbatis.engine import make_url
             >>> url = make_url("postgresql+psycopg2://user:pass@host/dbname")
             >>> url = url.update_query_dict(
             ...     {"alt_host": ["host1", "host2"], "ssl_cipher": "/path/to/crt"}
@@ -594,7 +594,7 @@ class URL(NamedTuple):
         function.  E.g.::
 
 
-            >>> from pybatis.engine import make_url
+            >>> from pbatis.engine import make_url
             >>> url = make_url(
             ...     "postgresql+psycopg2://user:pass@host/dbname?alt_host=host1&alt_host=host2&ssl_cipher=%2Fpath%2Fto%2Fcrt"
             ... )

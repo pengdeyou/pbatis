@@ -1,29 +1,29 @@
 from contextlib import nullcontext
 
-from pybatis import BLANK_SCHEMA
-from pybatis import Column
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import class_mapper
-from pybatis.orm import clsregistry
-from pybatis.orm import configure_mappers
-from pybatis.orm import declarative_base
-from pybatis.orm import registry
-from pybatis.orm import relationship
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assertions
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import mock
-from pybatis.testing.assertions import expect_warnings
-from pybatis.testing.schema import Table
-from pybatis.testing.util import gc_collect
+from pbatis import BLANK_SCHEMA
+from pbatis import Column
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import class_mapper
+from pbatis.orm import clsregistry
+from pbatis.orm import configure_mappers
+from pbatis.orm import declarative_base
+from pbatis.orm import registry
+from pbatis.orm import relationship
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assertions
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import mock
+from pbatis.testing.assertions import expect_warnings
+from pbatis.testing.schema import Table
+from pbatis.testing.util import gc_collect
 
 
 class MockClass:
@@ -192,19 +192,19 @@ class ClsRegistryTest(fixtures.TestBase):
 
         gc_collect()
 
-        import pybatis
+        import pbatis
 
         is_(
-            resolver("__import__('pybatis.util').util.EMPTY_SET")(),
-            pybatis.util.EMPTY_SET,
+            resolver("__import__('pbatis.util').util.EMPTY_SET")(),
+            pbatis.util.EMPTY_SET,
         )
 
         assert_raises_message(
             exc.InvalidRequestError,
             r"When initializing mapper some_parent, expression "
-            r"\"__import__\('pybatis.util'\).util.EMPTY_SET\" "
+            r"\"__import__\('pbatis.util'\).util.EMPTY_SET\" "
             "failed to locate a name",
-            name_resolver("__import__('pybatis.util').util.EMPTY_SET"),
+            name_resolver("__import__('pbatis.util').util.EMPTY_SET"),
         )
 
     def test_resolve_dupe_by_name(self):
@@ -607,7 +607,7 @@ class ClsRegistryTest(fixtures.TestBase):
         cls.metadata.
 
         See https://bugs.launchpad.net/nova/+bug/2154165,
-        https://gitee.com/pybatis/pybatis-plus/discussions/8619
+        https://gitee.com/pbatis/PBatis/discussions/8619
         """
 
         use_backref = bool(relationship_style.backref)

@@ -35,7 +35,7 @@ Current dialect selection logic is:
 
         import sqlcipher_compatible_driver
 
-        from pybatis import create_engine
+        from pbatis import create_engine
 
         e = create_engine(
             "sqlite+pysqlcipher://:password@/dbname.db",
@@ -52,7 +52,7 @@ Connect Strings
 ---------------
 
 The format of the connect string is in every way the same as that
-of the :mod:`~pybatis.dialects.sqlite.pysqlite` driver, except that the
+of the :mod:`~pbatis.dialects.sqlite.pysqlite` driver, except that the
 "password" field is now accepted, which should contain a passphrase::
 
     e = create_engine("sqlite+pysqlcipher://:testing@/foo.db")
@@ -72,10 +72,10 @@ new connection.  Currently, ``cipher``, ``kdf_iter``
         "sqlite+pysqlcipher://:testing@/foo.db?cipher=aes-256-cfb&kdf_iter=64000"
     )
 
-.. warning:: Previous versions of pybatis did not take into consideration
+.. warning:: Previous versions of pbatis did not take into consideration
    the encryption-related pragmas passed in the url string, that were silently
    ignored. This may cause errors when opening files saved by a
-   previous pybatis version if the encryption options do not match.
+   previous pbatis version if the encryption options do not match.
 
 
 Pooling Behavior

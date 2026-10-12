@@ -1,4 +1,4 @@
-.. currentmodule:: pybatis.orm
+.. currentmodule:: pbatis.orm
 
 .. _relationship_config_toplevel:
 

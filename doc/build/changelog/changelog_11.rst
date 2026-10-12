@@ -95,7 +95,7 @@
         :versions: 1.2.0b4
 
         Added :func:`.nullsfirst` and :func:`.nullslast` as top level imports
-        in the ``pybatis.`` and ``pybatis.sql.`` namespace.  Pull request
+        in the ``pbatis.`` and ``pbatis.sql.`` namespace.  Pull request
         courtesy Lele Gaifax.
 
     .. change::
@@ -648,7 +648,7 @@
         :versions: 1.2.0b1
         :tickets: 3950
 
-        Fixed bug in :mod:`pybatis.ext.mutable` where the
+        Fixed bug in :mod:`pbatis.ext.mutable` where the
         :meth:`.Mutable.as_mutable` method would not track a type that had
         been copied using :meth:`.TypeEngine.copy`.  This became more of
         a regression in 1.1 compared to 1.0 because the :class:`.TypeDecorator`
@@ -829,7 +829,7 @@
         :tags: bug, ext
         :tickets: 3901
 
-        Fixed bug in new :mod:`pybatis.ext.indexable` extension
+        Fixed bug in new :mod:`pbatis.ext.indexable` extension
         where setting of a property that itself refers to another property
         would fail.
 
@@ -950,7 +950,7 @@
         :tickets: 3878
 
         Fixed 1.1 regression where ``import *`` would not work for
-        pybatis.sql.expression, due to mis-spelled ``any_`` and ``all_``
+        pbatis.sql.expression, due to mis-spelled ``any_`` and ``all_``
         functions.
 
     .. change:: 3880
@@ -1586,13 +1586,13 @@
     .. change::
         :tags: bug, ext
 
-        pybatis.ext.indexable will intercept IndexError as well
+        pbatis.ext.indexable will intercept IndexError as well
         as KeyError when raising as AttributeError.
 
     .. change::
         :tags: feature, ext
 
-        Added a "default" parameter to the new pybatis.ext.indexable
+        Added a "default" parameter to the new pbatis.ext.indexable
         extension.
 
 .. changelog::
@@ -1603,7 +1603,7 @@
         :tags: bug, ext, postgresql
         :tickets: 3732
 
-        Made a slight behavioral change in the ``pybatis.ext.compiler``
+        Made a slight behavioral change in the ``pbatis.ext.compiler``
         extension, whereby the existing compilation schemes for an established
         construct would be removed if that construct itself didn't already
         have its own dedicated ``__visit_name__``.  This was a
@@ -2112,9 +2112,9 @@
     .. change::
         :tags: change, postgresql
 
-        The ``pybatis.dialects.postgres`` module, long deprecated, is
+        The ``pbatis.dialects.postgres`` module, long deprecated, is
         removed; this has emitted a warning for many years and projects
-        should be calling upon ``pybatis.dialects.postgresql``.
+        should be calling upon ``pbatis.dialects.postgresql``.
         Engine URLs of the form ``postgres://`` will still continue to function,
         however.
 

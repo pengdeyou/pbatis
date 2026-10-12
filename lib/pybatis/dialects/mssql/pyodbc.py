@@ -72,7 +72,7 @@ internally::
 
 The equivalent URL can be constructed using :class:`_sa.engine.URL`::
 
-    from pybatis.engine import URL
+    from pbatis.engine import URL
 
     connection_url = URL.create(
         "mssql+pyodbc",
@@ -97,7 +97,7 @@ specified in `the PyODBC documentation
 using the parameter ``odbc_connect``.  A :class:`_sa.engine.URL` object
 can help make this easier::
 
-    from pybatis.engine import URL
+    from pbatis.engine import URL
 
     connection_string = "DRIVER={SQL Server Native Client 10.0};SERVER=dagger;DATABASE=test;UID=user;PWD=password"
     connection_url = URL.create(
@@ -130,8 +130,8 @@ The following code snippet will create an engine that connects to an Azure SQL
 database using Azure credentials::
 
     import struct
-    from pybatis import create_engine, event
-    from pybatis.engine.url import URL
+    from pbatis import create_engine, event
+    from pbatis.engine.url import URL
     from azure import identity
 
     # Connection option for access tokens, as defined in msodbcsql.h

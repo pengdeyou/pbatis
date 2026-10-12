@@ -8,66 +8,66 @@ import pickle
 from unittest.mock import Mock
 from unittest.mock import patch
 
-from pybatis import bindparam
-from pybatis import CHAR
-from pybatis import column
-from pybatis import DDL
-from pybatis import event
-from pybatis import exc
-from pybatis import exc as sa_exc
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import INT
-from pybatis import Integer
-from pybatis import literal
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import select
-from pybatis import sql
-from pybatis import String
-from pybatis import table
-from pybatis import testing
-from pybatis import text
-from pybatis import true
-from pybatis import tuple_
-from pybatis import type_coerce
-from pybatis import TypeDecorator
-from pybatis import VARCHAR
-from pybatis.engine import cursor as _cursor
-from pybatis.engine import default
-from pybatis.engine import Row
-from pybatis.engine.result import IteratorResult
-from pybatis.engine.result import SimpleResultMetaData
-from pybatis.ext.compiler import compiles
-from pybatis.schema import CreateTable
-from pybatis.schema import DropTable
-from pybatis.sql import ColumnElement
-from pybatis.sql import expression
-from pybatis.sql import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.sql.selectable import LABEL_STYLE_NONE
-from pybatis.sql.selectable import TextualSelect
-from pybatis.sql.sqltypes import NULLTYPE
-from pybatis.sql.util import ClauseAdapter
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assertions
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import expect_deprecated
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import in_
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_true
-from pybatis.testing import le_
-from pybatis.testing import mock
-from pybatis.testing import ne_
-from pybatis.testing import not_in
-from pybatis.testing import unpickle_in_subprocess
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import bindparam
+from pbatis import CHAR
+from pbatis import column
+from pbatis import DDL
+from pbatis import event
+from pbatis import exc
+from pbatis import exc as sa_exc
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import INT
+from pbatis import Integer
+from pbatis import literal
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import select
+from pbatis import sql
+from pbatis import String
+from pbatis import table
+from pbatis import testing
+from pbatis import text
+from pbatis import true
+from pbatis import tuple_
+from pbatis import type_coerce
+from pbatis import TypeDecorator
+from pbatis import VARCHAR
+from pbatis.engine import cursor as _cursor
+from pbatis.engine import default
+from pbatis.engine import Row
+from pbatis.engine.result import IteratorResult
+from pbatis.engine.result import SimpleResultMetaData
+from pbatis.ext.compiler import compiles
+from pbatis.schema import CreateTable
+from pbatis.schema import DropTable
+from pbatis.sql import ColumnElement
+from pbatis.sql import expression
+from pbatis.sql import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.sql.selectable import LABEL_STYLE_NONE
+from pbatis.sql.selectable import TextualSelect
+from pbatis.sql.sqltypes import NULLTYPE
+from pbatis.sql.util import ClauseAdapter
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assertions
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import expect_deprecated
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import in_
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_true
+from pbatis.testing import le_
+from pbatis.testing import mock
+from pbatis.testing import ne_
+from pbatis.testing import not_in
+from pbatis.testing import unpickle_in_subprocess
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class CursorResultTest(fixtures.TablesTest):
@@ -574,7 +574,7 @@ class CursorResultTest(fixtures.TablesTest):
         result = self._pickle_row_data(connection, use_labels)
 
         code = (
-            "import pybatis; import pickle; import sys; print("
+            "import pbatis; import pickle; import sys; print("
             "[r[0] for r in pickle.load(open(sys.argv[1], 'rb'))])"
         )
         eq_(

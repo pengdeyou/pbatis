@@ -84,7 +84,7 @@ applications is at :ref:`examples_toplevel`.
 
 There is also a wide variety of examples involving both core PyBatis
 constructs as well as the ORM on the wiki.  See
-`Theatrum Chemicum <https://www.pybatis.org/trac/wiki/UsageRecipes>`_.
+`Theatrum Chemicum <https://www.pbatis.org/trac/wiki/UsageRecipes>`_.
 
 .. _installation:
 
@@ -120,7 +120,7 @@ downloaded from PyPI and installed in one step:
 
 .. sourcecode:: text
 
-    pip install pybatis-plus
+    pip install PBatis
 
 This command will download the latest **released** version of PyBatis from
 the `Python Cheese Shop <https://pypi.org/project/PyBatis>`_ and install it
@@ -132,7 +132,7 @@ pip requires that the ``--pre`` flag be used:
 
 .. sourcecode:: text
 
-    pip install --pre pybatis
+    pip install --pre pbatis
 
 Where above, if the most recent version is a prerelease, it will be installed
 instead of the latest released version.
@@ -146,14 +146,14 @@ is not included by default.   To install with asyncio support, run this command:
 
 .. sourcecode:: text
 
-    pip install pybatis-plus[asyncio]
+    pip install PBatis[asyncio]
 
 This installation will include the greenlet dependency in the installation.
 See the section :ref:`asyncio_install` for
 additional details on ensuring asyncio support is present.
 
 .. versionchanged:: 2.1  PyBatis no longer installs the "greenlet"
-   dependency by default; use the ``pybatis[asyncio]`` pip target to
+   dependency by default; use the ``pbatis[asyncio]`` pip target to
    install.
 
 
@@ -191,7 +191,7 @@ build looks like:
 .. sourcecode:: text
 
     # cd into PyBatis source distribution
-    cd path/to/pybatis
+    cd path/to/pbatis
 
     # install cython
     pip install cython
@@ -208,7 +208,7 @@ using build_:
 .. sourcecode:: text
 
     # cd into PyBatis source distribution
-    cd path/to/pybatis
+    cd path/to/pbatis
 
     # install build
     pip install build
@@ -222,14 +222,14 @@ message and re-run the build without the Cython extensions upon completion,
 reporting final status.
 
 To run the build/install without even attempting to compile the Cython
-extensions, the ``DISABLE_PYBATIS_CEXT`` environment variable may be
+extensions, the ``DISABLE_PBATIS_CEXT`` environment variable may be
 specified. The use case for this is either for special testing circumstances,
 or in the rare case of compatibility/build issues not overcome by the usual
 "rebuild" mechanism:
 
 .. sourcecode:: text
 
-  export DISABLE_PYBATIS_CEXT=1; python setup.py install
+  export DISABLE_PBATIS_CEXT=1; python setup.py install
 
 
 .. _Cython: https://cython.org/
@@ -252,8 +252,8 @@ This documentation covers PyBatis version 2.1. If you're working on a
 system that already has PyBatis installed, check the version from your
 Python prompt like this::
 
-     >>> import pybatis
-     >>> pybatis.__version__  # doctest: +SKIP
+     >>> import pbatis
+     >>> pbatis.__version__  # doctest: +SKIP
      2.1.0
 
 Next Steps

@@ -57,7 +57,7 @@ Python 数据库工具与对象关系映射（ORM）框架。
 
 .. code-block:: python
 
-    from pybatis import (
+    from pbatis import (
         create_engine, MetaData, Table, Column,
         Integer, String, ForeignKey, select, insert, update, delete,
     )
@@ -107,7 +107,7 @@ Engine —— 数据库引擎
 
 .. code-block:: python
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     # SQLite 内存库（测试用）
     engine = create_engine("sqlite:///:memory:")
@@ -157,7 +157,7 @@ Connection —— 数据库连接
             print(row)
 
     # 异步连接
-    from pybatis.ext.asyncio import create_async_engine
+    from pbatis.ext.asyncio import create_async_engine
     async with create_async_engine("sqlite+aiosqlite:///:memory:").begin() as conn:
         await conn.execute(insert(users).values(name="赵六"))
 
@@ -168,7 +168,7 @@ Schema —— 表与列定义
 
 .. code-block:: python
 
-    from pybatis import (
+    from pbatis import (
         MetaData, Table, Column, Integer, String,
         ForeignKey, DateTime, Numeric, Boolean, func,
     )
@@ -188,7 +188,7 @@ Schema —— 表与列定义
     )
 
     # 主键约束、唯一约束、检查约束
-    from pybatis import UniqueConstraint, CheckConstraint, Index
+    from pbatis import UniqueConstraint, CheckConstraint, Index
 
     accounts = Table(
         "accounts", metadata,
@@ -267,7 +267,7 @@ SQL 表达式语言（Core）
 
 .. code-block:: python
 
-    from pybatis import insert
+    from pbatis import insert
 
     # 单行插入
     stmt = insert(users).values(name="张三", email="a@example.com")
@@ -290,7 +290,7 @@ SQL 表达式语言（Core）
         )
 
     # INSERT ... ON CONFLICT（PG）/ ON DUPLICATE KEY（MySQL）/ MERGE（Oracle）
-    from pybatis.dialects.postgresql import insert as pg_insert
+    from pbatis.dialects.postgresql import insert as pg_insert
 
     stmt = pg_insert(users).values(id=1, name="冲突", email="x@x.com")
     upsert = stmt.on_conflict_do_update(
@@ -301,12 +301,12 @@ SQL 表达式语言（Core）
         conn.execute(upsert)
 
     # MySQL 等价写法
-    from pybatis.dialects.mysql import insert as mysql_insert
+    from pbatis.dialects.mysql import insert as mysql_insert
     stmt = mysql_insert(users).values(id=1, name="冲突", email="x@x.com")
     upsert = stmt.on_duplicate_key_update(name=stmt.inserted.name)
 
     # 返回值（RETURNING）
-    from pybatis import insert
+    from pbatis import insert
     stmt = insert(users).values(name="回写").returning(users.c.id, users.c.name)
     with engine.connect() as conn:
         for row in conn.execute(stmt):
@@ -317,7 +317,7 @@ SQL 表达式语言（Core）
 
 .. code-block:: python
 
-    from pybatis import delete
+    from pbatis import delete
 
     # 按条件删除
     with engine.begin() as conn:
@@ -342,7 +342,7 @@ SQL 表达式语言（Core）
 
 .. code-block:: python
 
-    from pybatis import update
+    from pbatis import update
 
     # 单字段
     with engine.begin() as conn:
@@ -361,7 +361,7 @@ SQL 表达式语言（Core）
         )
 
     # 批量按表达式更新
-    from pybatis import case
+    from pbatis import case
     with engine.begin() as conn:
         conn.execute(
             update(products)
@@ -389,7 +389,7 @@ SQL 表达式语言（Core）
 
 .. code-block:: python
 
-    from pybatis import select, and_, or_, not_
+    from pbatis import select, and_, or_, not_
 
     # 基础查询
     stmt = select(users.c.id, users.c.name).where(users.c.active == True)
@@ -407,7 +407,7 @@ SQL 表达式语言（Core）
     stmt = select(users.c.city).distinct()
 
     # 聚合
-    from pybatis import func
+    from pbatis import func
     stmt = select(
         users.c.city,
         func.count(users.c.id).label("cnt"),
@@ -419,7 +419,7 @@ SQL 表达式语言（Core）
     stmt = select(orders).where(orders.c.total == subq)
 
     # UNION
-    from pybatis import union, union_all
+    from pbatis import union, union_all
     stmt = union(
         select(users.c.email).where(users.c.active == True),
         select(addresses.c.email).where(addresses.c.primary == True),
@@ -445,7 +445,7 @@ WHERE 子句里能写什么——一次性讲清。
 
 .. code-block:: python
 
-    from pybatis import select
+    from pbatis import select
 
     # 等于 =
     select(users).where(users.c.name == "张三")
@@ -462,7 +462,7 @@ WHERE 子句里能写什么——一次性讲清。
     select(products).where(products.c.price <= 100)           # 小于等于
 
     # 区间 BETWEEN（闭区间，含两端）
-    from pybatis import between
+    from pbatis import between
     select(products).where(products.c.price.between(50, 200))
     # 渲染：WHERE price BETWEEN 50 AND 200
 
@@ -526,7 +526,7 @@ WHERE 子句里能写什么——一次性讲清。
 
 .. code-block:: python
 
-    from pybatis import and_, or_, not_
+    from pbatis import and_, or_, not_
 
     # 1. 隐式 AND（链式 .where()）
     select(users).where(
@@ -565,12 +565,12 @@ WHERE 子句里能写什么——一次性讲清。
     select(users).where(not_(users.c.age > 18))        # 18 岁以下
 
     # 6. 用布尔对象直接取反
-    from pybatis import true, false, null
+    from pbatis import true, false, null
     select(users).where(users.c.active == false)
     select(users).where(users.c.active.is_not(True))
 
     # 7. any_/all_ 配合子查询（PG、MySQL 8+）
-    from pybatis import any_, all_
+    from pbatis import any_, all_
     select(products).where(products.c.price < any_(
         select(orders.c.total).where(orders.c.user_id == 1)
     ))
@@ -592,7 +592,7 @@ NULL 处理
     # select(users).where(users.c.email == None)  # 错：会变成 email = NULL（永远不匹配）
 
     # COALESCE（取第一个非 NULL）
-    from pybatis import func
+    from pbatis import func
     select(func.coalesce(users.c.nickname, users.c.name, "匿名"))
 
     # NULLIF（两值相等返回 NULL）
@@ -629,7 +629,7 @@ NULL 处理
     select(users).where(users.c.name.op("REGEXP")("^张"))    # MySQL
 
     # 全文搜索（PG）
-    from pybatis.dialects.postgresql import TSVECTOR
+    from pbatis.dialects.postgresql import TSVECTOR
     stmt = (
         select(articles)
         .where(articles.c.searchable.op("@@")(func.to_tsquery("python & sql")))
@@ -675,7 +675,7 @@ NULL 处理
 
 .. code-block:: python
 
-    from pybatis import asc, desc, nulls_first, nulls_last
+    from pbatis import asc, desc, nulls_first, nulls_last
 
     # 单列升序 / 降序
     select(users).order_by(users.c.name.asc())
@@ -710,7 +710,7 @@ NULL 处理
     )
 
     # CASE 排序（自定义优先级）
-    from pybatis import case
+    from pbatis import case
     priority = case(
         (users.c.role == "admin", 1),
         (users.c.role == "vip", 2),
@@ -770,7 +770,7 @@ DISTINCT 去重
 
 .. code-block:: python
 
-    from pybatis import func
+    from pbatis import func
 
     # 基础聚合
     select(func.count(users.c.id))                          # 总行数
@@ -821,7 +821,7 @@ EXISTS 与子查询
 
 .. code-block:: python
 
-    from pybatis import select, exists, not_
+    from pbatis import select, exists, not_
 
     # EXISTS：相关子查询有结果即为真
     stmt = select(users).where(
@@ -855,7 +855,7 @@ EXISTS 与子查询
 .. code-block:: python
 
     from datetime import date, datetime, timedelta
-    from pybatis import func, between
+    from pbatis import func, between
 
     # 具体日期
     stmt = select(orders).where(orders.c.created_at >= datetime(2024, 1, 1))
@@ -897,7 +897,7 @@ JSON 字段查询
 .. code-block:: python
 
     # PG JSONB
-    from pybatis.dialects.postgresql import JSONB
+    from pbatis.dialects.postgresql import JSONB
     users = Table("users", m, Column("profile", JSONB))
 
     # 顶层 key
@@ -1008,7 +1008,7 @@ JSON 字段查询
 
 .. code-block:: python
 
-    from pybatis import over, func
+    from pbatis import over, func
 
     # ROW_NUMBER：每组从 1 开始编号
     rn = func.row_number().over(
@@ -1066,7 +1066,7 @@ FOR UPDATE / 锁
 
 .. code-block:: python
 
-    from pybatis import select
+    from pbatis import select
 
     # 行级排他锁（PG、MySQL InnoDB、Oracle）
     stmt = select(accounts).where(accounts.c.id == 1).with_for_update()
@@ -1126,7 +1126,7 @@ JOIN 基础
 
 .. code-block:: python
 
-    from pybatis import select, and_
+    from pbatis import select, and_
 
     # INNER JOIN
     stmt = (
@@ -1181,10 +1181,10 @@ PyBatis 提供声明式 ORM，使用 ``declarative_base()`` 配合 ``relationshi
 
 .. code-block:: python
 
-    from pybatis.orm import (
+    from pbatis.orm import (
         declarative_base, relationship, Mapped, mapped_column,
     )
-    from pybatis import Integer, String, ForeignKey
+    from pbatis import Integer, String, ForeignKey
 
     Base = declarative_base()
 
@@ -1275,7 +1275,7 @@ PyBatis 提供声明式 ORM，使用 ``declarative_base()`` 配合 ``relationshi
             print(b.title)
 
     # 预加载（避免 N+1）
-    from pybatis.orm import selectinload, joinedload
+    from pbatis.orm import selectinload, joinedload
     stmt = select(Author).options(selectinload(Author.books))
     for a in s.execute(stmt).scalars():
         for b in a.books:
@@ -1409,7 +1409,7 @@ PyBatis 提供声明式 ORM，使用 ``declarative_base()`` 配合 ``relationshi
 
 .. code-block:: python
 
-    from pybatis.orm import declared_attr
+    from pbatis.orm import declared_attr
 
     # 单表继承（joined / concrete / single-table 三种）
     class Person(Base):
@@ -1437,7 +1437,7 @@ Eager Loading 策略
 
 .. code-block:: python
 
-    from pybatis.orm import (
+    from pbatis.orm import (
         selectinload, joinedload, subqueryload, contains_eager,
     )
 
@@ -1463,7 +1463,7 @@ Session 与生命周期
 
 .. code-block:: python
 
-    from pybatis.orm import Session, sessionmaker
+    from pbatis.orm import Session, sessionmaker
 
     # 1. 直接用 Session 类（每次创建）
     with Session(engine) as s:
@@ -1478,7 +1478,7 @@ Session 与生命周期
         s.commit()
 
     # 3. scoped_session（线程/请求级单例）
-    from pybatis.orm import scoped_session
+    from pbatis.orm import scoped_session
     SessionScoped = scoped_session(SessionLocal)
     s = SessionScoped()         # 同线程复用同一 Session
     s.add(user)
@@ -1486,7 +1486,7 @@ Session 与生命周期
     SessionScoped.remove()      # 结束线程时清理
 
     # 4. 异步 Session
-    from pybatis.ext.asyncio import async_sessionmaker, AsyncSession
+    from pbatis.ext.asyncio import async_sessionmaker, AsyncSession
     AsyncSessionLocal = async_sessionmaker(engine, expire_on_commit=False)
     async with AsyncSessionLocal() as s:
         s.add(user)
@@ -1502,13 +1502,13 @@ Session 与生命周期
     one_user = s.query(User).filter_by(email="a@x.com").first()
 
     # 2.0 风格（推荐）：select() + Session.execute()
-    from pybatis import select
+    from pbatis import select
     stmt = select(User).where(User.age > 18)
     for u in s.execute(stmt).scalars():
         print(u.name)
 
     # 复杂条件
-    from pybatis import and_, or_, not_
+    from pbatis import and_, or_, not_
     stmt = select(User).where(
         and_(
             User.age > 18,
@@ -1609,8 +1609,8 @@ PostgreSQL
     engine = create_async_engine("postgresql+asyncpg://user:pwd@localhost:5432/mydb")
 
     # PG 特有：ARRAY / JSONB / HSTORE
-    from pybatis.dialects.postgresql import ARRAY, JSONB, HSTORE
-    from pybatis.dialects.postgresql import insert as pg_insert
+    from pbatis.dialects.postgresql import ARRAY, JSONB, HSTORE
+    from pbatis.dialects.postgresql import insert as pg_insert
 
     t = Table("t", m, Column("tags", ARRAY(String)), Column("attrs", JSONB))
 
@@ -1620,12 +1620,12 @@ PostgreSQL
     )
 
     # JSONB 操作
-    from pybatis.dialects.postgresql import JSONB
+    from pbatis.dialects.postgresql import JSONB
     stmt = select(t).where(t.c.attrs["key"].astext == "value")
     stmt = select(t).where(t.c.attrs.contains({"k": "v"}))
 
     # 全文搜索
-    from pybatis.dialects.postgresql import TSVECTOR
+    from pbatis.dialects.postgresql import TSVECTOR
     stmt = select(t).where(t.c.doc.op("@@")(func.to_tsquery("python & sql")))
 
 Oracle
@@ -1643,7 +1643,7 @@ Oracle
     engine = create_engine("oracle+oracledb://user:pwd@MY_TNS_ALIAS")
 
     # Oracle 特有类型
-    from pybatis.dialects.oracle import RAW, NUMBER, CLOB, BLOB, ROWID
+    from pbatis.dialects.oracle import RAW, NUMBER, CLOB, BLOB, ROWID
 
 Microsoft SQL Server
 ~~~~~~~~~~~~~~~~~~~~
@@ -1667,7 +1667,7 @@ Microsoft SQL Server
     engine = create_async_engine("mssql+aioodbc://user:pwd@localhost:1433/mydb?driver=ODBC+Driver+18+for+SQL+Server")
 
     # MSSQL 特有：IDENTITY、ROWVERSION
-    from pybatis.dialects.mssql import ROWVERSION
+    from pbatis.dialects.mssql import ROWVERSION
     t = Table("t", m, Column("id", Integer, primary_key=True), Column("version", ROWVERSION))
 
 方言能力矩阵
@@ -1756,20 +1756,20 @@ Microsoft SQL Server
 .. code-block:: python
 
     # declarative —— 声明式 ORM
-    from pybatis.ext.declarative import declarative_base
+    from pbatis.ext.declarative import declarative_base
 
     # automap —— 从已有数据库自动生成模型
-    from pybatis.ext.automap import automap_base
+    from pbatis.ext.automap import automap_base
     Base = automap_base()
     Base.prepare(engine, reflect=True)
 
     # associationproxy —— 集合属性代理
-    from pybatis.ext.associationproxy import association_proxy
+    from pbatis.ext.associationproxy import association_proxy
     class User(Base):
         keywords: Mapped[list[str]] = association_proxy("user_keywords", "value")
 
     # hybrid —— 同时在 Python 层与 SQL 层可用的属性
-    from pybatis.ext.hybrid import hybrid_property, hybrid_method
+    from pbatis.ext.hybrid import hybrid_property, hybrid_method
     class Product(Base):
         @hybrid_property
         def discounted_price(self):
@@ -1779,12 +1779,12 @@ Microsoft SQL Server
             return cls.price * 0.9
 
     # mutable —— 可变类型变更跟踪
-    from pybatis.ext.mutable import MutableDict, MutableList
+    from pbatis.ext.mutable import MutableDict, MutableList
     class User(Base):
         preferences: Mapped[dict] = mapped_column(MutableDict.as_mutable(JSON))
 
     # orderinglist —— 有序集合
-    from pybatis.ext.orderinglist import ordering_list
+    from pbatis.ext.orderinglist import ordering_list
     class Playlist(Base):
         tracks: Mapped[list["Track"]] = relationship(
             "Track", order_by="Track.position",
@@ -1792,21 +1792,21 @@ Microsoft SQL Server
         )
 
     # serializer —— pickle 序列化大字段
-    from pybatis.ext.serializer import PickleType
+    from pbatis.ext.serializer import PickleType
     blobs: Mapped[dict] = mapped_column(PickleType)
 
     # horizontal_shard —— 横向分片
-    from pybatis.ext.horizontal_shard import ShardedSession
+    from pbatis.ext.horizontal_shard import ShardedSession
     # 通过 create_engine + 路由函数实现分库分表
 
     # baked —— 预编译查询缓存
-    from pybatis.ext.baked import baked
+    from pbatis.ext.baked import baked
 
     # indexable —— 支持 ``obj["key"]`` 访问的字典类型
-    from pybatis.ext.indexable import indexable
+    from pbatis.ext.indexable import indexable
 
     # asyncio —— 异步 IO 支持
-    from pybatis.ext.asyncio import (
+    from pbatis.ext.asyncio import (
         create_async_engine, AsyncSession, async_sessionmaker,
     )
 
@@ -1818,7 +1818,7 @@ Microsoft SQL Server
 .. code-block:: python
 
     # 导入
-    from pybatis.ext.snowflake import (
+    from pbatis.ext.snowflake import (
         snowflake_id,            # 便捷函数
         SnowflakeID,             # Column 类型
         SnowflakeGenerator,      # 完整生成器类
@@ -1858,7 +1858,7 @@ ID 结构
 
 .. code-block:: python
 
-    from pybatis.ext.snowflake import snowflake_id, SnowflakeGenerator
+    from pbatis.ext.snowflake import snowflake_id, SnowflakeGenerator
 
     # 进程默认生成器
     uid = snowflake_id()       # 例如 1537200202186752
@@ -1881,8 +1881,8 @@ ID 结构
 
 .. code-block:: python
 
-    from pybatis import Table, Column, MetaData, String
-    from pybatis.ext.snowflake import SnowflakeID, snowflake_id
+    from pbatis import Table, Column, MetaData, String
+    from pbatis.ext.snowflake import SnowflakeID, snowflake_id
 
     users = Table("users", MetaData(),
         Column("id", SnowflakeID, primary_key=True, default=snowflake_id),
@@ -1901,7 +1901,7 @@ ID 结构
         ])
 
     # 也可指定专用生成器
-    from pybatis.ext.snowflake import SnowflakeGenerator
+    from pbatis.ext.snowflake import SnowflakeGenerator
     custom_gen = SnowflakeGenerator(worker_id=2, datacenter_id=1)
     special = Table("special", MetaData(),
         Column("id", SnowflakeID, primary_key=True, default=custom_gen.next_id),
@@ -1913,7 +1913,7 @@ ID 结构
 
 .. code-block:: python
 
-    from pybatis.ext.snowflake import snowflake_column
+    from pbatis.ext.snowflake import snowflake_column
 
     # 等价于 Column("id", SnowflakeID, primary_key=True, default=snowflake_id)
     t = Table("t", MetaData(),
@@ -1927,8 +1927,8 @@ ORM 用法
 
 .. code-block:: python
 
-    from pybatis.orm import Base, Mapped, mapped_column, Session
-    from pybatis.ext.snowflake import SnowflakeID, snowflake_id
+    from pbatis.orm import Base, Mapped, mapped_column, Session
+    from pbatis.ext.snowflake import SnowflakeID, snowflake_id
 
     class User(Base):
         __tablename__ = "users"
@@ -1946,7 +1946,7 @@ ORM 用法
 
 .. code-block:: python
 
-    from pybatis.ext.snowflake import (
+    from pbatis.ext.snowflake import (
         configure_default, get_default_generator, set_default_generator,
     )
 
@@ -1958,7 +1958,7 @@ ORM 用法
     )
 
     # 全局未指定 generator 的 SnowflakeID 都用此默认
-    from pybatis.ext.snowflake import snowflake_id
+    from pbatis.ext.snowflake import snowflake_id
     uid = snowflake_id()    # 使用默认生成器
 
     # 运行时替换（不推荐）
@@ -1972,7 +1972,7 @@ ORM 用法
 .. code-block:: python
 
     import threading
-    from pybatis.ext.snowflake import snowflake_id
+    from pbatis.ext.snowflake import snowflake_id
 
     ids = []
     def worker():
@@ -1990,7 +1990,7 @@ ORM 用法
 
     # 容忍 ≤ 5ms 的回拨（自旋等待追上）
     # 超出则抛 ClockMovedBackwardsError
-    from pybatis.ext.snowflake import SnowflakeGenerator, ClockMovedBackwardsError
+    from pbatis.ext.snowflake import SnowflakeGenerator, ClockMovedBackwardsError
 
     gen = SnowflakeGenerator(worker_id=0, datacenter_id=0)
     try:
@@ -2008,8 +2008,8 @@ ID 业务化（带业务前缀）
 
 .. code-block:: python
 
-    from pybatis import Table, Column, MetaData, String
-    from pybatis.ext.snowflake import SnowflakeID, snowflake_id
+    from pbatis import Table, Column, MetaData, String
+    from pbatis.ext.snowflake import SnowflakeID, snowflake_id
 
     # 主表存原始 bigint 雪花 ID
     orders = Table("orders", MetaData(),
@@ -2032,7 +2032,7 @@ ID 业务化（带业务前缀）
     # 只打印部分
     import logging
     logging.basicConfig()
-    logging.getLogger("pybatis.engine").setLevel(logging.INFO)
+    logging.getLogger("pbatis.engine").setLevel(logging.INFO)
 
     # 池配置
     engine = create_engine(
@@ -2065,7 +2065,7 @@ ID 业务化（带业务前缀）
 
 .. code-block:: python
 
-    from pybatis import event
+    from pbatis import event
 
     # 监听连接建立
     @event.listens_for(engine, "connect")
@@ -2079,7 +2079,7 @@ ID 业务化（带业务前缀）
         pass
 
     # 监听 ORM 事件
-    from pybatis.orm import Session
+    from pbatis.orm import Session
     @event.listens_for(Session, "before_commit")
     def before_commit(session):
         pass
@@ -2095,7 +2095,7 @@ ID 业务化（带业务前缀）
 
 .. code-block:: python
 
-    from pybatis import TypeDecorator, String
+    from pbatis import TypeDecorator, String
 
     # 自定义类型：加密字段
     class EncryptedString(TypeDecorator):
@@ -2115,7 +2115,7 @@ ID 业务化（带业务前缀）
 
         def load_dialect_impl(self, dialect):
             if dialect.name == "postgresql":
-                from pybatis.dialects.postgresql import JSONB
+                from pbatis.dialects.postgresql import JSONB
                 return dialect.type_descriptor(JSONB())
             return dialect.type_descriptor(String())
 
@@ -2137,7 +2137,7 @@ ID 业务化（带业务前缀）
 
 .. code-block:: python
 
-    from pybatis import MetaData, Table, create_engine, inspect
+    from pbatis import MetaData, Table, create_engine, inspect
 
     engine = create_engine("postgresql+psycopg://localhost/mydb")
     metadata = MetaData()
@@ -2189,12 +2189,12 @@ PyBatis 不内置 schema 迁移工具；推荐使用外部迁移工具（业内�
 .. code-block:: python
 
     from datetime import datetime
-    from pybatis import (
+    from pbatis import (
         create_engine, MetaData, Table, Column, Integer, String, Text,
         ForeignKey, DateTime, Boolean, select, insert, update, delete,
         func, and_, or_,
     )
-    from pybatis.orm import (
+    from pbatis.orm import (
         declarative_base, Mapped, mapped_column, relationship,
         Session, sessionmaker, selectinload,
     )
@@ -2415,9 +2415,9 @@ PyBatis 2.0 + FastAPI 的标准集成模式：用 Depends 注入 Session。
     # main.py
     from typing import Generator
     from fastapi import Depends, FastAPI, HTTPException
-    from pybatis import create_engine
-    from pybatis.orm import Session, sessionmaker
-    from pybatis.orm import declarative_base, Mapped, mapped_column, Integer, String
+    from pbatis import create_engine
+    from pbatis.orm import Session, sessionmaker
+    from pbatis.orm import declarative_base, Mapped, mapped_column, Integer, String
 
     Base = declarative_base()
     engine = create_engine("postgresql+psycopg://user:pwd@localhost/mydb")
@@ -2459,7 +2459,7 @@ PyBatis 2.0 + FastAPI 的标准集成模式：用 Depends 注入 Session。
 
     @app.get("/items")
     def list_items(skip: int = 0, limit: int = 20, db: Session = Depends(get_db)):
-        from pybatis import select
+        from pbatis import select
         stmt = select(Item).offset(skip).limit(limit)
         return [{"id": i.id, "name": i.name, "price": i.price}
                 for i in db.execute(stmt).scalars()]
@@ -2484,7 +2484,7 @@ PyBatis 2.0 + FastAPI 的标准集成模式：用 Depends 注入 Session。
         return {"deleted": item_id}
 
     # 异步版本（与 FastAPI 异步端点配合）
-    from pybatis.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
+    from pbatis.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
 
     async_engine = create_async_engine("postgresql+asyncpg://user:pwd@localhost/mydb")
     AsyncSessionLocal = async_sessionmaker(async_engine, expire_on_commit=False)
@@ -2495,7 +2495,7 @@ PyBatis 2.0 + FastAPI 的标准集成模式：用 Depends 注入 Session。
 
     @app.get("/async-items/{item_id}")
     async def get_async_item(item_id: int, db: AsyncSession = Depends(get_async_db)):
-        from pybatis import select
+        from pbatis import select
         stmt = select(Item).where(Item.id == item_id)
         result = await db.execute(stmt)
         item = result.scalar_one_or_none()
@@ -2510,8 +2510,8 @@ Flask 集成
 
     # app.py
     from flask import Flask, g
-    from pybatis import create_engine
-    from pybatis.orm import sessionmaker, Session
+    from pbatis import create_engine
+    from pbatis.orm import sessionmaker, Session
 
     app = Flask(__name__)
     engine = create_engine("postgresql+psycopg://user:pwd@localhost/mydb")
@@ -2529,7 +2529,7 @@ Flask 集成
 
     @app.route("/items")
     def list_items():
-        from pybatis import select
+        from pbatis import select
         from myapp.models import Item   # 你的 ORM 模型
         items = g.db.execute(select(Item).limit(20)).scalars().all()
         return {"items": [{"id": i.id, "name": i.name} for i in items]}
@@ -2564,8 +2564,8 @@ PyBatis 不替换 Django ORM；可作为外部 SQL 工具处理复杂查询或�
 
     # myapp/db.py —— PyBatis 引擎单例
     import os
-    from pybatis import create_engine
-    from pybatis.orm import sessionmaker, declarative_base
+    from pbatis import create_engine
+    from pbatis.orm import sessionmaker, declarative_base
 
     DB_URL = "postgresql+psycopg://{USER}:{PASSWORD}@{HOST}/{NAME}".format(**os.environ)
     engine = create_engine(DB_URL, pool_pre_ping=True)
@@ -2578,7 +2578,7 @@ PyBatis 不替换 Django ORM；可作为外部 SQL 工具处理复杂查询或�
     from myapp.pyb_models import Order    # PyBatis 定义的模型
 
     def order_list(request):
-        from pybatis import select
+        from pbatis import select
         with SessionLocal() as s:
             orders = s.execute(select(Order).limit(50)).scalars().all()
             return JsonResponse({"orders": [o.to_dict() for o in orders]}, safe=False)
@@ -2607,7 +2607,7 @@ PyBatis 不替换 Django ORM；可作为外部 SQL 工具处理复杂查询或�
         engine.dispose()
 
     # 4. 健康检查
-    from pybatis import text
+    from pbatis import text
     def health_check() -> bool:
         try:
             with engine.connect() as conn:
@@ -2618,7 +2618,7 @@ PyBatis 不替换 Django ORM；可作为外部 SQL 工具处理复杂查询或�
 
     # 5. 多租户（按请求选引擎）
     from typing import Dict
-    from pybatis import Engine, create_engine
+    from pbatis import Engine, create_engine
     _engines: Dict[str, Engine] = {}
     def get_engine(tenant_id: str) -> Engine:
         if tenant_id not in _engines:
@@ -2636,8 +2636,8 @@ PyBatis 不替换 Django ORM；可作为外部 SQL 工具处理复杂查询或�
     # 用 pytest + 内存 SQLite 跑 PyBatis 应用测试
     # conftest.py
     import pytest
-    from pybatis import create_engine
-    from pybatis.orm import sessionmaker
+    from pbatis import create_engine
+    from pbatis.orm import sessionmaker
     from myapp.models import Base
 
     @pytest.fixture
@@ -2655,7 +2655,7 @@ PyBatis 不替换 Django ORM；可作为外部 SQL 工具处理复杂查询或�
         s.close()
 
     # test_users.py
-    from pybatis import select
+    from pbatis import select
     from myapp.models import User
 
     def test_create_user(session):
@@ -2685,14 +2685,14 @@ PyBatis 不替换 Django ORM；可作为外部 SQL 工具处理复杂查询或�
     pip install cython>=3.3
     pip install -e .    # 自动编译 .pyx
 
-编译产物在 ``lib/pybatis/engine/_processors_cy.cpython-*.so``、``_row_cy.so``、``_result_cy.so``、``_cache_key_cy.so``、``_util_cy.so``、``_collections_cy.so``、``_immutabledict_cy.so``。
+编译产物在 ``lib/pbatis/engine/_processors_cy.cpython-*.so``、``_row_cy.so``、``_result_cy.so``、``_cache_key_cy.so``、``_util_cy.so``、``_collections_cy.so``、``_immutabledict_cy.so``。
 
 .. code-block:: python
 
     # 运行时检查 C 扩展是否启用
-    import pybatis
-    print(pybatis.__version__)
-    import pybatis.engine._processors_cy as _
+    import pbatis
+    print(pbatis.__version__)
+    import pbatis.engine._processors_cy as _
     print("C extension: enabled")  # 没编译会 ImportError
 
 连接池调优
@@ -2728,7 +2728,7 @@ PyBatis 不替换 Django ORM；可作为外部 SQL 工具处理复杂查询或�
     )
 
     # 异步引擎池
-    from pybatis.ext.asyncio import create_async_engine
+    from pbatis.ext.asyncio import create_async_engine
     eng = create_async_engine("postgresql+asyncpg://...", pool_size=10, max_overflow=20)
 
 避免 N+1 查询
@@ -2744,18 +2744,18 @@ N+1 是 ORM 最常见的性能陷阱：1 条主查询 + N 条子查询。
         print(p.author.username)   # 每条都触发一次 SELECT
 
     # 对 1：selectinload（推荐，1 条额外 IN 查询）
-    from pybatis.orm import selectinload
+    from pbatis.orm import selectinload
     stmt = select(Post).options(selectinload(Post.author))
     posts = s.execute(stmt).scalars().all()
     for p in posts:
         print(p.author.username)   # 共 2 条 SQL
 
     # 对 2：joinedload（1 条 LEFT JOIN）
-    from pybatis.orm import joinedload
+    from pbatis.orm import joinedload
     stmt = select(Post).options(joinedload(Post.author))
 
     # 对 3：subqueryload（1 条子查询）
-    from pybatis.orm import subqueryload
+    from pbatis.orm import subqueryload
     stmt = select(Post).options(subqueryload(Post.author))
 
     # 多层预加载
@@ -2765,7 +2765,7 @@ N+1 是 ORM 最常见的性能陷阱：1 条主查询 + N 条子查询。
     )
 
     # 手写 JOIN 但仍按 relationship 填充
-    from pybatis.orm import contains_eager
+    from pbatis.orm import contains_eager
     stmt = (
         select(User)
         .join(Post)
@@ -2785,7 +2785,7 @@ N+1 是 ORM 最常见的性能陷阱：1 条主查询 + N 条子查询。
     stmt = select(User.id, User.username, User.email)
 
     # ORM 也支持列级限定
-    from pybatis.orm import defer, deferrable, undefer
+    from pbatis.orm import defer, deferrable, undefer
     stmt = select(User).options(defer(User.bio))           # 默认不取 bio
     s.execute(stmt).scalar().bio    # 访问时才触发加载
 
@@ -2834,7 +2834,7 @@ INSERT / UPDATE 逐条提交是最常见的慢来源之一。PyBatis 提供 3 �
 
     # 5. PG 的最快方式：用 raw psycopg.copy_from
     import io
-    from pybatis import text
+    from pbatis import text
     with engine.raw_connection() as raw:
         with raw.cursor() as cur:
             buf = io.StringIO()
@@ -2957,7 +2957,7 @@ SQL 层优化
     select(users).where(exists().where(orders.c.user_id == users.c.id))  # 短路
 
     # 3. UNION ALL 替代 UNION（不排序去重）
-    from pybatis import union_all
+    from pbatis import union_all
     union_all(...)   # 更快
 
     # 4. 避免 SELECT *
@@ -2969,7 +2969,7 @@ SQL 层优化
     select(t.c.a, t.c.b) where(t.c.a == 1)  # 走覆盖索引，无须回表
 
     # 6. 用 EXPLAIN 分析
-    from pybatis import text
+    from pbatis import text
     plan = s.execute(text("EXPLAIN ANALYZE SELECT * FROM users WHERE name = :n"),
                      {"n": "alice"}).fetchall()
     for row in plan:
@@ -2982,10 +2982,10 @@ SQL 层优化
 
     # 1. 异步批量并发
     import asyncio
-    from pybatis.ext.asyncio import create_async_engine, AsyncSession
+    from pbatis.ext.asyncio import create_async_engine, AsyncSession
 
     async def fetch_user(s, uid):
-        from pybatis import select
+        from pbatis import select
         result = await s.execute(select(User).where(User.id == uid))
         return result.scalar_one_or_none()
 
@@ -3016,12 +3016,12 @@ SQL 层优化
     # 2. 部分 SQL 日志
     import logging
     logging.basicConfig()
-    logging.getLogger("pybatis.engine").setLevel(logging.INFO)
-    logging.getLogger("pybatis.pool").setLevel(logging.DEBUG)   # 连接池事件
-    logging.getLogger("pybatis.orm").setLevel(logging.INFO)     # ORM 事件
+    logging.getLogger("pbatis.engine").setLevel(logging.INFO)
+    logging.getLogger("pbatis.pool").setLevel(logging.DEBUG)   # 连接池事件
+    logging.getLogger("pbatis.orm").setLevel(logging.INFO)     # ORM 事件
 
     # 3. 慢查询捕获（自定义事件）
-    from pybatis import event
+    from pbatis import event
     import time
 
     @event.listens_for(engine, "before_execute")
@@ -3118,9 +3118,9 @@ SQL 层优化
 常见问题
 --------
 
-**Q: ``import pybatis`` 报 ModuleNotFoundError？**
+**Q: ``import pbatis`` 报 ModuleNotFoundError？**
 
-确认已通过 ``pip install -e .`` 或 ``pip install pybatis-plus`` 安装；或在脚本中手动 ``sys.path.insert(0, "lib")``。
+确认已通过 ``pip install -e .`` 或 ``pip install pbatis`` 安装；或在脚本中手动 ``sys.path.insert(0, "lib")``。
 
 **Q: SQLite 文件被占用？**
 
@@ -3128,7 +3128,7 @@ SQL 层优化
 
 **Q: 如何处理 Pymysql / 异步驱动的警告？**
 
-设置 ``pybatis_warn_20 = "false"`` 或在环境变量中 ``export PYBATIS_WARN_20=false``。
+设置 ``pbatis_warn_20 = "false"`` 或在环境变量中 ``export PBATIS_WARN_20=false``。
 
 **Q: 性能调优要点？**
 
@@ -3143,7 +3143,7 @@ SQL 层优化
 .. code-block:: python
 
     import logging
-    logging.getLogger("pybatis.engine").setLevel(logging.WARNING)
+    logging.getLogger("pbatis.engine").setLevel(logging.WARNING)
 
 **Q: 异步与同步能否混用？**
 
@@ -3154,14 +3154,14 @@ PyBatis 的同步 Engine 和 AsyncEngine 互不通用，需分别创建。同一
 版本与许可
 ----------
 
-当前版本：1.0.1
+当前版本：1.1.0
 
-PyPI 包名：``pybatis-plus``（`pip install pybatis-plus <https://pypi.org/project/pybatis-plus/>`_）
+PyPI 包名：**pbatis**；安装命令 ``pip install pbatis``，项目页 https://pypi.org/project/pbatis/
 
 更多资源：
 
 - 完整变更日志：``CHANGELOG.md``
 - 一页纸速查：``doc/build/quickref_zh.rst``
-- 源码仓库：https://gitee.com/pybatis/pybatis-plus
+- 源码仓库：https://gitee.com/pbatis/pbatis
 
 协议：MIT（详见 ``LICENSE`` 文件）

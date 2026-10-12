@@ -97,13 +97,13 @@ class AsyncAttrs:
 
         from typing import List
 
-        from pybatis import ForeignKey
-        from pybatis import func
-        from pybatis.ext.asyncio import AsyncAttrs
-        from pybatis.orm import DeclarativeBase
-        from pybatis.orm import Mapped
-        from pybatis.orm import mapped_column
-        from pybatis.orm import relationship
+        from pbatis import ForeignKey
+        from pbatis import func
+        from pbatis.ext.asyncio import AsyncAttrs
+        from pbatis.orm import DeclarativeBase
+        from pbatis.orm import Mapped
+        from pbatis.orm import mapped_column
+        from pbatis.orm import relationship
 
 
         class Base(AsyncAttrs, DeclarativeBase):
@@ -1104,10 +1104,10 @@ class AsyncSession(ReversibleProxy[Session]):
 
             import random
 
-            from pybatis.ext.asyncio import AsyncSession
-            from pybatis.ext.asyncio import create_async_engine
-            from pybatis.ext.asyncio import async_sessionmaker
-            from pybatis.orm import Session
+            from pbatis.ext.asyncio import AsyncSession
+            from pbatis.ext.asyncio import create_async_engine
+            from pbatis.ext.asyncio import async_sessionmaker
+            from pbatis.orm import Session
 
             # construct async engines w/ async drivers
             engines = {
@@ -1938,9 +1938,9 @@ class async_sessionmaker(Generic[_AS]):
 
     e.g.::
 
-        from pybatis.ext.asyncio import create_async_engine
-        from pybatis.ext.asyncio import AsyncSession
-        from pybatis.ext.asyncio import async_sessionmaker
+        from pbatis.ext.asyncio import create_async_engine
+        from pbatis.ext.asyncio import AsyncSession
+        from pbatis.ext.asyncio import async_sessionmaker
 
 
         async def run_some_sql(

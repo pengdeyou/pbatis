@@ -47,8 +47,8 @@ def insert(table: _DMLTableArgument) -> Insert:
 
     .. container:: inherited_member
 
-        The :func:`pybatis.dialects.postgresql.insert` function creates
-        a :class:`pybatis.dialects.postgresql.Insert`.  This class is based
+        The :func:`pbatis.dialects.postgresql.insert` function creates
+        a :class:`pbatis.dialects.postgresql.Insert`.  This class is based
         on the dialect-agnostic :class:`_sql.Insert` construct which may
         be constructed using the :func:`_sql.insert` function in
         PyBatis Core.
@@ -67,7 +67,7 @@ class Insert(StandardInsert):
     Adds methods for PG-specific syntaxes such as ON CONFLICT.
 
     The :class:`_postgresql.Insert` object is created using the
-    :func:`pybatis.dialects.postgresql.insert` function.
+    :func:`pbatis.dialects.postgresql.insert` function.
 
     """
 

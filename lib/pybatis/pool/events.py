@@ -36,8 +36,8 @@ class PoolEvents(event.Events[Pool]):
     listeners are expected to be registered in terms of the :class:`.Engine`,
     which will direct the listeners to the :class:`.Pool` contained within::
 
-        from pybatis import create_engine
-        from pybatis import event
+        from pbatis import create_engine
+        from pbatis import event
 
         engine = create_engine("postgresql+psycopg2://scott:tiger@localhost/test")
 
@@ -61,7 +61,7 @@ class PoolEvents(event.Events[Pool]):
     _target_class_doc = "SomeEngineOrPool"
     _dispatch_target = Pool
 
-    @util.preload_module("pybatis.engine")
+    @util.preload_module("pbatis.engine")
     @classmethod
     def _accept_with(
         cls,
@@ -165,7 +165,7 @@ class PoolEvents(event.Events[Pool]):
           which will proxy the public interface of the DBAPI connection for the
           lifespan of the checkout.
 
-        If you raise a :class:`~pybatis.exc.DisconnectionError`, the current
+        If you raise a :class:`~pbatis.exc.DisconnectionError`, the current
         connection will be disposed and a fresh connection retrieved.
         Processing of all checkout listeners will abort and restart
         using the new connection.

@@ -41,11 +41,11 @@ def _auto_fn(name: str) -> Optional[Callable[[], Type[Dialect]]]:
             # they would just publish all the entrypoints, which would actually
             # look much nicer.
             module: Any = __import__(
-                "pybatis.dialects.mysql.mariadb"
+                "pbatis.dialects.mysql.mariadb"
             ).dialects.mysql.mariadb
             return module.loader(driver)  # type: ignore[no-any-return]
         else:
-            module = __import__("pybatis.dialects.%s" % (dialect,)).dialects
+            module = __import__("pbatis.dialects.%s" % (dialect,)).dialects
             module = getattr(module, dialect)
     except ImportError:
         return None
@@ -57,6 +57,6 @@ def _auto_fn(name: str) -> Optional[Callable[[], Type[Dialect]]]:
         return None
 
 
-registry = util.PluginLoader("pybatis.dialects", auto_fn=_auto_fn)
+registry = util.PluginLoader("pbatis.dialects", auto_fn=_auto_fn)
 
-plugins = util.PluginLoader("pybatis.plugins")
+plugins = util.PluginLoader("pbatis.plugins")

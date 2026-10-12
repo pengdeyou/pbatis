@@ -1,10 +1,10 @@
-from pybatis import func
-from pybatis import select
-from pybatis.ext.hybrid import hybrid_property
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.sql.elements import SQLCoreOperations
+from pbatis import func
+from pbatis import select
+from pbatis.ext.hybrid import hybrid_property
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.sql.elements import SQLCoreOperations
 
 
 class Base(DeclarativeBase):

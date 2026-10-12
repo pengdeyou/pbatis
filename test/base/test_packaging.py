@@ -9,8 +9,8 @@ import os
 import re
 import tomllib
 
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
 
 
 def _normalize_extra(name):
@@ -21,7 +21,7 @@ def _normalize_extra(name):
 def _self_referenced_extras(requirements):
     for req in requirements:
         if isinstance(req, str):
-            m = re.match(r"\s*pybatis\s*\[([^\]]*)\]", req, re.I)
+            m = re.match(r"\s*pbatis\s*\[([^\]]*)\]", req, re.I)
             if m:
                 yield from (e.strip() for e in m.group(1).split(","))
 

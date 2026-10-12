@@ -1,28 +1,28 @@
 from itertools import zip_longest
 
-from pybatis import bindparam
-from pybatis import Column
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import TypeDecorator
-from pybatis.sql import base as sql_base
-from pybatis.sql import coercions
-from pybatis.sql import column
-from pybatis.sql import ColumnElement
-from pybatis.sql import roles
-from pybatis.sql import table
-from pybatis.sql import util as sql_util
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_not_none
+from pbatis import bindparam
+from pbatis import Column
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import TypeDecorator
+from pbatis.sql import base as sql_base
+from pbatis.sql import coercions
+from pbatis.sql import column
+from pbatis.sql import ColumnElement
+from pbatis.sql import roles
+from pbatis.sql import table
+from pbatis.sql import util as sql_util
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_not_none
 
 
 class MiscTest(fixtures.TestBase):

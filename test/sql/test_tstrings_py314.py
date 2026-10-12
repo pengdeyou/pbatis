@@ -2,25 +2,25 @@
 
 from itertools import zip_longest
 
-from pybatis import bindparam
-from pybatis import column
-from pybatis import exc
-from pybatis import Integer
-from pybatis import JSON
-from pybatis import literal
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import text
-from pybatis import tstring
-from pybatis.engine.interfaces import CacheStats
-from pybatis.sql import table
-from pybatis.sql.elements import ColumnClause
-from pybatis.sql.sqltypes import TypeEngine
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.assertions import expect_raises_message
+from pbatis import bindparam
+from pbatis import column
+from pbatis import exc
+from pbatis import Integer
+from pbatis import JSON
+from pbatis import literal
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import text
+from pbatis import tstring
+from pbatis.engine.interfaces import CacheStats
+from pbatis.sql import table
+from pbatis.sql.elements import ColumnClause
+from pbatis.sql.sqltypes import TypeEngine
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.assertions import expect_raises_message
 
 table1 = table(
     "mytable",
@@ -125,7 +125,7 @@ class CompileTest(fixtures.TestBase, AssertsCompiledSQL):
         """
         eq_(fn()._is_star, expected)
 
-    def test_pybatis_expression_interpolation(self):
+    def test_pbatis_expression_interpolation(self):
         subq = select(literal(1)).scalar_subquery()
         stmt = tstring(t"SELECT {subq}")
         self.assert_compile(
@@ -410,8 +410,8 @@ class IntegrationTest(fixtures.TablesTest):
 
     @classmethod
     def define_tables(cls, metadata):
-        from pybatis import Column
-        from pybatis import Table
+        from pbatis import Column
+        from pbatis import Table
 
         Table(
             "users",

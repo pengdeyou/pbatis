@@ -145,7 +145,7 @@ def create_engine(url: Union[str, _url.URL], **kwargs: Any) -> Engine:
     ``dialect`` is a database name such as ``mysql``, ``oracle``,
     ``postgresql``, etc., and ``driver`` the name of a DBAPI, such as
     ``psycopg2``, ``pyodbc``, ``cx_oracle``, etc.  Alternatively,
-    the URL can be an instance of :class:`~pybatis.engine.url.URL`.
+    the URL can be an instance of :class:`~pbatis.engine.url.URL`.
 
     ``**kwargs`` takes a wide variety of options which are routed
     towards their appropriate components.  Arguments may be specific to
@@ -238,7 +238,7 @@ def create_engine(url: Union[str, _url.URL], **kwargs: Any) -> Engine:
 
     :param execution_options: Dictionary execution options which will
         be applied to all connections.  See
-        :meth:`~pybatis.engine.Connection.execution_options`
+        :meth:`~pbatis.engine.Connection.execution_options`
 
     :param future: Use the 2.0 style :class:`_engine.Engine` and
         :class:`_engine.Connection` API.
@@ -347,7 +347,7 @@ def create_engine(url: Union[str, _url.URL], **kwargs: Any) -> Engine:
 
     :param logging_name:  String identifier which will be used within
         the "name" field of logging records generated within the
-        "pybatis.engine" logger. Defaults to a hexstring of the
+        "pbatis.engine" logger. Defaults to a hexstring of the
         object's id.
 
         .. seealso::
@@ -373,7 +373,7 @@ def create_engine(url: Union[str, _url.URL], **kwargs: Any) -> Engine:
     :param max_overflow=10: the number of connections to allow in
         connection pool "overflow", that is connections that can be
         opened above and beyond the pool_size setting, which defaults
-        to five. this is only used with :class:`~pybatis.pool.QueuePool`.
+        to five. this is only used with :class:`~pbatis.pool.QueuePool`.
 
     :param module=None: reference to a Python module object (the module
         itself, not its string name).  Specifies an alternate DBAPI module to
@@ -395,14 +395,14 @@ def create_engine(url: Union[str, _url.URL], **kwargs: Any) -> Engine:
         to be supported by the DBAPI in use.
 
     :param pool=None: an already-constructed instance of
-        :class:`~pybatis.pool.Pool`, such as a
-        :class:`~pybatis.pool.QueuePool` instance. If non-None, this
+        :class:`~pbatis.pool.Pool`, such as a
+        :class:`~pbatis.pool.QueuePool` instance. If non-None, this
         pool will be used directly as the underlying connection pool
         for the engine, bypassing whatever connection parameters are
         present in the URL argument. For information on constructing
         connection pools manually, see :ref:`pooling_toplevel`.
 
-    :param poolclass=None: a :class:`~pybatis.pool.Pool`
+    :param poolclass=None: a :class:`~pbatis.pool.Pool`
         subclass, which will be used to create a connection pool
         instance using the connection parameters given in the URL. Note
         this differs from ``pool`` in that you don't actually
@@ -411,7 +411,7 @@ def create_engine(url: Union[str, _url.URL], **kwargs: Any) -> Engine:
 
     :param pool_logging_name:  String identifier which will be used within
        the "name" field of logging records generated within the
-       "pybatis.pool" logger. Defaults to a hexstring of the object's
+       "pbatis.pool" logger. Defaults to a hexstring of the object's
        id.
 
        .. seealso::
@@ -429,11 +429,11 @@ def create_engine(url: Union[str, _url.URL], **kwargs: Any) -> Engine:
 
     :param pool_size=5: the number of connections to keep open
         inside the connection pool. This used with
-        :class:`~pybatis.pool.QueuePool` as
-        well as :class:`~pybatis.pool.SingletonThreadPool`.  With
-        :class:`~pybatis.pool.QueuePool`, a ``pool_size`` setting
+        :class:`~pbatis.pool.QueuePool` as
+        well as :class:`~pbatis.pool.SingletonThreadPool`.  With
+        :class:`~pbatis.pool.QueuePool`, a ``pool_size`` setting
         of 0 indicates no limit; to disable pooling, set ``poolclass`` to
-        :class:`~pybatis.pool.NullPool` instead.
+        :class:`~pbatis.pool.NullPool` instead.
 
     :param pool_recycle=-1: this setting causes the pool to recycle
         connections after the given number of seconds has passed. It
@@ -462,7 +462,7 @@ def create_engine(url: Union[str, _url.URL], **kwargs: Any) -> Engine:
 
     :param pool_timeout=30: number of seconds to wait before giving
         up on getting a connection from the pool. This is only used
-        with :class:`~pybatis.pool.QueuePool`. This can be a float but is
+        with :class:`~pbatis.pool.QueuePool`. This can be a float but is
         subject to the limitations of Python time functions which may not be
         reliable in the tens of milliseconds.
 
@@ -778,19 +778,19 @@ def create_engine(url: Union[str, _url.URL], **kwargs: Any) -> Engine:
 
 
 def engine_from_config(
-    configuration: Dict[str, Any], prefix: str = "pybatis.", **kwargs: Any
+    configuration: Dict[str, Any], prefix: str = "pbatis.", **kwargs: Any
 ) -> Engine:
     """Create a new Engine instance using a configuration dictionary.
 
     The dictionary is typically produced from a config file.
 
     The keys of interest to ``engine_from_config()`` should be prefixed, e.g.
-    ``pybatis.url``, ``pybatis.echo``, etc.  The 'prefix' argument
+    ``pbatis.url``, ``pbatis.echo``, etc.  The 'prefix' argument
     indicates the prefix to be searched for.  Each matching key (after the
     prefix is stripped) is treated as though it were the corresponding keyword
     argument to a :func:`_sa.create_engine` call.
 
-    The only required key is (assuming the default prefix) ``pybatis.url``,
+    The only required key is (assuming the default prefix) ``pbatis.url``,
     which provides the :ref:`database URL <database_urls>`.
 
     A select set of keyword arguments will be "coerced" to their

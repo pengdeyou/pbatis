@@ -1,74 +1,74 @@
 import random
 import uuid
 
-import pybatis as sa
-from pybatis import CheckConstraint
-from pybatis import event
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import ForeignKeyConstraint
-from pybatis import Index
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import join
-from pybatis import literal
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import UniqueConstraint
-from pybatis import Uuid
-from pybatis.ext.hybrid import hybrid_property
-from pybatis.orm import as_declarative
-from pybatis.orm import as_typed_table
-from pybatis.orm import backref
-from pybatis.orm import class_mapper
-from pybatis.orm import clear_mappers
-from pybatis.orm import close_all_sessions
-from pybatis.orm import column_property
-from pybatis.orm import composite
-from pybatis.orm import configure_mappers
-from pybatis.orm import decl_base
-from pybatis.orm import declarative_base
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import declared_attr
-from pybatis.orm import deferred
-from pybatis.orm import descriptor_props
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import joinedload
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import MappedAsDataclass
-from pybatis.orm import MappedColumn
-from pybatis.orm import Mapper
-from pybatis.orm import registry
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import synonym
-from pybatis.orm import synonym_for
-from pybatis.orm.base import opt_manager_of_class
-from pybatis.orm.decl_api import add_mapped_attribute
-from pybatis.orm.decl_api import DeclarativeBaseNoMeta
-from pybatis.orm.decl_api import DeclarativeMeta
-from pybatis.orm.decl_base import _DeferredDeclarativeConfig
-from pybatis.orm.events import InstrumentationEvents
-from pybatis.orm.events import MapperEvents
-from pybatis.schema import PrimaryKeyConstraint
-from pybatis.schema import TypedColumns
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assertions
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import mock
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import CheckConstraint
+from pbatis import event
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import ForeignKeyConstraint
+from pbatis import Index
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import join
+from pbatis import literal
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import UniqueConstraint
+from pbatis import Uuid
+from pbatis.ext.hybrid import hybrid_property
+from pbatis.orm import as_declarative
+from pbatis.orm import as_typed_table
+from pbatis.orm import backref
+from pbatis.orm import class_mapper
+from pbatis.orm import clear_mappers
+from pbatis.orm import close_all_sessions
+from pbatis.orm import column_property
+from pbatis.orm import composite
+from pbatis.orm import configure_mappers
+from pbatis.orm import decl_base
+from pbatis.orm import declarative_base
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import declared_attr
+from pbatis.orm import deferred
+from pbatis.orm import descriptor_props
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import joinedload
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import MappedAsDataclass
+from pbatis.orm import MappedColumn
+from pbatis.orm import Mapper
+from pbatis.orm import registry
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import synonym
+from pbatis.orm import synonym_for
+from pbatis.orm.base import opt_manager_of_class
+from pbatis.orm.decl_api import add_mapped_attribute
+from pbatis.orm.decl_api import DeclarativeBaseNoMeta
+from pbatis.orm.decl_api import DeclarativeMeta
+from pbatis.orm.decl_base import _DeferredDeclarativeConfig
+from pbatis.orm.events import InstrumentationEvents
+from pbatis.orm.events import MapperEvents
+from pbatis.schema import PrimaryKeyConstraint
+from pbatis.schema import TypedColumns
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assertions
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import mock
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 Base = None
 
@@ -500,7 +500,7 @@ class DeclarativeBaseSetupsTest(fixtures.TestBase):
         assert not hasattr(Foo, "__mapper__")
         assert not hasattr(Foo, "__table__")
 
-        from pybatis.orm import clsregistry
+        from pbatis.orm import clsregistry
 
         assert clsregistry._key_is_empty(
             "Foo", reg._class_registry, lambda cls: cls is Foo
@@ -684,7 +684,7 @@ class DeclarativeBaseSetupsTest(fixtures.TestBase):
         with assertions.expect_raises_message(
             exc.InvalidRequestError,
             r"Declarative base class has no 'registry' attribute, or "
-            r"registry is not a pybatis.orm.registry\(\) object",
+            r"registry is not a pbatis.orm.registry\(\) object",
         ):
 
             class Base(metaclass=DeclarativeMeta):
@@ -1550,7 +1550,7 @@ class DeclarativeMultiBaseTest(
                 id = Column(Integer, primary_key=True)
                 x = Column("x", String()).collate("some collation")
                 y = Column("y", Integer) + 5
-                z = "im not a pybatis thing"
+                z = "im not a pbatis thing"
 
     @testing.variation(
         "attr_type",
@@ -1934,7 +1934,7 @@ class DeclarativeMultiBaseTest(
         assert foo.rel == u1
 
     def test_string_dependency_resolution_orm_descriptor(self):
-        from pybatis.ext.hybrid import hybrid_property
+        from pbatis.ext.hybrid import hybrid_property
 
         class User(Base):
             __tablename__ = "user"
@@ -2654,7 +2654,7 @@ class DeclarativeMultiBaseTest(
     def test_table_cls_attribute_return_none(self):
         # this is separate from the "fixture" version of Column used in the
         # rest of this suite
-        from pybatis.schema import Column
+        from pbatis.schema import Column
 
         class AutoTable:
             @declared_attr
@@ -3038,7 +3038,7 @@ class DeclarativeMultiBaseTest(
         )
 
     def test_synonym_no_descriptor(self):
-        from pybatis.orm.properties import ColumnProperty
+        from pbatis.orm.properties import ColumnProperty
 
         class CustomCompare(ColumnProperty.Comparator):
             __hash__ = None

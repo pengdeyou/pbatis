@@ -180,7 +180,7 @@ class async_scoped_session(Generic[_AS]):
          :class:`.AsyncSession` is not present.  If the
          :class:`.AsyncSession` is present
          and keyword arguments have been passed,
-         :exc:`~pybatis.exc.InvalidRequestError` is raised.
+         :exc:`~pbatis.exc.InvalidRequestError` is raised.
 
         """
         if kw:
@@ -821,10 +821,10 @@ class async_scoped_session(Generic[_AS]):
 
             import random
 
-            from pybatis.ext.asyncio import AsyncSession
-            from pybatis.ext.asyncio import create_async_engine
-            from pybatis.ext.asyncio import async_sessionmaker
-            from pybatis.orm import Session
+            from pbatis.ext.asyncio import AsyncSession
+            from pbatis.ext.asyncio import create_async_engine
+            from pbatis.ext.asyncio import async_sessionmaker
+            from pbatis.orm import Session
 
             # construct async engines w/ async drivers
             engines = {

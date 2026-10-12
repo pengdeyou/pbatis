@@ -14,7 +14,7 @@
       Adjusted the "importlater" mechanism, which is
       used internally to resolve import cycles,
       such that the usage of __import__ is completed
-      when the import of pybatis or pybatis.orm
+      when the import of pbatis or pbatis.orm
       is done, thereby avoiding any usage of __import__
       after the application starts new threads,
       fixes.
@@ -1306,7 +1306,7 @@
         :tickets: 1915
 
       @classproperty 's official name/location for usage
-      with declarative is pybatis.ext.declarative.declared_attr.
+      with declarative is pbatis.ext.declarative.declared_attr.
       Same thing, but moving there since it is more of a
       "marker" that's specific to declarative,
       not just an attribute technique.
@@ -1437,8 +1437,8 @@
         :tickets:
 
       the NosePyBatisPlugin has been moved to a
-      new package "pybatis_nose" which installs
-      along with "pybatis".  This so that the "nosetests"
+      new package "pbatis_nose" which installs
+      along with "pbatis".  This so that the "nosetests"
       script works as always but also allows the
       --with-coverage option to turn on coverage before
       PyBatis modules are imported, allowing coverage
@@ -1483,7 +1483,7 @@
         :tags: orm
         :tickets:
 
-      The Session class is now present in pybatis.orm.*.
+      The Session class is now present in pbatis.orm.*.
       We're moving away from the usage of create_session(),
       which has non-standard defaults, for those situations
       where a one-step Session constructor is desired. Most
@@ -3045,7 +3045,7 @@
         :tickets: 877
 
       The psycopg2 dialect will log NOTICE messages via the
-      "pybatis.dialects.postgresql" logger name.
+      "pbatis.dialects.postgresql" logger name.
 
     .. change::
         :tags: postgresql
@@ -3106,8 +3106,8 @@
         :tags: ext
         :tickets:
 
-      The pybatis.orm.shard module now becomes an extension,
-      pybatis.ext.horizontal_shard.   The old import
+      The pbatis.orm.shard module now becomes an extension,
+      pbatis.ext.horizontal_shard.   The old import
       works with a deprecation warning.
 
 .. changelog::
@@ -3279,7 +3279,7 @@
         :tags: orm
         :tickets:
 
-      Now uses pybatis.orm.exc.DetachedInstanceError when an
+      Now uses pbatis.orm.exc.DetachedInstanceError when an
       attribute load or refresh action fails due to object
       being detached from any Session.   UnboundExecutionError
       is specific to engines bound to sessions and statements.
@@ -3481,7 +3481,7 @@
         :tags: sql
         :tickets:
 
-      Made pybatis.sql.expressions.Executable part of public
+      Made pbatis.sql.expressions.Executable part of public
       API, used for any expression construct that can be sent to
       execute().  FunctionElement now inherits Executable so that
       it gains execution_options(), which are also propagated
@@ -3844,7 +3844,7 @@
         :tickets:
 
       For the full set of feature descriptions, see
-      https://docs.pybatis.org/en/latest/changelog/migration_06.html .
+      https://docs.pbatis.org/en/latest/changelog/migration_06.html .
       This document is a work in progress.
 
     .. change::
@@ -4195,7 +4195,7 @@
          instead of multiple positional \*args is deprecated.
        * query.iterate_instances() is removed.  Use query.instances().
        * Query.query_from_parent() is removed.  Use the
-         pybatis.orm.with_parent() function to produce a
+         pbatis.orm.with_parent() function to produce a
          "parent" clause, or alternatively query.with_parent().
        * query._from_self() is removed, use query.from_self()
          instead.
@@ -4203,7 +4203,7 @@
          Use "comparator_factory".
        * RelationProperty._get_join() is removed.
        * the 'echo_uow' flag on Session is removed.  Use
-         logging on the "pybatis.orm.unitofwork" name.
+         logging on the "pbatis.orm.unitofwork" name.
        * session.clear() is removed.  use session.expunge_all().
        * session.save(), session.update(), session.save_or_update()
          are removed.  Use session.add() and session.add_all().
@@ -4212,7 +4212,7 @@
          in favor of "load=False".
        * ScopedSession.mapper remains deprecated.  See the
          usage recipe at
-         https://www.pybatis.org/trac/wiki/UsageRecipes/SessionAwareMapper
+         https://www.pbatis.org/trac/wiki/UsageRecipes/SessionAwareMapper
        * passing an InstanceState (internal PyBatis state object) to
          attributes.init_collection() or attributes.get_history() is
          deprecated.  These functions are public API and normally
@@ -4474,7 +4474,7 @@
       setting echo=False on create_engine() now sets the loglevel
       to WARN instead of NOTSET.  This so that logging can be
       disabled for a particular engine even if logging
-      for "pybatis.engine" is enabled overall.  Note that the
+      for "pbatis.engine" is enabled overall.  Note that the
       default setting of "echo" is `None`.
 
     .. change::
@@ -4631,7 +4631,7 @@
         :tickets:
 
       Table reflection has been expanded and generalized into
-      a new API called "pybatis.engine.reflection.Inspector".
+      a new API called "pbatis.engine.reflection.Inspector".
       The Inspector object provides fine-grained information about
       a wide variety of schema information, with room for expansion,
       including table names, column names, view definitions, sequences,
@@ -4674,7 +4674,7 @@
 
        These support "on" and "execute-at()" just like plain DDL()
        does.  User-defined DDLElement subclasses can be created and
-       linked to a compiler using the pybatis.ext.compiler extension.
+       linked to a compiler using the pbatis.ext.compiler extension.
 
     .. change::
         :tags: ddl
@@ -4716,7 +4716,7 @@
         :tickets:
 
       the setuptools entrypoint for external dialects is now
-      called "pybatis.dialects".
+      called "pbatis.dialects".
 
     .. change::
         :tags: dialect, refactor
@@ -4836,8 +4836,8 @@
 
            - The "postgres" name can be imported from the old
              "databases" module, i.e. "from
-             pybatis.databases import postgres" as well as
-             "dialects", "from pybatis.dialects.postgres
+             pbatis.databases import postgres" as well as
+             "dialects", "from pbatis.dialects.postgres
              import base as pg", will send a deprecation
              warning.
 
@@ -5234,7 +5234,7 @@
       effect that there are much fewer type objects within
       most dialects. A detailed document on this architecture
       for dialect authors is in
-      lib/pybatis/dialects/type_migration_guidelines.txt .
+      lib/pbatis/dialects/type_migration_guidelines.txt .
 
     .. change::
         :tags: types

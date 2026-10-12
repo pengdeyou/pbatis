@@ -1,35 +1,35 @@
-from pybatis import cast
-from pybatis import Column
-from pybatis import desc
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Identity
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import attributes
-from pybatis.orm import backref
-from pybatis.orm import configure_mappers
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import PassiveFlag
-from pybatis.orm import Query
-from pybatis.orm import relationship
-from pybatis.orm import WriteOnlyMapped
-from pybatis.orm.session import make_transient_to_detached
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import is_
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.assertsql import Conditional
-from pybatis.testing.fixtures import fixture_session
+from pbatis import cast
+from pbatis import Column
+from pbatis import desc
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Identity
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import attributes
+from pbatis.orm import backref
+from pbatis.orm import configure_mappers
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import PassiveFlag
+from pbatis.orm import Query
+from pbatis.orm import relationship
+from pbatis.orm import WriteOnlyMapped
+from pbatis.orm.session import make_transient_to_detached
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import is_
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.assertsql import Conditional
+from pbatis.testing.fixtures import fixture_session
 from test.orm import _fixtures
 
 
@@ -1440,7 +1440,7 @@ class DynamicUOWTest(
         sess.add(u)
         sess.commit()
 
-        from pybatis import case
+        from pbatis import case
 
         # the byzantine syntax here is so the query works on MSSQL
         isnull_stmt = select(

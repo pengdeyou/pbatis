@@ -1,12 +1,12 @@
 """Typing tests for CREATE TABLE AS."""
 
-from pybatis import Column
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis.sql.ddl import CreateTableAs
+from pbatis import Column
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis.sql.ddl import CreateTableAs
 
 # Setup
 metadata = MetaData()

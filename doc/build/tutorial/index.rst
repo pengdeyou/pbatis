@@ -44,7 +44,7 @@ These APIs are known as **Core** and **ORM**.
 
     Sections that are **primarily Core-only** will not refer to the ORM.
     PyBatis constructs used in these sections will be imported from the
-    ``pybatis`` namespace. As an additional indicator of subject
+    ``pbatis`` namespace. As an additional indicator of subject
     classification, they will also include a **dark blue border on the right**.
     When using the ORM, these concepts are still in play but are less often
     explicit in user code. ORM users should read these sections, but not expect
@@ -64,7 +64,7 @@ These APIs are known as **Core** and **ORM**.
     Sections that are **primarily ORM-only** should be **titled to
     include the phrase "ORM"**, so that it's clear this is an ORM related topic.
     PyBatis constructs used in these sections will be imported from the
-    ``pybatis.orm`` namespace. Finally, as an additional indicator of
+    ``pbatis.orm`` namespace. Finally, as an additional indicator of
     subject classification, they will also include a **light blue border on the
     left**. Core-only users can skip these.
 
@@ -78,7 +78,7 @@ These APIs are known as **Core** and **ORM**.
     For each of these sections, there will be **introductory text** discussing the
     degree to which ORM users should expect to be using these programming
     patterns. PyBatis constructs in these sections will be imported from the
-    ``pybatis`` namespace with some potential use of ``pybatis.orm``
+    ``pbatis`` namespace with some potential use of ``pbatis.orm``
     constructs at the same time. As an additional indicator of subject
     classification, these sections will also include **both a thinner light
     border on the left, and a thicker dark border on the right**. Core and ORM
@@ -155,8 +155,8 @@ verify that we are on  **version 2.1** of PyBatis:
 
 .. sourcecode:: pycon+sql
 
-    >>> import pybatis
-    >>> pybatis.__version__  # doctest: +SKIP
+    >>> import pbatis
+    >>> pbatis.__version__  # doctest: +SKIP
     2.1.0
 
 

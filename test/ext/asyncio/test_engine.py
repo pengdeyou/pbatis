@@ -3,55 +3,55 @@ import contextlib
 import inspect as stdlib_inspect
 from unittest.mock import patch
 
-from pybatis import AssertionPool
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import delete
-from pybatis import event
-from pybatis import exc
-from pybatis import func
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import NullPool
-from pybatis import QueuePool
-from pybatis import select
-from pybatis import SingletonThreadPool
-from pybatis import StaticPool
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import text
-from pybatis import true
-from pybatis import union_all
-from pybatis.engine import cursor as _cursor
-from pybatis.ext.asyncio import async_engine_from_config
-from pybatis.ext.asyncio import create_async_engine
-from pybatis.ext.asyncio import create_async_pool_from_url
-from pybatis.ext.asyncio import engine as _async_engine
-from pybatis.ext.asyncio import exc as async_exc
-from pybatis.ext.asyncio import exc as asyncio_exc
-from pybatis.ext.asyncio.base import ReversibleProxy
-from pybatis.ext.asyncio.engine import AsyncConnection
-from pybatis.ext.asyncio.engine import AsyncEngine
-from pybatis.pool import AsyncAdaptedQueuePool
-from pybatis.testing import assertions
-from pybatis.testing import async_test
-from pybatis.testing import combinations
-from pybatis.testing import config
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import eq_regex
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_none
-from pybatis.testing import is_not
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing import ne_
-from pybatis.util import greenlet_spawn
+from pbatis import AssertionPool
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import delete
+from pbatis import event
+from pbatis import exc
+from pbatis import func
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import NullPool
+from pbatis import QueuePool
+from pbatis import select
+from pbatis import SingletonThreadPool
+from pbatis import StaticPool
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import text
+from pbatis import true
+from pbatis import union_all
+from pbatis.engine import cursor as _cursor
+from pbatis.ext.asyncio import async_engine_from_config
+from pbatis.ext.asyncio import create_async_engine
+from pbatis.ext.asyncio import create_async_pool_from_url
+from pbatis.ext.asyncio import engine as _async_engine
+from pbatis.ext.asyncio import exc as async_exc
+from pbatis.ext.asyncio import exc as asyncio_exc
+from pbatis.ext.asyncio.base import ReversibleProxy
+from pbatis.ext.asyncio.engine import AsyncConnection
+from pbatis.ext.asyncio.engine import AsyncEngine
+from pbatis.pool import AsyncAdaptedQueuePool
+from pbatis.testing import assertions
+from pbatis.testing import async_test
+from pbatis.testing import combinations
+from pbatis.testing import config
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import eq_regex
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_none
+from pbatis.testing import is_not
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing import ne_
+from pbatis.util import greenlet_spawn
 
 
 class AsyncFixture:
@@ -365,7 +365,7 @@ class AsyncEngineTest(EngineFixture):
             pool_connection = await conn.get_raw_connection()
             return pool_connection
 
-        from pybatis.util.concurrency import await_
+        from pbatis.util.concurrency import await_
 
         pool_connection = await_(go())
 
@@ -385,7 +385,7 @@ class AsyncEngineTest(EngineFixture):
             # not using expect_warnings() here because we also want to do a
             # negative test for warnings, and we want to absolutely make sure
             # the thing here that emits the warning is the correct path
-            from pybatis.pool.base import _finalize_fairy
+            from pbatis.pool.base import _finalize_fairy
 
             with (
                 mock.patch.object(
@@ -393,7 +393,7 @@ class AsyncEngineTest(EngineFixture):
                     "do_rollback",
                     mock.Mock(side_effect=Exception("can't run rollback")),
                 ),
-                mock.patch("pybatis.util.warn") as m,
+                mock.patch("pbatis.util.warn") as m,
             ):
                 _finalize_fairy(
                     None,
@@ -422,7 +422,7 @@ class AsyncEngineTest(EngineFixture):
             # so it's impossible right now to have this warning "raise".
             # for now, test by using mock.patch
 
-            with mock.patch("pybatis.util.warn") as m:
+            with mock.patch("pbatis.util.warn") as m:
                 pool_connection.close()
 
             eq_(m.mock_calls, [])
@@ -824,10 +824,10 @@ class AsyncEngineTest(EngineFixture):
 
     def test_async_engine_from_config(self):
         config = {
-            "pybatis.url": testing.db.url.render_as_string(
+            "pbatis.url": testing.db.url.render_as_string(
                 hide_password=False
             ),
-            "pybatis.echo": "true",
+            "pbatis.echo": "true",
         }
         engine = async_engine_from_config(config)
         assert engine.url == testing.db.url
@@ -884,7 +884,7 @@ class AsyncEngineTest(EngineFixture):
         all the other arguments passed to ``.connect()``.  This functionality
         is not currently used, however was decided that the creator should
         internally work this way for improved flexibility; see
-        https://gitee.com/pybatis/pybatis-plus/issues/8215#issuecomment-1181791539.
+        https://gitee.com/pbatis/PBatis/issues/8215#issuecomment-1181791539.
         That contract is tested here.
 
         """  # noqa: E501
@@ -980,7 +980,7 @@ class AsyncCreatePoolTest(fixtures.TestBase):
     @config.fixture
     def mock_create(self):
         with patch(
-            "pybatis.ext.asyncio.engine._create_pool_from_url",
+            "pbatis.ext.asyncio.engine._create_pool_from_url",
         ) as p:
             yield p
 

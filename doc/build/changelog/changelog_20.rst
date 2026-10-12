@@ -1746,7 +1746,7 @@
         :tags: bug, typing
         :tickets: 12588
 
-        Removed ``__getattr__()`` rule from ``pybatis/__init__.py`` that
+        Removed ``__getattr__()`` rule from ``pbatis/__init__.py`` that
         appeared to be trying to correct for a previous typographical error in the
         imports. This rule interferes with type checking and is removed.
 
@@ -3465,7 +3465,7 @@
         :tags: bug, typing
         :tickets: 10801, 10818
 
-        Fixed regressions caused by typing added to the ``pybatis.sql.functions``
+        Fixed regressions caused by typing added to the ``pbatis.sql.functions``
         module in version 2.0.24, as part of :ticket:`6810`:
 
         * Further enhancements to pep-484 typing to allow SQL functions from
@@ -3633,7 +3633,7 @@
        :tags: bug, typing
        :tickets: 6810
 
-       Completed pep-484 typing for the ``pybatis.sql.functions`` module.
+       Completed pep-484 typing for the ``pbatis.sql.functions`` module.
        :func:`_sql.select` constructs made against ``func`` elements should now
        have filled-in return types.
 
@@ -3777,7 +3777,7 @@
 
         Removed unused placeholder method :meth:`.TypeEngine.compare_against_backend`
         This method was used by very old versions of Alembic.
-        See https://gitee.com/pybatis/alembic/issues/1293 for details.
+        See https://gitee.com/pbatis/alembic/issues/1293 for details.
 
     .. change::
         :tags: bug, orm
@@ -4140,7 +4140,7 @@
         :tickets: 10321
 
         Fixed very old issue where the full extent of PyBatis modules, including
-        ``pybatis.testing.fixtures``, could not be imported outside of a pytest
+        ``pbatis.testing.fixtures``, could not be imported outside of a pytest
         run. This suits inspection utilities such as ``pkgutil`` that attempt to
         import all installed modules in all packages.
 
@@ -4475,7 +4475,7 @@
         :tickets: 10054
 
         Improved typing when using standalone operator functions from
-        ``pybatis.sql.operators`` such as ``pybatis.sql.operators.eq``.
+        ``pbatis.sql.operators`` such as ``pbatis.sql.operators.eq``.
 
     .. change::
         :tags: usecase, mariadb, reflection
@@ -4894,7 +4894,7 @@
 
 
         Generalized the MSSQL :func:`_sql.try_cast` function into the
-        ``pybatis.`` import namespace so that it may be implemented by third
+        ``pbatis.`` import namespace so that it may be implemented by third
         party dialects as well. Within PyBatis, the :func:`_sql.try_cast`
         function remains a SQL Server-only construct that will raise
         :class:`.CompileError` if used with backends that don't support it.
@@ -5685,7 +5685,7 @@
           :tickets: 9442
 
           Modifications to the base PostgreSQL dialect to allow for better integration with the
-          pybatis-redshift third party dialect for PyBatis 2.0. Pull request courtesy
+          pbatis-redshift third party dialect for PyBatis 2.0. Pull request courtesy
           matthewgdv.
 
 .. changelog::
@@ -5998,7 +5998,7 @@
         :tags: bug, ext, regression
         :tickets: 9380
 
-        Fixed regression caused by typing added to ``pybatis.ext.mutable`` for
+        Fixed regression caused by typing added to ``pbatis.ext.mutable`` for
         :ticket:`8667`, where the semantics of the ``.pop()`` method changed such
         that the method was non-working. Pull request courtesy Nils Philippsen.
 
@@ -6007,7 +6007,7 @@
         :tickets: 9390
 
         Restore the :func:`.nullslast` and :func:`.nullsfirst` legacy functions
-        into the ``pybatis`` import namespace. Previously, the newer
+        into the ``pbatis`` import namespace. Previously, the newer
         :func:`.nulls_last` and :func:`.nulls_first` functions were available, but
         the legacy ones were inadvertently removed.
 
@@ -6752,7 +6752,7 @@
         :tags: bug, typing
         :tickets: 9096
 
-        Fixes to the annotations within the ``pybatis.ext.hybrid`` extension for
+        Fixes to the annotations within the ``pbatis.ext.hybrid`` extension for
         more effective typing of user-defined methods. The typing now uses
         :pep:`612` features, now supported by recent versions of Mypy, to maintain
         argument signatures for :class:`.hybrid_method`. Return values for hybrid
@@ -6902,8 +6902,8 @@
         :tickets: 6810, 9025
 
         pep-484 typing has been completed for the
-        ``pybatis.ext.horizontal_shard`` extension as well as the
-        ``pybatis.orm.events`` module. Thanks to Gleb Kisenkov for their
+        ``pbatis.ext.horizontal_shard`` extension as well as the
+        ``pbatis.orm.events`` module. Thanks to Gleb Kisenkov for their
         efforts.
 
 
@@ -7234,7 +7234,7 @@
         :tags: bug, typing
         :tickets: 8667, 6810
 
-        The ``pybatis.ext.mutable`` extension and ``pybatis.ext.automap``
+        The ``pbatis.ext.mutable`` extension and ``pbatis.ext.automap``
         extensions are now fully pep-484 typed. Huge thanks to Gleb Kisenkov for
         their efforts on this.
 
@@ -7479,7 +7479,7 @@
 
         Fixed regression in 2.0.0b3 caused by :ticket:`8759` where indicating the
         :class:`.Mapped` name using a qualified name such as
-        ``pybatis.orm.Mapped`` would fail to be recognized by Declarative as
+        ``pbatis.orm.Mapped`` would fail to be recognized by Declarative as
         indicating the :class:`.Mapped` construct.
 
     .. change::
@@ -7523,7 +7523,7 @@
         :func:`_orm.relationship`, as well as the name of the :class:`_orm.Mapped`
         symbol itself, to be different names than their direct class name, to
         support scenarios such as where :class:`_orm.Mapped` is imported as
-        ``from pybatis.orm import Mapped as M``, or where related class names
+        ``from pbatis.orm import Mapped as M``, or where related class names
         are imported with an alternate name in a similar fashion. Additionally, a
         target class name given as the lead argument for :func:`_orm.relationship`
         will always supersede the name given in the left hand annotation, so that
@@ -7540,7 +7540,7 @@
         Declarative without raising an error and without being interpreted in an
         ORM runtime context. Additionally improved the error message generated when
         this condition is detected, and added more documentation for how this
-        situation should be handled. Unfortunately the 1.4 WARN_PYBATIS_20
+        situation should be handled. Unfortunately the 1.4 WARN_PBATIS_20
         migration warning cannot detect this particular configurational issue at
         runtime with its current architecture.
 
@@ -8092,7 +8092,7 @@
           :class:`.Table`, and from all DDL/DML/DQL elements that previously could
           refer to a "bound engine"
 
-        * The standalone ``pybatis.orm.mapper()`` function is removed; all
+        * The standalone ``pbatis.orm.mapper()`` function is removed; all
           classical mapping should be done through the
           :meth:`_orm.registry.map_imperatively` method of :class:`_orm.registry`.
 
@@ -8754,7 +8754,7 @@
 
         Added :class:`.Double`, :class:`.DOUBLE`,
         :class:`_sqltypes.DOUBLE_PRECISION`
-        datatypes to the base ``pybatis.`` module namespace, for explicit use of
+        datatypes to the base ``pbatis.`` module namespace, for explicit use of
         double/double precision as well as generic "double" datatypes. Use
         :class:`.Double` for generic support that will resolve to DOUBLE/DOUBLE
         PRECISION/FLOAT as needed for different backends.
@@ -8875,8 +8875,8 @@
         :tags: removed, engine
         :tickets: 7258
 
-        Removed legacy and deprecated package ``pybatis.databases``.
-        Please use ``pybatis.dialects`` instead.
+        Removed legacy and deprecated package ``pbatis.databases``.
+        Please use ``pbatis.dialects`` instead.
 
     .. change::
         :tags: usecase, schema

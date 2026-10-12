@@ -1,8 +1,8 @@
 import os
 from pathlib import Path
 
-from pybatis import testing
-from pybatis.testing import fixtures
+from pbatis import testing
+from pbatis.testing import fixtures
 
 
 class MypyPlainTest(fixtures.MypyTest):

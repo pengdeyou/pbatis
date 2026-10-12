@@ -10,7 +10,7 @@ import contextlib
 import operator
 import re
 
-import pybatis as sa
+import pbatis as sa
 from .. import config
 from .. import engines
 from .. import eq_
@@ -62,7 +62,7 @@ class OneConnectionTablesTest(fixtures.TablesTest):
         # this will also have to disable that server reset from
         # happening
         if config.requirements.independent_connections.enabled:
-            from pybatis import pool
+            from pbatis import pool
 
             return engines.testing_engine(
                 options=dict(poolclass=pool.StaticPool, scope="class"),

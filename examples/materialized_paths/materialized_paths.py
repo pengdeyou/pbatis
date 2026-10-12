@@ -27,19 +27,19 @@ descendants and changing the prefix.
 
 """
 
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import func
-from pybatis import Integer
-from pybatis import select
-from pybatis import String
-from pybatis.dialects.postgresql import ARRAY
-from pybatis.ext.declarative import declarative_base
-from pybatis.orm import foreign
-from pybatis.orm import relationship
-from pybatis.orm import remote
-from pybatis.orm import Session
-from pybatis.sql.expression import cast
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import func
+from pbatis import Integer
+from pbatis import select
+from pbatis import String
+from pbatis.dialects.postgresql import ARRAY
+from pbatis.ext.declarative import declarative_base
+from pbatis.orm import foreign
+from pbatis.orm import relationship
+from pbatis.orm import remote
+from pbatis.orm import Session
+from pbatis.sql.expression import cast
 
 Base = declarative_base()
 

@@ -621,7 +621,7 @@ class _PostUpdateAll(_PostSortRec):
         self.isdelete = isdelete
         self.sort_key = ("PostUpdateAll", mapper._sort_key, isdelete)
 
-    @util.preload_module("pybatis.orm.persistence")
+    @util.preload_module("pbatis.orm.persistence")
     def execute(self, uow):
         persistence = util.preloaded.orm_persistence
         states, cols = uow.post_update_states[self.mapper]
@@ -638,7 +638,7 @@ class _SaveUpdateAll(_PostSortRec):
         self.sort_key = ("SaveUpdateAll", mapper._sort_key)
         assert mapper is mapper.base_mapper
 
-    @util.preload_module("pybatis.orm.persistence")
+    @util.preload_module("pbatis.orm.persistence")
     def execute(self, uow):
         util.preloaded.orm_persistence._save_obj(
             self.mapper,
@@ -675,7 +675,7 @@ class _DeleteAll(_PostSortRec):
         self.sort_key = ("DeleteAll", mapper._sort_key)
         assert mapper is mapper.base_mapper
 
-    @util.preload_module("pybatis.orm.persistence")
+    @util.preload_module("pbatis.orm.persistence")
     def execute(self, uow):
         util.preloaded.orm_persistence._delete_obj(
             self.mapper,
@@ -748,7 +748,7 @@ class _SaveUpdateState(_PostSortRec):
         self.mapper = state.mapper.base_mapper
         self.sort_key = ("ProcessState", self.mapper._sort_key)
 
-    @util.preload_module("pybatis.orm.persistence")
+    @util.preload_module("pbatis.orm.persistence")
     def execute_aggregate(self, uow, recs):
         persistence = util.preloaded.orm_persistence
         cls_ = self.__class__
@@ -776,7 +776,7 @@ class _DeleteState(_PostSortRec):
         self.mapper = state.mapper.base_mapper
         self.sort_key = ("DeleteState", self.mapper._sort_key)
 
-    @util.preload_module("pybatis.orm.persistence")
+    @util.preload_module("pbatis.orm.persistence")
     def execute_aggregate(self, uow, recs):
         persistence = util.preloaded.orm_persistence
         cls_ = self.__class__

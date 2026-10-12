@@ -1,13 +1,13 @@
 from decimal import Decimal
 from typing import assert_type
 
-from pybatis import Column
-from pybatis import Float
-from pybatis import JSON
-from pybatis import Numeric
-from pybatis import Select
-from pybatis import select
-from pybatis.sql.sqltypes import _JSON_VALUE
+from pbatis import Column
+from pbatis import Float
+from pbatis import JSON
+from pbatis import Numeric
+from pbatis import Select
+from pbatis import select
+from pbatis.sql.sqltypes import _JSON_VALUE
 
 assert_type(Float(), Float[float])
 assert_type(Float(asdecimal=True), Float[Decimal])

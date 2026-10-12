@@ -6,7 +6,7 @@
 # the MIT License: https://www.opensource.org/licenses/mit-license.php
 # mypy: allow-untyped-calls
 #
-# allow-untyped-calls is for pybatis.testing.config, which is itself
+# allow-untyped-calls is for pbatis.testing.config, which is itself
 # not typed.
 
 
@@ -232,7 +232,7 @@ def function_call_count(
 
     """
 
-    from pybatis.util import decorator
+    from pbatis.util import decorator
 
     @decorator
     def wrap(fn: Callable[..., Any], *args: Any, **kw: Any) -> Any:

@@ -1,12 +1,12 @@
 from typing import Any
 from typing import assert_type
 
-from pybatis import column
-from pybatis import ColumnElement
-from pybatis import Integer
-from pybatis import literal
-from pybatis import table
-from pybatis.sql.expression import ColumnClause
+from pbatis import column
+from pbatis import ColumnElement
+from pbatis import Integer
+from pbatis import literal
+from pbatis import table
+from pbatis.sql.expression import ColumnClause
 
 
 def test_col_accessors() -> None:

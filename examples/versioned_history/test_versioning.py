@@ -4,34 +4,34 @@ module functions."""
 import unittest
 import warnings
 
-from pybatis import Boolean
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import ForeignKey
-from pybatis import ForeignKeyConstraint
-from pybatis import Index
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import join
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import UniqueConstraint
-from pybatis.orm import clear_mappers
-from pybatis.orm import column_property
-from pybatis.orm import declarative_base
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import deferred
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.testing import assert_raises
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import eq_ignore_whitespace
-from pybatis.testing import is_
-from pybatis.testing import ne_
-from pybatis.testing.entities import ComparableEntity
+from pbatis import Boolean
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import ForeignKey
+from pbatis import ForeignKeyConstraint
+from pbatis import Index
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import join
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import UniqueConstraint
+from pbatis.orm import clear_mappers
+from pbatis.orm import column_property
+from pbatis.orm import declarative_base
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import deferred
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.testing import assert_raises
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import eq_ignore_whitespace
+from pbatis.testing import is_
+from pbatis.testing import ne_
+from pbatis.testing.entities import ComparableEntity
 from .history_meta import Versioned
 from .history_meta import versioned_session
 

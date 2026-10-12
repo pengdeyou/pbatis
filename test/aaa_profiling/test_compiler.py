@@ -1,14 +1,14 @@
-from pybatis import Column
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis.engine import default
-from pybatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import fixtures
-from pybatis.testing import profiling
+from pbatis import Column
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis.engine import default
+from pbatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import fixtures
+from pbatis.testing import profiling
 
 t1 = t2 = None
 
@@ -48,7 +48,7 @@ class CompileTest(fixtures.TestBase, AssertsExecutionResults):
         for t in (t1, t2):
             for c in t.c:
                 c.type._type_affinity
-        from pybatis.sql import sqltypes
+        from pbatis.sql import sqltypes
 
         for t in list(sqltypes._type_map.values()):
             t._type_affinity

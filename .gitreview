@@ -1,7 +1,7 @@
 [gerrit]
-host=ssh.gerrit.pybatis.org
-project=pybatis/pybatis
+host=ssh.gerrit.pbatis.org
+project=pbatis/pbatis
 defaultbranch=main
 
 # non-standard config, used by publishthing
-httphost=gerrit.pybatis.org
+httphost=gerrit.pbatis.org

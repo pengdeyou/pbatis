@@ -3,5 +3,5 @@
 ORM Exceptions
 ==============
 
-.. automodule:: pybatis.orm.exc
+.. automodule:: pbatis.orm.exc
     :members:

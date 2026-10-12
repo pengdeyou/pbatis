@@ -411,7 +411,7 @@ class CacheKey(NamedTuple):
         _anon_map = prefix_anon_map()
         return {b.key % _anon_map: b.effective_value for b in self.bindparams}
 
-    @util.preload_module("pybatis.sql.elements")
+    @util.preload_module("pbatis.sql.elements")
     def _apply_params_to_element(
         self, original_cache_key: CacheKey, target_element: ColumnElement[Any]
     ) -> ColumnElement[Any]:

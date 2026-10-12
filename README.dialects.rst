@@ -17,7 +17,7 @@ been enhanced, so that a dialect can also be "plugged in" at runtime.
 
 On the testing side, PyBatis includes a "dialect compliance
 suite" that is usable by third party libraries, in the source tree
-at ``lib/pybatis/testing/suite``.   There's no need for a third party
+at ``lib/pbatis/testing/suite``.   There's no need for a third party
 dialect to run through PyBatis's full testing suite, as a large portion of
 these tests do not have dialect-sensitive functionality.  The "dialect
 compliance suite" should be viewed as the primary target for new dialects.
@@ -30,10 +30,10 @@ The file structure of a dialect is typically similar to the following:
 
 .. sourcecode:: text
 
-    pybatis-<dialect>/
+    pbatis-<dialect>/
                          setup.py
                          setup.cfg
-                         pybatis_<dialect>/
+                         pbatis_<dialect>/
                                               __init__.py
                                               base.py
                                               <dbapi>.py
@@ -46,7 +46,7 @@ The file structure of a dialect is typically similar to the following:
                                               ...
 
 An example of this structure can be seen in the MS Access dialect at
-https://gitee.com/gordthompson/pybatis-access .
+https://gitee.com/gordthompson/pbatis-access .
 
 Key aspects of this file layout include:
 
@@ -54,8 +54,8 @@ Key aspects of this file layout include:
   dialect to be usable from create_engine(), e.g.::
 
         entry_points = {
-            "pybatis.dialects": [
-                "access.pyodbc = pybatis_access.pyodbc:AccessDialect_pyodbc",
+            "pbatis.dialects": [
+                "access.pyodbc = pbatis_access.pyodbc:AccessDialect_pyodbc",
             ]
         }
 
@@ -74,7 +74,7 @@ Key aspects of this file layout include:
     python_files=test/*test_*.py
 
     [sqla_testing]
-    requirement_cls=pybatis_access.requirements:Requirements
+    requirement_cls=pbatis_access.requirements:Requirements
     profile_file=test/profiles.txt
 
     [db]
@@ -93,14 +93,14 @@ Key aspects of this file layout include:
   your dialect to be present without any explicit setup.py step needed.
   The other portion invokes PyBatis's pytest plugin::
 
-    from pybatis.dialects import registry
+    from pbatis.dialects import registry
     import pytest
 
-    registry.register("access.pyodbc", "pybatis_access.pyodbc", "AccessDialect_pyodbc")
+    registry.register("access.pyodbc", "pbatis_access.pyodbc", "AccessDialect_pyodbc")
 
-    pytest.register_assert_rewrite("pybatis.testing.assertions")
+    pytest.register_assert_rewrite("pbatis.testing.assertions")
 
-    from pybatis.testing.plugin.pytestplugin import *
+    from pbatis.testing.plugin.pytestplugin import *
 
   Where above, the ``registry`` module, introduced in PyBatis 0.8, provides
   an in-Python means of installing the dialect entrypoint(s) without the use
@@ -127,11 +127,11 @@ Key aspects of this file layout include:
   the RETURNING construct but does not support nullable boolean
   columns might look like this::
 
-      # pybatis_access/requirements.py
+      # pbatis_access/requirements.py
 
-      from pybatis.testing.requirements import SuiteRequirements
+      from pbatis.testing.requirements import SuiteRequirements
 
-      from pybatis.testing import exclusions
+      from pbatis.testing import exclusions
 
 
       class Requirements(SuiteRequirements):
@@ -146,7 +146,7 @@ Key aspects of this file layout include:
               return exclusions.open()
 
   The ``SuiteRequirements`` class in
-  ``pybatis.testing.requirements`` contains a large number of
+  ``pbatis.testing.requirements`` contains a large number of
   requirements rules, which attempt to have reasonable defaults. The
   tests will report on those requirements found as they are run.
 
@@ -157,9 +157,9 @@ Key aspects of this file layout include:
 
   .. sourcecode:: text
 
-    cd /path/to/pybatis
+    cd /path/to/pbatis
     pytest -v \
-      --requirements pybatis_access.requirements:Requirements \
+      --requirements pbatis_access.requirements:Requirements \
       --dburi access+pyodbc://admin@access_test
 
 * test_suite.py - Finally, the ``test_suite.py`` module represents a
@@ -168,9 +168,9 @@ Key aspects of this file layout include:
 
       # test/test_suite.py
 
-      from pybatis.testing.suite import *
+      from pbatis.testing.suite import *
 
-  That's all that's needed - the ``pybatis.testing.suite`` package
+  That's all that's needed - the ``pbatis.testing.suite`` package
   contains an ever expanding series of tests, most of which should be
   annotated with specific requirement decorators so that they can be
   fully controlled.  In the case that the decorators are not covering
@@ -178,9 +178,9 @@ Key aspects of this file layout include:
   In the example below, the Access dialect test suite overrides the
   ``get_huge_int()`` test::
 
-      from pybatis.testing.suite import *
+      from pbatis.testing.suite import *
 
-      from pybatis.testing.suite import IntegerTest as _IntegerTest
+      from pbatis.testing.suite import IntegerTest as _IntegerTest
 
 
       class IntegerTest(_IntegerTest):

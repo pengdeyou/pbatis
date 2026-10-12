@@ -1,13 +1,13 @@
 """Test the TString construct in ORM context for Python 3.14+
 template strings."""
 
-from pybatis import Integer
-from pybatis import select
-from pybatis import String
-from pybatis import tstring
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing.assertions import eq_
-from pybatis.testing.fixtures import fixture_session
+from pbatis import Integer
+from pbatis import select
+from pbatis import String
+from pbatis import tstring
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing.assertions import eq_
+from pbatis.testing.fixtures import fixture_session
 from test.orm import _fixtures
 
 

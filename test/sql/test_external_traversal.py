@@ -2,52 +2,52 @@ import pickle
 import re
 from unittest import mock
 
-from pybatis import and_
-from pybatis import bindparam
-from pybatis import case
-from pybatis import Column
-from pybatis import exc
-from pybatis import extract
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Integer
-from pybatis import join
-from pybatis import literal
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import null
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import text
-from pybatis import true
-from pybatis import tuple_
-from pybatis import union
-from pybatis.sql import ClauseElement
-from pybatis.sql import column
-from pybatis.sql import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.sql import operators
-from pybatis.sql import table
-from pybatis.sql import util as sql_util
-from pybatis.sql import visitors
-from pybatis.sql.elements import _clone
-from pybatis.sql.expression import _from_objects
-from pybatis.sql.util import _deep_annotate
-from pybatis.sql.visitors import ClauseVisitor
-from pybatis.sql.visitors import cloned_traverse
-from pybatis.sql.visitors import CloningVisitor
-from pybatis.sql.visitors import ReplacingCloningVisitor
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_not
-from pybatis.testing.assertions import expect_deprecated
-from pybatis.testing.schema import eq_clause_element
+from pbatis import and_
+from pbatis import bindparam
+from pbatis import case
+from pbatis import Column
+from pbatis import exc
+from pbatis import extract
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Integer
+from pbatis import join
+from pbatis import literal
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import null
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import text
+from pbatis import true
+from pbatis import tuple_
+from pbatis import union
+from pbatis.sql import ClauseElement
+from pbatis.sql import column
+from pbatis.sql import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.sql import operators
+from pbatis.sql import table
+from pbatis.sql import util as sql_util
+from pbatis.sql import visitors
+from pbatis.sql.elements import _clone
+from pbatis.sql.expression import _from_objects
+from pbatis.sql.util import _deep_annotate
+from pbatis.sql.visitors import ClauseVisitor
+from pbatis.sql.visitors import cloned_traverse
+from pbatis.sql.visitors import CloningVisitor
+from pbatis.sql.visitors import ReplacingCloningVisitor
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_not
+from pbatis.testing.assertions import expect_deprecated
+from pbatis.testing.schema import eq_clause_element
 
 A = B = t1 = t2 = t3 = table1 = table2 = table3 = table4 = None
 
@@ -173,7 +173,7 @@ class TraversalTest(
         assert struct.is_other(s2)
 
     def test_clone_anon_label(self):
-        from pybatis.sql.elements import Grouping
+        from pbatis.sql.elements import Grouping
 
         c1 = Grouping(literal_column("q"))
         s1 = select(c1)
@@ -350,7 +350,7 @@ class TraversalTest(
 
     def test_visit_name(self):
         # override fns in testlib/schema.py
-        from pybatis import Column
+        from pbatis import Column
 
         class CustomObj(Column):
             pass
@@ -756,7 +756,7 @@ class ClauseTest(fixtures.TestBase, AssertsCompiledSQL):
         t = t.union_all(select(t.c.n + 1).where(t.c.n < 100))
         s = select(func.sum(t.c.n))
 
-        from pybatis.sql.visitors import cloned_traverse
+        from pbatis.sql.visitors import cloned_traverse
 
         cloned = cloned_traverse(s, {}, {})
 
@@ -779,7 +779,7 @@ class ClauseTest(fixtures.TestBase, AssertsCompiledSQL):
         t = t.union_all(select(t.c.n + 1).where(t.c.n < 100))
         s = select(func.sum(t.c.n))
 
-        from pybatis.sql.visitors import cloned_traverse
+        from pbatis.sql.visitors import cloned_traverse
 
         cloned = cloned_traverse(s, {}, {})
 
@@ -2954,7 +2954,7 @@ class ValuesBaseTest(fixtures.TestBase, AssertsCompiledSQL):
         if list(a) != list(b):
             return False
 
-        from pybatis.types import NullType
+        from pbatis.types import NullType
 
         for a_k, a_i in a.items():
             b_i = b[a_k]

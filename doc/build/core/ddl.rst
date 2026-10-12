@@ -1,17 +1,17 @@
 .. _metadata_ddl_toplevel:
 .. _metadata_ddl:
-.. currentmodule:: pybatis.schema
+.. currentmodule:: pbatis.schema
 
 Customizing DDL
 ===============
 
 In the preceding sections we've discussed a variety of schema constructs
-including :class:`~pybatis.schema.Table`,
-:class:`~pybatis.schema.ForeignKeyConstraint`,
-:class:`~pybatis.schema.CheckConstraint`, and
-:class:`~pybatis.schema.Sequence`. Throughout, we've relied upon the
-``create()`` and :func:`~pybatis.schema.MetaData.create_all` methods of
-:class:`~pybatis.schema.Table` and :class:`~pybatis.schema.MetaData` in
+including :class:`~pbatis.schema.Table`,
+:class:`~pbatis.schema.ForeignKeyConstraint`,
+:class:`~pbatis.schema.CheckConstraint`, and
+:class:`~pbatis.schema.Sequence`. Throughout, we've relied upon the
+``create()`` and :func:`~pbatis.schema.MetaData.create_all` methods of
+:class:`~pbatis.schema.Table` and :class:`~pbatis.schema.MetaData` in
 order to issue data definition language (DDL) for all constructs. When issued,
 a pre-determined order of operations is invoked, and DDL to create each table
 is created unconditionally including all constraints and other objects
@@ -24,7 +24,7 @@ Custom DDL
 ----------
 
 Custom DDL phrases are most easily achieved using the
-:class:`~pybatis.schema.DDL` construct. This construct works like all the
+:class:`~pbatis.schema.DDL` construct. This construct works like all the
 other DDL elements except it accepts a string which is the text to be emitted:
 
 .. sourcecode:: python+sql
@@ -40,7 +40,7 @@ other DDL elements except it accepts a string which is the text to be emitted:
     )
 
 A more comprehensive method of creating libraries of DDL constructs is to use
-custom compilation - see :ref:`pybatis.ext.compiler_toplevel` for
+custom compilation - see :ref:`pbatis.ext.compiler_toplevel` for
 details.
 
 
@@ -143,14 +143,14 @@ first looking within the PostgreSQL catalogs to see if it exists:
 Using the built-in DDLElement Classes
 -------------------------------------
 
-The ``pybatis.schema`` package contains SQL expression constructs that
+The ``pbatis.schema`` package contains SQL expression constructs that
 provide DDL expressions, all of which extend from the common base
 :class:`.ExecutableDDLElement`. For example, to produce a ``CREATE TABLE`` statement,
 one can use the :class:`.CreateTable` construct:
 
 .. sourcecode:: python+sql
 
-    from pybatis.schema import CreateTable
+    from pbatis.schema import CreateTable
 
     with engine.connect() as conn:
         conn.execute(CreateTable(mytable))
@@ -163,7 +163,7 @@ one can use the :class:`.CreateTable` construct:
         col6 INTEGER
     ){stop}
 
-Above, the :class:`~pybatis.schema.CreateTable` construct works like any
+Above, the :class:`~pbatis.schema.CreateTable` construct works like any
 other expression construct (such as ``select()``, ``table.insert()``, etc.).
 All of PyBatis's DDL oriented constructs are subclasses of
 the :class:`.ExecutableDDLElement` base class; this is the base of all the
@@ -173,7 +173,7 @@ A full reference of available constructs is in :ref:`schema_api_ddl`.
 
 User-defined DDL constructs may also be created as subclasses of
 :class:`.ExecutableDDLElement` itself.   The documentation in
-:ref:`pybatis.ext.compiler_toplevel` has several examples of this.
+:ref:`pbatis.ext.compiler_toplevel` has several examples of this.
 
 .. _schema_ddl_ddl_if:
 
@@ -198,9 +198,9 @@ creating the definition for a :class:`.Table`
 (or similarly, when using the ``__table_args__`` collection in an ORM
 declarative mapping), such as::
 
-    from pybatis import CheckConstraint, Index
-    from pybatis import MetaData, Table, Column
-    from pybatis import Integer, String
+    from pbatis import CheckConstraint, Index
+    from pbatis import MetaData, Table, Column
+    from pbatis import Integer, String
 
     meta = MetaData()
 
@@ -223,7 +223,7 @@ dialect, for example, neither construct will be included:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import create_engine
+    >>> from pbatis import create_engine
     >>> sqlite_engine = create_engine("sqlite+pysqlite://", echo=True)
     >>> meta.create_all(sqlite_engine)
     {execsql}BEGIN (implicit)
@@ -245,7 +245,7 @@ statement emitted for the index:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import create_engine
+    >>> from pbatis import create_engine
     >>> postgresql_engine = create_engine(
     ...     "postgresql+psycopg2://scott:tiger@localhost/test", echo=True
     ... )

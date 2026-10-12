@@ -15,112 +15,112 @@ import decimal
 import re
 from typing import TYPE_CHECKING
 
-from pybatis import alias
-from pybatis import and_
-from pybatis import asc
-from pybatis import bindparam
-from pybatis import Boolean
-from pybatis import case
-from pybatis import cast
-from pybatis import CheckConstraint
-from pybatis import Column
-from pybatis import Date
-from pybatis import desc
-from pybatis import distinct
-from pybatis import Enum
-from pybatis import exc
-from pybatis import except_
-from pybatis import exists
-from pybatis import Float
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Index
-from pybatis import insert
-from pybatis import insert_sentinel
-from pybatis import Integer
-from pybatis import intersect
-from pybatis import join
-from pybatis import literal
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import not_
-from pybatis import null
-from pybatis import nulls_first
-from pybatis import nulls_last
-from pybatis import nullsfirst
-from pybatis import nullslast
-from pybatis import Numeric
-from pybatis import or_
-from pybatis import OrderByList
-from pybatis import outerjoin
-from pybatis import over
-from pybatis import schema
-from pybatis import select
-from pybatis import Sequence
-from pybatis import sql
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import Text
-from pybatis import text
-from pybatis import TIMESTAMP
-from pybatis import true
-from pybatis import try_cast
-from pybatis import tuple_
-from pybatis import type_coerce
-from pybatis import types
-from pybatis import union
-from pybatis import union_all
-from pybatis import update
-from pybatis import util
-from pybatis.dialects import mssql
-from pybatis.dialects import mysql
-from pybatis.dialects import oracle
-from pybatis.dialects import postgresql
-from pybatis.dialects import sqlite
-from pybatis.dialects.postgresql.base import PGCompiler
-from pybatis.dialects.postgresql.base import PGDialect
-from pybatis.engine import default
-from pybatis.ext.compiler import compiles
-from pybatis.sql import column
-from pybatis.sql import compiler
-from pybatis.sql import elements
-from pybatis.sql import label
-from pybatis.sql import operators
-from pybatis.sql import table
-from pybatis.sql import util as sql_util
-from pybatis.sql.elements import BooleanClauseList
-from pybatis.sql.elements import ColumnElement
-from pybatis.sql.elements import CompilerColumnElement
-from pybatis.sql.elements import FrameClause
-from pybatis.sql.elements import FrameClauseType
-from pybatis.sql.elements import Grouping
-from pybatis.sql.expression import ClauseElement
-from pybatis.sql.expression import ClauseList
-from pybatis.sql.expression import ColumnClause
-from pybatis.sql.expression import TableClause
-from pybatis.sql.selectable import LABEL_STYLE_NONE
-from pybatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import eq_ignore_whitespace
-from pybatis.testing import expect_deprecated
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_none
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing import ne_
-from pybatis.testing import Variation
-from pybatis.testing.schema import pep435_enum
-from pybatis.types import UserDefinedType
+from pbatis import alias
+from pbatis import and_
+from pbatis import asc
+from pbatis import bindparam
+from pbatis import Boolean
+from pbatis import case
+from pbatis import cast
+from pbatis import CheckConstraint
+from pbatis import Column
+from pbatis import Date
+from pbatis import desc
+from pbatis import distinct
+from pbatis import Enum
+from pbatis import exc
+from pbatis import except_
+from pbatis import exists
+from pbatis import Float
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Index
+from pbatis import insert
+from pbatis import insert_sentinel
+from pbatis import Integer
+from pbatis import intersect
+from pbatis import join
+from pbatis import literal
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import not_
+from pbatis import null
+from pbatis import nulls_first
+from pbatis import nulls_last
+from pbatis import nullsfirst
+from pbatis import nullslast
+from pbatis import Numeric
+from pbatis import or_
+from pbatis import OrderByList
+from pbatis import outerjoin
+from pbatis import over
+from pbatis import schema
+from pbatis import select
+from pbatis import Sequence
+from pbatis import sql
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import Text
+from pbatis import text
+from pbatis import TIMESTAMP
+from pbatis import true
+from pbatis import try_cast
+from pbatis import tuple_
+from pbatis import type_coerce
+from pbatis import types
+from pbatis import union
+from pbatis import union_all
+from pbatis import update
+from pbatis import util
+from pbatis.dialects import mssql
+from pbatis.dialects import mysql
+from pbatis.dialects import oracle
+from pbatis.dialects import postgresql
+from pbatis.dialects import sqlite
+from pbatis.dialects.postgresql.base import PGCompiler
+from pbatis.dialects.postgresql.base import PGDialect
+from pbatis.engine import default
+from pbatis.ext.compiler import compiles
+from pbatis.sql import column
+from pbatis.sql import compiler
+from pbatis.sql import elements
+from pbatis.sql import label
+from pbatis.sql import operators
+from pbatis.sql import table
+from pbatis.sql import util as sql_util
+from pbatis.sql.elements import BooleanClauseList
+from pbatis.sql.elements import ColumnElement
+from pbatis.sql.elements import CompilerColumnElement
+from pbatis.sql.elements import FrameClause
+from pbatis.sql.elements import FrameClauseType
+from pbatis.sql.elements import Grouping
+from pbatis.sql.expression import ClauseElement
+from pbatis.sql.expression import ClauseList
+from pbatis.sql.expression import ColumnClause
+from pbatis.sql.expression import TableClause
+from pbatis.sql.selectable import LABEL_STYLE_NONE
+from pbatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import eq_ignore_whitespace
+from pbatis.testing import expect_deprecated
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_none
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing import ne_
+from pbatis.testing import Variation
+from pbatis.testing.schema import pep435_enum
+from pbatis.types import UserDefinedType
 
 if TYPE_CHECKING:
-    from pybatis import Select
+    from pbatis import Select
 
 
 table1 = table(
@@ -3576,7 +3576,7 @@ class SelectTest(fixtures.TestBase, AssertsCompiledSQL):
             )
 
     def test_over_within_group(self):
-        from pybatis import within_group
+        from pbatis import within_group
 
         stmt = select(
             table1.c.myid,
@@ -5707,7 +5707,7 @@ class BindParameterTest(AssertsCompiledSQL, fixtures.TestBase):
 
         The main test for actual known characters passing through for bound
         params is in
-        pybatis.testing.suite.test_dialect.DifficultParametersTest.
+        pbatis.testing.suite.test_dialect.DifficultParametersTest.
 
         """
         dialect = default.DefaultDialect()
@@ -6280,20 +6280,20 @@ class CompileUXTest(fixtures.TestBase):
 
 class UnsupportedTest(fixtures.TestBase):
     def test_unsupported_element_str_visit_name(self):
-        from pybatis.sql.expression import ClauseElement
+        from pbatis.sql.expression import ClauseElement
 
         class SomeElement(ClauseElement):
             __visit_name__ = "some_element"
 
         assert_raises_message(
             exc.UnsupportedCompilationError,
-            r"Compiler <pybatis.sql.compiler.StrSQLCompiler .*"
+            r"Compiler <pbatis.sql.compiler.StrSQLCompiler .*"
             r"can't render element of type <class '.*SomeElement'>",
             SomeElement().compile,
         )
 
     def test_unsupported_element_meth_visit_name(self):
-        from pybatis.sql.expression import ClauseElement
+        from pbatis.sql.expression import ClauseElement
 
         def go():
             class SomeElement(ClauseElement):
@@ -6322,7 +6322,7 @@ class UnsupportedTest(fixtures.TestBase):
             schema.CreateTable(t).compile(dialect=sqlite.dialect())
 
     def test_unsupported_operator(self):
-        from pybatis.sql.expression import BinaryExpression
+        from pbatis.sql.expression import BinaryExpression
 
         def myop(x, y):
             pass
@@ -6330,7 +6330,7 @@ class UnsupportedTest(fixtures.TestBase):
         binary = BinaryExpression(column("foo"), column("bar"), myop)
         assert_raises_message(
             exc.UnsupportedCompilationError,
-            r"Compiler <pybatis.sql.compiler.StrSQLCompiler .*"
+            r"Compiler <pbatis.sql.compiler.StrSQLCompiler .*"
             r"can't render element of type <function.*",
             binary.compile,
         )
@@ -6463,7 +6463,7 @@ class StringifySpecialTest(fixtures.TestBase):
             return "widget"
 
         with mock.patch(
-            "pybatis.dialects.sqlite.base.SQLiteCompiler.visit_widget",
+            "pbatis.dialects.sqlite.base.SQLiteCompiler.visit_widget",
             visit_widget,
             create=True,
         ):
@@ -6481,7 +6481,7 @@ class StringifySpecialTest(fixtures.TestBase):
             return "widget"
 
         with mock.patch(
-            "pybatis.dialects.sqlite.base.SQLiteCompiler.visit_widget",
+            "pbatis.dialects.sqlite.base.SQLiteCompiler.visit_widget",
             visit_widget,
             create=True,
         ):
@@ -6493,7 +6493,7 @@ class StringifySpecialTest(fixtures.TestBase):
             "my_table", column("id"), column("data"), column("user_email")
         )
 
-        from pybatis.dialects.postgresql import insert
+        from pbatis.dialects.postgresql import insert
 
         insert_stmt = insert(my_table).values(
             id="some_existing_id", data="inserted value"
@@ -6531,7 +6531,7 @@ class StringifySpecialTest(fixtures.TestBase):
             return f"widget {self.process(bindparam('q'), **kw)}"
 
         with mock.patch(
-            "pybatis.dialects.sqlite.base.SQLiteCompiler.visit_widget",
+            "pbatis.dialects.sqlite.base.SQLiteCompiler.visit_widget",
             visit_widget,
             create=True,
         ):
@@ -6539,7 +6539,7 @@ class StringifySpecialTest(fixtures.TestBase):
 
     def test_within_group(self):
         # stringify of these was supported anyway by defaultdialect.
-        from pybatis import within_group
+        from pbatis import within_group
 
         stmt = select(
             table1.c.myid,
@@ -6607,7 +6607,7 @@ class StringifySpecialTest(fixtures.TestBase):
             "my_table", column("id"), column("data"), column("user_email")
         )
 
-        from pybatis.dialects.postgresql import insert
+        from pbatis.dialects.postgresql import insert
 
         insert_stmt = insert(my_table).values(
             id="some_existing_id", data="inserted value"
@@ -6623,7 +6623,7 @@ class StringifySpecialTest(fixtures.TestBase):
         )
 
     def test_dialect_specific_ddl(self):
-        from pybatis.dialects.postgresql import ExcludeConstraint
+        from pbatis.dialects.postgresql import ExcludeConstraint
 
         m = MetaData()
         tbl = Table("testtbl", m, Column("room", Integer, primary_key=True))
@@ -8179,7 +8179,7 @@ class ResultMapTest(fixtures.TestBase):
         )
 
     def test_nested_api(self):
-        from pybatis.engine.cursor import CursorResultMetaData
+        from pbatis.engine.cursor import CursorResultMetaData
 
         stmt2 = select(table2).subquery()
 

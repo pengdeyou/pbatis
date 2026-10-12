@@ -1,7 +1,7 @@
 Column Elements and Expressions
 ===============================
 
-.. currentmodule:: pybatis.sql.expression
+.. currentmodule:: pbatis.sql.expression
 
 The expression API consists of a series of classes each of which represents a
 specific lexical element within a SQL string.  Composed together
@@ -19,7 +19,7 @@ is placed in the FROM clause of a SELECT statement.
 Column Element Foundational Constructors
 -----------------------------------------
 
-Standalone functions imported from the ``pybatis`` namespace which are
+Standalone functions imported from the ``pbatis`` namespace which are
 used when building up PyBatis Expression Language constructs.
 
 .. autofunction:: aggregate_order_by
@@ -238,7 +238,7 @@ The classes here are generated using the constructors listed at
 .. autoclass:: WithinGroup
    :members:
 
-.. autoclass:: pybatis.sql.elements.WrapsColumnExpression
+.. autoclass:: pbatis.sql.elements.WrapsColumnExpression
    :members:
 
 .. autoclass:: True_
@@ -253,10 +253,10 @@ The classes here are generated using the constructors listed at
 Column Element Typing Utilities
 -------------------------------
 
-Standalone utility functions imported from the ``pybatis`` namespace
+Standalone utility functions imported from the ``pbatis`` namespace
 to improve support by type checkers.
 
 
-.. autofunction:: pybatis.NotNullable
+.. autofunction:: pbatis.NotNullable
 
-.. autofunction:: pybatis.Nullable
+.. autofunction:: pbatis.Nullable

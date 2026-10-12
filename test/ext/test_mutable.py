@@ -6,43 +6,43 @@ import pickle
 from typing import Any
 from typing import Dict
 
-from pybatis import event
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import JSON
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.ext.mutable import MutableComposite
-from pybatis.ext.mutable import MutableDict
-from pybatis.ext.mutable import MutableList
-from pybatis.ext.mutable import MutableSet
-from pybatis.orm import attributes
-from pybatis.orm import column_property
-from pybatis.orm import composite
-from pybatis.orm import declarative_base
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import Session
-from pybatis.orm.instrumentation import ClassManager
-from pybatis.orm.mapper import Mapper
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing.entities import BasicEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import picklers
-from pybatis.types import PickleType
-from pybatis.types import TypeDecorator
-from pybatis.types import VARCHAR
+from pbatis import event
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import JSON
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.ext.mutable import MutableComposite
+from pbatis.ext.mutable import MutableDict
+from pbatis.ext.mutable import MutableList
+from pbatis.ext.mutable import MutableSet
+from pbatis.orm import attributes
+from pbatis.orm import column_property
+from pbatis.orm import composite
+from pbatis.orm import declarative_base
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import Session
+from pbatis.orm.instrumentation import ClassManager
+from pbatis.orm.mapper import Mapper
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing.entities import BasicEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import picklers
+from pbatis.types import PickleType
+from pbatis.types import TypeDecorator
+from pbatis.types import VARCHAR
 
 
 class Foo(BasicEntity):
@@ -853,12 +853,12 @@ class _MutableListTestBase(_MutableListTestFixture):
         # return
 
         pickles = [
-            b'cpybatis.ext.mutable\nMutableList\np0\n((lp1\nI1\naI2\natp2\nRp3\n.',
-            b'cpybatis.ext.mutable\nMutableList\nq\x00(]q\x01(K\x01K\x02etq\x02Rq\x03.',
-            b'\x80\x02cpybatis.ext.mutable\nMutableList\nq\x00]q\x01(K\x01K\x02e\x85q\x02Rq\x03.',
-            b'\x80\x03cpybatis.ext.mutable\nMutableList\nq\x00]q\x01(K\x01K\x02e\x85q\x02Rq\x03.',
-            b'\x80\x04\x953\x00\x00\x00\x00\x00\x00\x00\x8c\x13pybatis.ext.mutable\x94\x8c\x0bMutableList\x94\x93\x94]\x94(K\x01K\x02e\x85\x94R\x94.',
-            b'\x80\x05\x953\x00\x00\x00\x00\x00\x00\x00\x8c\x13pybatis.ext.mutable\x94\x8c\x0bMutableList\x94\x93\x94]\x94(K\x01K\x02e\x85\x94R\x94.',
+            b'cpbatis.ext.mutable\nMutableList\np0\n((lp1\nI1\naI2\natp2\nRp3\n.',
+            b'cpbatis.ext.mutable\nMutableList\nq\x00(]q\x01(K\x01K\x02etq\x02Rq\x03.',
+            b'\x80\x02cpbatis.ext.mutable\nMutableList\nq\x00]q\x01(K\x01K\x02e\x85q\x02Rq\x03.',
+            b'\x80\x03cpbatis.ext.mutable\nMutableList\nq\x00]q\x01(K\x01K\x02e\x85q\x02Rq\x03.',
+            b'\x80\x04\x953\x00\x00\x00\x00\x00\x00\x00\x8c\x13pbatis.ext.mutable\x94\x8c\x0bMutableList\x94\x93\x94]\x94(K\x01K\x02e\x85\x94R\x94.',
+            b'\x80\x05\x953\x00\x00\x00\x00\x00\x00\x00\x8c\x13pbatis.ext.mutable\x94\x8c\x0bMutableList\x94\x93\x94]\x94(K\x01K\x02e\x85\x94R\x94.',
         ]
 
         for pickle_ in pickles:
@@ -1301,7 +1301,7 @@ class MutableColumnCopyArrayTest(_MutableListTestBase, fixtures.MappedTest):
 
     @classmethod
     def define_tables(cls, metadata):
-        from pybatis.sql.sqltypes import ARRAY
+        from pbatis.sql.sqltypes import ARRAY
 
         MutableList = cls._type_fixture()
 
@@ -1549,7 +1549,7 @@ class _CompositeTestBase:
         )
 
     def setup_test(self):
-        from pybatis.ext import mutable
+        from pbatis.ext import mutable
 
         mutable._setup_composite_listener()
 

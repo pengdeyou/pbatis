@@ -7,15 +7,15 @@ from typing import Sequence
 from typing import TypeVar
 from typing import Union
 
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Nullable
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import InstrumentedAttribute
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.sql.elements import SQLCoreOperations
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Nullable
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import InstrumentedAttribute
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.sql.elements import SQLCoreOperations
 
 # Protocols
 

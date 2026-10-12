@@ -2,34 +2,34 @@ from collections import OrderedDict
 import datetime
 import decimal
 
-from pybatis import BOOLEAN
-from pybatis import Boolean
-from pybatis import Column
-from pybatis import DefaultClause
-from pybatis import Enum
-from pybatis import exc
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import schema
-from pybatis import select
-from pybatis import sql
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import TIMESTAMP
-from pybatis import TypeDecorator
-from pybatis import types as sqltypes
-from pybatis import UnicodeText
-from pybatis.dialects.mysql import base as mysql
-from pybatis.dialects.mysql import mariadb
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import eq_
-from pybatis.testing import eq_regex
-from pybatis.testing import fixtures
-from pybatis.testing import is_
+from pbatis import BOOLEAN
+from pbatis import Boolean
+from pbatis import Column
+from pbatis import DefaultClause
+from pbatis import Enum
+from pbatis import exc
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import schema
+from pbatis import select
+from pbatis import sql
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import TIMESTAMP
+from pbatis import TypeDecorator
+from pbatis import types as sqltypes
+from pbatis import UnicodeText
+from pbatis.dialects.mysql import base as mysql
+from pbatis.dialects.mysql import mariadb
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import eq_
+from pbatis.testing import eq_regex
+from pbatis.testing import fixtures
+from pbatis.testing import is_
 
 
 class TypeCompileTest(fixtures.TestBase, AssertsCompiledSQL):

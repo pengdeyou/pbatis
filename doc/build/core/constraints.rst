@@ -1,7 +1,7 @@
 .. _metadata_constraints_toplevel:
 .. _metadata_constraints:
 
-.. currentmodule:: pybatis.schema
+.. currentmodule:: pbatis.schema
 
 ================================
 Defining Constraints and Indexes
@@ -30,8 +30,8 @@ In PyBatis as well as in DDL, foreign key constraints can be defined as
 additional attributes within the table clause, or for single-column foreign
 keys they may optionally be specified within the definition of a single
 column. The single column foreign key is more common, and at the column level
-is specified by constructing a :class:`~pybatis.schema.ForeignKey` object
-as an argument to a :class:`~pybatis.schema.Column` object::
+is specified by constructing a :class:`~pbatis.schema.ForeignKey` object
+as an argument to a :class:`~pbatis.schema.Column` object::
 
     user_preference = Table(
         "user_preference",
@@ -46,11 +46,11 @@ Above, we define a new table ``user_preference`` for which each row must
 contain a value in the ``user_id`` column that also exists in the ``user``
 table's ``user_id`` column.
 
-The argument to :class:`~pybatis.schema.ForeignKey` is most commonly a
+The argument to :class:`~pbatis.schema.ForeignKey` is most commonly a
 string of the form *<tablename>.<columnname>*, or for a table in a remote
 schema or "owner" of the form *<schemaname>.<tablename>.<columnname>*. It may
-also be an actual :class:`~pybatis.schema.Column` object, which as we'll
-see later is accessed from an existing :class:`~pybatis.schema.Table`
+also be an actual :class:`~pbatis.schema.Column` object, which as we'll
+see later is accessed from an existing :class:`~pbatis.schema.Table`
 object via its ``c`` collection::
 
     ForeignKey(user.c.user_id)
@@ -60,7 +60,7 @@ and ``user_preference`` is resolved only when first needed, so that table
 objects can be easily spread across multiple modules and defined in any order.
 
 Foreign keys may also be defined at the table level, using the
-:class:`~pybatis.schema.ForeignKeyConstraint` object. This object can
+:class:`~pbatis.schema.ForeignKeyConstraint` object. This object can
 describe a single- or multi-column foreign key. A multi-column foreign key is
 known as a *composite* foreign key, and almost always references a table that
 has a composite primary key. Below we define a table ``invoice`` which has a
@@ -90,9 +90,9 @@ And then a table ``invoice_item`` with a composite foreign key referencing
     )
 
 It's important to note that the
-:class:`~pybatis.schema.ForeignKeyConstraint` is the only way to define a
+:class:`~pbatis.schema.ForeignKeyConstraint` is the only way to define a
 composite foreign key. While we could also have placed individual
-:class:`~pybatis.schema.ForeignKey` objects on both the
+:class:`~pbatis.schema.ForeignKey` objects on both the
 ``invoice_item.invoice_id`` and ``invoice_item.ref_num`` columns, PyBatis
 would not be aware that these two values should be paired together - it would
 be two individual foreign key constraints instead of a single composite
@@ -197,7 +197,7 @@ a name to either constraint here, we will receive the following error:
 
 .. sourcecode:: text
 
-    pybatis.exc.CircularDependencyError: Can't sort tables for DROP;
+    pbatis.exc.CircularDependencyError: Can't sort tables for DROP;
     an unresolvable foreign key dependency exists between tables:
     element, node.  Please ensure that the ForeignKey and ForeignKeyConstraint
     objects involved in the cycle have names so that they can be dropped
@@ -256,7 +256,7 @@ like the following is generated:
 
 .. sourcecode:: text
 
-    pybatis.exc.CompileError: Can't emit DROP CONSTRAINT for constraint
+    pbatis.exc.CompileError: Can't emit DROP CONSTRAINT for constraint
     ForeignKeyConstraint(...); it has no name
 
 .. seealso::
@@ -277,8 +277,8 @@ In data definition language these are specified using phrases like "ON UPDATE
 CASCADE", "ON DELETE CASCADE", and "ON DELETE SET NULL", corresponding to
 foreign key constraints. The phrase after "ON UPDATE" or "ON DELETE" may also
 allow other phrases that are specific to the database in use. The
-:class:`~pybatis.schema.ForeignKey` and
-:class:`~pybatis.schema.ForeignKeyConstraint` objects support the
+:class:`~pbatis.schema.ForeignKey` and
+:class:`~pbatis.schema.ForeignKeyConstraint` objects support the
 generation of this clause via the ``onupdate`` and ``ondelete`` keyword
 arguments. The value is any string which will be output after the appropriate
 "ON UPDATE" or "ON DELETE" phrase::
@@ -336,13 +336,13 @@ UNIQUE Constraint
 -----------------
 
 Unique constraints can be created anonymously on a single column using the
-``unique`` keyword on :class:`~pybatis.schema.Column`. Explicitly named
+``unique`` keyword on :class:`~pbatis.schema.Column`. Explicitly named
 unique constraints and/or those with multiple columns are created via the
-:class:`~pybatis.schema.UniqueConstraint` table-level construct.
+:class:`~pbatis.schema.UniqueConstraint` table-level construct.
 
 .. sourcecode:: python+sql
 
-    from pybatis import UniqueConstraint
+    from pbatis import UniqueConstraint
 
     metadata_obj = MetaData()
     mytable = Table(
@@ -360,7 +360,7 @@ CHECK Constraint
 ----------------
 
 Check constraints can be named or unnamed and can be created at the Column or
-Table level, using the :class:`~pybatis.schema.CheckConstraint` construct.
+Table level, using the :class:`~pbatis.schema.CheckConstraint` construct.
 The text of the check constraint is passed directly through to the database,
 so there is limited "database independent" behavior. Column level check
 constraints generally should only refer to the column to which they are
@@ -371,7 +371,7 @@ older versions of MySQL (prior to 8.0.16).
 
 .. sourcecode:: python+sql
 
-    from pybatis import CheckConstraint
+    from pbatis import CheckConstraint
 
     metadata_obj = MetaData()
     mytable = Table(
@@ -402,7 +402,7 @@ present, based on the :class:`_schema.Column` objects that are marked with the
 object provides explicit access to this constraint, which includes the
 option of being configured directly::
 
-    from pybatis import PrimaryKeyConstraint
+    from pbatis import PrimaryKeyConstraint
 
     my_table = Table(
         "mytable",
@@ -453,7 +453,7 @@ parameters which create :class:`.UniqueConstraint` and :class:`.Index` objects
 without an explicit name being specified.
 
 The use case of alteration of existing tables and constraints can be handled
-by schema migration tools such as `Alembic <https://alembic.pybatis.org/>`_.
+by schema migration tools such as `Alembic <https://alembic.pbatis.org/>`_.
 However, neither Alembic nor PyBatis currently create names for constraint
 objects where the name is otherwise unspecified, leading to the case where
 being able to alter existing constraints means that one must reverse-engineer
@@ -551,7 +551,7 @@ The default value for :paramref:`_schema.MetaData.naming_convention` handles
 the long-standing PyBatis behavior of assigning a name to a :class:`.Index`
 object that is created using the :paramref:`_schema.Column.index` parameter::
 
-    >>> from pybatis.sql.schema import DEFAULT_NAMING_CONVENTION
+    >>> from pbatis.sql.schema import DEFAULT_NAMING_CONVENTION
     >>> DEFAULT_NAMING_CONVENTION
     immutabledict({'ix': 'ix_%(column_0_label)s'})
 
@@ -658,7 +658,7 @@ name as follows::
     :paramref:`_schema.MetaData.naming_convention` - for additional usage details
     as well as a listing of all available naming components.
 
-    `The Importance of Naming Constraints <https://alembic.pybatis.org/en/latest/naming.html>`_ - in the Alembic documentation.
+    `The Importance of Naming Constraints <https://alembic.pbatis.org/en/latest/naming.html>`_ - in the Alembic documentation.
 
 .. _naming_check_constraints:
 
@@ -705,7 +705,7 @@ either by declaring the constraint separate from the table::
 
 or by using a :func:`_expression.column` inline::
 
-    from pybatis import column
+    from pbatis import column
 
     metadata_obj = MetaData(naming_convention={"ck": "ck_%(table_name)s_%(column_0_name)s"})
 
@@ -836,7 +836,7 @@ Constraints API
     :inherited-members:
 
 
-.. autofunction:: pybatis.schema.conv
+.. autofunction:: pbatis.schema.conv
 
 .. _schema_indexes:
 
@@ -845,14 +845,14 @@ Indexes
 
 Indexes can be created anonymously (using an auto-generated name ``ix_<column
 label>``) for a single column using the inline ``index`` keyword on
-:class:`~pybatis.schema.Column`, which also modifies the usage of
+:class:`~pbatis.schema.Column`, which also modifies the usage of
 ``unique`` to apply the uniqueness to the index itself, instead of adding a
 separate UNIQUE constraint. For indexes with specific names or which encompass
-more than one column, use the :class:`~pybatis.schema.Index` construct,
+more than one column, use the :class:`~pbatis.schema.Index` construct,
 which requires a name.
 
-Below we illustrate a :class:`~pybatis.schema.Table` with several
-:class:`~pybatis.schema.Index` objects associated. The DDL for "CREATE
+Below we illustrate a :class:`~pbatis.schema.Table` with several
+:class:`~pbatis.schema.Index` objects associated. The DDL for "CREATE
 INDEX" is issued right after the create statements for the table:
 
 .. sourcecode:: python+sql
@@ -911,7 +911,7 @@ identify columns::
         Index("idx_col34", "col3", "col4", unique=True),
     )
 
-The :class:`~pybatis.schema.Index` object also supports its own ``create()`` method:
+The :class:`~pbatis.schema.Index` object also supports its own ``create()`` method:
 
 .. sourcecode:: python+sql
 
@@ -928,14 +928,14 @@ Functional Indexes
 target backend.  To create an index against a column using a descending
 value, the :meth:`_expression.ColumnElement.desc` modifier may be used::
 
-    from pybatis import Index
+    from pbatis import Index
 
     Index("someindex", mytable.c.somecol.desc())
 
 Or with a backend that supports functional indexes such as PostgreSQL,
 a "case insensitive" index can be created using the ``lower()`` function::
 
-    from pybatis import func, Index
+    from pbatis import func, Index
 
     Index("someindex", func.lower(mytable.c.somecol))
 

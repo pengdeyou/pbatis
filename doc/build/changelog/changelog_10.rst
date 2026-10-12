@@ -225,7 +225,7 @@
         :tickets: 3743
         :versions: 1.1.0b3
 
-        Fixed bug in ``pybatis.ext.baked`` where the unbaking of a
+        Fixed bug in ``pbatis.ext.baked`` where the unbaking of a
         subquery eager loader query would fail due to a variable scoping
         issue, when multiple subquery loaders were involved.  Pull request
         courtesy Mark Hahnenberg.
@@ -271,7 +271,7 @@
         :versions: 1.1.0b2
 
         Fixed bug whereby the ``__getstate__`` / ``__setstate__``
-        methods for pybatis.util.Properties were
+        methods for pbatis.util.Properties were
         non-working due to the transition in the 1.0 series to ``__slots__``.
         The issue potentially impacted some third-party applications.
         Pull request courtesy Pieter Mulder.
@@ -803,7 +803,7 @@
 
         Added support for parameter-ordered SET clauses in an UPDATE
         statement.  This feature is available by passing the
-        :paramref:`~.pybatis.sql.expression.update.preserve_parameter_order`
+        :paramref:`~.pbatis.sql.expression.update.preserve_parameter_order`
         flag either to the core :class:`_expression.Update` construct or alternatively
         adding it to the :paramref:`.Query.update.update_args` dictionary at
         the ORM-level, also passing the parameters themselves as a list of 2-tuples.
@@ -1318,7 +1318,7 @@
         :tags: bug, ext
         :tickets: 3427
 
-        Fixed regression in the :mod:`pybatis.ext.mutable` extension
+        Fixed regression in the :mod:`pbatis.ext.mutable` extension
         as a result of the bugfix for :ticket:`3167`,
         where attribute and validation events are no longer
         called within the flush process.  The mutable
@@ -2070,7 +2070,7 @@
         :tags: feature, ext
         :tickets: 3054
 
-        Added a new extension suite :mod:`pybatis.ext.baked`.  This
+        Added a new extension suite :mod:`pbatis.ext.baked`.  This
         simple but unusual system allows for a dramatic savings in Python
         overhead for the construction and processing of orm :class:`_query.Query`
         objects, from query construction up through rendering of a string
@@ -2287,7 +2287,7 @@
 
         .. seealso::
 
-            :mod:`pybatis.dialects.postgresql.psycopg2cffi`
+            :mod:`pbatis.dialects.postgresql.psycopg2cffi`
 
     .. change::
         :tags: feature, orm
@@ -2916,7 +2916,7 @@
         :tags: feature, ext
         :tickets: 3210
 
-        The :mod:`pybatis.ext.automap` extension will now set
+        The :mod:`pbatis.ext.automap` extension will now set
         ``cascade="all, delete-orphan"`` automatically on a one-to-many
         relationship/backref where the foreign key is detected as containing
         one or more non-nullable columns.  This argument is present in the
@@ -3054,7 +3054,7 @@
         :tags: changed, sql
 
         The :func:`_expression.column` and :func:`_expression.table`
-        constructs are now importable from the "from pybatis" namespace,
+        constructs are now importable from the "from pbatis" namespace,
         just like every other Core construct.
 
     .. change::
@@ -3356,7 +3356,7 @@
         :tags: removed
 
         The Drizzle dialect has been removed from the Core; it is now
-        available as `pybatis-drizzle <https://bitbucket.org/zzzeek/pybatis-drizzle>`_,
+        available as `pbatis-drizzle <https://bitbucket.org/zzzeek/pbatis-drizzle>`_,
         an independent, third party dialect.  The dialect is still based
         almost entirely off of the MySQL dialect present in PyBatis.
 

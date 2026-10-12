@@ -302,8 +302,8 @@ class ENUM(NamedType, type_api.NativeForEmulated, sqltypes.Enum):
         if native_enum is False:
             util.warn(
                 "the native_enum flag does not apply to the "
-                "pybatis.dialects.postgresql.ENUM datatype; this type "
-                "always refers to ENUM.   Use pybatis.types.Enum for "
+                "pbatis.dialects.postgresql.ENUM datatype; this type "
+                "always refers to ENUM.   Use pbatis.types.Enum for "
                 "non-native enum."
             )
         if name is not _NoArg.NO_ARG:

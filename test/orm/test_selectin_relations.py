@@ -1,41 +1,41 @@
-import pybatis as sa
-from pybatis import and_
-from pybatis import bindparam
-from pybatis import Boolean
-from pybatis import ForeignKey
-from pybatis import ForeignKeyConstraint
-from pybatis import Integer
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import aliased
-from pybatis.orm import clear_mappers
-from pybatis.orm import defaultload
-from pybatis.orm import defer
-from pybatis.orm import deferred
-from pybatis.orm import joinedload
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.orm import subqueryload
-from pybatis.orm import undefer
-from pybatis.orm import with_polymorphic
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assert_warns
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_not
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing.assertsql import AllOf
-from pybatis.testing.assertsql import assert_engine
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import and_
+from pbatis import bindparam
+from pbatis import Boolean
+from pbatis import ForeignKey
+from pbatis import ForeignKeyConstraint
+from pbatis import Integer
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import aliased
+from pbatis.orm import clear_mappers
+from pbatis.orm import defaultload
+from pbatis.orm import defer
+from pbatis.orm import deferred
+from pbatis.orm import joinedload
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.orm import subqueryload
+from pbatis.orm import undefer
+from pbatis.orm import with_polymorphic
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assert_warns
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_not
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing.assertsql import AllOf
+from pbatis.testing.assertsql import assert_engine
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 from test.orm import _fixtures
 from test.orm import _join_criteria_fixtures
 from .inheritance._poly_fixtures import _Polymorphic
@@ -2409,7 +2409,7 @@ class ChunkingTest(fixtures.DeclarativeMappedTest):
                     session.scalars(statement).all()
                 else:
                     with mock.patch(
-                        "pybatis.orm.strategies._SelectInLoader._chunksize",
+                        "pbatis.orm.strategies._SelectInLoader._chunksize",
                         chunksize,
                     ):
 
@@ -2499,7 +2499,7 @@ class ChunkingTest(fixtures.DeclarativeMappedTest):
 
         def go():
             with mock.patch(
-                "pybatis.orm.strategies._SelectInLoader._chunksize", 47
+                "pbatis.orm.strategies._SelectInLoader._chunksize", 47
             ):
                 q = session.query(B).options(selectinload(B.a)).order_by(B.id)
 
@@ -3181,7 +3181,7 @@ class SelfRefInheritanceAliasedTest(
 
             s = fixture_session()
 
-            from pybatis.orm import Load
+            from pbatis.orm import Load
 
             opt1 = selectinload(attr1).selectinload(attr2)  # noqa
             opt2 = Load(Foo).selectinload(attr1).selectinload(attr2)  # noqa
@@ -4603,8 +4603,8 @@ class TestCompositePlusNonComposite(fixtures.DeclarativeMappedTest):
     def setup_classes(cls):
         Base = cls.DeclarativeBasic
 
-        from pybatis.sql import lambdas
-        from pybatis.orm import configure_mappers
+        from pbatis.sql import lambdas
+        from pbatis.orm import configure_mappers
 
         lambdas._closure_per_cache_key.clear()
         lambdas.AnalyzedCode._fns.clear()

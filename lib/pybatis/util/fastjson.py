@@ -17,8 +17,8 @@ Examples
 
 .. code-block:: python
 
-    from pybatis import create_engine
-    from pybatis.util.fastjson import json_serializer, json_deserializer
+    from pbatis import create_engine
+    from pbatis.util.fastjson import json_serializer, json_deserializer
 
     engine = create_engine(
         "postgresql+psycopg://localhost/mydb",
@@ -30,7 +30,7 @@ Examples
 
 .. code-block:: python
 
-    from pybatis.util.fastjson import install_default
+    from pbatis.util.fastjson import install_default
     install_default()    # 之后所有 Engine 自动用 orjson
 
 Benchmark（在 M2 Pro / Python 3.13）::
@@ -84,7 +84,7 @@ def install_default() -> None:
 
     调用后，所有未显式传 ``json_serializer`` 的 Engine 都用 orjson。
     """
-    from pybatis import util
+    from pbatis import util
 
     util.json._default_serializer = json_serializer  # type: ignore[attr-defined]
     util.json._default_deserializer = json_deserializer  # type: ignore[attr-defined]

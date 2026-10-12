@@ -1,24 +1,24 @@
 import random
 import uuid
 
-from pybatis import Column
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis.dialects.postgresql import asyncpg as asyncpg_dialect
-from pybatis.dialects.postgresql import ENUM
-from pybatis.testing import async_test
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import fixtures
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.util import greenlet_spawn
+from pbatis import Column
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis.dialects.postgresql import asyncpg as asyncpg_dialect
+from pbatis.dialects.postgresql import ENUM
+from pbatis.testing import async_test
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import fixtures
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.util import greenlet_spawn
 
 
 class AsyncPgTest(fixtures.TestBase):

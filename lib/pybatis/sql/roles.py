@@ -180,7 +180,7 @@ class WhereHavingRole(OnClauseRole):
 class ExpressionElementRole(TypedColumnsClauseRole[_T_co]):
     # note when using generics for ExpressionElementRole,
     # the generic type needs to be in
-    # pybatis.sql.coercions._impl_lookup mapping also.
+    # pbatis.sql.coercions._impl_lookup mapping also.
     # these are set up for basic types like int, bool, str, float
     # right now
 

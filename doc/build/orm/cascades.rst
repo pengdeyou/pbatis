@@ -4,7 +4,7 @@ Cascades
 ========
 
 Mappers support the concept of configurable :term:`cascade` behavior on
-:func:`~pybatis.orm.relationship` constructs.  This refers
+:func:`~pbatis.orm.relationship` constructs.  This refers
 to how operations performed on a "parent" object relative to a
 particular :class:`.Session` should be propagated to items
 referred to by that relationship (e.g. "child" objects), and is
@@ -19,7 +19,7 @@ long as they are attached to their parent, and are otherwise deleted.
 
 Cascade behavior is configured using the
 :paramref:`_orm.relationship.cascade` option on
-:func:`~pybatis.orm.relationship`::
+:func:`~pbatis.orm.relationship`::
 
     class Order(Base):
         __tablename__ = "order"
@@ -28,8 +28,8 @@ Cascade behavior is configured using the
         customer = relationship("User", cascade="save-update")
 
 To set cascades on a backref, the same flag can be used with the
-:func:`~.pybatis.orm.backref` function, which ultimately feeds
-its arguments back into :func:`~pybatis.orm.relationship`::
+:func:`~.pbatis.orm.backref` function, which ultimately feeds
+its arguments back into :func:`~pbatis.orm.relationship`::
 
     class Item(Base):
         __tablename__ = "item"
@@ -729,7 +729,7 @@ desired state::
     False
 
 There is a recipe for intercepting :meth:`.Session.delete` and invoking this
-expiration automatically; see `ExpireRelationshipOnFKChange <https://www.pybatis.org/trac/wiki/UsageRecipes/ExpireRelationshipOnFKChange>`_ for this.  However, the usual practice of
+expiration automatically; see `ExpireRelationshipOnFKChange <https://www.pbatis.org/trac/wiki/UsageRecipes/ExpireRelationshipOnFKChange>`_ for this.  However, the usual practice of
 deleting items within collections is to forego the usage of
 :meth:`~.Session.delete` directly, and instead use cascade behavior to
 automatically invoke the deletion as a result of removing the object from the

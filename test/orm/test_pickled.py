@@ -2,61 +2,61 @@ import copy
 import pickle
 import sys
 
-import pybatis as sa
-from pybatis import ForeignKey
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import aliased
-from pybatis.orm import attributes
-from pybatis.orm import clear_mappers
-from pybatis.orm import collections
-from pybatis.orm import defer
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import immediateload
-from pybatis.orm import joinedload
-from pybatis.orm import lazyload
-from pybatis.orm import Load
-from pybatis.orm import load_only
-from pybatis.orm import raiseload
-from pybatis.orm import registry
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.orm import state as sa_state
-from pybatis.orm import subqueryload
-from pybatis.orm import undefer
-from pybatis.orm import with_loader_criteria
-from pybatis.orm import with_polymorphic
-from pybatis.orm.collections import attribute_keyed_dict
-from pybatis.orm.collections import column_keyed_dict
-from pybatis.orm.path_registry import PathRegistry
-from pybatis.orm.path_registry import PathToken
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_not_none
-from pybatis.testing import unpickle_in_subprocess
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.pickleable import Address
-from pybatis.testing.pickleable import AddressWMixin
-from pybatis.testing.pickleable import Child1
-from pybatis.testing.pickleable import Child2
-from pybatis.testing.pickleable import Dingaling
-from pybatis.testing.pickleable import EmailUser
-from pybatis.testing.pickleable import Mixin
-from pybatis.testing.pickleable import Order
-from pybatis.testing.pickleable import Parent
-from pybatis.testing.pickleable import Screen
-from pybatis.testing.pickleable import User
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import picklers
+import pbatis as sa
+from pbatis import ForeignKey
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import aliased
+from pbatis.orm import attributes
+from pbatis.orm import clear_mappers
+from pbatis.orm import collections
+from pbatis.orm import defer
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import immediateload
+from pbatis.orm import joinedload
+from pbatis.orm import lazyload
+from pbatis.orm import Load
+from pbatis.orm import load_only
+from pbatis.orm import raiseload
+from pbatis.orm import registry
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.orm import state as sa_state
+from pbatis.orm import subqueryload
+from pbatis.orm import undefer
+from pbatis.orm import with_loader_criteria
+from pbatis.orm import with_polymorphic
+from pbatis.orm.collections import attribute_keyed_dict
+from pbatis.orm.collections import column_keyed_dict
+from pbatis.orm.path_registry import PathRegistry
+from pbatis.orm.path_registry import PathToken
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_not_none
+from pbatis.testing import unpickle_in_subprocess
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.pickleable import Address
+from pbatis.testing.pickleable import AddressWMixin
+from pbatis.testing.pickleable import Child1
+from pbatis.testing.pickleable import Child2
+from pbatis.testing.pickleable import Dingaling
+from pbatis.testing.pickleable import EmailUser
+from pbatis.testing.pickleable import Mixin
+from pbatis.testing.pickleable import Order
+from pbatis.testing.pickleable import Parent
+from pbatis.testing.pickleable import Screen
+from pbatis.testing.pickleable import User
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import picklers
 from test.orm import _fixtures
 from .inheritance._poly_fixtures import _Polymorphic
 from .inheritance._poly_fixtures import Company
@@ -179,7 +179,7 @@ class PickleTest(fixtures.MappedTest):
         assert_raises_message(
             orm_exc.UnmappedInstanceError,
             "Cannot deserialize object of type "
-            "<class 'pybatis.testing.pickleable.User'> - no mapper()",
+            "<class 'pbatis.testing.pickleable.User'> - no mapper()",
             pickle.loads,
             u1_pickled,
         )

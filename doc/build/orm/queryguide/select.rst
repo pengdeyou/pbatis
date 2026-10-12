@@ -22,7 +22,7 @@ to return (i.e. the "columns" clause) are passed positionally to the
 function.  From there, additional methods are used to generate the complete
 statement, such as the :meth:`_sql.Select.where` method illustrated below::
 
-    >>> from pybatis import select
+    >>> from pbatis import select
     >>> stmt = select(User).where(User.name == "spongebob")
 
 Given a completed :class:`_sql.Select` object, in order to execute it within
@@ -127,17 +127,17 @@ refer to them under the names ``User`` and ``Address``::
     FROM user_account JOIN address ON user_account.id = address.user_id
     ORDER BY user_account.id, address.id
     [...] (){stop}
-    spongebob spongebob@pybatis.org
-    sandy sandy@pybatis.org
+    spongebob spongebob@pbatis.org
+    sandy sandy@pbatis.org
     sandy squirrel@squirrelpower.org
     patrick pat999@aol.com
-    squidward stentcl@pybatis.org
+    squidward stentcl@pbatis.org
 
 If we wanted to assign different names to these entities in the rows, we would
 use the :func:`_orm.aliased` construct using the :paramref:`_orm.aliased.name`
 parameter to alias them with an explicit name::
 
-    >>> from pybatis.orm import aliased
+    >>> from pbatis.orm import aliased
     >>> user_cls = aliased(User, name="user_cls")
     >>> email_cls = aliased(Address, name="email")
     >>> stmt = (
@@ -152,7 +152,7 @@ parameter to alias them with an explicit name::
     ON user_cls.id = email.user_id ORDER BY user_cls.id, email.id
     [...] ()
     {stop}>>> print(f"{row.user_cls.name} {row.email.email_address}")
-    spongebob spongebob@pybatis.org
+    spongebob spongebob@pbatis.org
 
 The aliased form above is discussed further at
 :ref:`orm_queryguide_joining_relationships_aliased`.
@@ -197,11 +197,11 @@ The above statement returns :class:`.Row` objects with ``name`` and
 
     >>> for row in result:
     ...     print(f"{row.name}  {row.email_address}")
-    spongebob  spongebob@pybatis.org
-    sandy  sandy@pybatis.org
+    spongebob  spongebob@pbatis.org
+    sandy  sandy@pbatis.org
     sandy  squirrel@squirrelpower.org
     patrick  pat999@aol.com
-    squidward  stentcl@pybatis.org
+    squidward  stentcl@pbatis.org
 
 .. _bundles:
 
@@ -211,7 +211,7 @@ Grouping Selected Attributes with Bundles
 The :class:`_orm.Bundle` construct is an extensible ORM-only construct that
 allows sets of column expressions to be grouped in result rows::
 
-    >>> from pybatis.orm import Bundle
+    >>> from pbatis.orm import Bundle
     >>> stmt = select(
     ...     Bundle("user", User.name, User.fullname),
     ...     Bundle("email", Address.email_address),
@@ -221,11 +221,11 @@ allows sets of column expressions to be grouped in result rows::
     {execsql}SELECT user_account.name, user_account.fullname, address.email_address
     FROM user_account JOIN address ON user_account.id = address.user_id
     [...] (){stop}
-    spongebob Spongebob Squarepants spongebob@pybatis.org
-    sandy Sandy Cheeks sandy@pybatis.org
+    spongebob Spongebob Squarepants spongebob@pbatis.org
+    sandy Sandy Cheeks sandy@pbatis.org
     sandy Sandy Cheeks squirrel@squirrelpower.org
     patrick Patrick Star pat999@aol.com
-    squidward Squidward Tentacles stentcl@pybatis.org
+    squidward Squidward Tentacles stentcl@pbatis.org
 
 The :class:`_orm.Bundle` is potentially useful for creating lightweight views
 and custom column groupings. :class:`_orm.Bundle` may also be subclassed in
@@ -251,7 +251,7 @@ As discussed in the tutorial at :ref:`tutorial_using_aliases`, to create a
 SQL alias of an ORM entity is achieved using the :func:`_orm.aliased`
 construct against a mapped class::
 
-    >>> from pybatis.orm import aliased
+    >>> from pbatis.orm import aliased
     >>> u1 = aliased(User)
     >>> print(select(u1).order_by(u1.id))
     {printsql}SELECT user_account_1.id, user_account_1.name, user_account_1.fullname
@@ -262,7 +262,7 @@ is anonymously named.   For the case of selecting the entity from a row
 with an explicit name, the :paramref:`_orm.aliased.name` parameter may be
 passed as well::
 
-    >>> from pybatis.orm import aliased
+    >>> from pbatis.orm import aliased
     >>> u1 = aliased(User, name="u1")
     >>> stmt = select(u1).order_by(u1.id)
     >>> row = session.execute(stmt).first()
@@ -301,7 +301,7 @@ statement.
 
 Given a textual SQL statement we'd like to load from::
 
-    >>> from pybatis import text
+    >>> from pbatis import text
     >>> textual_sql = text("SELECT id, name, fullname FROM user_account ORDER BY id")
 
 We can add column information to the statement by using the
@@ -390,7 +390,7 @@ derived from those entities, such as in the example below::
 Alternatively, an aliased subquery can be matched to the entity based on name
 by applying the :paramref:`_orm.aliased.adapt_on_names` parameter::
 
-    >>> from pybatis import literal
+    >>> from pbatis import literal
     >>> inner_stmt = select(
     ...     literal(14).label("id"),
     ...     literal("made up name").label("name"),
@@ -428,7 +428,7 @@ this method, the UNION statement is the complete statement that will be
 rendered, no additional criteria can be added after :meth:`_sql.Select.from_statement`
 is used::
 
-    >>> from pybatis import union_all
+    >>> from pbatis import union_all
     >>> u = union_all(
     ...     select(User).where(User.id < 2), select(User).where(User.id == 3)
     ... ).order_by(User.id)
@@ -914,7 +914,7 @@ be used::
     ``.join(Address.user)`` method call, the statement is ultimately equivalent
     to the following::
 
-        >>> from pybatis.sql import join
+        >>> from pbatis.sql import join
         >>>
         >>> user_table = User.__table__
         >>> address_table = Address.__table__
@@ -1014,7 +1014,7 @@ which belonged to "sandy":
     FROM user_account
     WHERE user_account.id = address.user_id AND user_account.name = ?)
     [...] ('sandy',){stop}
-    [('sandy@pybatis.org',), ('squirrel@squirrelpower.org',)]
+    [('sandy@pbatis.org',), ('squirrel@squirrelpower.org',)]
 
 .. _orm_queryguide_relationship_common_operators:
 
@@ -1074,7 +1074,7 @@ in terms of the target :func:`_orm.relationship`.
   which are referenced by a given parent, this is essentially the
   same as using the ``==`` operator with the many-to-one side::
 
-      >>> from pybatis.orm import with_parent
+      >>> from pbatis.orm import with_parent
       >>> print(select(Address).where(with_parent(user_obj, User.addresses)))
       {printsql}SELECT address.id, address.user_id, address.email_address
       FROM address

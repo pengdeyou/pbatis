@@ -4,15 +4,15 @@ from typing import Any
 from typing import assert_type
 from typing import TypeAlias
 
-from pybatis import MetaData
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm._orm_constructors import synonym
-from pybatis.orm.attributes import InstrumentedAttribute
-from pybatis.orm.decl_api import as_typed_table
-from pybatis.orm.properties import MappedColumn
-from pybatis.sql._annotated_cols import TypedColumns
-from pybatis.sql.schema import Column
+from pbatis import MetaData
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm._orm_constructors import synonym
+from pbatis.orm.attributes import InstrumentedAttribute
+from pbatis.orm.decl_api import as_typed_table
+from pbatis.orm.properties import MappedColumn
+from pbatis.sql._annotated_cols import TypedColumns
+from pbatis.sql.schema import Column
 
 T_A: TypeAlias = tuple[Any, ...]
 meta = MetaData()

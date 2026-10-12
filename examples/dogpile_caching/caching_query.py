@@ -22,10 +22,10 @@ dogpile.cache constructs.
 
 from dogpile.cache.api import NO_VALUE
 
-from pybatis import event
-from pybatis.orm import loading
-from pybatis.orm import Query
-from pybatis.orm.interfaces import UserDefinedOption
+from pbatis import event
+from pbatis.orm import loading
+from pbatis.orm import Query
+from pbatis.orm.interfaces import UserDefinedOption
 
 
 class ORMCache:

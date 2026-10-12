@@ -12,20 +12,20 @@ import sys
 
 import pytest
 
-os.environ["PYBATIS_WARN_20"] = "true"
+os.environ["PBATIS_WARN_20"] = "true"
 
 # WorkBuddy sandbox safe-delete intercepts bulk unlink of .db files inside
 # the project root, which causes test/orm fixtures that create+drop
 # pysqlite_test_schema.db to hang at teardown.  Monkey-patch os.remove
 # so it silently ignores PermissionError on test scratch files.
-if "PYBATIS_TEST_NO_SAFE_DELETE" not in os.environ:
+if "PBATIS_TEST_NO_SAFE_DELETE" not in os.environ:
     _orig_remove = os.remove
-    def _pybatis_safe_remove(path, *a, **kw):
+    def _pbatis_safe_remove(path, *a, **kw):
         try:
             return _orig_remove(path, *a, **kw)
         except (PermissionError, FileNotFoundError):
             return None
-    os.remove = _pybatis_safe_remove
+    os.remove = _pbatis_safe_remove
 
 collect_ignore_glob = []
 
@@ -33,9 +33,9 @@ collect_ignore_glob = []
 if sys.version_info < (3, 14):
     collect_ignore_glob.append("*_py314.py")
 
-# this requires that pybatis.testing was not already
+# this requires that pbatis.testing was not already
 # imported in order to work
-pytest.register_assert_rewrite("pybatis.testing.assertions")
+pytest.register_assert_rewrite("pbatis.testing.assertions")
 
 
 if not sys.flags.no_user_site:
@@ -59,7 +59,7 @@ bootstrap_file = os.path.join(
     os.path.dirname(__file__),
     "..",
     "lib",
-    "pybatis",
+    "pbatis",
     "testing",
     "plugin",
     "bootstrap.py",

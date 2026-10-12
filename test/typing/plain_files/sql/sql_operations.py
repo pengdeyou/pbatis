@@ -3,23 +3,23 @@ import typing
 from typing import Any
 from typing import assert_type
 
-from pybatis import and_
-from pybatis import Boolean
-from pybatis import cast
-from pybatis import column
-from pybatis import DateTime
-from pybatis import false
-from pybatis import Float
-from pybatis import func
-from pybatis import Integer
-from pybatis import or_
-from pybatis import select
-from pybatis import String
-from pybatis import true
-from pybatis.sql.elements import ColumnElement
-from pybatis.sql.elements import UnaryExpression
-from pybatis.sql.expression import BinaryExpression
-from pybatis.sql.expression import ColumnClause
+from pbatis import and_
+from pbatis import Boolean
+from pbatis import cast
+from pbatis import column
+from pbatis import DateTime
+from pbatis import false
+from pbatis import Float
+from pbatis import func
+from pbatis import Integer
+from pbatis import or_
+from pbatis import select
+from pbatis import String
+from pbatis import true
+from pbatis.sql.elements import ColumnElement
+from pbatis.sql.elements import UnaryExpression
+from pbatis.sql.expression import BinaryExpression
+from pbatis.sql.expression import ColumnClause
 
 # builtin.pyi stubs define object.__eq__() as returning bool,  which
 # can't be overridden (it's final).  So for us to type `__eq__()` and

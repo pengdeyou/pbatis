@@ -1,4 +1,4 @@
-.. currentmodule:: pybatis.orm
+.. currentmodule:: pbatis.orm
 
 Session API
 ===========
@@ -34,7 +34,7 @@ Session Utilities
 
 .. autofunction:: object_session
 
-.. autofunction:: pybatis.orm.util.was_deleted
+.. autofunction:: pbatis.orm.util.was_deleted
 
 Attribute and State Management Utilities
 ----------------------------------------
@@ -45,11 +45,11 @@ with instances, attribute values, and history.  Some of them
 are useful when constructing event listener functions, such as
 those described in :doc:`/orm/events`.
 
-.. currentmodule:: pybatis.orm.util
+.. currentmodule:: pbatis.orm.util
 
 .. autofunction:: object_state
 
-.. currentmodule:: pybatis.orm.attributes
+.. currentmodule:: pbatis.orm.attributes
 
 .. autofunction:: del_attribute
 
@@ -75,7 +75,7 @@ those described in :doc:`/orm/events`.
     as they each emit an informative exception
     if the given object is not mapped.
 
-.. autofunction:: pybatis.orm.instrumentation.is_instrumented
+.. autofunction:: pbatis.orm.instrumentation.is_instrumented
 
 .. autofunction:: set_attribute
 

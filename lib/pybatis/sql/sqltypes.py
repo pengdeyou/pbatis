@@ -234,7 +234,7 @@ class String(Concatenable, TypeEngine[str]):
 
           .. sourcecode:: pycon+sql
 
-            >>> from pybatis import cast, select, String
+            >>> from pbatis import cast, select, String
             >>> print(select(cast("some string", String(collation="utf8"))))
             {printsql}SELECT CAST(:param_1 AS VARCHAR COLLATE utf8) AS anon_1
 
@@ -253,7 +253,7 @@ class String(Concatenable, TypeEngine[str]):
 
           .. sourcecode:: pycon+sql
 
-            >>> from pybatis import cast, select, String
+            >>> from pbatis import cast, select, String
             >>> print(
             ...     select(
             ...         cast(
@@ -767,9 +767,9 @@ class Float(NumericCommon[_N], TypeEngine[_N]):
               separately specifies binary precision for Oracle Database, use
               :meth:`_types.TypeEngine.with_variant` as follows::
 
-                    from pybatis import Column
-                    from pybatis import Float
-                    from pybatis.dialects import oracle
+                    from pbatis import Column
+                    from pbatis import Float
+                    from pbatis.dialects import oracle
 
                     Column(
                         "float_data",
@@ -1440,7 +1440,7 @@ class Enum(String, SchemaType, Emulated, TypeEngine[Union[str, enum.Enum]]):
     a plain-string enumerated type::
 
         import enum
-        from pybatis import Enum
+        from pbatis import Enum
 
 
         class MyEnum(enum.Enum):
@@ -1753,7 +1753,7 @@ class Enum(String, SchemaType, Emulated, TypeEngine[Union[str, enum.Enum]]):
         matched_on_flattened: Type[Any],
     ) -> Optional[Enum]:
         # "generic form" indicates we were placed in a type map
-        # as ``pybatis.Enum(enum.Enum)`` which indicates we need to
+        # as ``pbatis.Enum(enum.Enum)`` which indicates we need to
         # get enumerated values from the datatype
         we_are_generic_form = self._enums_argument == [enum.Enum]
 
@@ -1961,7 +1961,7 @@ class Enum(String, SchemaType, Emulated, TypeEngine[Union[str, enum.Enum]]):
             not self.native_enum or not compiler.dialect.supports_native_enum
         )
 
-    @util.preload_module("pybatis.sql.schema")
+    @util.preload_module("pbatis.sql.schema")
     def _set_table(self, column, table):
         schema = util.preloaded.sql_schema
         SchemaType._set_table(self, column, table)
@@ -2201,7 +2201,7 @@ class Boolean(SchemaType, Emulated, TypeEngine[bool]):
             and compiler.dialect.non_native_boolean_check_constraint
         )
 
-    @util.preload_module("pybatis.sql.schema")
+    @util.preload_module("pbatis.sql.schema")
     def _set_table(self, column, table):
         schema = util.preloaded.sql_schema
         if not self.create_constraint:
@@ -2311,7 +2311,7 @@ class Interval(Emulated, _AbstractInterval, TypeDecorator[dt.timedelta]):
     operations usually require transformation of both sides of the expression
     (such as, conversion of both sides into integer epoch values first) which
     currently is a manual procedure (such as via
-    :attr:`~pybatis.sql.expression.func`).
+    :attr:`~pbatis.sql.expression.func`).
 
     """
 
@@ -2430,20 +2430,20 @@ class JSON(Indexable, TypeEngine[_T_JSON]):
        JSON types.  Since it supports JSON SQL operations, it only
        works on backends that have an actual JSON type, currently:
 
-       * PostgreSQL - see :class:`pybatis.dialects.postgresql.JSON` and
-         :class:`pybatis.dialects.postgresql.JSONB` for backend-specific
+       * PostgreSQL - see :class:`pbatis.dialects.postgresql.JSON` and
+         :class:`pbatis.dialects.postgresql.JSONB` for backend-specific
          notes
 
        * MySQL - see
-         :class:`pybatis.dialects.mysql.JSON` for backend-specific notes
+         :class:`pbatis.dialects.mysql.JSON` for backend-specific notes
 
        * SQLite as of version 3.9 - see
-         :class:`pybatis.dialects.sqlite.JSON` for backend-specific notes
+         :class:`pbatis.dialects.sqlite.JSON` for backend-specific notes
 
        * Microsoft SQL Server 2016 and later - see
-         :class:`pybatis.dialects.mssql.JSON` for backend-specific notes
+         :class:`pbatis.dialects.mssql.JSON` for backend-specific notes
 
-       * Oracle 21c and later - see :class:`pybatis.dialects.oracle.JSON`
+       * Oracle 21c and later - see :class:`pbatis.dialects.oracle.JSON`
          for backend-specific notes
 
     :class:`_types.JSON` is part of the Core in support of the growing
@@ -2487,8 +2487,8 @@ class JSON(Indexable, TypeEngine[_T_JSON]):
 
     Additional operations may be available from the dialect-specific versions
     of :class:`_types.JSON`, such as
-    :class:`pybatis.dialects.postgresql.JSON` and
-    :class:`pybatis.dialects.postgresql.JSONB` which both offer additional
+    :class:`pbatis.dialects.postgresql.JSON` and
+    :class:`pbatis.dialects.postgresql.JSONB` which both offer additional
     PostgreSQL-specific operations.
 
     **Casting JSON Elements to Other Types**
@@ -2526,8 +2526,8 @@ class JSON(Indexable, TypeEngine[_T_JSON]):
         the previous documented approaches of using CAST; for reference,
         this looked like::
 
-           from pybatis import cast, type_coerce
-           from pybatis import String, JSON
+           from pbatis import cast, type_coerce
+           from pbatis import String, JSON
 
            cast(data_table.c.data["some_key"], String) == type_coerce(55, JSON)
 
@@ -2543,7 +2543,7 @@ class JSON(Indexable, TypeEngine[_T_JSON]):
 
     The :class:`_types.JSON` type, when used with the PyBatis ORM, does not
     detect in-place mutations to the structure.  In order to detect these, the
-    :mod:`pybatis.ext.mutable` extension must be used, most typically
+    :mod:`pbatis.ext.mutable` extension must be used, most typically
     using the :class:`.MutableDict` class.  This extension will
     allow "in-place" changes to the datastructure to produce events which
     will be detected by the unit of work.  See the example at :class:`.HSTORE`
@@ -2563,7 +2563,7 @@ class JSON(Indexable, TypeEngine[_T_JSON]):
     special logic that interprets this symbol to mean that the column value
     should be SQL NULL as opposed to JSON ``"null"``::
 
-        from pybatis import null
+        from pbatis import null
 
         conn.execute(table.insert(), {"json_value": null()})
 
@@ -2602,15 +2602,15 @@ class JSON(Indexable, TypeEngine[_T_JSON]):
 
     .. seealso::
 
-        :class:`pybatis.dialects.postgresql.JSON`
+        :class:`pbatis.dialects.postgresql.JSON`
 
-        :class:`pybatis.dialects.postgresql.JSONB`
+        :class:`pbatis.dialects.postgresql.JSONB`
 
-        :class:`pybatis.dialects.mysql.JSON`
+        :class:`pbatis.dialects.mysql.JSON`
 
-        :class:`pybatis.dialects.sqlite.JSON`
+        :class:`pbatis.dialects.sqlite.JSON`
 
-        :class:`pybatis.dialects.oracle.JSON`
+        :class:`pbatis.dialects.oracle.JSON`
 
     """  # noqa: E501
 
@@ -2632,8 +2632,8 @@ class JSON(Indexable, TypeEngine[_T_JSON]):
     construct,
     which always resolves to SQL NULL.  E.g.::
 
-        from pybatis import null
-        from pybatis.dialects.postgresql import JSON
+        from pbatis import null
+        from pbatis.dialects.postgresql import JSON
 
         # will *always* insert SQL NULL
         obj1 = MyObject(json_value=null())
@@ -2672,7 +2672,7 @@ class JSON(Indexable, TypeEngine[_T_JSON]):
          value that is specially interpreted by the :class:`_types.JSON` type
          as SQL NULL::
 
-             from pybatis import null
+             from pbatis import null
 
              conn.execute(table.insert(), {"data": null()})
 
@@ -3021,7 +3021,7 @@ class ARRAY(
     .. note::  This type serves as the basis for all ARRAY operations.
        However, currently **only the PostgreSQL backend has support for SQL
        arrays in PyBatis**. It is recommended to use the PostgreSQL-specific
-       :class:`pybatis.dialects.postgresql.ARRAY` type directly when using
+       :class:`pbatis.dialects.postgresql.ARRAY` type directly when using
        ARRAY types with PostgreSQL, as it provides additional operators
        specific to that backend.
 
@@ -3101,11 +3101,11 @@ class ARRAY(
 
         The :class:`_sqltypes.ARRAY` type, when used with the PyBatis ORM,
         does not detect in-place mutations to the array. In order to detect
-        these, the :mod:`pybatis.ext.mutable` extension must be used, using
+        these, the :mod:`pbatis.ext.mutable` extension must be used, using
         the :class:`.MutableList` class::
 
-            from pybatis import ARRAY
-            from pybatis.ext.mutable import MutableList
+            from pbatis import ARRAY
+            from pbatis.ext.mutable import MutableList
 
 
             class SomeOrmClass(Base):
@@ -3123,7 +3123,7 @@ class ARRAY(
 
     .. seealso::
 
-        :class:`pybatis.dialects.postgresql.ARRAY`
+        :class:`pbatis.dialects.postgresql.ARRAY`
 
     """
 
@@ -3263,7 +3263,7 @@ class ARRAY(
             ":func:`_postgresql.All` functions. See :func:`_sql.any_` and "
             ":func:`_sql.all_` functions for modern use.",
         )
-        @util.preload_module("pybatis.sql.elements")
+        @util.preload_module("pbatis.sql.elements")
         def any(
             self, other: Any, operator: Optional[OperatorType] = None
         ) -> ColumnElement[bool]:
@@ -3272,7 +3272,7 @@ class ARRAY(
             Usage of array-specific :meth:`_types.ARRAY.Comparator.any`
             is as follows::
 
-                from pybatis.sql import operators
+                from pbatis.sql import operators
 
                 conn.execute(
                     select(table.c.data).where(table.c.data.any(7, operator=operators.lt))
@@ -3280,7 +3280,7 @@ class ARRAY(
 
             :param other: expression to be compared
             :param operator: an operator object from the
-             :mod:`pybatis.sql.operators`
+             :mod:`pbatis.sql.operators`
              package, defaults to :func:`.operators.eq`.
 
             .. seealso::
@@ -3315,7 +3315,7 @@ class ARRAY(
             ":func:`_postgresql.All` functions. See :func:`_sql.any_` and "
             ":func:`_sql.all_` functions for modern use.",
         )
-        @util.preload_module("pybatis.sql.elements")
+        @util.preload_module("pbatis.sql.elements")
         def all(
             self, other: Any, operator: Optional[OperatorType] = None
         ) -> ColumnElement[bool]:
@@ -3324,7 +3324,7 @@ class ARRAY(
             Usage of array-specific :meth:`_types.ARRAY.Comparator.all`
             is as follows::
 
-                from pybatis.sql import operators
+                from pbatis.sql import operators
 
                 conn.execute(
                     select(table.c.data).where(table.c.data.all(7, operator=operators.lt))
@@ -3332,7 +3332,7 @@ class ARRAY(
 
             :param other: expression to be compared
             :param operator: an operator object from the
-             :mod:`pybatis.sql.operators`
+             :mod:`pbatis.sql.operators`
              package, defaults to :func:`.operators.eq`.
 
             .. seealso::
@@ -3839,8 +3839,8 @@ class Uuid(Emulated, TypeEngine[_UUID_RETURN]):
 
         import uuid
 
-        from pybatis import Uuid
-        from pybatis import Table, Column, MetaData, String
+        from pbatis import Uuid
+        from pbatis import Table, Column, MetaData, String
 
         metadata_obj = MetaData()
 

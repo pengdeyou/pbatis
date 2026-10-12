@@ -5,7 +5,7 @@ INSERT, UPDATE and DELETE statements build on a hierarchy starting
 with :class:`.UpdateBase`.   The :class:`_expression.Insert` and :class:`_expression.Update`
 constructs build on the intermediary :class:`.ValuesBase`.
 
-.. currentmodule:: pybatis.sql.expression
+.. currentmodule:: pbatis.sql.expression
 
 .. _dml_foundational_consructors:
 
@@ -76,10 +76,10 @@ Class documentation for the constructors listed at
 
    .. automethod:: Update.apply_syntax_extension_point
 
-.. autoclass:: pybatis.sql.expression.UpdateBase
+.. autoclass:: pbatis.sql.expression.UpdateBase
    :members:
 
-.. autoclass:: pybatis.sql.expression.ValuesBase
+.. autoclass:: pbatis.sql.expression.ValuesBase
    :members:
 
 

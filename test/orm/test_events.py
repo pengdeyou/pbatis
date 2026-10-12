@@ -8,65 +8,65 @@ from unittest.mock import call
 from unittest.mock import Mock
 from unittest.mock import patch
 
-import pybatis as sa
-from pybatis import bindparam
-from pybatis import delete
-from pybatis import event
-from pybatis import exc as sa_exc
-from pybatis import ForeignKey
-from pybatis import insert
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import literal_column
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import text
-from pybatis import update
-from pybatis.orm import attributes
-from pybatis.orm import class_mapper
-from pybatis.orm import configure_mappers
-from pybatis.orm import declarative_base
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import deferred
-from pybatis.orm import EXT_SKIP
-from pybatis.orm import immediateload
-from pybatis.orm import instrumentation
-from pybatis.orm import joinedload
-from pybatis.orm import lazyload
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import Mapper
-from pybatis.orm import mapperlib
-from pybatis.orm import query
-from pybatis.orm import registry
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
-from pybatis.orm import subqueryload
-from pybatis.orm import TypeResolve
-from pybatis.orm import UserDefinedOption
-from pybatis.orm.context import QueryContext
-from pybatis.sql.cache_key import NO_CACHE
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_not
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.fixtures import RemoveORMEventsGlobally
-from pybatis.testing.fixtures import RemovesEvents
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import gc_collect
-from pybatis.types import TypeEngine
-from pybatis.util.typing import TypeAliasType
+import pbatis as sa
+from pbatis import bindparam
+from pbatis import delete
+from pbatis import event
+from pbatis import exc as sa_exc
+from pbatis import ForeignKey
+from pbatis import insert
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import literal_column
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import text
+from pbatis import update
+from pbatis.orm import attributes
+from pbatis.orm import class_mapper
+from pbatis.orm import configure_mappers
+from pbatis.orm import declarative_base
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import deferred
+from pbatis.orm import EXT_SKIP
+from pbatis.orm import immediateload
+from pbatis.orm import instrumentation
+from pbatis.orm import joinedload
+from pbatis.orm import lazyload
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import Mapper
+from pbatis.orm import mapperlib
+from pbatis.orm import query
+from pbatis.orm import registry
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
+from pbatis.orm import subqueryload
+from pbatis.orm import TypeResolve
+from pbatis.orm import UserDefinedOption
+from pbatis.orm.context import QueryContext
+from pbatis.sql.cache_key import NO_CACHE
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_not
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.fixtures import RemoveORMEventsGlobally
+from pbatis.testing.fixtures import RemovesEvents
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import gc_collect
+from pbatis.types import TypeEngine
+from pbatis.util.typing import TypeAliasType
 from test.orm import _fixtures
 
 
@@ -3094,7 +3094,7 @@ class SessionEventsTest(RemoveORMEventsGlobally, _fixtures.FixtureTest):
         assert my_listener_two not in s2.dispatch.before_flush
 
     def test_scoped_session_invalid_callable(self):
-        from pybatis.orm import scoped_session
+        from pbatis.orm import scoped_session
 
         def my_listener_one(*arg, **kw):
             pass
@@ -3112,7 +3112,7 @@ class SessionEventsTest(RemoveORMEventsGlobally, _fixtures.FixtureTest):
         )
 
     def test_scoped_session_invalid_class(self):
-        from pybatis.orm import scoped_session
+        from pbatis.orm import scoped_session
 
         def my_listener_one(*arg, **kw):
             pass
@@ -3134,7 +3134,7 @@ class SessionEventsTest(RemoveORMEventsGlobally, _fixtures.FixtureTest):
         )
 
     def test_scoped_session_listen(self):
-        from pybatis.orm import scoped_session
+        from pbatis.orm import scoped_session
 
         def my_listener_one(*arg, **kw):
             pass

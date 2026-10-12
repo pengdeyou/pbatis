@@ -19,7 +19,7 @@ extension package.
 This dialect should normally be used only with the
 :func:`_asyncio.create_async_engine` engine creation function::
 
-    from pybatis.ext.asyncio import create_async_engine
+    from pbatis.ext.asyncio import create_async_engine
 
     engine = create_async_engine(
         "mysql+asyncmy://user:pass@hostname/dbname?charset=utf8mb4"

@@ -3,16 +3,16 @@
 SQLite
 ======
 
-.. automodule:: pybatis.dialects.sqlite.base
+.. automodule:: pbatis.dialects.sqlite.base
 
 SQLite Data Types
 -----------------
 
 As with all PyBatis dialects, all UPPERCASE types that are known to be
 valid with SQLite are importable from the top level dialect, whether
-they originate from :mod:`pybatis.types` or from the local dialect::
+they originate from :mod:`pbatis.types` or from the local dialect::
 
-    from pybatis.dialects.sqlite import (
+    from pbatis.dialects.sqlite import (
         BLOB,
         BOOLEAN,
         CHAR,
@@ -30,7 +30,7 @@ they originate from :mod:`pybatis.types` or from the local dialect::
         VARCHAR,
     )
 
-.. module:: pybatis.dialects.sqlite
+.. module:: pbatis.dialects.sqlite
 
 .. autoclass:: DATETIME
 
@@ -45,9 +45,9 @@ they originate from :mod:`pybatis.types` or from the local dialect::
 SQLite DML Constructs
 -------------------------
 
-.. autofunction:: pybatis.dialects.sqlite.insert
+.. autofunction:: pbatis.dialects.sqlite.insert
 
-.. autoclass:: pybatis.dialects.sqlite.Insert
+.. autoclass:: pbatis.dialects.sqlite.Insert
   :members:
 
 .. _pysqlite:
@@ -55,14 +55,14 @@ SQLite DML Constructs
 Pysqlite
 --------
 
-.. automodule:: pybatis.dialects.sqlite.pysqlite
+.. automodule:: pbatis.dialects.sqlite.pysqlite
 
 .. _aiosqlite:
 
 Aiosqlite
 ---------
 
-.. automodule:: pybatis.dialects.sqlite.aiosqlite
+.. automodule:: pbatis.dialects.sqlite.aiosqlite
 
 
 .. _pysqlcipher:
@@ -70,4 +70,4 @@ Aiosqlite
 Pysqlcipher
 -----------
 
-.. automodule:: pybatis.dialects.sqlite.pysqlcipher
+.. automodule:: pbatis.dialects.sqlite.pysqlcipher

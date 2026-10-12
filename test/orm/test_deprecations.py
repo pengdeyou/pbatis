@@ -1,67 +1,67 @@
 from unittest.mock import call
 from unittest.mock import Mock
 
-import pybatis as sa
-from pybatis import cast
-from pybatis import column
-from pybatis import desc
-from pybatis import event
-from pybatis import exc as sa_exc
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Identity
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import text
-from pybatis.engine import default
-from pybatis.engine import result_tuple
-from pybatis.orm import aliased
-from pybatis.orm import attributes
-from pybatis.orm import clear_mappers
-from pybatis.orm import column_property
-from pybatis.orm import contains_alias
-from pybatis.orm import contains_eager
-from pybatis.orm import defaultload
-from pybatis.orm import defer
-from pybatis.orm import deferred
-from pybatis.orm import foreign
-from pybatis.orm import instrumentation
-from pybatis.orm import joinedload
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import scoped_session
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
-from pybatis.orm import strategies
-from pybatis.orm import subqueryload
-from pybatis.orm import synonym
-from pybatis.orm import undefer
-from pybatis.orm import with_polymorphic
-from pybatis.orm.strategy_options import lazyload
-from pybatis.orm.strategy_options import noload
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assertions
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import eq_ignore_whitespace
-from pybatis.testing import expect_deprecated
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import mock
-from pybatis.testing.assertions import expect_noload_deprecation
-from pybatis.testing.assertions import in_
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import CacheKeyFixture
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import cast
+from pbatis import column
+from pbatis import desc
+from pbatis import event
+from pbatis import exc as sa_exc
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Identity
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import text
+from pbatis.engine import default
+from pbatis.engine import result_tuple
+from pbatis.orm import aliased
+from pbatis.orm import attributes
+from pbatis.orm import clear_mappers
+from pbatis.orm import column_property
+from pbatis.orm import contains_alias
+from pbatis.orm import contains_eager
+from pbatis.orm import defaultload
+from pbatis.orm import defer
+from pbatis.orm import deferred
+from pbatis.orm import foreign
+from pbatis.orm import instrumentation
+from pbatis.orm import joinedload
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import scoped_session
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
+from pbatis.orm import strategies
+from pbatis.orm import subqueryload
+from pbatis.orm import synonym
+from pbatis.orm import undefer
+from pbatis.orm import with_polymorphic
+from pbatis.orm.strategy_options import lazyload
+from pbatis.orm.strategy_options import noload
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assertions
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import eq_ignore_whitespace
+from pbatis.testing import expect_deprecated
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import mock
+from pbatis.testing.assertions import expect_noload_deprecation
+from pbatis.testing.assertions import in_
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import CacheKeyFixture
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 from . import _fixtures
 from .inheritance import _poly_fixtures
 from .inheritance._poly_fixtures import Manager
@@ -416,9 +416,9 @@ class MiscDeprecationsTest(fixtures.TestBase):
             "name will be removed in a future release.  "
             "'_EvaluatorCompiler' is for internal use only"
         ):
-            from pybatis.orm.evaluator import EvaluatorCompiler
+            from pbatis.orm.evaluator import EvaluatorCompiler
 
-        from pybatis.orm.evaluator import _EvaluatorCompiler
+        from pbatis.orm.evaluator import _EvaluatorCompiler
 
         is_(EvaluatorCompiler, _EvaluatorCompiler)
 
@@ -611,12 +611,12 @@ class DeprecatedMapperTest(
     __dialect__ = "default"
 
     def test_listen_on_mapper_mapper_event_fn(self, registry):
-        from pybatis.orm import mapper
+        from pbatis.orm import mapper
 
         m1 = Mock()
 
         with expect_deprecated(
-            r"The `pybatis.orm.mapper\(\)` symbol is deprecated and "
+            r"The `pbatis.orm.mapper\(\)` symbol is deprecated and "
             "will be removed"
         ):
 
@@ -633,12 +633,12 @@ class DeprecatedMapperTest(
         eq_(m1.mock_calls, [call()])
 
     def test_listen_on_mapper_instrumentation_event_fn(self, registry):
-        from pybatis.orm import mapper
+        from pbatis.orm import mapper
 
         m1 = Mock()
 
         with expect_deprecated(
-            r"The `pybatis.orm.mapper\(\)` symbol is deprecated and "
+            r"The `pbatis.orm.mapper\(\)` symbol is deprecated and "
             "will be removed"
         ):
 
@@ -669,11 +669,11 @@ class DeprecatedMapperTest(
 
         t1 = Table("t1", MetaData(), Column("id", Integer, primary_key=True))
 
-        from pybatis.orm import mapper
+        from pbatis.orm import mapper
 
         with assertions.expect_raises_message(
             sa_exc.InvalidRequestError,
-            r"The 'pybatis.orm.mapper\(\)' function is removed as of "
+            r"The 'pbatis.orm.mapper\(\)' function is removed as of "
             "PyBatis 2.0.",
         ):
             mapper(MyClass, t1)
@@ -1057,7 +1057,7 @@ class InstancesTest(QueryTest, AssertsCompiledSQL):
         # test using Alias with more than one level deep
 
         # new way:
-        # from pybatis.orm.strategy_options import Load
+        # from pbatis.orm.strategy_options import Load
         # opt = Load(User).contains_eager('orders', alias=oalias).
         #     contains_eager('items', alias=ialias)
 
@@ -1232,7 +1232,7 @@ class MixedEntitiesTest(QueryTest, AssertsCompiledSQL):
     @testing.fails_on(
         "postgresql+asyncpg",
         "Asyncpg uses preprated statements that are not compatible with how "
-        "pybatis passes the query. Fails with "
+        "pbatis passes the query. Fails with "
         'ERROR:  column "users.name" must appear in the GROUP BY clause'
         " or be used in an aggregate function",
     )
@@ -1490,7 +1490,7 @@ class BindSensitiveStringifyTest(fixtures.MappedTest):
         class MyDialect(default.DefaultDialect):
             default_paramstyle = "qmark"
 
-        from pybatis.engine import base
+        from pbatis.engine import base
 
         return base.Engine(mock.Mock(), MyDialect(), mock.Mock())
 

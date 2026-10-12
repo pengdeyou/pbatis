@@ -8,7 +8,7 @@
 
 """An adaptation of Py2.3/2.4's Queue module which supports reentrant
 behavior, using RLock instead of Lock for its mutex object.  The
-Queue object is used exclusively by the pybatis.pool.QueuePool
+Queue object is used exclusively by the pbatis.pool.QueuePool
 class.
 
 This is to support the connection pool's usage of weakref callbacks to return

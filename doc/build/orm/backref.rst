@@ -39,8 +39,8 @@ against the current :func:`_orm.relationship` being configured, with both
 
 Starting with the following example::
 
-    from pybatis import Column, ForeignKey, Integer, String
-    from pybatis.orm import DeclarativeBase, relationship
+    from pbatis import Column, ForeignKey, Integer, String
+    from pbatis.orm import DeclarativeBase, relationship
 
 
     class Base(DeclarativeBase):
@@ -66,8 +66,8 @@ The above configuration establishes a collection of ``Address`` objects on ``Use
 refer to the parent ``User`` object.   Using :paramref:`_orm.relationship.back_populates`
 it's equivalent to the following::
 
-    from pybatis import Column, ForeignKey, Integer, String
-    from pybatis.orm import DeclarativeBase, relationship
+    from pbatis import Column, ForeignKey, Integer, String
+    from pbatis.orm import DeclarativeBase, relationship
 
 
     class Base(DeclarativeBase):
@@ -108,8 +108,8 @@ As an example, below is a :func:`_orm.relationship` that includes a
 :ref:`custom join condition <relationship_configure_joins>`
 which also includes the :paramref:`_orm.relationship.backref` keyword::
 
-    from pybatis import Column, ForeignKey, Integer, String
-    from pybatis.orm import DeclarativeBase, relationship
+    from pbatis import Column, ForeignKey, Integer, String
+    from pbatis.orm import DeclarativeBase, relationship
 
 
     class Base(DeclarativeBase):
@@ -168,7 +168,7 @@ a specific set of arguments that will be transferred to the new
 :func:`_orm.relationship` when generated::
 
     # <other imports>
-    from pybatis.orm import backref
+    from pbatis.orm import backref
 
 
     class User(Base):

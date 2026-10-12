@@ -35,14 +35,14 @@ import contextvars
 import sys
 from typing import TYPE_CHECKING
 
-from pybatis.orm import util
+from pbatis.orm import util
 
 if TYPE_CHECKING:
     from typing import Any
     from typing import List
     from typing import Optional
 
-    from pybatis.sql.elements import ColumnElement
+    from pbatis.sql.elements import ColumnElement
 
 
 class _ORMAdapterTrace:

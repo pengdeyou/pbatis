@@ -1,29 +1,29 @@
 import random
 
-from pybatis import testing
-from pybatis.schema import Column
-from pybatis.sql import bindparam
-from pybatis.sql import column
-from pybatis.sql import dml
-from pybatis.sql import func
-from pybatis.sql import select
-from pybatis.sql import table
-from pybatis.sql import text
-from pybatis.sql import tstring
-from pybatis.sql import union
-from pybatis.sql.base import ExecutableStatement
-from pybatis.sql.elements import literal
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_deprecated
-from pybatis.testing import fixtures
-from pybatis.testing import is_not
-from pybatis.testing import ne_
-from pybatis.testing.schema import Table
-from pybatis.types import Integer
-from pybatis.types import Text
-from pybatis.util.compat import Template
-from pybatis.util.langhelpers import class_hierarchy
+from pbatis import testing
+from pbatis.schema import Column
+from pbatis.sql import bindparam
+from pbatis.sql import column
+from pbatis.sql import dml
+from pbatis.sql import func
+from pbatis.sql import select
+from pbatis.sql import table
+from pbatis.sql import text
+from pbatis.sql import tstring
+from pbatis.sql import union
+from pbatis.sql.base import ExecutableStatement
+from pbatis.sql.elements import literal
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_deprecated
+from pbatis.testing import fixtures
+from pbatis.testing import is_not
+from pbatis.testing import ne_
+from pbatis.testing.schema import Table
+from pbatis.types import Integer
+from pbatis.types import Text
+from pbatis.util.compat import Template
+from pbatis.util.langhelpers import class_hierarchy
 
 
 class BasicTests(fixtures.TestBase):

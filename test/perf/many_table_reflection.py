@@ -7,8 +7,8 @@ from pprint import pprint
 import random
 import time
 
-import pybatis as sa
-from pybatis.engine import Inspector
+import pbatis as sa
+from pbatis.engine import Inspector
 
 types = (sa.Integer, sa.BigInteger, sa.String(200), sa.DateTime)
 USE_CONNECTION = False

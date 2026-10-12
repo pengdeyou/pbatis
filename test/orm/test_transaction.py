@@ -6,47 +6,47 @@ import re
 from typing import Optional
 from typing import TYPE_CHECKING
 
-from pybatis import event
-from pybatis import exc as sa_exc
-from pybatis import func
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import text
-from pybatis.orm import attributes
-from pybatis.orm import clear_mappers
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import session as _session
-from pybatis.orm import sessionmaker
-from pybatis.orm.util import identity_key
-from pybatis.sql import elements
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assert_warnings
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_not
-from pybatis.testing import mock
-from pybatis.testing.config import Variation
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.util import gc_collect
+from pbatis import event
+from pbatis import exc as sa_exc
+from pbatis import func
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import text
+from pbatis.orm import attributes
+from pbatis.orm import clear_mappers
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import session as _session
+from pbatis.orm import sessionmaker
+from pbatis.orm.util import identity_key
+from pbatis.sql import elements
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assert_warnings
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_not
+from pbatis.testing import mock
+from pbatis.testing.config import Variation
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.util import gc_collect
 from test.orm._fixtures import FixtureTest
 
 if TYPE_CHECKING:
-    from pybatis import NestedTransaction
-    from pybatis import Transaction
+    from pbatis import NestedTransaction
+    from pbatis import Transaction
 
 
 class SessionTransactionTest(fixtures.RemovesEvents, FixtureTest):

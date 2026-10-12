@@ -3,13 +3,13 @@ and listen for change events.
 
 """
 
-from pybatis import Column
-from pybatis import event
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis.ext.declarative import declarative_base
-from pybatis.orm import relationship
+from pbatis import Column
+from pbatis import event
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis.ext.declarative import declarative_base
+from pbatis.orm import relationship
 
 
 def configure_listener(class_, key, inst):

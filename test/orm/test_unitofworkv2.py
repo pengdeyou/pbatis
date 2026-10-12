@@ -2,54 +2,54 @@ from unittest.mock import Mock
 from unittest.mock import patch
 import uuid
 
-from pybatis import cast
-from pybatis import DateTime
-from pybatis import event
-from pybatis import exc
-from pybatis import FetchedValue
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Identity
-from pybatis import insert
-from pybatis import insert_sentinel
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import JSON
-from pybatis import literal
-from pybatis import select
-from pybatis import Sequence
-from pybatis import String
-from pybatis import testing
-from pybatis import text
-from pybatis import util
-from pybatis import Uuid
-from pybatis.orm import attributes
-from pybatis.orm import backref
-from pybatis.orm import clear_mappers
-from pybatis.orm import declarative_base
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import unitofwork
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assert_warns_message
-from pybatis.testing import config
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import variation_fixture
-from pybatis.testing.assertsql import AllOf
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.assertsql import Conditional
-from pybatis.testing.assertsql import RegexSQL
-from pybatis.testing.entities import BasicEntity
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.provision import normalize_sequence
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import cast
+from pbatis import DateTime
+from pbatis import event
+from pbatis import exc
+from pbatis import FetchedValue
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Identity
+from pbatis import insert
+from pbatis import insert_sentinel
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import JSON
+from pbatis import literal
+from pbatis import select
+from pbatis import Sequence
+from pbatis import String
+from pbatis import testing
+from pbatis import text
+from pbatis import util
+from pbatis import Uuid
+from pbatis.orm import attributes
+from pbatis.orm import backref
+from pbatis.orm import clear_mappers
+from pbatis.orm import declarative_base
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import unitofwork
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assert_warns_message
+from pbatis.testing import config
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import variation_fixture
+from pbatis.testing.assertsql import AllOf
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.assertsql import Conditional
+from pbatis.testing.assertsql import RegexSQL
+from pbatis.testing.entities import BasicEntity
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.provision import normalize_sequence
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 from test.orm import _fixtures
 
 
@@ -1832,7 +1832,7 @@ class BasicStaleChecksTest(fixtures.MappedTest):
             config.db.dialect, "supports_sane_multi_rowcount", False
         ):
             with patch(
-                "pybatis.engine.cursor.CursorResult.rowcount", rowcount
+                "pbatis.engine.cursor.CursorResult.rowcount", rowcount
             ):
                 Parent, Child = self._fixture()
                 sess = fixture_session()
@@ -1862,7 +1862,7 @@ class BasicStaleChecksTest(fixtures.MappedTest):
             config.db.dialect, "supports_sane_multi_rowcount", False
         ):
             with patch(
-                "pybatis.engine.cursor.CursorResult.rowcount", rowcount
+                "pbatis.engine.cursor.CursorResult.rowcount", rowcount
             ):
                 Parent, Child = self._fixture()
                 sess = fixture_session()
@@ -1892,7 +1892,7 @@ class BasicStaleChecksTest(fixtures.MappedTest):
             config.db.dialect, "supports_sane_multi_rowcount", False
         ):
             with patch(
-                "pybatis.engine.cursor.CursorResult.rowcount", rowcount
+                "pbatis.engine.cursor.CursorResult.rowcount", rowcount
             ):
                 Parent, Child = self._fixture()
                 sess = fixture_session()
@@ -2206,7 +2206,7 @@ class LoadersUsingCommittedTest(UOWTest):
             # it will be still be u1 instead of u2
             assert target.user.id == target.user_id == u2.id
 
-        from pybatis import event
+        from pbatis import event
 
         event.listen(Address, "before_update", before_update)
 
@@ -2277,7 +2277,7 @@ class LoadersUsingCommittedTest(UOWTest):
                 eq_([a.id for a in target.addresses], [a.id for a in [a1, a2]])
             raise AvoidReferencialError()
 
-        from pybatis import event
+        from pbatis import event
 
         event.listen(User, "before_update", before_update)
 
@@ -3481,7 +3481,7 @@ class TypeWoBoolTest(fixtures.MappedTest, testing.AssertsExecutionResults):
 
     @classmethod
     def define_tables(cls, metadata):
-        from pybatis import TypeDecorator
+        from pbatis import TypeDecorator
 
         class NoBool:
             def __nonzero__(self):
@@ -3583,7 +3583,7 @@ class TypeWoBoolTest(fixtures.MappedTest, testing.AssertsExecutionResults):
 class NullEvaluatingTest(fixtures.MappedTest, testing.AssertsExecutionResults):
     @classmethod
     def define_tables(cls, metadata):
-        from pybatis import TypeDecorator
+        from pbatis import TypeDecorator
 
         class EvalsNull(TypeDecorator):
             impl = String(50)

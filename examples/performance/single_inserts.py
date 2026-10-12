@@ -5,15 +5,15 @@ a database connection, inserts the row, commits and closes.
 
 """
 
-from pybatis import bindparam
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import Identity
-from pybatis import Integer
-from pybatis import pool
-from pybatis import String
-from pybatis.ext.declarative import declarative_base
-from pybatis.orm import Session
+from pbatis import bindparam
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import Identity
+from pbatis import Integer
+from pbatis import pool
+from pbatis import String
+from pbatis.ext.declarative import declarative_base
+from pbatis.orm import Session
 from . import Profiler
 
 Base = declarative_base()

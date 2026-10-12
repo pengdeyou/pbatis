@@ -1,4 +1,4 @@
-.. currentmodule:: pybatis.orm
+.. currentmodule:: pbatis.orm
 
 .. _mapper_composite:
 
@@ -44,8 +44,8 @@ of the columns to be generated, in this case the names; the
 :func:`_orm.composite` construct derives the column types (in this case
 ``int``, corresponding to :class:`_types.Integer`) from the dataclass directly::
 
-    from pybatis.orm import DeclarativeBase, Mapped
-    from pybatis.orm import composite, mapped_column
+    from pbatis.orm import DeclarativeBase, Mapped
+    from pbatis.orm import composite, mapped_column
 
 
     class Base(DeclarativeBase):
@@ -73,7 +73,7 @@ The above mapping would correspond to a CREATE TABLE statement as:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.schema import CreateTable
+    >>> from pbatis.schema import CreateTable
     >>> print(CreateTable(Vertex.__table__))
     {printsql}CREATE TABLE vertices (
       id INTEGER NOT NULL,
@@ -321,8 +321,8 @@ Here we pass the existing :func:`_orm.mapped_column` instances to the
 where we also pass the ``Point`` class as the first argument to
 :func:`_orm.composite`::
 
-    from pybatis import Integer
-    from pybatis.orm import mapped_column, composite
+    from pbatis import Integer
+    from pbatis.orm import mapped_column, composite
 
 
     class Vertex(Base):
@@ -346,7 +346,7 @@ We can write the same example above using more annotated forms where we have
 the option to pass attribute names to :func:`_orm.composite` instead of
 full column constructs::
 
-    from pybatis.orm import mapped_column, composite, Mapped
+    from pbatis.orm import mapped_column, composite, Mapped
 
 
     class Vertex(Base):
@@ -442,12 +442,12 @@ the same expression that the base "greater than" does::
 
     import dataclasses
 
-    from pybatis.orm import composite
-    from pybatis.orm import CompositeProperty
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.sql import and_
+    from pbatis.orm import composite
+    from pbatis.orm import CompositeProperty
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.sql import and_
 
 
     @dataclasses.dataclass
@@ -539,10 +539,10 @@ four source columns ultimately resides::
     from typing import Any
     from typing import Tuple
 
-    from pybatis.orm import composite
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis.orm import composite
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     @dataclasses.dataclass

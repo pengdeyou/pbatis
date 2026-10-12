@@ -2,13 +2,13 @@ from typing import Any
 from typing import assert_type
 from typing import Sequence
 
-from pybatis import column
-from pybatis.engine import Result
-from pybatis.engine import Row
-from pybatis.engine import RowMapping
-from pybatis.engine.result import FrozenResult
-from pybatis.engine.result import MappingResult
-from pybatis.engine.result import ScalarResult
+from pbatis import column
+from pbatis.engine import Result
+from pbatis.engine import Row
+from pbatis.engine import RowMapping
+from pbatis.engine.result import FrozenResult
+from pbatis.engine.result import MappingResult
+from pbatis.engine.result import ScalarResult
 
 
 def row_one(row: Row[int, str, bool]) -> None:

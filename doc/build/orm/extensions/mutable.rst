@@ -3,7 +3,7 @@
 Mutation Tracking
 =================
 
-.. automodule:: pybatis.ext.mutable
+.. automodule:: pbatis.ext.mutable
 
 API Reference
 -------------

@@ -1,38 +1,38 @@
 import itertools
 
-from pybatis import Boolean
-from pybatis import column
-from pybatis import delete
-from pybatis import exc as sa_exc
-from pybatis import func
-from pybatis import insert
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import Sequence
-from pybatis import String
-from pybatis import table
-from pybatis import testing
-from pybatis import type_coerce
-from pybatis import update
-from pybatis.sql import crud
-from pybatis.sql.sqltypes import NullType
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import config
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_not_none
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing import provision
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.types import TypeDecorator
+from pbatis import Boolean
+from pbatis import column
+from pbatis import delete
+from pbatis import exc as sa_exc
+from pbatis import func
+from pbatis import insert
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import Sequence
+from pbatis import String
+from pbatis import table
+from pbatis import testing
+from pbatis import type_coerce
+from pbatis import update
+from pbatis.sql import crud
+from pbatis.sql.sqltypes import NullType
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import config
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_not_none
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing import provision
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.types import TypeDecorator
 
 
 class ReturnCombinationTests(fixtures.TestBase, AssertsCompiledSQL):
@@ -811,8 +811,8 @@ class InsertReturnDefaultsTest(fixtures.TablesTest):
 
     @classmethod
     def define_tables(cls, metadata):
-        from pybatis.sql import ColumnElement
-        from pybatis.ext.compiler import compiles
+        from pbatis.sql import ColumnElement
+        from pbatis.ext.compiler import compiles
 
         counter = itertools.count()
 
@@ -902,7 +902,7 @@ class InsertReturnDefaultsTest(fixtures.TablesTest):
         )
 
     def test_insert_sql_expr(self, connection):
-        from pybatis import literal
+        from pbatis import literal
 
         t1 = self.tables.t1
         result = connection.execute(
@@ -1080,7 +1080,7 @@ class UpdatedReturnDefaultsTest(fixtures.TablesTest):
         eq_(result.all(), [(1, "x", 3)])
 
     def test_update_sql_expr(self, connection):
-        from pybatis import literal
+        from pbatis import literal
 
         t1 = self.tables.t1
         connection.execute(t1.insert().values(upddef=1))
@@ -1325,8 +1325,8 @@ class InsertManyReturningTest(fixtures.TablesTest):
 
     @classmethod
     def define_tables(cls, metadata):
-        from pybatis.sql import ColumnElement
-        from pybatis.ext.compiler import compiles
+        from pbatis.sql import ColumnElement
+        from pbatis.ext.compiler import compiles
 
         counter = itertools.count()
 

@@ -3,40 +3,40 @@ import time
 from unittest.mock import call
 from unittest.mock import Mock
 
-import pybatis as tsa
-from pybatis import create_engine
-from pybatis import event
-from pybatis import exc
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import pool
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import util
-from pybatis.engine import default
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assert_raises_message_context_ok
-from pybatis.testing import assert_warns_message
-from pybatis.testing import config
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing import ne_
-from pybatis.testing import provision
-from pybatis.testing.engines import DBAPIProxyConnection
-from pybatis.testing.engines import DBAPIProxyCursor
-from pybatis.testing.engines import testing_engine
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import gc_collect
+import pbatis as tsa
+from pbatis import create_engine
+from pbatis import event
+from pbatis import exc
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import pool
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import util
+from pbatis.engine import default
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assert_raises_message_context_ok
+from pbatis.testing import assert_warns_message
+from pbatis.testing import config
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing import ne_
+from pbatis.testing import provision
+from pbatis.testing.engines import DBAPIProxyConnection
+from pbatis.testing.engines import DBAPIProxyCursor
+from pbatis.testing.engines import testing_engine
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import gc_collect
 
 
 class MockError(Exception):
@@ -271,7 +271,7 @@ class PrePingMockTest(fixtures.TestBase):
 
         @event.listens_for(pool._dialect, "handle_error")
         def setup_disconnect(ctx):
-            assert isinstance(ctx.pybatis_exception, exc.DBAPIError)
+            assert isinstance(ctx.pbatis_exception, exc.DBAPIError)
             assert isinstance(ctx.original_exception, MockDisconnect)
             ctx.is_disconnect = True
 
@@ -795,8 +795,8 @@ class MockReconnectTest(fixtures.TestBase):
         )
 
     def test_dialect_initialize_once(self):
-        from pybatis.engine.url import URL
-        from pybatis.engine.default import DefaultDialect
+        from pbatis.engine.url import URL
+        from pbatis.engine.default import DefaultDialect
 
         dbapi = self.dbapi
 
@@ -824,8 +824,8 @@ class MockReconnectTest(fixtures.TestBase):
         eq_(Dialect.initialize.call_count, 1)
 
     def test_dialect_initialize_retry_if_exception(self):
-        from pybatis.engine.url import URL
-        from pybatis.engine.default import DefaultDialect
+        from pbatis.engine.url import URL
+        from pbatis.engine.default import DefaultDialect
 
         dbapi = self.dbapi
 
@@ -989,7 +989,7 @@ class CursorErrTest(fixtures.TestBase):
 
         dbapi = MockDBAPI()
 
-        from pybatis.engine import default
+        from pbatis.engine import default
 
         url = Mock(
             get_dialect=lambda: default.DefaultDialect,

@@ -54,7 +54,7 @@ in the result set.
 
 A basic UPDATE looks like::
 
-    >>> from pybatis import update
+    >>> from pbatis import update
     >>> stmt = (
     ...     update(user_table)
     ...     .where(user_table.c.name == "patrick")
@@ -82,7 +82,7 @@ that literal values would normally go:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import bindparam
+    >>> from pbatis import bindparam
     >>> stmt = (
     ...     update(user_table)
     ...     .where(user_table.c.name == bindparam("oldname"))
@@ -100,7 +100,7 @@ that literal values would normally go:
     {execsql}BEGIN (implicit)
     UPDATE user_account SET name=? WHERE user_account.name = ?
     [...] [('ed', 'jack'), ('mary', 'wendy'), ('jake', 'jim')]
-    <pybatis.engine.cursor.CursorResult object at 0x...>
+    <pbatis.engine.cursor.CursorResult object at 0x...>
     COMMIT{stop}
 
 
@@ -166,7 +166,7 @@ order to refer to additional tables::
   ...         }
   ...     )
   ... )
-  >>> from pybatis.dialects import mysql
+  >>> from pbatis.dialects import mysql
   >>> print(update_stmt.compile(dialect=mysql.dialect()))
   {printsql}UPDATE user_account, address
   SET address.email_address=%s, user_account.fullname=%s
@@ -177,7 +177,7 @@ combined with the :class:`_sql.Values` construct
 on backends such as PostgreSQL, to create a single UPDATE statement that updates
 multiple rows at once against the named form of VALUES::
 
-  >>> from pybatis import Values
+  >>> from pbatis import Values
   >>> values = Values(
   ...     user_table.c.id,
   ...     user_table.c.name,
@@ -186,7 +186,7 @@ multiple rows at once against the named form of VALUES::
   >>> update_stmt = (
   ...     user_table.update().values(name=values.c.name).where(user_table.c.id == values.c.id)
   ... )
-  >>> from pybatis.dialects import postgresql
+  >>> from pbatis.dialects import postgresql
   >>> print(update_stmt.compile(dialect=postgresql.dialect()))
   {printsql}UPDATE user_account
   SET name=my_values.name
@@ -236,7 +236,7 @@ allowing for a RETURNING variant on some database backends.
 
 ::
 
-    >>> from pybatis import delete
+    >>> from pbatis import delete
     >>> stmt = delete(user_table).where(user_table.c.name == "patrick")
     >>> print(stmt)
     {printsql}DELETE FROM user_account WHERE user_account.name = :name_1
@@ -256,7 +256,7 @@ syntaxes, such as ``DELETE FROM..USING`` on MySQL::
   ...     .where(user_table.c.id == address_table.c.user_id)
   ...     .where(address_table.c.email_address == "patrick@aol.com")
   ... )
-  >>> from pybatis.dialects import mysql
+  >>> from pbatis.dialects import mysql
   >>> print(delete_stmt.compile(dialect=mysql.dialect()))
   {printsql}DELETE FROM user_account USING user_account, address
   WHERE user_account.id = address.user_id AND address.email_address = %s

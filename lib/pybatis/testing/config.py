@@ -348,7 +348,7 @@ class Config:
 
     def __repr__(self):
         return (
-            f"pybatis.testing.config.Config"
+            f"pbatis.testing.config.Config"
             f"({self.db.name}+{self.db.driver}, "
             f"{self.db.dialect.server_version_info})"
         )

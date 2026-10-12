@@ -85,7 +85,7 @@
       Added "add()" and "add_all()" to scoped_session
       methods.  Workaround for 0.4.7::
 
-        from pybatis.orm.scoping import ScopedSession, instrument
+        from pbatis.orm.scoping import ScopedSession, instrument
 
         setattr(ScopedSession, "add", instrument("add"))
         setattr(ScopedSession, "add_all", instrument("add_all"))
@@ -2183,7 +2183,7 @@
         :tickets: 
 
       Assigning an incompatible collection type to a relation attribute now
-      raises TypeError instead of pybatis's ArgumentError.
+      raises TypeError instead of pbatis's ArgumentError.
 
     .. change::
         :tags: orm
@@ -2752,7 +2752,7 @@
         :tickets: 
 
       (see 0.4.0beta1 for the start of major changes against 0.3,
-      as well as https://www.pybatis.org/trac/wiki/WhatsNewIn04 )
+      as well as https://www.pbatis.org/trac/wiki/WhatsNewIn04 )
 
     .. change::
         :tags: 
@@ -3245,7 +3245,7 @@
         :tags: 
         :tickets: 
 
-      Tidied up what ends up in your namespace when you 'from pybatis import \*':
+      Tidied up what ends up in your namespace when you 'from pbatis import \*':
 
     .. change::
         :tags: 

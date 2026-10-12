@@ -32,7 +32,7 @@ except ImportError:
 
 @config.add_to_marker.mypy
 class MypyTest(TestBase):
-    __requires__ = ("no_pybatis2_stubs",)
+    __requires__ = ("no_pbatis2_stubs",)
 
     @config.fixture(scope="function")
     def per_func_cachedir(self):
@@ -57,7 +57,7 @@ class MypyTest(TestBase):
                     show_error_codes = True\n
                     {mypy_path}
                     disable_error_code = var-annotated,no-untyped-call
-                    [mypy-pybatis.*]
+                    [mypy-pbatis.*]
                     ignore_errors = True
 
                     """)

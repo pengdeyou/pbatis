@@ -1,6 +1,6 @@
 :orphan:
 
-.. currentmodule:: pybatis.orm
+.. currentmodule:: pbatis.orm
 
 .. _mapping_constructors:
 

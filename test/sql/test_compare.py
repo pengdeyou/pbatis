@@ -4,102 +4,102 @@ import itertools
 import random
 import re
 
-from pybatis import and_
-from pybatis import Boolean
-from pybatis import case
-from pybatis import cast
-from pybatis import Column
-from pybatis import column
-from pybatis import DateTime
-from pybatis import dialects
-from pybatis import exists
-from pybatis import extract
-from pybatis import Float
-from pybatis import Integer
-from pybatis import literal
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import or_
-from pybatis import PickleType
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import table
-from pybatis import testing
-from pybatis import text
-from pybatis import tuple_
-from pybatis import TypeDecorator
-from pybatis import union
-from pybatis import union_all
-from pybatis import values
-from pybatis.schema import Sequence
-from pybatis.sql import aggregate_order_by
-from pybatis.sql import bindparam
-from pybatis.sql import ColumnElement
-from pybatis.sql import dml
-from pybatis.sql import Executable
-from pybatis.sql import False_
-from pybatis.sql import func
-from pybatis.sql import operators
-from pybatis.sql import roles
-from pybatis.sql import True_
-from pybatis.sql import type_coerce
-from pybatis.sql import visitors
-from pybatis.sql.annotation import Annotated
-from pybatis.sql.base import DialectKWArgs
-from pybatis.sql.base import HasCacheKey
-from pybatis.sql.base import SingletonConstant
-from pybatis.sql.base import SyntaxExtension
-from pybatis.sql.cache_key import _cache_key_traversal_visitor
-from pybatis.sql.cache_key import _CacheKeyTraversal
-from pybatis.sql.cache_key import CacheKey
-from pybatis.sql.elements import _label_reference
-from pybatis.sql.elements import _textual_label_reference
-from pybatis.sql.elements import BindParameter
-from pybatis.sql.elements import ClauseElement
-from pybatis.sql.elements import ClauseList
-from pybatis.sql.elements import CollationClause
-from pybatis.sql.elements import DMLTargetCopy
-from pybatis.sql.elements import DQLDMLClauseElement
-from pybatis.sql.elements import ElementList
-from pybatis.sql.elements import FrameClause
-from pybatis.sql.elements import FrameClauseType
-from pybatis.sql.elements import Immutable
-from pybatis.sql.elements import Null
-from pybatis.sql.elements import OrderByList
-from pybatis.sql.elements import Slice
-from pybatis.sql.elements import TString
-from pybatis.sql.elements import TypeClause
-from pybatis.sql.elements import UnaryExpression
-from pybatis.sql.functions import FunctionElement
-from pybatis.sql.functions import GenericFunction
-from pybatis.sql.functions import ReturnTypeFromArgs
-from pybatis.sql.lambdas import lambda_stmt
-from pybatis.sql.lambdas import LambdaElement
-from pybatis.sql.lambdas import LambdaOptions
-from pybatis.sql.selectable import _OffsetLimitParam
-from pybatis.sql.selectable import FromGrouping
-from pybatis.sql.selectable import LABEL_STYLE_NONE
-from pybatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.sql.selectable import NoInit
-from pybatis.sql.selectable import Select
-from pybatis.sql.selectable import Selectable
-from pybatis.sql.selectable import SelectStatementGrouping
-from pybatis.sql.type_api import UserDefinedType
-from pybatis.sql.visitors import InternalTraversal
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_not
-from pybatis.testing import is_true
-from pybatis.testing import ne_
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.assertions import expect_warnings
-from pybatis.testing.util import random_choices
-from pybatis.types import ARRAY
-from pybatis.types import JSON
-from pybatis.util import class_hierarchy
+from pbatis import and_
+from pbatis import Boolean
+from pbatis import case
+from pbatis import cast
+from pbatis import Column
+from pbatis import column
+from pbatis import DateTime
+from pbatis import dialects
+from pbatis import exists
+from pbatis import extract
+from pbatis import Float
+from pbatis import Integer
+from pbatis import literal
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import or_
+from pbatis import PickleType
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import table
+from pbatis import testing
+from pbatis import text
+from pbatis import tuple_
+from pbatis import TypeDecorator
+from pbatis import union
+from pbatis import union_all
+from pbatis import values
+from pbatis.schema import Sequence
+from pbatis.sql import aggregate_order_by
+from pbatis.sql import bindparam
+from pbatis.sql import ColumnElement
+from pbatis.sql import dml
+from pbatis.sql import Executable
+from pbatis.sql import False_
+from pbatis.sql import func
+from pbatis.sql import operators
+from pbatis.sql import roles
+from pbatis.sql import True_
+from pbatis.sql import type_coerce
+from pbatis.sql import visitors
+from pbatis.sql.annotation import Annotated
+from pbatis.sql.base import DialectKWArgs
+from pbatis.sql.base import HasCacheKey
+from pbatis.sql.base import SingletonConstant
+from pbatis.sql.base import SyntaxExtension
+from pbatis.sql.cache_key import _cache_key_traversal_visitor
+from pbatis.sql.cache_key import _CacheKeyTraversal
+from pbatis.sql.cache_key import CacheKey
+from pbatis.sql.elements import _label_reference
+from pbatis.sql.elements import _textual_label_reference
+from pbatis.sql.elements import BindParameter
+from pbatis.sql.elements import ClauseElement
+from pbatis.sql.elements import ClauseList
+from pbatis.sql.elements import CollationClause
+from pbatis.sql.elements import DMLTargetCopy
+from pbatis.sql.elements import DQLDMLClauseElement
+from pbatis.sql.elements import ElementList
+from pbatis.sql.elements import FrameClause
+from pbatis.sql.elements import FrameClauseType
+from pbatis.sql.elements import Immutable
+from pbatis.sql.elements import Null
+from pbatis.sql.elements import OrderByList
+from pbatis.sql.elements import Slice
+from pbatis.sql.elements import TString
+from pbatis.sql.elements import TypeClause
+from pbatis.sql.elements import UnaryExpression
+from pbatis.sql.functions import FunctionElement
+from pbatis.sql.functions import GenericFunction
+from pbatis.sql.functions import ReturnTypeFromArgs
+from pbatis.sql.lambdas import lambda_stmt
+from pbatis.sql.lambdas import LambdaElement
+from pbatis.sql.lambdas import LambdaOptions
+from pbatis.sql.selectable import _OffsetLimitParam
+from pbatis.sql.selectable import FromGrouping
+from pbatis.sql.selectable import LABEL_STYLE_NONE
+from pbatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.sql.selectable import NoInit
+from pbatis.sql.selectable import Select
+from pbatis.sql.selectable import Selectable
+from pbatis.sql.selectable import SelectStatementGrouping
+from pbatis.sql.type_api import UserDefinedType
+from pbatis.sql.visitors import InternalTraversal
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_not
+from pbatis.testing import is_true
+from pbatis.testing import ne_
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.assertions import expect_warnings
+from pbatis.testing.util import random_choices
+from pbatis.types import ARRAY
+from pbatis.types import JSON
+from pbatis.util import class_hierarchy
 
 meta = MetaData()
 meta2 = MetaData()
@@ -1242,7 +1242,7 @@ class CoreFixtures:
                 lambda s: s.where(table_a.c.a == value)
             )
 
-        from pybatis.sql import lambdas
+        from pbatis.sql import lambdas
 
         def eight():
             q = 5
@@ -1858,7 +1858,7 @@ class CompareAndCopyTest(CoreFixtures, fixtures.TestBase):
     def setup_test_class(cls):
         # TODO: we need to get dialects here somehow, perhaps in test_suite?
         [
-            importlib.import_module("pybatis.dialects.%s" % d)
+            importlib.import_module("pbatis.dialects.%s" % d)
             for d in dialects.__all__
             if not d.startswith("_")
         ]

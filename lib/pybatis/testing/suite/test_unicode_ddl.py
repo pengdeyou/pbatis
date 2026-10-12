@@ -7,15 +7,15 @@
 # mypy: ignore-errors
 
 
-from pybatis import desc
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import testing
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import desc
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import testing
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class UnicodeSchemaTest(fixtures.TablesTest):

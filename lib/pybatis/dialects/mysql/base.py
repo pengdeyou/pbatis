@@ -464,7 +464,7 @@ developer can leverage PyBatis's Events system.
 In the following example, the event system is used to set the ``sql_mode`` on
 the ``first_connect`` and ``connect`` events::
 
-    from pybatis import create_engine, event
+    from pbatis import create_engine, event
 
     eng = create_engine(
         "mysql+mysqldb://scott:tiger@localhost/test", echo="debug"
@@ -513,7 +513,7 @@ available.
 * UPDATE
   with LIMIT::
 
-    from pybatis.dialects.mysql import limit
+    from pbatis.dialects.mysql import limit
 
     update(...).ext(limit(10))
 
@@ -523,7 +523,7 @@ available.
 * DELETE
   with LIMIT::
 
-    from pybatis.dialects.mysql import limit
+    from pbatis.dialects.mysql import limit
 
     delete(...).ext(limit(10))
 
@@ -548,7 +548,7 @@ available.
 * MATCH
   operator support::
 
-        from pybatis.dialects.mysql import match
+        from pbatis.dialects.mysql import match
 
         select(...).where(match(col1, col2, against="some expr").in_boolean_mode())
 
@@ -603,7 +603,7 @@ the generative method :meth:`~.mysql.Insert.on_duplicate_key_update`:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.dialects.mysql import insert
+    >>> from pbatis.dialects.mysql import insert
 
     >>> insert_stmt = insert(my_table).values(
     ...     id="some_existing_id", data="inserted value"
@@ -832,8 +832,8 @@ these keywords being rendered in a DDL expression, which will then raise an
 error on MySQL or MariaDB.  In order to use these keywords on a foreign key while having
 them ignored on a MySQL / MariaDB backend, use a custom compile rule::
 
-    from pybatis.ext.compiler import compiles
-    from pybatis.schema import ForeignKeyConstraint
+    from pbatis.ext.compiler import compiles
+    from pbatis.schema import ForeignKeyConstraint
 
 
     @compiles(ForeignKeyConstraint, "mysql", "mariadb")
@@ -855,7 +855,7 @@ Reflection of Foreign Key Constraints
 Not all MySQL / MariaDB storage engines support foreign keys.  When using the
 very common ``MyISAM`` MySQL storage engine, the information loaded by table
 reflection will not include foreign keys.  For these tables, you may supply a
-:class:`~pybatis.ForeignKeyConstraint` at reflection time::
+:class:`~pbatis.ForeignKeyConstraint` at reflection time::
 
   Table(
       "mytable",
@@ -926,8 +926,8 @@ to this special MySQL behavior.
 To generate this DDL, make use of the :paramref:`_schema.Column.server_default`
 parameter and pass a textual clause that also includes the ON UPDATE clause::
 
-    from pybatis import Table, MetaData, Column, Integer, String, TIMESTAMP
-    from pybatis import text
+    from pbatis import Table, MetaData, Column, Integer, String, TIMESTAMP
+    from pbatis import text
 
     metadata = MetaData()
 
@@ -948,7 +948,7 @@ parameter and pass a textual clause that also includes the ON UPDATE clause::
 The same instructions apply to use of the :class:`_types.DateTime` and
 :class:`_types.DATETIME` datatypes::
 
-    from pybatis import DateTime
+    from pbatis import DateTime
 
     mytable = Table(
         "mytable",
@@ -968,7 +968,7 @@ Even though the :paramref:`_schema.Column.server_onupdate` feature does not
 generate this DDL, it still may be desirable to signal to the ORM that this
 updated value should be fetched.  This syntax looks like the following::
 
-    from pybatis.schema import FetchedValue
+    from pbatis.schema import FetchedValue
 
 
     class MyClass(Base):
@@ -1036,8 +1036,8 @@ accommodate newer databases that specify ``explicit_defaults_for_timestamp``,
 PyBatis also emits NOT NULL for TIMESTAMP columns that do specify
 ``nullable=False``.   The following example illustrates::
 
-    from pybatis import MetaData, Integer, Table, Column, text
-    from pybatis.dialects.mysql import TIMESTAMP
+    from pbatis import MetaData, Integer, Table, Column, text
+    from pbatis.dialects.mysql import TIMESTAMP
 
     m = MetaData()
     t = Table(
@@ -1050,7 +1050,7 @@ PyBatis also emits NOT NULL for TIMESTAMP columns that do specify
     )
 
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     e = create_engine("mysql+mysqldb://scott:tiger@localhost/test", echo=True)
     m.create_all(e)
@@ -2070,7 +2070,7 @@ class MySQLDDLCompiler(
         if not column.nullable and not _force_column_to_nullable:
             colspec.append("NOT NULL")
 
-        # see: https://docs.pybatis.org/en/latest/dialects/mysql.html#mysql_timestamp_null  # noqa
+        # see: https://docs.pbatis.org/en/latest/dialects/mysql.html#mysql_timestamp_null  # noqa
         elif column.nullable and is_timestamp:
             colspec.append("NULL")
 

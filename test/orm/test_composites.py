@@ -3,43 +3,43 @@ import operator
 import random
 from typing import Optional
 
-import pybatis as sa
-from pybatis import asc
-from pybatis import desc
-from pybatis import event
-from pybatis import ForeignKey
-from pybatis import insert
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import nulls_first
-from pybatis import nulls_last
-from pybatis import OrderByList
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import update
-from pybatis.orm import aliased
-from pybatis.orm import Composite
-from pybatis.orm import composite
-from pybatis.orm import configure_mappers
-from pybatis.orm import defer
-from pybatis.orm import load_only
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import undefer
-from pybatis.orm import undefer_group
-from pybatis.orm.attributes import LoaderCallableStatus
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import mock
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import asc
+from pbatis import desc
+from pbatis import event
+from pbatis import ForeignKey
+from pbatis import insert
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import nulls_first
+from pbatis import nulls_last
+from pbatis import OrderByList
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import update
+from pbatis.orm import aliased
+from pbatis.orm import Composite
+from pbatis.orm import composite
+from pbatis.orm import configure_mappers
+from pbatis.orm import defer
+from pbatis.orm import load_only
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import undefer
+from pbatis.orm import undefer_group
+from pbatis.orm.attributes import LoaderCallableStatus
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import mock
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class PointTest(fixtures.MappedTest, testing.AssertsCompiledSQL):
@@ -522,7 +522,7 @@ class PointTest(fixtures.MappedTest, testing.AssertsCompiledSQL):
     def test_get_history(self):
         Edge = self.classes.Edge
         Point = self.classes.Point
-        from pybatis.orm.attributes import get_history
+        from pbatis.orm.attributes import get_history
 
         e1 = Edge()
         e1.start = Point(1, 2)
@@ -610,7 +610,7 @@ class PointTest(fixtures.MappedTest, testing.AssertsCompiledSQL):
         """test saving a null composite value
 
         See google groups thread for more context:
-        https://groups.google.com/group/pybatis/browse_thread/thread/0c6580a1761b2c29
+        https://groups.google.com/group/pbatis/browse_thread/thread/0c6580a1761b2c29
 
         """
 
@@ -2003,7 +2003,7 @@ class ComparatorTest(fixtures.MappedTest, testing.AssertsCompiledSQL):
     def test_clause_expansion(self):
         self._fixture(False)
         Edge = self.classes.Edge
-        from pybatis.orm import configure_mappers
+        from pbatis.orm import configure_mappers
 
         configure_mappers()
 

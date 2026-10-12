@@ -4,20 +4,20 @@ from typing import Any
 from typing import assert_type
 from typing import Unpack
 
-from pybatis import DateTime
-from pybatis import Index
-from pybatis import Integer
-from pybatis import Select
-from pybatis import String
-from pybatis import UniqueConstraint
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import declared_attr
-from pybatis.orm import InstrumentedAttribute
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import MappedClassProtocol
-from pybatis.orm.mapper import Mapper
-from pybatis.sql.schema import PrimaryKeyConstraint
+from pbatis import DateTime
+from pbatis import Index
+from pbatis import Integer
+from pbatis import Select
+from pbatis import String
+from pbatis import UniqueConstraint
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import declared_attr
+from pbatis.orm import InstrumentedAttribute
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import MappedClassProtocol
+from pbatis.orm.mapper import Mapper
+from pbatis.sql.schema import PrimaryKeyConstraint
 
 
 class Base(DeclarativeBase):

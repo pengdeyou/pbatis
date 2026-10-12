@@ -8,8 +8,8 @@ recursive-include tools *.py
 
 # for some reason in some environments stale Cython .c files
 # are being pulled in, these should never be in a dist
-exclude lib/pybatis/**/*.c
-exclude lib/pybatis/**/*.so
+exclude lib/pbatis/**/*.c
+exclude lib/pbatis/**/*.so
 
 # include the pxd extensions, which otherwise
 # don't come in if --with-cextensions isn't specified.

@@ -3,63 +3,63 @@ import logging.handlers
 import re
 import weakref
 
-import pybatis as sa
-from pybatis import column
-from pybatis import event
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Index
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import literal
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import table
-from pybatis import testing
-from pybatis import util
-from pybatis.engine import default
-from pybatis.ext.associationproxy import association_proxy
-from pybatis.orm import aliased
-from pybatis.orm import attributes
-from pybatis.orm import backref
-from pybatis.orm import class_mapper
-from pybatis.orm import clear_mappers
-from pybatis.orm import column_property
-from pybatis.orm import composite
-from pybatis.orm import configure_mappers
-from pybatis.orm import declared_attr
-from pybatis.orm import deferred
-from pybatis.orm import dynamic_loader
-from pybatis.orm import Load
-from pybatis.orm import load_only
-from pybatis.orm import reconstructor
-from pybatis.orm import registry
-from pybatis.orm import relationship
-from pybatis.orm import RelationshipProperty
-from pybatis.orm import Session
-from pybatis.orm import synonym
-from pybatis.orm.base import _is_aliased_class
-from pybatis.orm.base import _is_mapped_class
-from pybatis.orm.persistence import _sort_states
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assert_warns_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_deprecated
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_true
-from pybatis.testing import ne_
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.entities import ComparableMixin
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import gc_collect
+import pbatis as sa
+from pbatis import column
+from pbatis import event
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Index
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import literal
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import table
+from pbatis import testing
+from pbatis import util
+from pbatis.engine import default
+from pbatis.ext.associationproxy import association_proxy
+from pbatis.orm import aliased
+from pbatis.orm import attributes
+from pbatis.orm import backref
+from pbatis.orm import class_mapper
+from pbatis.orm import clear_mappers
+from pbatis.orm import column_property
+from pbatis.orm import composite
+from pbatis.orm import configure_mappers
+from pbatis.orm import declared_attr
+from pbatis.orm import deferred
+from pbatis.orm import dynamic_loader
+from pbatis.orm import Load
+from pbatis.orm import load_only
+from pbatis.orm import reconstructor
+from pbatis.orm import registry
+from pbatis.orm import relationship
+from pbatis.orm import RelationshipProperty
+from pbatis.orm import Session
+from pbatis.orm import synonym
+from pbatis.orm.base import _is_aliased_class
+from pbatis.orm.base import _is_mapped_class
+from pbatis.orm.persistence import _sort_states
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assert_warns_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_deprecated
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_true
+from pbatis.testing import ne_
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.entities import ComparableMixin
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import gc_collect
 from test.orm import _fixtures
 
 
@@ -167,7 +167,7 @@ class MapperTest(_fixtures.FixtureTest, AssertsCompiledSQL):
             self.classes.User,
         )
 
-        from pybatis.orm import Mapper
+        from pbatis.orm import Mapper
 
         with expect_raises_message(
             sa.exc.InvalidRequestError,
@@ -264,7 +264,7 @@ class MapperTest(_fixtures.FixtureTest, AssertsCompiledSQL):
     def test_entity_descriptor(self):
         users = self.tables.users
 
-        from pybatis.orm.base import _entity_descriptor
+        from pbatis.orm.base import _entity_descriptor
 
         class Foo:
             x = "something"
@@ -657,11 +657,11 @@ class MapperTest(_fixtures.FixtureTest, AssertsCompiledSQL):
         class B:
             pass
 
-        from pybatis.testing import mock
-        from pybatis.orm.attributes import _register_attribute_impl
+        from pbatis.testing import mock
+        from pbatis.orm.attributes import _register_attribute_impl
 
         with mock.patch(
-            "pybatis.orm.attributes._register_attribute_impl",
+            "pbatis.orm.attributes._register_attribute_impl",
             side_effect=_register_attribute_impl,
         ) as some_mock:
             self.mapper(A, users, properties={"bs": relationship(B)})
@@ -3192,13 +3192,13 @@ class DocumentTest(fixtures.TestBase):
 class ORMLoggingTest(_fixtures.FixtureTest):
     def setup_test(self):
         self.buf = logging.handlers.BufferingHandler(100)
-        for log in [logging.getLogger("pybatis.orm")]:
+        for log in [logging.getLogger("pbatis.orm")]:
             log.addHandler(self.buf)
 
         self.mapper = registry().map_imperatively
 
     def teardown_test(self):
-        for log in [logging.getLogger("pybatis.orm")]:
+        for log in [logging.getLogger("pbatis.orm")]:
             log.removeHandler(self.buf)
 
     def _current_messages(self):
@@ -3224,7 +3224,7 @@ class ComparatorFactoryTest(_fixtures.FixtureTest, AssertsCompiledSQL):
             def __init__(self, x, y):
                 pass
 
-        from pybatis.orm.interfaces import PropComparator
+        from pbatis.orm.interfaces import PropComparator
 
         class MyFactory(PropComparator):
             pass
@@ -3245,7 +3245,7 @@ class ComparatorFactoryTest(_fixtures.FixtureTest, AssertsCompiledSQL):
     def test_column(self):
         User, users = self.classes.User, self.tables.users
 
-        from pybatis.orm.properties import ColumnProperty
+        from pbatis.orm.properties import ColumnProperty
 
         class MyFactory(ColumnProperty.Comparator):
             __hash__ = None
@@ -3278,7 +3278,7 @@ class ComparatorFactoryTest(_fixtures.FixtureTest, AssertsCompiledSQL):
     def test_synonym(self):
         users, User = self.tables.users, self.classes.User
 
-        from pybatis.orm.properties import ColumnProperty
+        from pbatis.orm.properties import ColumnProperty
 
         class MyFactory(ColumnProperty.Comparator):
             __hash__ = None

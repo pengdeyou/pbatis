@@ -367,7 +367,7 @@ that comes from calling :func:`_sa.inspect` on a mapped object.  This allows cus
 recipes to add additional information about an object that will be carried
 along with that object's full lifecycle in memory::
 
-    from pybatis import inspect
+    from pbatis import inspect
 
     u1 = User(id=7, name="ed")
 
@@ -846,7 +846,7 @@ resolved:
 
 .. sourcecode:: text
 
-    pybatis.exc.InvalidRequestError: Can't determine which FROM clause to
+    pbatis.exc.InvalidRequestError: Can't determine which FROM clause to
     join from, there are multiple FROMS which can join to this entity.
     Try adding an explicit ON clause to help resolve the ambiguity.
 
@@ -875,7 +875,7 @@ Prior to this enhancement, the above query would raise:
 
 .. sourcecode:: text
 
-    pybatis.exc.InvalidRequestError: Don't know how to join from
+    pbatis.exc.InvalidRequestError: Don't know how to join from
     CURRENT_TIMESTAMP; please use select_from() to establish the
     left entity/selectable of this join
 
@@ -1095,13 +1095,13 @@ constraint name is explicitly too large for a given dialect.  This has been
 the behavior for an :class:`.Index` object for a long time, but is now applied
 to other kinds of constraints as well::
 
-    from pybatis import Column
-    from pybatis import Integer
-    from pybatis import MetaData
-    from pybatis import Table
-    from pybatis import UniqueConstraint
-    from pybatis.dialects import postgresql
-    from pybatis.schema import AddConstraint
+    from pbatis import Column
+    from pbatis import Integer
+    from pbatis import MetaData
+    from pbatis import Table
+    from pbatis import UniqueConstraint
+    from pbatis.dialects import postgresql
+    from pbatis.schema import AddConstraint
 
     m = MetaData()
     t = Table("t", m, Column("x", Integer))
@@ -1116,7 +1116,7 @@ will output:
 
 .. sourcecode:: text
 
-    pybatis.exc.IdentifierError: Identifier
+    pbatis.exc.IdentifierError: Identifier
     'this_is_too_long_of_a_name_for_any_database_backend_even_postgresql'
     exceeds maximum length of 63 characters
 
@@ -1233,8 +1233,8 @@ for an empty list will produce an "empty set" expression that is specific to a t
 backend, such as "SELECT CAST(NULL AS INTEGER) WHERE 1!=1" for PostgreSQL,
 "SELECT 1 FROM (SELECT 1) as _empty_set WHERE 1!=1" for MySQL::
 
-    >>> from pybatis import create_engine
-    >>> from pybatis import select, literal_column, bindparam
+    >>> from pbatis import create_engine
+    >>> from pbatis import select, literal_column, bindparam
     >>> e = create_engine("postgresql://scott:tiger@localhost/test", echo=True)
     >>> with e.connect() as conn:
     ...     conn.execute(
@@ -1249,8 +1249,8 @@ The feature also works for tuple-oriented IN statements, where the "empty IN"
 expression will be expanded to support the elements given inside the tuple,
 such as on PostgreSQL::
 
-    >>> from pybatis import create_engine
-    >>> from pybatis import select, literal_column, tuple_, bindparam
+    >>> from pbatis import create_engine
+    >>> from pbatis import select, literal_column, tuple_, bindparam
     >>> e = create_engine("postgresql://scott:tiger@localhost/test", echo=True)
     >>> with e.connect() as conn:
     ...     conn.execute(
@@ -1279,7 +1279,7 @@ functions to a :class:`.LargeBinary`.   In order for this type to work in the
 context of a :class:`.Variant`, the compiler needs to drill into the "impl" of the
 variant expression in order to locate these methods::
 
-    from pybatis import TypeDecorator, LargeBinary, func
+    from pbatis import TypeDecorator, LargeBinary, func
 
 
     class CompressedLargeBinary(TypeDecorator):
@@ -1296,8 +1296,8 @@ variant expression in order to locate these methods::
 
 The above expression will render a function within SQL when used on SQLite only::
 
-    from pybatis import select, column
-    from pybatis.dialects import sqlite
+    from pbatis import select, column
+    from pbatis.dialects import sqlite
 
     print(select([column("x", CompressedLargeBinary)]).compile(dialect=sqlite.dialect()))
 
@@ -1540,7 +1540,7 @@ Control of parameter ordering within ON DUPLICATE KEY UPDATE
 The order of UPDATE parameters in the ``ON DUPLICATE KEY UPDATE`` clause
 can now be explicitly ordered by passing a list of 2-tuples::
 
-    from pybatis.dialects.mysql import insert
+    from pbatis.dialects.mysql import insert
 
     insert_stmt = insert(my_table).values(id="some_existing_id", data="inserted value")
 
@@ -1778,7 +1778,7 @@ This means that an error message that previously looked like this:
 
 .. sourcecode:: text
 
-    pybatis.exc.StatementError: (pybatis.exc.InvalidRequestError) A value is
+    pbatis.exc.StatementError: (pbatis.exc.InvalidRequestError) A value is
     required for bind parameter 'id' [SQL: 'select * from reviews\nwhere id = ?']
     (Background on this error at: https://sqlalche.me/e/cd3x)
 
@@ -1786,7 +1786,7 @@ Will now look like this:
 
 .. sourcecode:: text
 
-    pybatis.exc.StatementError: (pybatis.exc.InvalidRequestError) A value is required for bind parameter 'id'
+    pbatis.exc.StatementError: (pbatis.exc.InvalidRequestError) A value is required for bind parameter 'id'
     [SQL: select * from reviews
     where id = ?]
     (Background on this error at: https://sqlalche.me/e/cd3x)

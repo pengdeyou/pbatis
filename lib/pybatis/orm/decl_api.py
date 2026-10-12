@@ -196,7 +196,7 @@ class DeclarativeMeta(DeclarativeAttributeIntercept):
             if not isinstance(reg, registry):
                 raise exc.InvalidRequestError(
                     "Declarative base class has no 'registry' attribute, "
-                    "or registry is not a pybatis.orm.registry() object"
+                    "or registry is not a pbatis.orm.registry() object"
                 )
             else:
                 cls._sa_registry = reg
@@ -499,8 +499,8 @@ def declarative_mixin(cls: Type[_T]) -> Type[_T]:
 
     E.g.::
 
-        from pybatis.orm import declared_attr
-        from pybatis.orm import declarative_mixin
+        from pbatis.orm import declared_attr
+        from pbatis.orm import declarative_mixin
 
 
         @declarative_mixin
@@ -544,7 +544,7 @@ def _setup_declarative_base(cls: Type[Any]) -> None:
         if not isinstance(reg, registry):
             raise exc.InvalidRequestError(
                 "Declarative base class has a 'registry' attribute that is "
-                "not an instance of pybatis.orm.registry()"
+                "not an instance of pbatis.orm.registry()"
             )
         elif type_annotation_map is not None:
             raise exc.InvalidRequestError(
@@ -804,9 +804,9 @@ def as_typed_table(
 
     Example usage::
 
-        from pybatis import TypedColumns
-        from pybatis.orm import DeclarativeBase, mapped_column
-        from pybatis.orm import MappedColumn, as_typed_table
+        from pbatis import TypedColumns
+        from pbatis.orm import DeclarativeBase, mapped_column
+        from pbatis.orm import MappedColumn, as_typed_table
 
 
         class Base(DeclarativeBase):
@@ -865,7 +865,7 @@ class DeclarativeBase(
     declarative bases in such a way that is compatible with type checkers::
 
 
-        from pybatis.orm import DeclarativeBase
+        from pbatis.orm import DeclarativeBase
 
 
         class Base(DeclarativeBase):
@@ -885,10 +885,10 @@ class DeclarativeBase(
 
         from typing import Annotated
 
-        from pybatis import BigInteger
-        from pybatis import MetaData
-        from pybatis import String
-        from pybatis.orm import DeclarativeBase
+        from pbatis import BigInteger
+        from pbatis import MetaData
+        from pbatis import String
+        from pbatis.orm import DeclarativeBase
 
         bigint = Annotated[int, "bigint"]
         my_metadata = MetaData()
@@ -1057,7 +1057,7 @@ def declarative_base(
     r"""Construct a base class for declarative class definitions.
 
     The new base class will be given a metaclass that produces
-    appropriate :class:`~pybatis.schema.Table` objects and makes
+    appropriate :class:`~pbatis.schema.Table` objects and makes
     the appropriate :class:`_orm.Mapper` calls based on the
     information provided declaratively in the class and any subclasses
     of the class.
@@ -1072,13 +1072,13 @@ def declarative_base(
     of using the :meth:`_orm.registry.generate_base`
     method.  That is, the following::
 
-        from pybatis.orm import declarative_base
+        from pbatis.orm import declarative_base
 
         Base = declarative_base()
 
     Is equivalent to::
 
-        from pybatis.orm import registry
+        from pbatis.orm import registry
 
         mapper_registry = registry()
         Base = mapper_registry.generate_base()
@@ -1090,15 +1090,15 @@ def declarative_base(
     .. versionchanged:: 1.4  The :func:`_orm.declarative_base`
        function is now a specialization of the more generic
        :class:`_orm.registry` class.  The function also moves to the
-       ``pybatis.orm`` package from the ``declarative.ext`` package.
+       ``pbatis.orm`` package from the ``declarative.ext`` package.
 
 
     :param metadata:
-      An optional :class:`~pybatis.schema.MetaData` instance.  All
-      :class:`~pybatis.schema.Table` objects implicitly declared by
+      An optional :class:`~pbatis.schema.MetaData` instance.  All
+      :class:`~pbatis.schema.Table` objects implicitly declared by
       subclasses of the base will share this MetaData.  A MetaData instance
       will be created if none is provided.  The
-      :class:`~pybatis.schema.MetaData` instance will be available via the
+      :class:`~pbatis.schema.MetaData` instance will be available via the
       ``metadata`` attribute of the generated declarative base class.
 
     :param mapper:
@@ -1187,7 +1187,7 @@ class registry(EventTarget):
     * :meth:`_orm.registry.map_imperatively` will produce a
       :class:`_orm.Mapper` for a class without scanning the class for
       declarative class attributes. This method suits the use case historically
-      provided by the ``pybatis.orm.mapper()`` classical mapping function,
+      provided by the ``pbatis.orm.mapper()`` classical mapping function,
       which is removed as of PyBatis 2.0.
 
     .. versionadded:: 1.4
@@ -1603,7 +1603,7 @@ class registry(EventTarget):
 
         E.g.::
 
-            from pybatis.orm import registry
+            from pbatis.orm import registry
 
             mapper_registry = registry()
 
@@ -1617,8 +1617,8 @@ class registry(EventTarget):
         The above dynamically generated class is equivalent to the
         non-dynamic example below::
 
-            from pybatis.orm import registry
-            from pybatis.orm.decl_api import DeclarativeMeta
+            from pbatis.orm import registry
+            from pbatis.orm.decl_api import DeclarativeMeta
 
             mapper_registry = registry()
 
@@ -1782,7 +1782,7 @@ class registry(EventTarget):
 
         E.g.::
 
-            from pybatis.orm import registry
+            from pbatis.orm import registry
 
             mapper_registry = registry()
 
@@ -1825,7 +1825,7 @@ class registry(EventTarget):
 
         E.g.::
 
-            from pybatis.orm import registry
+            from pbatis.orm import registry
 
             mapper_registry = registry()
 
@@ -1865,7 +1865,7 @@ class registry(EventTarget):
 
         E.g.::
 
-            from pybatis.orm import registry
+            from pbatis.orm import registry
 
             mapper_registry = registry()
 
@@ -1922,7 +1922,7 @@ class registry(EventTarget):
 
         E.g.::
 
-            from pybatis.orm import registry
+            from pbatis.orm import registry
 
             mapper_registry = registry()
 
@@ -2129,7 +2129,7 @@ def as_declarative(**kw: Any) -> Callable[[Type[_T]], Type[_T]]:
 
     E.g.::
 
-        from pybatis.orm import as_declarative
+        from pbatis.orm import as_declarative
 
 
         @as_declarative()
@@ -2194,10 +2194,10 @@ def mapped_as_dataclass(
 
     e.g.::
 
-        from pybatis.orm import Mapped
-        from pybatis.orm import mapped_as_dataclass
-        from pybatis.orm import mapped_column
-        from pybatis.orm import registry
+        from pbatis.orm import Mapped
+        from pbatis.orm import mapped_as_dataclass
+        from pbatis.orm import mapped_column
+        from pbatis.orm import registry
 
         some_registry = registry()
 

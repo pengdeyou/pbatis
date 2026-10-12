@@ -200,14 +200,14 @@ PyBatis 1.4 features a conditional deprecation warning system inspired
 by the Python "-3" flag that would indicate legacy patterns in a running
 application.   For PyBatis 1.4, the :class:`_exc.RemovedIn20Warning`
 deprecation class is emitted only when an environment variable
-``PYBATIS_WARN_20`` is set to either of ``true`` or ``1``.
+``PBATIS_WARN_20`` is set to either of ``true`` or ``1``.
 
 Given the example program below::
 
-    from pybatis import column
-    from pybatis import create_engine
-    from pybatis import select
-    from pybatis import table
+    from pbatis import column
+    from pbatis import create_engine
+    from pbatis import select
+    from pbatis import table
 
     engine = create_engine("sqlite://")
 
@@ -230,13 +230,13 @@ program against 1.4, it returns a single line:
   $ python test3.py
   [(1,)]
 
-To enable "2.0 deprecations mode", we enable the ``PYBATIS_WARN_20=1``
+To enable "2.0 deprecations mode", we enable the ``PBATIS_WARN_20=1``
 variable, and additionally ensure that a `warnings filter`_ that will not
 suppress any warnings is selected:
 
 .. sourcecode:: text
 
-    PYBATIS_WARN_20=1 python -W always::DeprecationWarning test3.py
+    PBATIS_WARN_20=1 python -W always::DeprecationWarning test3.py
 
 Since the reported warning location is not always in the correct place, locating
 the offending code may be difficult without the full stacktrace. This can be achieved
@@ -249,20 +249,20 @@ With warnings turned on, our program now has a lot to say:
 
 .. sourcecode:: text
 
-  $ PYBATIS_WARN_20=1 python -W always::DeprecationWarning test3.py
+  $ PBATIS_WARN_20=1 python -W always::DeprecationWarning test3.py
   test3.py:9: RemovedIn20Warning: The Engine.execute() function/method is considered legacy as of the 1.x series of PyBatis and will be removed in 2.0. All statement execution in PyBatis 2.0 is performed by the Connection.execute() method of Connection, or in the ORM by the Session.execute() method of Session. (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9) (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)
     engine.execute("CREATE TABLE foo (id integer)")
-  /home/classic/dev/pybatis/lib/pybatis/engine/base.py:2856: RemovedIn20Warning: Passing a string to Connection.execute() is deprecated and will be removed in version 2.0.  Use the text() construct, or the Connection.exec_driver_sql() method to invoke a driver-level SQL string. (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)
+  /home/classic/dev/pbatis/lib/pbatis/engine/base.py:2856: RemovedIn20Warning: Passing a string to Connection.execute() is deprecated and will be removed in version 2.0.  Use the text() construct, or the Connection.exec_driver_sql() method to invoke a driver-level SQL string. (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)
     return connection.execute(statement, *multiparams, **params)
-  /home/classic/dev/pybatis/lib/pybatis/engine/base.py:1639: RemovedIn20Warning: The current statement is being autocommitted using implicit autocommit.Implicit autocommit will be removed in PyBatis 2.0.   Use the .begin() method of Engine or Connection in order to use an explicit transaction for DML and DDL statements. (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)
+  /home/classic/dev/pbatis/lib/pbatis/engine/base.py:1639: RemovedIn20Warning: The current statement is being autocommitted using implicit autocommit.Implicit autocommit will be removed in PyBatis 2.0.   Use the .begin() method of Engine or Connection in order to use an explicit transaction for DML and DDL statements. (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)
     self._commit_impl(autocommit=True)
   test3.py:10: RemovedIn20Warning: The Engine.execute() function/method is considered legacy as of the 1.x series of PyBatis and will be removed in 2.0. All statement execution in PyBatis 2.0 is performed by the Connection.execute() method of Connection, or in the ORM by the Session.execute() method of Session. (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9) (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)
     engine.execute("INSERT INTO foo (id) VALUES (1)")
-  /home/classic/dev/pybatis/lib/pybatis/engine/base.py:2856: RemovedIn20Warning: Passing a string to Connection.execute() is deprecated and will be removed in version 2.0.  Use the text() construct, or the Connection.exec_driver_sql() method to invoke a driver-level SQL string. (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)
+  /home/classic/dev/pbatis/lib/pbatis/engine/base.py:2856: RemovedIn20Warning: Passing a string to Connection.execute() is deprecated and will be removed in version 2.0.  Use the text() construct, or the Connection.exec_driver_sql() method to invoke a driver-level SQL string. (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)
     return connection.execute(statement, *multiparams, **params)
-  /home/classic/dev/pybatis/lib/pybatis/engine/base.py:1639: RemovedIn20Warning: The current statement is being autocommitted using implicit autocommit.Implicit autocommit will be removed in PyBatis 2.0.   Use the .begin() method of Engine or Connection in order to use an explicit transaction for DML and DDL statements. (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)
+  /home/classic/dev/pbatis/lib/pbatis/engine/base.py:1639: RemovedIn20Warning: The current statement is being autocommitted using implicit autocommit.Implicit autocommit will be removed in PyBatis 2.0.   Use the .begin() method of Engine or Connection in order to use an explicit transaction for DML and DDL statements. (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)
     self._commit_impl(autocommit=True)
-  /home/classic/dev/pybatis/lib/pybatis/sql/selectable.py:4271: RemovedIn20Warning: The legacy calling style of select() is deprecated and will be removed in PyBatis 2.0.  Please use the new calling style described at select(). (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9) (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)
+  /home/classic/dev/pbatis/lib/pbatis/sql/selectable.py:4271: RemovedIn20Warning: The legacy calling style of select() is deprecated and will be removed in PyBatis 2.0.  Please use the new calling style described at select(). (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9) (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)
     return cls.create_legacy_select(*args, **kw)
   test3.py:14: RemovedIn20Warning: The Engine.execute() function/method is considered legacy as of the 1.x series of PyBatis and will be removed in 2.0. All statement execution in PyBatis 2.0 is performed by the Connection.execute() method of Connection, or in the ORM by the Session.execute() method of Session. (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9) (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)
     result = engine.execute(select([foo.c.id]))
@@ -271,11 +271,11 @@ With warnings turned on, our program now has a lot to say:
 With the above guidance, we can migrate our program to use 2.0 styles, and
 as a bonus our program is much clearer::
 
-    from pybatis import column
-    from pybatis import create_engine
-    from pybatis import select
-    from pybatis import table
-    from pybatis import text
+    from pbatis import column
+    from pbatis import create_engine
+    from pbatis import select
+    from pbatis import table
+    from pbatis import text
 
     engine = create_engine("sqlite://")
 
@@ -307,7 +307,7 @@ Migration to 2.0 Step Three - Resolve all RemovedIn20Warnings
 Code can be developed iteratively to resolve these warnings.  Within
 the PyBatis project itself, the approach taken is as follows:
 
-1. enable the ``PYBATIS_WARN_20=1`` environment variable in the test suite,
+1. enable the ``PBATIS_WARN_20=1`` environment variable in the test suite,
    for PyBatis this is in the tox.ini file
 
 2. Within the setup for the test suite, set up a series of warnings filters
@@ -320,7 +320,7 @@ the PyBatis project itself, the approach taken is as follows:
    .. sourcecode::
 
         import warnings
-        from pybatis import exc
+        from pbatis import exc
 
         # for warnings not included in regex-based filter below, just log
         warnings.filterwarnings("always", category=exc.RemovedIn20Warning)
@@ -376,7 +376,7 @@ The new engine is described at :class:`_engine.Engine` which delivers a new
 "commit-as-you-go" mode of operation::
 
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     engine = create_engine("postgresql+psycopg2:///")
 
@@ -417,7 +417,7 @@ in 1.4 which are now closely matched to the patterns used by the
 :class:`_engine.Connection` object.   Highlights include that the
 :class:`_orm.Session` may be used as a context manager::
 
-    from pybatis.orm import Session
+    from pbatis.orm import Session
 
     with Session(engine) as session:
         session.add(MyObject())
@@ -427,7 +427,7 @@ In addition, the :class:`_orm.sessionmaker` object supports a
 :meth:`_orm.sessionmaker.begin` context manager that will create a
 :class:`_orm.Session` and begin /commit a transaction in one block::
 
-    from pybatis.orm import sessionmaker
+    from pbatis.orm import sessionmaker
 
     Session = sessionmaker(engine)
 
@@ -438,7 +438,7 @@ See the section :ref:`orm_session_vs_engine` for a comparison of
 :class:`_orm.Session` creational patterns compared to those of
 :class:`_engine.Connection`.
 
-Once the application passes all tests/ runs with ``PYBATIS_WARN_20=1``
+Once the application passes all tests/ runs with ``PBATIS_WARN_20=1``
 and all ``exc.RemovedIn20Warning`` occurrences set to raise an error,
 **the application is ready!**.
 
@@ -663,7 +663,7 @@ a statement is first invoked::
 
     # 1.4 / 2.0 code
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     engine = create_engine(..., future=True)
 
@@ -714,7 +714,7 @@ The ability to associate an :class:`_engine.Engine` with a :class:`_schema.MetaD
 object, which then makes available a range of so-called "connectionless"
 execution patterns, is removed::
 
-    from pybatis import MetaData
+    from pbatis import MetaData
 
     metadata_obj = MetaData(bind=engine)  # no longer supported
 
@@ -739,7 +739,7 @@ has a :meth:`_engine.Connection.execute` method (in addition to
 the ORM-level :meth:`_orm.Session.execute` method)::
 
 
-    from pybatis import MetaData
+    from pbatis import MetaData
 
     metadata_obj = MetaData()
 
@@ -933,7 +933,7 @@ method, so the following code is cross-compatible between 1.x and 2.0::
 
     connection = engine.connect()
 
-    from pybatis import text
+    from pbatis import text
 
     result = connection.execute(text("select * from table"))
 
@@ -1018,7 +1018,7 @@ such as ``row["some_column"]`` can be used.
 In order to receive results as mappings up front, the ``mappings()`` modifier
 on the result can be used::
 
-    from pybatis.future.orm import Session
+    from pbatis.future.orm import Session
 
     session = Session(some_engine)
 
@@ -1029,7 +1029,7 @@ on the result can be used::
 The :class:`.Row` class as used by the ORM also supports access via entity
 or attribute::
 
-    from pybatis.future import select
+    from pbatis.future import select
 
     stmt = select(User, Address).join(User.addresses)
 
@@ -1192,8 +1192,8 @@ Declarative becomes a first class API
 
 **Synopsis**
 
-The ``pybatis.ext.declarative`` package is mostly, with some exceptions,
-moved to the ``pybatis.orm`` package.  The :func:`_orm.declarative_base`
+The ``pbatis.ext.declarative`` package is mostly, with some exceptions,
+moved to the ``pbatis.orm`` package.  The :func:`_orm.declarative_base`
 and :func:`_orm.declared_attr` functions are present without any behavioral
 changes.  A new super-implementation of :func:`_orm.declarative_base`
 known as :class:`_orm.registry` now serves as the top-level ORM configurational
@@ -1204,16 +1204,16 @@ support for classical mappings that integrate with the declarative registry.
 
 Change imports::
 
-    from pybatis.ext import declarative_base, declared_attr
+    from pbatis.ext import declarative_base, declared_attr
 
 To::
 
-    from pybatis.orm import declarative_base, declared_attr
+    from pbatis.orm import declarative_base, declared_attr
 
 **Discussion**
 
-After ten years or so of popularity, the ``pybatis.ext.declarative``
-package is now integrated into the ``pybatis.orm`` namespace, with the
+After ten years or so of popularity, the ``pbatis.ext.declarative``
+package is now integrated into the ``pbatis.orm`` namespace, with the
 exception of the declarative "extension" classes which remain as Declarative
 extensions.   The change is detailed further in the 1.4 migration guide
 at :ref:`change_5508`.
@@ -1233,7 +1233,7 @@ The original "mapper()" function now a core element of Declarative, renamed
 
 **Synopsis**
 
-The ``pybatis.orm.mapper()`` standalone function moves behind the scenes to
+The ``pbatis.orm.mapper()`` standalone function moves behind the scenes to
 be invoked by higher level APIs. The new version of this function is the method
 :meth:`_orm.registry.map_imperatively` taken from a :class:`_orm.registry`
 object.
@@ -1242,13 +1242,13 @@ object.
 
 Code that works with classical mappings should change imports and code from::
 
-    from pybatis.orm import mapper
+    from pbatis.orm import mapper
 
     mapper(SomeClass, some_table, properties={"related": relationship(SomeRelatedClass)})
 
 To work from a central :class:`_orm.registry` object::
 
-    from pybatis.orm import registry
+    from pbatis.orm import registry
 
     mapper_reg = registry()
 
@@ -1260,7 +1260,7 @@ The above :class:`_orm.registry` is also the source for declarative mappings,
 and classical mappings now have access to this registry including string-based
 configuration on :func:`_orm.relationship`::
 
-    from pybatis.orm import registry
+    from pbatis.orm import registry
 
     mapper_reg = registry()
 
@@ -1962,7 +1962,7 @@ used in :term:`1.x style` with :class:`_orm.Query` as below; note that
 since the final query wants to query in terms of both the ``User`` and
 ``Address`` entities, two separate :func:`_orm.aliased` constructs are created::
 
-    from pybatis.orm import aliased
+    from pbatis.orm import aliased
 
     subq = session.query(User, Address.email_address).join(User.addresses).subquery()
 
@@ -1974,7 +1974,7 @@ since the final query wants to query in terms of both the ``User`` and
 
 The same form may be used in :term:`2.0 style`::
 
-    from pybatis.orm import aliased
+    from pbatis.orm import aliased
 
     subq = select(User, Address.email_address).join(User.addresses).subquery()
 
@@ -2060,7 +2060,7 @@ As is the case described at :ref:`migration_20_query_from_self`, the
 :func:`_orm.aliased` object provides a single place that operations like
 "select entity from a subquery" may be achieved.  Using :term:`1.x style`::
 
-    from pybatis.orm import aliased
+    from pbatis.orm import aliased
 
     subquery = session.query(User).filter(User.name.like("%somename%")).subquery()
 
@@ -2070,7 +2070,7 @@ As is the case described at :ref:`migration_20_query_from_self`, the
 
 Using :term:`2.0 style`::
 
-    from pybatis.orm import aliased
+    from pbatis.orm import aliased
 
     subquery = select(User).where(User.name.like("%somename%")).subquery()
 
@@ -2248,7 +2248,7 @@ terms of a specific relationship:
 * Use the :func:`_orm.with_parent` function to construct a :func:`_sql.select`
   construct directly::
 
-    from pybatis.orm import with_parent
+    from pbatis.orm import with_parent
 
     jack = session.get(User, 5)
 
@@ -2293,7 +2293,7 @@ Autocommit mode removed from Session; autobegin support added
 The :class:`_orm.Session` will no longer support "autocommit" mode, that
 is, this pattern::
 
-    from pybatis.orm import Session
+    from pbatis.orm import Session
 
     sess = Session(engine, autocommit=True)
 
@@ -2315,7 +2315,7 @@ which resolves this issue; the :meth:`_orm.Session.begin` method may now
 be called::
 
 
-    from pybatis.orm import Session
+    from pbatis.orm import Session
 
     sess = Session(engine)
 

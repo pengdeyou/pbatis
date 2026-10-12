@@ -19,7 +19,7 @@ import re
 import sys
 from typing import Any
 
-from pybatis.testing import asyncio
+from pbatis.testing import asyncio
 
 """Testing extensions.
 
@@ -32,9 +32,9 @@ is pytest.
 
 # flag which indicates we are in the PyBatis testing suite,
 # and not that of Alembic or a third party dialect.
-bootstrapped_as_pybatis = False
+bootstrapped_as_pbatis = False
 
-log = logging.getLogger("pybatis.testing.plugin_base")
+log = logging.getLogger("pbatis.testing.plugin_base")
 
 # late imports
 fixtures = None
@@ -244,7 +244,7 @@ def configure_follower(follower_ident):
     database creation.
 
     """
-    from pybatis.testing import provision
+    from pbatis.testing import provision
 
     provision.FOLLOWER_IDENT = follower_ident
 
@@ -298,11 +298,11 @@ def post_begin():
     # late imports, has to happen after config.
     global util, fixtures, engines, exclusions, assertions, provision
     global warnings, profiling, config, testing
-    from pybatis import testing  # noqa
-    from pybatis.testing import fixtures, engines, exclusions  # noqa
-    from pybatis.testing import assertions, warnings, profiling  # noqa
-    from pybatis.testing import config, provision  # noqa
-    from pybatis import util  # noqa
+    from pbatis import testing  # noqa
+    from pbatis.testing import fixtures, engines, exclusions  # noqa
+    from pbatis.testing import assertions, warnings, profiling  # noqa
+    from pbatis.testing import config, provision  # noqa
+    from pbatis import util  # noqa
 
     warnings.setup_filters()
 
@@ -379,37 +379,37 @@ def _setup_options(opt, file_config):
 
 @pre
 def _register_sqlite_numeric_dialect(opt, file_config):
-    from pybatis.dialects import registry
+    from pbatis.dialects import registry
 
     registry.register(
         "sqlite.pysqlite_numeric",
-        "pybatis.dialects.sqlite.pysqlite",
+        "pbatis.dialects.sqlite.pysqlite",
         "_SQLiteDialect_pysqlite_numeric",
     )
     registry.register(
         "sqlite.pysqlite_dollar",
-        "pybatis.dialects.sqlite.pysqlite",
+        "pbatis.dialects.sqlite.pysqlite",
         "_SQLiteDialect_pysqlite_dollar",
     )
 
 
 @post
 def __ensure_cext(opt, file_config):
-    if os.environ.get("REQUIRE_PYBATIS_CEXT", "0") == "1":
-        from pybatis.util import has_compiled_ext
+    if os.environ.get("REQUIRE_PBATIS_CEXT", "0") == "1":
+        from pbatis.util import has_compiled_ext
 
         try:
             has_compiled_ext(raise_=True)
         except ImportError as err:
             raise AssertionError(
-                "REQUIRE_PYBATIS_CEXT is set but can't import the "
+                "REQUIRE_PBATIS_CEXT is set but can't import the "
                 "cython extensions"
             ) from err
 
 
 @post
 def _init_symbols(options, file_config):
-    from pybatis.testing import config
+    from pbatis.testing import config
 
     config._fixture_functions = _fixture_fn_class()
 
@@ -422,10 +422,10 @@ def _set_disable_asyncio(opt, file_config):
 
 @post
 def _engine_uri(options, file_config):
-    from pybatis import testing
-    from pybatis.testing import config
-    from pybatis.testing import provision
-    from pybatis.engine import url as sa_url
+    from pbatis import testing
+    from pbatis.testing import config
+    from pbatis.testing import provision
+    from pbatis.engine import url as sa_url
 
     if options.dburi:
         db_urls = list(options.dburi)
@@ -477,8 +477,8 @@ def _requirements(options, file_config):
 
 
 def _setup_requirements(argument):
-    from pybatis.testing import config
-    from pybatis import testing
+    from pbatis.testing import config
+    from pbatis import testing
 
     modname, clsname = argument.split(":")
 
@@ -491,15 +491,15 @@ def _setup_requirements(argument):
 
     config.requirements = testing.requires = req_cls()
 
-    config.bootstrapped_as_pybatis = bootstrapped_as_pybatis
+    config.bootstrapped_as_pbatis = bootstrapped_as_pbatis
 
 
 @post
 def _prep_testing_database(options, file_config):
-    from pybatis.testing import config
+    from pbatis.testing import config
 
     if options.dropfirst:
-        from pybatis.testing import provision
+        from pbatis.testing import provision
 
         for cfg in config.Config.all_configs():
             provision.drop_all_schema_objects(cfg, cfg.db)
@@ -507,7 +507,7 @@ def _prep_testing_database(options, file_config):
 
 @post
 def _post_setup_options(opt, file_config):
-    from pybatis.testing import config
+    from pbatis.testing import config
 
     config.options = options
     config.file_config = file_config
@@ -515,7 +515,7 @@ def _post_setup_options(opt, file_config):
 
 @post
 def _setup_profiling(options, file_config):
-    from pybatis.testing import profiling
+    from pbatis.testing import profiling
 
     profiling._profile_stats = profiling.ProfileStatsFile(
         file_config.get("sqla_testing", "profile_file"),

@@ -8,33 +8,33 @@ from unittest.mock import Mock
 from unittest.mock import patch
 import weakref
 
-import pybatis as tsa
-from pybatis import create_engine
-from pybatis import event
-from pybatis import pool
-from pybatis import PoolResetState
-from pybatis import select
-from pybatis import testing
-from pybatis.engine import default
-from pybatis.pool.base import _AsyncConnDialect
-from pybatis.pool.base import _ConnDialect
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_context_ok
-from pybatis.testing import assert_warns_message
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_none
-from pybatis.testing import is_not
-from pybatis.testing import is_not_none
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.engines import testing_engine
-from pybatis.testing.util import gc_collect
-from pybatis.testing.util import lazy_gc
+import pbatis as tsa
+from pbatis import create_engine
+from pbatis import event
+from pbatis import pool
+from pbatis import PoolResetState
+from pbatis import select
+from pbatis import testing
+from pbatis.engine import default
+from pbatis.pool.base import _AsyncConnDialect
+from pbatis.pool.base import _ConnDialect
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_context_ok
+from pbatis.testing import assert_warns_message
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_none
+from pbatis.testing import is_not
+from pbatis.testing import is_not_none
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.engines import testing_engine
+from pbatis.testing.util import gc_collect
+from pbatis.testing.util import lazy_gc
 
 join_timeout = 10
 
@@ -1118,7 +1118,7 @@ class QueuePoolTest(PoolTestBase):
         def mock_time():
             return times.pop(0)
 
-        with mock.patch("pybatis.util.queue._time", mock_time):
+        with mock.patch("pbatis.util.queue._time", mock_time):
             p = self._queuepool_fixture(
                 pool_size=1, max_overflow=0, timeout=0.5
             )
@@ -1382,7 +1382,7 @@ class QueuePoolTest(PoolTestBase):
             return fairy
 
         with patch(
-            "pybatis.pool._ConnectionRecord.checkout",
+            "pbatis.pool._ConnectionRecord.checkout",
             _decorate_existing_checkout,
         ):
             conn = p.connect()
@@ -1513,7 +1513,7 @@ class QueuePoolTest(PoolTestBase):
         )
 
     def test_recycle(self):
-        with patch("pybatis.pool.base.time.time") as mock:
+        with patch("pbatis.pool.base.time.time") as mock:
             mock.return_value = 10000
 
             p = self._queuepool_fixture(
@@ -1841,7 +1841,7 @@ class QueuePoolTest(PoolTestBase):
 
         p1 = TrackQueuePool(creator=creator, pool_size=20)
 
-        from pybatis import create_engine
+        from pbatis import create_engine
 
         eng = create_engine(testing.db.url, pool=p1, _initialize=False)
         eng.dialect = dialect

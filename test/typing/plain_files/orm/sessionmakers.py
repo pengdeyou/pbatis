@@ -2,18 +2,18 @@
 
 from typing import assert_type
 
-from pybatis import create_engine
-from pybatis import Engine
-from pybatis.ext.asyncio import async_scoped_session
-from pybatis.ext.asyncio import async_sessionmaker
-from pybatis.ext.asyncio import AsyncEngine
-from pybatis.ext.asyncio import AsyncSession
-from pybatis.ext.asyncio import create_async_engine
-from pybatis.orm import QueryPropertyDescriptor
-from pybatis.orm import scoped_session
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
-from pybatis.orm.query import Query
+from pbatis import create_engine
+from pbatis import Engine
+from pbatis.ext.asyncio import async_scoped_session
+from pbatis.ext.asyncio import async_sessionmaker
+from pbatis.ext.asyncio import AsyncEngine
+from pbatis.ext.asyncio import AsyncSession
+from pbatis.ext.asyncio import create_async_engine
+from pbatis.orm import QueryPropertyDescriptor
+from pbatis.orm import scoped_session
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
+from pbatis.orm.query import Query
 
 async_engine = create_async_engine("...")
 

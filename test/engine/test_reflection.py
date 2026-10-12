@@ -1,49 +1,49 @@
 import itertools
 import unicodedata
 
-import pybatis as sa
-from pybatis import Computed
-from pybatis import Connection
-from pybatis import DefaultClause
-from pybatis import event
-from pybatis import FetchedValue
-from pybatis import ForeignKey
-from pybatis import Identity
-from pybatis import Index
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import schema
-from pybatis import select
-from pybatis import sql
-from pybatis import String
-from pybatis import testing
-from pybatis import UniqueConstraint
-from pybatis.engine import Inspector
-from pybatis.engine.reflection import cache
-from pybatis.sql.elements import quoted_name
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import ComparesTables
-from pybatis.testing import config
-from pybatis.testing import eq_
-from pybatis.testing import eq_regex
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import in_
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_instance_of
-from pybatis.testing import is_not
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing import not_in
-from pybatis.testing import skip
-from pybatis.testing.provision import normalize_sequence
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import Computed
+from pbatis import Connection
+from pbatis import DefaultClause
+from pbatis import event
+from pbatis import FetchedValue
+from pbatis import ForeignKey
+from pbatis import Identity
+from pbatis import Index
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import schema
+from pbatis import select
+from pbatis import sql
+from pbatis import String
+from pbatis import testing
+from pbatis import UniqueConstraint
+from pbatis.engine import Inspector
+from pbatis.engine.reflection import cache
+from pbatis.sql.elements import quoted_name
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import ComparesTables
+from pbatis.testing import config
+from pbatis.testing import eq_
+from pbatis.testing import eq_regex
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import in_
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_instance_of
+from pbatis.testing import is_not
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing import not_in
+from pbatis.testing import skip
+from pbatis.testing.provision import normalize_sequence
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class ReflectionTest(fixtures.TestBase, ComparesTables):
@@ -307,7 +307,7 @@ class ReflectionTest(fixtures.TestBase, ComparesTables):
         self, connection, metadata, method
     ):
         with mock.patch(
-            f"pybatis.engine.reflection.Inspector.{method}",
+            f"pbatis.engine.reflection.Inspector.{method}",
             return_value=set(),
         ) as mocked_method:
             metadata.reflect(
@@ -2256,7 +2256,7 @@ class ColumnEventsTest(fixtures.RemovesEvents, fixtures.TablesTest):
     ):
         # load the actual Table class, not the test
         # wrapper
-        from pybatis.schema import Table
+        from pbatis.schema import Table
 
         m = MetaData()
 

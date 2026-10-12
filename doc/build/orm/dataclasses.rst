@@ -60,10 +60,10 @@ to the Declarative ``Base`` class or any superclass, as in the example
 below::
 
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import MappedAsDataclass
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import MappedAsDataclass
 
 
     class Base(MappedAsDataclass, DeclarativeBase):
@@ -78,10 +78,10 @@ below::
 
 Or may be applied directly to classes that extend from the Declarative base::
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import MappedAsDataclass
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import MappedAsDataclass
 
 
     class Base(DeclarativeBase):
@@ -99,9 +99,9 @@ Or may be applied directly to classes that extend from the Declarative base::
 When using the decorator form, the :meth:`_orm.registry.mapped_as_dataclass`
 decorator is supported::
 
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import registry
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import registry
 
     reg = registry()
 
@@ -116,10 +116,10 @@ decorator is supported::
 The same method is available in a standalone function form, which may
 have better compatibility with some versions of the mypy type checker::
 
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_as_dataclass
-    from pybatis.orm import mapped_column
-    from pybatis.orm import registry
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_as_dataclass
+    from pbatis.orm import mapped_column
+    from pbatis.orm import registry
 
     reg = registry()
 
@@ -145,10 +145,10 @@ Currently **not supported** are the ``frozen`` and ``slots`` features.
 When using the mixin class form with :class:`_orm.MappedAsDataclass`,
 class configuration arguments are passed as class-level parameters::
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import MappedAsDataclass
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import MappedAsDataclass
 
 
     class Base(DeclarativeBase):
@@ -167,9 +167,9 @@ When using the decorator form with :meth:`_orm.registry.mapped_as_dataclass` or
 :func:`_orm.mapped_as_dataclass`, class configuration arguments are passed to
 the decorator directly::
 
-    from pybatis.orm import registry
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis.orm import registry
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
     reg = registry()
 
@@ -228,10 +228,10 @@ produce an ``__init__()`` method that accepts only the fields ``name`` and
 and ``fullname`` is optional.  The ``id`` field, which we expect to be
 database-generated, is not part of the constructor at all::
 
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_as_dataclass
-    from pybatis.orm import mapped_column
-    from pybatis.orm import registry
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_as_dataclass
+    from pbatis.orm import mapped_column
+    from pbatis.orm import registry
 
     reg = registry()
 
@@ -265,11 +265,11 @@ but where the parameter is optional in the constructor::
 
     from datetime import datetime
 
-    from pybatis import func
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_as_dataclass
-    from pybatis.orm import mapped_column
-    from pybatis.orm import registry
+    from pbatis import func
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_as_dataclass
+    from pbatis.orm import mapped_column
+    from pbatis.orm import registry
 
     reg = registry()
 
@@ -322,10 +322,10 @@ emit a deprecation warning::
 
     from typing import Annotated
 
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_as_dataclass
-    from pybatis.orm import mapped_column
-    from pybatis.orm import registry
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_as_dataclass
+    from pbatis.orm import mapped_column
+    from pbatis.orm import registry
 
     # typing tools as well as PyBatis will ignore init=False here
     intpk = Annotated[int, mapped_column(init=False, primary_key=True)]
@@ -348,10 +348,10 @@ the other arguments can remain within the ``Annotated`` construct::
 
     from typing import Annotated
 
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_as_dataclass
-    from pybatis.orm import mapped_column
-    from pybatis.orm import registry
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_as_dataclass
+    from pbatis.orm import mapped_column
+    from pbatis.orm import registry
 
     intpk = Annotated[int, mapped_column(primary_key=True)]
 
@@ -379,8 +379,8 @@ hierarchy, either without including a declarative base or by setting
 ``__abstract__ = True``.  The example below illustrates a class ``Mixin`` that is
 not itself mapped, but serves as part of the base for a mapped class::
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import MappedAsDataclass
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import MappedAsDataclass
 
 
     class Mixin(MappedAsDataclass):
@@ -420,8 +420,8 @@ not itself mapped, but serves as part of the base for a mapped class::
 Another example, where an abstract base combines :class:`_orm.MappedAsDataclass`
 with ``__abstract__ = True``::
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import MappedAsDataclass
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import MappedAsDataclass
 
 
     class Base(DeclarativeBase, MappedAsDataclass):
@@ -447,9 +447,9 @@ with ``__abstract__ = True``::
 Finally, for a hierarchy that's based on use of the :func:`_orm.mapped_as_dataclass`
 decorator, mixins may be defined using the :func:`_orm.unmapped_dataclass` decorator::
 
-    from pybatis.orm import registry
-    from pybatis.orm import mapped_as_dataclass
-    from pybatis.orm import unmapped_dataclass
+    from pbatis.orm import registry
+    from pbatis.orm import mapped_as_dataclass
+    from pbatis.orm import unmapped_dataclass
 
 
     @unmapped_dataclass()
@@ -489,12 +489,12 @@ scalar object references may make use of
 
     from typing import List
 
-    from pybatis import ForeignKey
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_as_dataclass
-    from pybatis.orm import mapped_column
-    from pybatis.orm import registry
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_as_dataclass
+    from pbatis.orm import mapped_column
+    from pbatis.orm import registry
+    from pbatis.orm import relationship
 
     reg = registry()
 
@@ -546,10 +546,10 @@ be ignored by the mapping process.   In the example below, the fields
 of the object, but will not be persisted by the ORM::
 
 
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_as_dataclass
-    from pybatis.orm import mapped_column
-    from pybatis.orm import registry
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_as_dataclass
+    from pbatis.orm import mapped_column
+    from pbatis.orm import registry
 
     reg = registry()
 
@@ -582,10 +582,10 @@ function, such as `bcrypt <https://pypi.org/project/bcrypt/>`_ or
     from dataclasses import InitVar
     from typing import Optional
 
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_as_dataclass
-    from pybatis.orm import mapped_column
-    from pybatis.orm import registry
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_as_dataclass
+    from pbatis.orm import mapped_column
+    from pbatis.orm import registry
 
     reg = registry()
 
@@ -651,11 +651,11 @@ such as that of Pydantic, using the ``dataclass_callable`` parameter
 accepted by :class:`_orm.MappedAsDataclass` as a class keyword argument
 as well as by :meth:`_orm.registry.mapped_as_dataclass`::
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import MappedAsDataclass
-    from pybatis.orm import registry
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import MappedAsDataclass
+    from pbatis.orm import registry
 
 
     class Base(
@@ -750,8 +750,8 @@ dictionary underneath the ``properties`` key, corresponding to the
     from dataclasses import dataclass, field
     from typing import List, Optional
 
-    from pybatis import Column, ForeignKey, Integer, String, Table
-    from pybatis.orm import registry, relationship
+    from pbatis import Column, ForeignKey, Integer, String, Table
+    from pbatis.orm import registry, relationship
 
     mapper_registry = registry()
 
@@ -847,8 +847,8 @@ association::
     from dataclasses import dataclass, field
     from typing import List
 
-    from pybatis import Column, ForeignKey, Integer, String
-    from pybatis.orm import registry, relationship
+    from pbatis import Column, ForeignKey, Integer, String
+    from pbatis.orm import registry, relationship
 
     mapper_registry = registry()
 
@@ -964,14 +964,14 @@ variables::
     from dataclasses import field
     from typing import List
 
-    from pybatis import Column
-    from pybatis import ForeignKey
-    from pybatis import Integer
-    from pybatis import MetaData
-    from pybatis import String
-    from pybatis import Table
-    from pybatis.orm import registry
-    from pybatis.orm import relationship
+    from pbatis import Column
+    from pbatis import ForeignKey
+    from pbatis import Integer
+    from pbatis import MetaData
+    from pbatis import String
+    from pbatis import Table
+    from pbatis.orm import registry
+    from pbatis.orm import relationship
 
     mapper_registry = registry()
 
@@ -1070,14 +1070,14 @@ applied after the fact using :meth:`_orm.registry.map_imperatively`::
     from typing import List
 
     from attrs import define
-    from pybatis import Column
-    from pybatis import ForeignKey
-    from pybatis import Integer
-    from pybatis import MetaData
-    from pybatis import String
-    from pybatis import Table
-    from pybatis.orm import registry
-    from pybatis.orm import relationship
+    from pbatis import Column
+    from pbatis import ForeignKey
+    from pbatis import Integer
+    from pbatis import MetaData
+    from pbatis import String
+    from pbatis import Table
+    from pbatis.orm import registry
+    from pbatis.orm import relationship
 
     mapper_registry = registry()
 

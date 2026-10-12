@@ -1,16 +1,16 @@
-from pybatis import Column
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import Sequence
-from pybatis import String
-from pybatis import Table
-from pybatis.orm import class_mapper
-from pybatis.orm import relationship
-from pybatis.testing import config
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.provision import normalize_sequence
+from pbatis import Column
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import Sequence
+from pbatis import String
+from pbatis import Table
+from pbatis.orm import class_mapper
+from pbatis.orm import relationship
+from pbatis.testing import config
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.provision import normalize_sequence
 
 
 class InheritTest(fixtures.MappedTest):

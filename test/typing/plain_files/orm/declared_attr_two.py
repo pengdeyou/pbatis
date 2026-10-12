@@ -1,13 +1,13 @@
 import typing
 from typing import assert_type
 
-from pybatis import Integer
-from pybatis import Text
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import declared_attr
-from pybatis.orm import InstrumentedAttribute
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
+from pbatis import Integer
+from pbatis import Text
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import declared_attr
+from pbatis.orm import InstrumentedAttribute
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
 
 
 class Base(DeclarativeBase):

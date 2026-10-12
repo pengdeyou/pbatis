@@ -1,7 +1,7 @@
 The Type Hierarchy
 =====================
 
-.. module:: pybatis.types
+.. module:: pbatis.types
 
 PyBatis provides abstractions for most common database data types,
 as well as several techniques for customization of datatypes.
@@ -37,8 +37,8 @@ On most backends, using this datatype in a
 ``VARCHAR`` database type being used on the target backend, delivering string
 values to and from the database, as in the example below::
 
-    from pybatis import MetaData
-    from pybatis import Table, Column, Integer, String
+    from pbatis import MetaData
+    from pbatis import Table, Column, Integer, String
 
     metadata_obj = MetaData()
 
@@ -93,7 +93,7 @@ from the previously mentioned "CamelCase" types
 :class:`_types.Numeric`, :class:`_types.Integer`, and :class:`_types.DateTime`,
 respectively.
 
-The "UPPERCASE" datatypes that are part of ``pybatis.types`` are common
+The "UPPERCASE" datatypes that are part of ``pbatis.types`` are common
 SQL types that typically expect to be available on at least two backends
 if not more.
 
@@ -117,7 +117,7 @@ uppercase datatypes include PostgreSQL's :class:`_postgresql.JSONB`, SQL Server'
 
 Specific backends may also include "UPPERCASE" datatypes that extend the
 arguments available from that same "UPPERCASE" datatype as found in the
-``pybatis.types`` module. An example is when creating a MySQL string
+``pbatis.types`` module. An example is when creating a MySQL string
 datatype, one might want to specify MySQL-specific arguments such as ``charset``
 or ``national``, which are available from the MySQL version
 of :class:`_mysql.VARCHAR` as the MySQL-only parameters
@@ -144,9 +144,9 @@ to make use of the :paramref:`_mysql.VARCHAR.charset` parameter of
 :class:`_mysql.VARCHAR` when the table is created on MySQL or MariaDB,
 :meth:`_types.TypeEngine.with_variant` may be used as below::
 
-    from pybatis import MetaData
-    from pybatis import Table, Column, Integer, String
-    from pybatis.dialects.mysql import VARCHAR
+    from pbatis import MetaData
+    from pbatis import Table, Column, Integer, String
+    from pbatis.dialects.mysql import VARCHAR
 
     metadata_obj = MetaData()
 
@@ -305,7 +305,7 @@ its exact name in DDL with ``CREATE TABLE`` is issued.
     :members:
 
 
-.. autoclass:: pybatis.types.INTEGER
+.. autoclass:: pbatis.types.INTEGER
 
 
 .. autoclass:: NCHAR

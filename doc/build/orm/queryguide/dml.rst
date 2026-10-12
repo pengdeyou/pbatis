@@ -56,7 +56,7 @@ from the :class:`_dml.Insert` object itself, will invoke **bulk INSERT mode**
 for the statement, which essentially means the operation will optimize
 as much as possible for many rows::
 
-    >>> from pybatis import insert
+    >>> from pbatis import insert
     >>> session.execute(
     ...     insert(User),
     ...     [
@@ -449,7 +449,7 @@ If we wanted to INSERT a series of ``LogRecord`` elements, each with a unique
 to all rows, we can pass ``timestamp`` within :meth:`_dml.Insert.values`
 and then pass the additional records using "bulk" mode::
 
-    >>> from pybatis import func
+    >>> from pbatis import func
     >>> log_record_result = session.scalars(
     ...     insert(LogRecord).values(code="SQLA", timestamp=func.now()).returning(LogRecord),
     ...     [
@@ -518,7 +518,7 @@ A contrived example of an INSERT that embeds per-row SQL expressions,
 and also demonstrates :meth:`_dml.Insert.returning` in this form, is below::
 
 
-  >>> from pybatis import select
+  >>> from pbatis import select
   >>> address_result = session.scalars(
   ...     insert(Address)
   ...     .values(
@@ -599,7 +599,7 @@ can port code as follows, starting with this mappings example::
 
 The above is expressed using the new API as::
 
-    from pybatis import insert
+    from pbatis import insert
 
     session.execute(insert(User), [{"name": "u1"}, {"name": "u2"}, {"name": "u3"}])
 
@@ -664,7 +664,7 @@ as ORM mapped attribute keys, rather than column names:
 
 ::
 
-    >>> from pybatis.dialects.sqlite import insert as sqlite_upsert
+    >>> from pbatis.dialects.sqlite import insert as sqlite_upsert
     >>> stmt = sqlite_upsert(User).values(
     ...     [
     ...         {"name": "spongebob", "fullname": "Spongebob Squarepants"},
@@ -779,7 +779,7 @@ UPDATE by primary key mode** for the statement, generating the appropriate
 WHERE criteria to match each row by primary key, and using :term:`executemany`
 to run each parameter set against the UPDATE statement::
 
-    >>> from pybatis import update
+    >>> from pbatis import update
     >>> session.execute(
     ...     update(User),
     ...     [
@@ -839,7 +839,7 @@ the :meth:`_orm.Session.connection` method to acquire the current
 :class:`_engine.Connection` for the transaction::
 
 
-    >>> from pybatis import bindparam
+    >>> from pbatis import bindparam
     >>> session.connection().execute(
     ...     update(User).where(User.name == bindparam("u_name")),
     ...     [
@@ -929,7 +929,7 @@ The example below::
 
 Is expressed using the new API as::
 
-    from pybatis import update
+    from pbatis import update
 
     session.execute(
         update(User),
@@ -974,7 +974,7 @@ As an example, below an UPDATE is emitted that affects the "fullname"
 field of multiple rows
 ::
 
-    >>> from pybatis import update
+    >>> from pbatis import update
     >>> stmt = (
     ...     update(User)
     ...     .where(User.name.in_(["squidward", "sandy"]))
@@ -988,7 +988,7 @@ field of multiple rows
 
 For a DELETE, an example of deleting rows based on criteria::
 
-    >>> from pybatis import delete
+    >>> from pbatis import delete
     >>> stmt = delete(User).where(User.name.in_(["squidward", "sandy"]))
     >>> session.execute(stmt)
     {execsql}DELETE FROM user_account WHERE user_account.name IN (?, ?)
@@ -1069,7 +1069,7 @@ This synchronization is controllable as the "synchronization strategy",
 which is passed as an string ORM execution option, typically by using the
 :paramref:`_orm.Session.execute.execution_options` dictionary::
 
-    >>> from pybatis import update
+    >>> from pbatis import update
     >>> stmt = (
     ...     update(User).where(User.name == "squidward").values(fullname="Squidward Tentacles")
     ... )
@@ -1081,7 +1081,7 @@ which is passed as an string ORM execution option, typically by using the
 The execution option may also be bundled with the statement itself using the
 :meth:`_sql.Executable.execution_options` method::
 
-    >>> from pybatis import update
+    >>> from pbatis import update
     >>> stmt = (
     ...     update(User)
     ...     .where(User.name == "squidward")
@@ -1160,7 +1160,7 @@ The :meth:`.UpdateBase.returning` method is fully compatible with
 ORM-enabled UPDATE and DELETE with WHERE criteria.   Full ORM objects
 and/or columns may be indicated for RETURNING::
 
-    >>> from pybatis import update
+    >>> from pbatis import update
     >>> stmt = (
     ...     update(User)
     ...     .where(User.name == "squidward")
@@ -1279,7 +1279,7 @@ many rows of a joined inheritance mapping, either foreign key constraints
 that include ``ON DELETE CASCADE`` should be configured, or
 **an individual DELETE statement per table** must be emitted, as below::
 
-    >>> from pybatis import delete
+    >>> from pbatis import delete
     >>> session.execute(delete(Manager).where(Manager.id == 1))
     {execsql}DELETE FROM manager WHERE manager.id = ?
     [...] (1,)

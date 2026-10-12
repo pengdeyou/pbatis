@@ -5,24 +5,24 @@ import re
 import textwrap
 import time
 
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Integer
-from pybatis import String
-from pybatis.ext.declarative import declarative_base
-from pybatis.ext.hybrid import hybrid_method
-from pybatis.ext.hybrid import hybrid_property
-from pybatis.orm import joinedload
-from pybatis.orm import relationship
-from pybatis.orm import Session
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Integer
+from pbatis import String
+from pbatis.ext.declarative import declarative_base
+from pbatis.ext.hybrid import hybrid_method
+from pbatis.ext.hybrid import hybrid_property
+from pbatis.orm import joinedload
+from pbatis.orm import relationship
+from pbatis.orm import Session
 
 logging.basicConfig(
     filename="space_invaders.log",
     format="%(asctime)s,%(msecs)03d %(levelname)-5.5s %(message)s",
 )
-logging.getLogger("pybatis.engine").setLevel(logging.INFO)
+logging.getLogger("pbatis.engine").setLevel(logging.INFO)
 
 Base = declarative_base()
 

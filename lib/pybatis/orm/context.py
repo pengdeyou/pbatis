@@ -1020,7 +1020,7 @@ class FromStatement(GroupedElement, Generative, TypedReturnsRows[Unpack[_Ts]]):
     def _compiler_dispatch(self, compiler, **kw):
         """provide a fixed _compiler_dispatch method.
 
-        This is roughly similar to using the pybatis.ext.compiler
+        This is roughly similar to using the pbatis.ext.compiler
         ``@compiles`` extension.
 
         """

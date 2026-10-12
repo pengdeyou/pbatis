@@ -2,53 +2,53 @@ from __future__ import annotations
 
 from typing import Union
 
-import pybatis as sa
-from pybatis import exists
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Integer
-from pybatis import null
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import TypeDecorator
-from pybatis import union_all
-from pybatis import util
-from pybatis.orm import aliased
-from pybatis.orm import attributes
-from pybatis.orm import contains_eager
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import defaultload
-from pybatis.orm import defer
-from pybatis.orm import deferred
-from pybatis.orm import immediateload
-from pybatis.orm import joinedload
-from pybatis.orm import lazyload
-from pybatis.orm import Load
-from pybatis.orm import load_only
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import query_expression
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.orm import subqueryload
-from pybatis.orm import synonym
-from pybatis.orm import undefer
-from pybatis.orm import undefer_group
-from pybatis.orm import with_expression
-from pybatis.orm import with_polymorphic
-from pybatis.sql import literal
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import exists
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Integer
+from pbatis import null
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import TypeDecorator
+from pbatis import union_all
+from pbatis import util
+from pbatis.orm import aliased
+from pbatis.orm import attributes
+from pbatis.orm import contains_eager
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import defaultload
+from pbatis.orm import defer
+from pbatis.orm import deferred
+from pbatis.orm import immediateload
+from pbatis.orm import joinedload
+from pbatis.orm import lazyload
+from pbatis.orm import Load
+from pbatis.orm import load_only
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import query_expression
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.orm import subqueryload
+from pbatis.orm import synonym
+from pbatis.orm import undefer
+from pbatis.orm import undefer_group
+from pbatis.orm import with_expression
+from pbatis.orm import with_polymorphic
+from pbatis.sql import literal
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 from test.orm import _fixtures
 from .inheritance._poly_fixtures import _Polymorphic
 from .inheritance._poly_fixtures import Boss
@@ -1712,7 +1712,7 @@ class InheritanceTest(_Polymorphic):
     @classmethod
     def setup_mappers(cls):
         super().setup_mappers()
-        from pybatis import inspect
+        from pbatis import inspect
 
         inspect(Company).add_property(
             "managers", relationship(Manager, viewonly=True)

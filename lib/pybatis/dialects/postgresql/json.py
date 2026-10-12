@@ -187,7 +187,7 @@ class JSON(sqltypes.JSON[_T_JSON]):
          when this flag is False, the :func:`.null` construct can still
          be used to persist a NULL value::
 
-             from pybatis import null
+             from pbatis import null
 
              conn.execute(table.insert(), {"data": null()})
 
@@ -269,7 +269,7 @@ class JSONB(JSON[_T_JSON]):
     Like the :class:`_types.JSON` type, the :class:`_postgresql.JSONB`
     type does not detect
     in-place changes when used with the ORM, unless the
-    :mod:`pybatis.ext.mutable` extension is used.
+    :mod:`pbatis.ext.mutable` extension is used.
 
     Custom serializers and deserializers
     are shared with the :class:`_types.JSON` class,

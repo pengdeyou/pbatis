@@ -3,27 +3,27 @@ import linecache
 import sys
 import traceback
 
-import pybatis as sa
-from pybatis import event
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import testing
-from pybatis.orm import attributes
-from pybatis.orm import class_mapper
-from pybatis.orm import clear_mappers
-from pybatis.orm import instrumentation
-from pybatis.orm import relationship
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_warns_message
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import ne_
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import gc_collect
+import pbatis as sa
+from pbatis import event
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import testing
+from pbatis.orm import attributes
+from pbatis.orm import class_mapper
+from pbatis.orm import clear_mappers
+from pbatis.orm import instrumentation
+from pbatis.orm import relationship
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_warns_message
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import ne_
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import gc_collect
 
 
 class InitTest(fixtures.ORMTest):
@@ -887,7 +887,7 @@ class GeneratedInitSourceTest(fixtures.ORMTest):
             instrumentation.register_class(cls)
 
         prefix = (
-            f"<pybatis generated __init__ for class {__name__}."
+            f"<pbatis generated __init__ for class {__name__}."
             "GeneratedInitSourceTest.test_descriptive_filename.<locals>."
         )
         eq_(
@@ -947,7 +947,7 @@ class GeneratedInitSourceTest(fixtures.ORMTest):
             assert False, "expected AttributeError"
 
         generated = [
-            f for f in frames if f.filename.startswith("<pybatis generated")
+            f for f in frames if f.filename.startswith("<pbatis generated")
         ]
         eq_(
             [(f.name, f.line) for f in generated],

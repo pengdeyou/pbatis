@@ -1,25 +1,25 @@
-import pybatis as sa
-from pybatis import column
-from pybatis import desc
-from pybatis import exc as sa_exc
-from pybatis import Integer
-from pybatis import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis import literal_column
-from pybatis import select
-from pybatis import String
-from pybatis import table
-from pybatis import testing
-from pybatis import text
-from pybatis import util
-from pybatis.orm import aliased
-from pybatis.orm import contains_eager
-from pybatis.orm import joinedload
-from pybatis.orm import selectinload
-from pybatis.orm import subqueryload
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing.assertions import assert_raises_message
-from pybatis.testing.assertions import eq_
-from pybatis.testing.fixtures import fixture_session
+import pbatis as sa
+from pbatis import column
+from pbatis import desc
+from pbatis import exc as sa_exc
+from pbatis import Integer
+from pbatis import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis import literal_column
+from pbatis import select
+from pbatis import String
+from pbatis import table
+from pbatis import testing
+from pbatis import text
+from pbatis import util
+from pbatis.orm import aliased
+from pbatis.orm import contains_eager
+from pbatis.orm import joinedload
+from pbatis.orm import selectinload
+from pbatis.orm import subqueryload
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing.assertions import assert_raises_message
+from pbatis.testing.assertions import eq_
+from pbatis.testing.fixtures import fixture_session
 from test.orm import _fixtures
 
 

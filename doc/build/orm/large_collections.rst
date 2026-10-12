@@ -1,7 +1,7 @@
 .. highlight:: pycon+sql
 .. doctest-enable
 
-.. currentmodule:: pybatis.orm
+.. currentmodule:: pbatis.orm
 
 .. _largecollections:
 
@@ -41,14 +41,14 @@ type-annotated Declarative form is illustrated below:
     >>> from decimal import Decimal
     >>> from datetime import datetime
 
-    >>> from pybatis import ForeignKey
-    >>> from pybatis import func
-    >>> from pybatis.orm import DeclarativeBase
-    >>> from pybatis.orm import Mapped
-    >>> from pybatis.orm import mapped_column
-    >>> from pybatis.orm import relationship
-    >>> from pybatis.orm import Session
-    >>> from pybatis.orm import WriteOnlyMapped
+    >>> from pbatis import ForeignKey
+    >>> from pbatis import func
+    >>> from pbatis.orm import DeclarativeBase
+    >>> from pbatis.orm import Mapped
+    >>> from pbatis.orm import mapped_column
+    >>> from pbatis.orm import relationship
+    >>> from pbatis.orm import Session
+    >>> from pbatis.orm import WriteOnlyMapped
 
     >>> class Base(DeclarativeBase):
     ...     pass
@@ -88,8 +88,8 @@ type-annotated Declarative form is illustrated below:
 
 .. setup code not for display
 
-    >>> from pybatis import create_engine
-    >>> from pybatis import event
+    >>> from pbatis import create_engine
+    >>> from pbatis import event
     >>> engine = create_engine("sqlite://", echo=True)
     >>> @event.listens_for(engine, "connect")
     ... def set_sqlite_pragma(dbapi_connection, connection_record):
@@ -179,7 +179,7 @@ loaded into memory in order to reconcile the old entries with the new ones::
     ... ]
     Traceback (most recent call last):
     ...
-    pybatis.exc.InvalidRequestError: Collection "Account.account_transactions" does not
+    pbatis.exc.InvalidRequestError: Collection "Account.account_transactions" does not
     support implicit iteration; collection replacement operations can't be used
 
 .. _write_only_relationship_adding:
@@ -193,7 +193,7 @@ only by using the :meth:`.WriteOnlyCollection.add`,
 :meth:`.WriteOnlyCollection.add_all` and :meth:`.WriteOnlyCollection.remove`
 methods::
 
-    >>> from pybatis import select
+    >>> from pbatis import select
     >>> session = Session(engine, expire_on_commit=False)
     >>> existing_account = session.scalar(select(Account).filter_by(identifier="account_01"))
     {execsql}BEGIN (implicit)
@@ -363,7 +363,7 @@ will proceed to persist them as part of the collection.
 Supposing a class ``BankAudit`` referred to many ``AccountTransaction``
 records using a many-to-many table::
 
-    >>> from pybatis import Table, Column
+    >>> from pbatis import Table, Column
     >>> audit_to_transaction = Table(
     ...     "audit_transaction",
     ...     Base.metadata,
@@ -516,7 +516,7 @@ The :class:`.WriteOnlyCollection` still helps us here, as we use the
 us, making use of the :meth:`_sql.Select.with_only_columns` method to
 produce a :term:`scalar subquery`::
 
-    >>> from pybatis import update
+    >>> from pbatis import update
     >>> subq = bank_audit.account_transactions.select().with_only_columns(AccountTransaction.id)
     >>> session.execute(
     ...     update(AccountTransaction)
@@ -545,12 +545,12 @@ method:
 
 .. sourcecode:: python
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import MappedAsDataclass
-    from pybatis.orm import relationship
-    from pybatis.orm import WriteOnlyMapped
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import MappedAsDataclass
+    from pbatis.orm import relationship
+    from pbatis.orm import WriteOnlyMapped
 
 
     class Base(MappedAsDataclass, DeclarativeBase):
@@ -625,11 +625,11 @@ Write Only Collections - API Documentation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-.. autoclass:: pybatis.orm.WriteOnlyCollection
+.. autoclass:: pbatis.orm.WriteOnlyCollection
     :members:
     :inherited-members:
 
-.. autoclass:: pybatis.orm.WriteOnlyMapped
+.. autoclass:: pbatis.orm.WriteOnlyMapped
     :members:
 
 .. highlight:: python
@@ -672,7 +672,7 @@ The "dynamic" loader strategy may be configured with
 type-annotated Declarative form using the :class:`_orm.DynamicMapped`
 annotation class::
 
-    from pybatis.orm import DynamicMapped
+    from pbatis.orm import DynamicMapped
 
 
     class User(Base):
@@ -720,11 +720,11 @@ query.
 Dynamic Relationship Loaders - API
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. autoclass:: pybatis.orm.AppenderQuery
+.. autoclass:: pbatis.orm.AppenderQuery
     :members:
     :inherited-members: Query
 
-.. autoclass:: pybatis.orm.DynamicMapped
+.. autoclass:: pbatis.orm.DynamicMapped
     :members:
 
 .. _collections_raiseload:
@@ -733,7 +733,7 @@ Setting RaiseLoad
 -----------------
 
 A "raise"-loaded relationship will raise an
-:exc:`~pybatis.exc.InvalidRequestError` where the attribute would normally
+:exc:`~pbatis.exc.InvalidRequestError` where the attribute would normally
 emit a lazy load::
 
     class MyClass(Base):

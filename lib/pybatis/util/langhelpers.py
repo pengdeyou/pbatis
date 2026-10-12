@@ -441,7 +441,7 @@ def exec_code_in_env(
             "a description is only meaningful for source that has not "
             "already been compiled"
         )
-        filename = f"<pybatis generated {description}>"
+        filename = f"<pbatis generated {description}>"
 
         try:
             linecache_cache = _linecache_cache_getter()
@@ -1711,7 +1711,7 @@ class classproperty(property):
 
     The decorator is currently special when using the declarative
     module, but note that the
-    :class:`~.pybatis.ext.declarative.declared_attr`
+    :class:`~.pbatis.ext.declarative.declared_attr`
     decorator should be used for this purpose with declarative.
 
     """
@@ -2043,7 +2043,7 @@ def tag_method_for_warnings(
     return go
 
 
-_not_sa_pattern = re.compile(r"^(?:pybatis\.(?!testing)|alembic\.)")
+_not_sa_pattern = re.compile(r"^(?:pbatis\.(?!testing)|alembic\.)")
 
 
 def _warnings_warn(
@@ -2127,7 +2127,7 @@ def only_once(
     return go
 
 
-_SQLA_RE = re.compile(r"pybatis/([a-z_]+/){0,2}[a-z_]+\.py")
+_SQLA_RE = re.compile(r"pbatis/([a-z_]+/){0,2}[a-z_]+\.py")
 _UNITTEST_RE = re.compile(r"unit(?:2|test2?/)")
 
 

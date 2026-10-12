@@ -7,7 +7,7 @@ requires = [
 
 
 [project]
-name = "pybatis-plus"
+name = "pbatis"
 description = "Python 数据库工具与对象关系映射（ORM）框架"
 readme = "README.rst"
 authors = [{name = "pengdeyou", email = "82176754@qq.com"}]
@@ -35,17 +35,17 @@ requires-python = ">=3.11"
 dependencies = [
     "typing-extensions >= 4.6.0",
 ]
-# version is statically declared below; lib/pybatis/__init__.py is the
+# version is statically declared below; lib/pbatis/__init__.py is the
 # runtime source of truth — keep both in sync.
-version = "1.0.1"
+version = "1.1.0"
 
 [project.urls]
-Homepage = "https://www.pybatis.org"
-Documentation = "https://docs.pybatis.org"
-Changelog = "https://docs.pybatis.org/latest/changelog/index.html"
-"Source Code" = "https://gitee.com/pybatis/pybatis-plus"
-"Issue Tracker" = "https://gitee.com/pybatis/pybatis-plus/issues"
-Discussions = "https://gitee.com/pybatis/pybatis-plus/issues"
+Homepage = "https://www.pbatis.org"
+Documentation = "https://docs.pbatis.org"
+Changelog = "https://docs.pbatis.org/latest/changelog/index.html"
+"Source Code" = "https://gitee.com/pbatis/PBatis"
+"Issue Tracker" = "https://gitee.com/pbatis/PBatis/issues"
+Discussions = "https://gitee.com/pbatis/PBatis/issues"
 
 [project.optional-dependencies]
 asyncio = ["greenlet>=1"]
@@ -66,7 +66,7 @@ oracle-oracledb = ["oracledb>=2.0.1"]
 postgresql = ["psycopg>=3.0.7,!=3.1.15"]
 postgresql-pg8000 = ["pg8000>=1.29.3"]
 postgresql-asyncpg = [
-    "pybatis[asyncio]",
+    "pbatis[asyncio]",
     "asyncpg",
 ]
 postgresql-psycopg2binary = ["psycopg2-binary"]
@@ -76,19 +76,19 @@ postgresql-psycopgbinary = ["psycopg[binary]>=3.0.7,!=3.1.15"]
 pymysql = ["pymysql"]
 cymysql = ["cymysql"]
 aiomysql = [
-    "pybatis[asyncio]",
+    "pbatis[asyncio]",
     "aiomysql",
 ]
 aioodbc = [
-    "pybatis[asyncio]",
+    "pbatis[asyncio]",
     "aioodbc",
 ]
 asyncmy = [
-    "pybatis[asyncio]",
+    "pbatis[asyncio]",
     "asyncmy>=0.2.12",
 ]
 aiosqlite = [
-    "pybatis[asyncio]",
+    "pbatis[asyncio]",
     "aiosqlite",
 ]
 sqlcipher = ["sqlcipher3_binary"]
@@ -101,35 +101,35 @@ tests = [
 
 coverage = ["pytest-cov"]
 
-tests-greenlet = ["pybatis[asyncio]"]
+tests-greenlet = ["pbatis[asyncio]"]
 
 tests-sqlite = []
 
 tests-sqlite-asyncio = [
     {include-group = "tests-greenlet"},
     {include-group = "tests-sqlite"},
-    "pybatis[aiosqlite]"
+    "pbatis[aiosqlite]"
 ]
 
 tests-sqlite-file = [{include-group = "tests-sqlite"}]
 tests-sqlite-file-asyncio = [{include-group = "tests-sqlite-asyncio"}]
 
 tests-postgresql = [
-    "pybatis[postgresql-psycopg2binary]",
-    "pybatis[postgresql-psycopgbinary]",
-    "pybatis[postgresql-pg8000]",
+    "pbatis[postgresql-psycopg2binary]",
+    "pbatis[postgresql-psycopgbinary]",
+    "pbatis[postgresql-pg8000]",
 ]
 
 tests-postgresql-asyncio = [
     {include-group = "tests-greenlet"},
     {include-group = "tests-postgresql"},
-    "pybatis[postgresql-asyncpg]"
+    "pbatis[postgresql-asyncpg]"
 ]
 
 tests-mysql = [
-    "pybatis[mysql]",
-    "pybatis[pymysql]",
-    "pybatis[mysql-connector]",
+    "pbatis[mysql]",
+    "pbatis[pymysql]",
+    "pbatis[mysql-connector]",
 
     # originally to fix https://jira.mariadb.org/browse/CONPY-318,
     # more recent versions still have attribute errors and other random
@@ -140,8 +140,8 @@ tests-mysql = [
 tests-mysql-asyncio = [
     {include-group = "tests-greenlet"},
     {include-group = "tests-mysql"},
-    "pybatis[aiomysql]",
-    "pybatis[asyncmy]",
+    "pbatis[aiomysql]",
+    "pbatis[asyncmy]",
 ]
 
 tests-oracle-asyncio = [
@@ -149,13 +149,13 @@ tests-oracle-asyncio = [
     {include-group = "tests-oracle"},
 ]
 tests-oracle = [
-    "pybatis[oracle]",
+    "pbatis[oracle]",
 ]
 
 tests-mssql = [
-    "pybatis[mssql]",
-    "pybatis[mssql-pymssql]",
-    "pybatis[mssql-python]",
+    "pbatis[mssql]",
+    "pbatis[mssql-pymssql]",
+    "pbatis[mssql-python]",
 ]
 
 tests-mssql-asyncio = [
@@ -184,7 +184,7 @@ lint = [
 
 mypy = [
     {include-group = "tests-greenlet"},
-    "pybatis[mypy]",
+    "pbatis[mypy]",
     "nox",  # because we check noxfile.py
     "pytest>8,<10",  # alembic/testing imports pytest
     "types-greenlet",
@@ -196,10 +196,10 @@ source=["lib/"]
 [tool.coverage.run]
 relative_files = true
 omit = [
-    "lib/pybatis/testing/plugin/*",
-    "lib/pybatis/testing/fixtures/mypy.py",
-    "lib/pybatis/testing/profiling.py",
-    "lib/pybatis/util/tool_support.py",
+    "lib/pbatis/testing/plugin/*",
+    "lib/pbatis/testing/fixtures/mypy.py",
+    "lib/pbatis/testing/profiling.py",
+    "lib/pbatis/util/tool_support.py",
 ]
 
 
@@ -213,7 +213,7 @@ namespaces = false
 # version is declared statically at [project].version above; the
 # dynamic block is kept for legacy readers but is no longer used.
 # [tool.setuptools.dynamic]
-# version = {attr = "pybatis.__version__"}
+# version = {attr = "pbatis.__version__"}
 
 
 [tool.black]
@@ -245,16 +245,16 @@ ignore = [
 
 exclude = [".venv",".git",".tox","dist","doc","*egg","build"]
 import-order-style = "google"
-application-import-names = ["pybatis","test"]
+application-import-names = ["pbatis","test"]
 per-file-ignores =[
     "**/__init__.py:F401",
     "test/*:FA100",
     "test/typing/plain_files/*:F821,E501,FA100",
-    "lib/pybatis/events.py:F401",
-    "lib/pybatis/schema.py:F401",
-    "lib/pybatis/types.py:F401",
-    "lib/pybatis/sql/expression.py:F401",
-    "lib/pybatis/util/typing.py:F401"
+    "lib/pbatis/events.py:F401",
+    "lib/pbatis/schema.py:F401",
+    "lib/pbatis/types.py:F401",
+    "lib/pbatis/sql/expression.py:F401",
+    "lib/pbatis/util/typing.py:F401"
 ]
 
 unused-arguments-ignore-stub-functions=true
@@ -262,7 +262,7 @@ unused-arguments-ignore-dunder=true
 
 [tool.slotscheck]
 exclude-modules = '''
-^pybatis\.testing
+^pbatis\.testing
 '''
 
 
@@ -281,11 +281,11 @@ python_files = "test_*.py"
 minversion = "6.2"
 filterwarnings = [
     # NOTE: additional PyBatis specific filters in
-    # pybatis/testing/warnings.py.   PyBatis modules cannot be named
+    # pbatis/testing/warnings.py.   PyBatis modules cannot be named
     # here as pytest loads them immediately, which breaks coverage as well
     # as sys.path adjustments in conftest.py
     "error::DeprecationWarning:test",
-    "error::DeprecationWarning:pybatis",
+    "error::DeprecationWarning:pbatis",
 
     # sqlite3 warnings due to test/dialect/test_sqlite.py->test_native_datetime,
     # which is asserting that these deprecated-in-py312 handlers are functional
@@ -326,7 +326,7 @@ enable_error_code = "ignore-without-code"
 [[tool.mypy.overrides]]
 
 module = [
-    "pybatis.*"
+    "pbatis.*"
 ]
 
 warn_unused_ignores = true

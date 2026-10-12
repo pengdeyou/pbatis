@@ -542,7 +542,7 @@ class _DialectArgDict(MutableMapping[str, Any]):
         del self._non_defaults[key]
 
 
-@util.preload_module("pybatis.dialects")
+@util.preload_module("pbatis.dialects")
 def _kw_reg_for_dialect(dialect_name: str) -> Optional[Dict[Any, Any]]:
     dialect_cls = util.preloaded.dialects.registry.load(dialect_name)
     if dialect_cls.construct_arguments is None:
@@ -1296,7 +1296,7 @@ class HasSyntaxExtensions(Generic[_L]):
         self._apply_syntax_extension_to_self(extension)
         return self
 
-    @util.preload_module("pybatis.sql.elements")
+    @util.preload_module("pbatis.sql.elements")
     def apply_syntax_extension_point(
         self,
         apply_fn: Callable[[Sequence[ClauseElement]], Sequence[ClauseElement]],
@@ -1695,7 +1695,7 @@ class Executable(roles.StatementRole):
         :paramref:`_events.ConnectionEvents.before_execute.execution_options`
         or :attr:`_orm.ORMExecuteState.execution_options`, e.g.::
 
-             from pybatis import event
+             from pbatis import event
 
 
              @event.listens_for(some_engine, "before_execute")
@@ -1971,13 +1971,13 @@ class ColumnCollection(Generic[_COLKEY, _COL_co]):
     key may instead be represented under a particular label name such
     as ``tablename_columnname``::
 
-        >>> from pybatis import select, column, table
-        >>> from pybatis import LABEL_STYLE_TABLENAME_PLUS_COL
+        >>> from pbatis import select, column, table
+        >>> from pbatis import LABEL_STYLE_TABLENAME_PLUS_COL
         >>> t = table("t", column("c"))
         >>> stmt = select(t).set_label_style(LABEL_STYLE_TABLENAME_PLUS_COL)
         >>> subq = stmt.subquery()
         >>> subq.c.t_c
-        <pybatis.sql.elements.ColumnClause at 0x7f59dcf04fa0; t_c>
+        <pbatis.sql.elements.ColumnClause at 0x7f59dcf04fa0; t_c>
 
     :class:`.ColumnCollection` also indexes the columns in order and allows
     them to be accessible by their integer position::
@@ -2037,7 +2037,7 @@ class ColumnCollection(Generic[_COLKEY, _COL_co]):
             "DedupeColumnCollection instead."
         )
 
-    @util.preload_module("pybatis.sql.elements")
+    @util.preload_module("pbatis.sql.elements")
     def __clause_element__(self) -> ClauseList:
         elements = util.preloaded.sql_elements
 

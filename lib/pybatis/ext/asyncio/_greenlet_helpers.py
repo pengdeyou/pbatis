@@ -12,7 +12,7 @@ that adds two capabilities that the upstream version lacks:
 1. **Asyncio task-context preservation.** When a synchronous function
    called via :func:`async_context_preserving_spawn` raises an
    exception, the wrapper attaches the calling asyncio Task's name to
-   the exception as ``__pybatis_async_task__``. This lets debuggers
+   the exception as ``__pbatis_async_task__``. This lets debuggers
    correlate a sync stack trace with the originating async task,
    which is otherwise lost when crossing the greenlet boundary.
 
@@ -84,11 +84,11 @@ async def async_context_preserving_spawn(
     """Run a sync ``fn`` in a greenlet, preserving asyncio task context.
 
     This is a drop-in replacement for
-    :func:`pybatis.util.concurrency.greenlet_spawn` with two
+    :func:`pbatis.util.concurrency.greenlet_spawn` with two
     additions:
 
     - On exception, the current ``asyncio.Task``'s name is attached to
-      the exception as ``__pybatis_async_task__`` so it survives the
+      the exception as ``__pbatis_async_task__`` so it survives the
       greenlet boundary.
     - :class:`GreenletMetrics` counters are updated for every call,
       exception, and greenlet context switch.
@@ -107,9 +107,9 @@ async def async_context_preserving_spawn(
         return result
     except BaseException as exc:
         metrics.exception_count += 1
-        if task is not None and not hasattr(exc, "__pybatis_async_task__"):
+        if task is not None and not hasattr(exc, "__pbatis_async_task__"):
             try:
-                exc.__pybatis_async_task__ = task.get_name()  # type: ignore[attr-defined]
+                exc.__pbatis_async_task__ = task.get_name()  # type: ignore[attr-defined]
             except Exception:
                 # Don't let metadata-attachment errors mask the original.
                 pass
@@ -164,9 +164,9 @@ async def batch_in_greenlet(
         return await greenlet_spawn(_runner)
     except BaseException as exc:
         metrics.exception_count += 1
-        if task is not None and not hasattr(exc, "__pybatis_async_task__"):
+        if task is not None and not hasattr(exc, "__pbatis_async_task__"):
             try:
-                exc.__pybatis_async_task__ = task.get_name()  # type: ignore[attr-defined]
+                exc.__pbatis_async_task__ = task.get_name()  # type: ignore[attr-defined]
             except Exception:
                 pass
         raise

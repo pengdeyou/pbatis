@@ -1,8 +1,8 @@
-from pybatis import exc as sa_exc
-from pybatis.orm import state_changes
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
+from pbatis import exc as sa_exc
+from pbatis.orm import state_changes
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
 
 
 class StateTestChange(state_changes._StateChangeState):

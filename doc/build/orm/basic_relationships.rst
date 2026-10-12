@@ -12,12 +12,12 @@ The setup for each of the following sections is as follows::
     from __future__ import annotations
     from typing import List
 
-    from pybatis import ForeignKey
-    from pybatis import Integer
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis import Integer
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -367,7 +367,7 @@ are specific :ref:`cascade <unitofwork_cascades>` behaviors set up.
   to a particular ``Parent`` row at a time (see :ref:`orm_declarative_table_configuration`
   for background on the ``__table_args__`` tuple syntax)::
 
-    from pybatis import UniqueConstraint
+    from pbatis import UniqueConstraint
 
 
     class Child(Base):
@@ -423,22 +423,22 @@ with which to link::
 
     from __future__ import annotations
 
-    from pybatis import Column
-    from pybatis import Table
-    from pybatis import ForeignKey
-    from pybatis import Integer
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import relationship
+    from pbatis import Column
+    from pbatis import Table
+    from pbatis import ForeignKey
+    from pbatis import Integer
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
         pass
 
 
-    # note for a Core table, we use the pybatis.Column construct,
-    # not pybatis.orm.mapped_column
+    # note for a Core table, we use the pbatis.Column construct,
+    # not pbatis.orm.mapped_column
     association_table = Table(
         "association_table",
         Base.metadata,
@@ -487,14 +487,14 @@ for each :func:`_orm.relationship` specify the common association table::
 
     from __future__ import annotations
 
-    from pybatis import Column
-    from pybatis import Table
-    from pybatis import ForeignKey
-    from pybatis import Integer
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import relationship
+    from pbatis import Column
+    from pbatis import Table
+    from pbatis import ForeignKey
+    from pbatis import Integer
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -653,12 +653,12 @@ from ``Parent`` to ``Child`` makes explicit use of ``Association``::
 
     from typing import Optional
 
-    from pybatis import ForeignKey
-    from pybatis import Integer
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis import Integer
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -690,12 +690,12 @@ constructs, linked to the existing ones using :paramref:`_orm.relationship.back_
 
     from typing import Optional
 
-    from pybatis import ForeignKey
-    from pybatis import Integer
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis import Integer
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -783,12 +783,12 @@ and ``Child.parent_associations -> Association.parent``::
 
     from typing import Optional
 
-    from pybatis import ForeignKey
-    from pybatis import Integer
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis import Integer
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -992,7 +992,7 @@ as they are intended to receive complete SQL expressions.
    **not secure** against untrusted user input.
 
 The full namespace available within this evaluation includes all classes mapped
-for this declarative base, as well as the contents of the ``pybatis``
+for this declarative base, as well as the contents of the ``pbatis``
 package, including expression functions like :func:`_sql.desc` and
 :attr:`_functions.func`::
 
@@ -1058,7 +1058,7 @@ like the following::
 
     import typing
 
-    from pybatis import desc
+    from pbatis import desc
 
     if typing.TYPE_CHECKING:
         from myapplication import Child

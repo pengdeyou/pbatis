@@ -188,7 +188,7 @@ class GenerativeOnTraversal(HasShallowCopy):
 
     .. seealso::
 
-        :class:`pybatis.sql.base.Generative`
+        :class:`pbatis.sql.base.Generative`
 
 
     """
@@ -455,7 +455,7 @@ class _GetChildrenTraversal(HasTraversalDispatch):
 _get_children = _GetChildrenTraversal()
 
 
-@util.preload_module("pybatis.sql.elements")
+@util.preload_module("pbatis.sql.elements")
 def _resolve_name_for_compare(element, name, anon_map, **kw):
     if isinstance(name, util.preloaded.sql_elements._anonymous_label):
         name = name.apply_map(anon_map)

@@ -13,7 +13,7 @@ Examples
 .. code-block:: python
 
     from fastapi import Depends, FastAPI
-    from pybatis.ext.snowflake.fastapi import get_snowflake_id
+    from pbatis.ext.snowflake.fastapi import get_snowflake_id
 
     app = FastAPI()
 
@@ -25,8 +25,8 @@ Examples
 
 .. code-block:: python
 
-    from pybatis.ext.snowflake.fastapi import get_snowflake_generator
-    from pybatis.ext.snowflake import SnowflakeGenerator
+    from pbatis.ext.snowflake.fastapi import get_snowflake_generator
+    from pbatis.ext.snowflake import SnowflakeGenerator
 
     @app.post("/orders")
     def create_order(gen: SnowflakeGenerator = Depends(get_snowflake_generator)):
@@ -36,8 +36,8 @@ Examples
 
 .. code-block:: python
 
-    from pybatis.ext.snowflake import configure_default
-    from pybatis.ext.snowflake.fastapi import _set_default_generator_for_app
+    from pbatis.ext.snowflake import configure_default
+    from pbatis.ext.snowflake.fastapi import _set_default_generator_for_app
 
     @app.on_event("startup")
     async def startup():

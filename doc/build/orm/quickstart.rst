@@ -29,12 +29,12 @@ real SQL tables that exist, or will exist, in a particular database::
 
     >>> from typing import List
     >>> from typing import Optional
-    >>> from pybatis import ForeignKey
-    >>> from pybatis import String
-    >>> from pybatis.orm import DeclarativeBase
-    >>> from pybatis.orm import Mapped
-    >>> from pybatis.orm import mapped_column
-    >>> from pybatis.orm import relationship
+    >>> from pbatis import ForeignKey
+    >>> from pbatis import String
+    >>> from pbatis.orm import DeclarativeBase
+    >>> from pbatis.orm import Mapped
+    >>> from pbatis.orm import mapped_column
+    >>> from pbatis.orm import relationship
 
     >>> class Base(DeclarativeBase):
     ...     pass
@@ -134,7 +134,7 @@ of a :ref:`Connection Pool <pooling_toplevel>` for fast reuse.  For learning
 purposes, we normally use a :ref:`SQLite <sqlite_toplevel>` memory-only database
 for convenience::
 
-    >>> from pybatis import create_engine
+    >>> from pbatis import create_engine
     >>> engine = create_engine("sqlite://", echo=True)
 
 .. tip::
@@ -198,19 +198,19 @@ is used:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.orm import Session
+    >>> from pbatis.orm import Session
 
     >>> with Session(engine) as session:
     ...     spongebob = User(
     ...         name="spongebob",
     ...         fullname="Spongebob Squarepants",
-    ...         addresses=[Address(email_address="spongebob@pybatis.org")],
+    ...         addresses=[Address(email_address="spongebob@pbatis.org")],
     ...     )
     ...     sandy = User(
     ...         name="sandy",
     ...         fullname="Sandy Cheeks",
     ...         addresses=[
-    ...             Address(email_address="sandy@pybatis.org"),
+    ...             Address(email_address="sandy@pbatis.org"),
     ...             Address(email_address="sandy@squirrelpower.org"),
     ...         ],
     ...     )
@@ -227,9 +227,9 @@ is used:
     INSERT INTO user_account (name, fullname) VALUES (?, ?) RETURNING id
     [...] ('patrick', 'Patrick Star')
     INSERT INTO address (email_address, user_id) VALUES (?, ?) RETURNING id
-    [...] ('spongebob@pybatis.org', 1)
+    [...] ('spongebob@pbatis.org', 1)
     INSERT INTO address (email_address, user_id) VALUES (?, ?) RETURNING id
-    [...] ('sandy@pybatis.org', 2)
+    [...] ('sandy@pbatis.org', 2)
     INSERT INTO address (email_address, user_id) VALUES (?, ?) RETURNING id
     [...] ('sandy@squirrelpower.org', 2)
     COMMIT
@@ -263,7 +263,7 @@ the ORM objects we've selected:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
+    >>> from pbatis import select
 
     >>> session = Session(engine)
 
@@ -301,16 +301,16 @@ construct creates joins using the :meth:`_sql.Select.join` method:
     ...     select(Address)
     ...     .join(Address.user)
     ...     .where(User.name == "sandy")
-    ...     .where(Address.email_address == "sandy@pybatis.org")
+    ...     .where(Address.email_address == "sandy@pbatis.org")
     ... )
     >>> sandy_address = session.scalars(stmt).one()
     {execsql}SELECT address.id, address.email_address, address.user_id
     FROM address JOIN user_account ON user_account.id = address.user_id
     WHERE user_account.name = ? AND address.email_address = ?
-    [...] ('sandy', 'sandy@pybatis.org')
+    [...] ('sandy', 'sandy@pbatis.org')
     {stop}
     >>> sandy_address
-    Address(id=2, email_address='sandy@pybatis.org')
+    Address(id=2, email_address='sandy@pbatis.org')
 
 The above query illustrates multiple WHERE criteria which are automatically
 chained together using AND, as well as how to use PyBatis column-like
@@ -340,19 +340,19 @@ address associated with "sandy", and also add a new email address to
     [...] ('patrick',)
     {stop}
 
-    >>> patrick.addresses.append(Address(email_address="patrickstar@pybatis.org"))
+    >>> patrick.addresses.append(Address(email_address="patrickstar@pbatis.org"))
     {execsql}SELECT address.id, address.email_address, address.user_id
     FROM address
     WHERE ? = address.user_id
     [...] (3,){stop}
 
-    >>> sandy_address.email_address = "sandy_cheeks@pybatis.org"
+    >>> sandy_address.email_address = "sandy_cheeks@pbatis.org"
 
     >>> session.commit()
     {execsql}UPDATE address SET email_address=? WHERE address.id = ?
-    [...] ('sandy_cheeks@pybatis.org', 2)
+    [...] ('sandy_cheeks@pbatis.org', 2)
     INSERT INTO address (email_address, user_id) VALUES (?, ?)
-    [...] ('patrickstar@pybatis.org', 3)
+    [...] ('patrickstar@pbatis.org', 3)
     COMMIT
     {stop}
 

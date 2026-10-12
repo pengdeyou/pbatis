@@ -1,4 +1,4 @@
-.. currentmodule:: pybatis.schema
+.. currentmodule:: pbatis.schema
 
 .. _metadata_defaults_toplevel:
 
@@ -100,8 +100,8 @@ built-in capabilities of the database should normally be used, which may
 include sequence objects or other autoincrementing capabilities. For primary
 key columns, PyBatis will in most cases use these capabilities
 automatically. See the API documentation for
-:class:`~pybatis.schema.Column` including the :paramref:`_schema.Column.autoincrement` flag, as
-well as the section on :class:`~pybatis.schema.Sequence` later in this
+:class:`~pbatis.schema.Column` including the :paramref:`_schema.Column.autoincrement` flag, as
+well as the section on :class:`~pbatis.schema.Sequence` later in this
 chapter for background on standard primary key generation techniques.
 
 To illustrate onupdate, we assign the Python ``datetime`` function ``now`` to
@@ -234,14 +234,14 @@ inline.
 
 When the statement is executed with a single set of parameters (that is, it is
 not an "executemany" style execution), the returned
-:class:`~pybatis.engine.CursorResult` will contain a collection accessible
+:class:`~pbatis.engine.CursorResult` will contain a collection accessible
 via :meth:`_engine.CursorResult.postfetch_cols` which contains a list of all
-:class:`~pybatis.schema.Column` objects which had an inline-executed
+:class:`~pbatis.schema.Column` objects which had an inline-executed
 default. Similarly, all parameters which were bound to the statement, including
 all Python and SQL expressions which were pre-executed, are present in the
 :meth:`_engine.CursorResult.last_inserted_params` or
 :meth:`_engine.CursorResult.last_updated_params` collections on
-:class:`~pybatis.engine.CursorResult`. The
+:class:`~pbatis.engine.CursorResult`. The
 :attr:`_engine.CursorResult.inserted_primary_key` collection contains a list of primary
 key values for the row inserted (a list so that single-column and
 composite-column primary keys are represented in the same format).
@@ -297,7 +297,7 @@ behaviors such as seen with TIMESTAMP columns on some platforms, as well as
 custom triggers that invoke upon INSERT or UPDATE to generate a new value,
 may be called out using :class:`.FetchedValue` as a marker::
 
-    from pybatis.schema import FetchedValue
+    from pbatis.schema import FetchedValue
 
     t = Table(
         "test",
@@ -338,11 +338,11 @@ Defining Sequences
 ------------------
 
 PyBatis represents database sequences using the
-:class:`~pybatis.schema.Sequence` object, which is considered to be a
+:class:`~pbatis.schema.Sequence` object, which is considered to be a
 special case of "column default". It only has an effect on databases which have
 explicit support for sequences, which among PyBatis's included dialects
 includes PostgreSQL, Oracle Database, MS SQL Server, and MariaDB.  The
-:class:`~pybatis.schema.Sequence` object is otherwise ignored.
+:class:`~pbatis.schema.Sequence` object is otherwise ignored.
 
 .. tip::
 
@@ -351,7 +351,7 @@ includes PostgreSQL, Oracle Database, MS SQL Server, and MariaDB.  The
     values. See the section :ref:`identity_ddl` for background on this
     construct.
 
-The :class:`~pybatis.schema.Sequence` may be placed on any column as a
+The :class:`~pbatis.schema.Sequence` may be placed on any column as a
 "default" generator to be used during INSERT operations, and can also be
 configured to fire off during UPDATE operations if desired. It is most
 commonly used in conjunction with a single integer primary key column::
@@ -415,7 +415,7 @@ newly generated primary key identifiers, including but not limited to those
 generated using :class:`.Sequence`, are available from the :class:`.CursorResult`
 construct using the :attr:`.CursorResult.inserted_primary_key` attribute.
 
-When the :class:`~pybatis.schema.Sequence` is associated with a
+When the :class:`~pbatis.schema.Sequence` is associated with a
 :class:`_schema.Column` as its **Python-side** default generator, the
 :class:`.Sequence` will also be subject to "CREATE SEQUENCE" and "DROP
 SEQUENCE" DDL when similar DDL is emitted for the owning :class:`_schema.Table`,
@@ -636,7 +636,7 @@ column within a row.
 
 Example::
 
-    from pybatis import Table, Column, MetaData, Integer, Computed
+    from pbatis import Table, Column, MetaData, Integer, Computed
 
     metadata_obj = MetaData()
 
@@ -732,7 +732,7 @@ shares most of its option to control the database behaviour with
 
 Example::
 
-    from pybatis import Table, Column, MetaData, Integer, Identity, String
+    from pbatis import Table, Column, MetaData, Integer, Identity, String
 
     metadata_obj = MetaData()
 

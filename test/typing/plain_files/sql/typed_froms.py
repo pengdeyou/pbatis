@@ -1,25 +1,25 @@
 from typing import Any
 from typing import assert_type
 
-from pybatis import Column
-from pybatis import column
-from pybatis import ColumnClause
-from pybatis import CTE
-from pybatis import Integer
-from pybatis import Join
-from pybatis import MetaData
-from pybatis import Named
-from pybatis import Select
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import table
-from pybatis import TableClause
-from pybatis import TypedColumns
-from pybatis.sql.base import ReadOnlyColumnCollection
-from pybatis.sql.selectable import NamedFromClause
-from pybatis.util.typing import Never
-from pybatis.util.typing import Unpack
+from pbatis import Column
+from pbatis import column
+from pbatis import ColumnClause
+from pbatis import CTE
+from pbatis import Integer
+from pbatis import Join
+from pbatis import MetaData
+from pbatis import Named
+from pbatis import Select
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import table
+from pbatis import TableClause
+from pbatis import TypedColumns
+from pbatis.sql.base import ReadOnlyColumnCollection
+from pbatis.sql.selectable import NamedFromClause
+from pbatis.util.typing import Never
+from pbatis.util.typing import Unpack
 
 meta = MetaData()
 

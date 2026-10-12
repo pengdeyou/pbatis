@@ -1,5 +1,5 @@
 =====================
-PYBATIS UNIT TESTS
+PBATIS UNIT TESTS
 =====================
 
 Basic Test Running
@@ -349,7 +349,7 @@ intended for production use!
 
 **PostgreSQL configuration**::
 
-    # create the container with the proper configuration for pybatis
+    # create the container with the proper configuration for pbatis
     docker run --rm -e POSTGRES_USER='scott' -e POSTGRES_PASSWORD='tiger' -e POSTGRES_DB='test' -p 127.0.0.1:5432:5432 -d --name postgres postgres
 
     # configure the database
@@ -363,7 +363,7 @@ intended for production use!
 
 **MySQL configuration**::
 
-    # create the container with the proper configuration for pybatis
+    # create the container with the proper configuration for pbatis
     docker run --rm -e MYSQL_USER='scott' -e MYSQL_PASSWORD='tiger' -e MYSQL_DATABASE='test' -e MYSQL_ROOT_PASSWORD='password' -p 127.0.0.1:3306:3306 -d --name mysql mysql --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
 
     # configure the database
@@ -375,7 +375,7 @@ intended for production use!
 
 **MariaDB configuration**::
 
-    # create the container with the proper configuration for pybatis
+    # create the container with the proper configuration for pbatis
     docker run --rm -e MARIADB_USER='scott' -e MARIADB_PASSWORD='tiger' -e MARIADB_DATABASE='test' -e MARIADB_ROOT_PASSWORD='password' -p 127.0.0.1:3306:3306 -d --name mariadb mariadb --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
 
     # configure the database
@@ -387,7 +387,7 @@ intended for production use!
 
 **MSSQL configuration**::
 
-    # create the container with the proper configuration for pybatis
+    # create the container with the proper configuration for pbatis
     # it will use the Developer version
     docker run --rm -e 'ACCEPT_EULA=Y' -e 'SA_PASSWORD=yourStrong(!)Password' -p 127.0.0.1:1433:1433 -d --name mssql mcr.microsoft.com/mssql/server
 
@@ -406,7 +406,7 @@ be used with pytest by using ``--db docker_mssql``.
 
 **Oracle configuration**::
 
-    # create the container with the proper configuration for pybatis
+    # create the container with the proper configuration for pbatis
     docker run --rm --name oracle -p 127.0.0.1:1521:1521 -d -e ORACLE_PASSWORD=tiger -e ORACLE_DATABASE=test -e APP_USER=scott -e APP_USER_PASSWORD=tiger gvenzl/oracle-free:23-slim
 
     # enter the database container and run the command
@@ -437,7 +437,7 @@ Any log target can be directed to the console with command line options, such
 as::
 
     $ ./pytest test/orm/test_unitofwork.py -s \
-      --log-debug=pybatis.pool --log-info=pybatis.engine
+      --log-debug=pbatis.pool --log-info=pbatis.engine
 
 Above we add the pytest "-s" flag so that standard out is not suppressed.
 

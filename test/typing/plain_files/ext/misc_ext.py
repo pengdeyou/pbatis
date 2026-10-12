@@ -1,11 +1,11 @@
 from typing import Any
 
-from pybatis import JSON
-from pybatis import Select
-from pybatis.ext.compiler import compiles
-from pybatis.ext.mutable import MutableDict
-from pybatis.ext.mutable import MutableList
-from pybatis.sql.compiler import SQLCompiler
+from pbatis import JSON
+from pbatis import Select
+from pbatis.ext.compiler import compiles
+from pbatis.ext.mutable import MutableDict
+from pbatis.ext.mutable import MutableList
+from pbatis.sql.compiler import SQLCompiler
 
 
 @compiles(Select[Any], "my_cool_driver")

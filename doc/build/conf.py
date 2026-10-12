@@ -107,14 +107,14 @@ changelog_inner_tag_sort = [
 
 
 # how to render changelog links
-changelog_render_ticket = "https://www.pybatis.org/trac/ticket/%s"
+changelog_render_ticket = "https://www.pbatis.org/trac/ticket/%s"
 
 changelog_render_pullreq = {
-    "default": "https://gitee.com/pybatis/pybatis-plus/pull/%s",
-    "github": "https://gitee.com/pybatis/pybatis-plus/pull/%s",
+    "default": "https://gitee.com/pbatis/PBatis/pull/%s",
+    "github": "https://gitee.com/pbatis/PBatis/pull/%s",
 }
 
-changelog_render_changeset = "https://www.pybatis.org/trac/changeset/%s"
+changelog_render_changeset = "https://www.pbatis.org/trac/changeset/%s"
 
 exclude_patterns = ["build", "**/unreleased*/*", "**/*_include.rst", ".venv"]
 
@@ -144,7 +144,7 @@ zzzeeksphinx_annotation_key = "glossary#annotated-example"
 # name renders unlinked as other builtin and typing names do.  See
 # zzzeeksphinx.render_pydomains for details.
 annotation_target_precedence = {
-    "Insert": "pybatis.sql.expression.Insert",
+    "Insert": "pbatis.sql.expression.Insert",
     "type": None,
 }
 
@@ -152,82 +152,82 @@ annotation_target_precedence = {
 # docstrings classes, methods, and functions within the scope of
 # Sphinx autodoc
 autodocmods_convert_modname = {
-    "pybatis.sql.sqltypes": "pybatis.types",
-    "pybatis.sql.type_api": "pybatis.types",
-    "pybatis.sql.schema": "pybatis.schema",
-    "pybatis.sql.elements": "pybatis.sql.expression",
-    "pybatis.sql.selectable": "pybatis.sql.expression",
-    "pybatis.sql.dml": "pybatis.sql.expression",
-    "pybatis.sql.ddl": "pybatis.schema",
-    "pybatis.sql.base": "pybatis.sql.expression",
-    "pybatis.sql.operators": "pybatis.sql.expression",
-    "pybatis.event.base": "pybatis.event",
-    "pybatis.engine.base": "pybatis.engine",
-    "pybatis.engine.url": "pybatis.engine",
-    "pybatis.engine.row": "pybatis.engine",
-    "pybatis.engine.cursor": "pybatis.engine",
-    "pybatis.engine.result": "pybatis.engine",
-    "pybatis.ext.asyncio.result": "pybatis.ext.asyncio",
-    "pybatis.ext.asyncio.engine": "pybatis.ext.asyncio",
-    "pybatis.ext.asyncio.session": "pybatis.ext.asyncio",
-    "pybatis.util._collections": "pybatis.util",
-    "pybatis.orm.attributes": "pybatis.orm",
-    "pybatis.orm.relationships": "pybatis.orm",
-    "pybatis.orm.interfaces": "pybatis.orm",
-    "pybatis.orm.query": "pybatis.orm",
-    "pybatis.orm.util": "pybatis.orm",
+    "pbatis.sql.sqltypes": "pbatis.types",
+    "pbatis.sql.type_api": "pbatis.types",
+    "pbatis.sql.schema": "pbatis.schema",
+    "pbatis.sql.elements": "pbatis.sql.expression",
+    "pbatis.sql.selectable": "pbatis.sql.expression",
+    "pbatis.sql.dml": "pbatis.sql.expression",
+    "pbatis.sql.ddl": "pbatis.schema",
+    "pbatis.sql.base": "pbatis.sql.expression",
+    "pbatis.sql.operators": "pbatis.sql.expression",
+    "pbatis.event.base": "pbatis.event",
+    "pbatis.engine.base": "pbatis.engine",
+    "pbatis.engine.url": "pbatis.engine",
+    "pbatis.engine.row": "pbatis.engine",
+    "pbatis.engine.cursor": "pbatis.engine",
+    "pbatis.engine.result": "pbatis.engine",
+    "pbatis.ext.asyncio.result": "pbatis.ext.asyncio",
+    "pbatis.ext.asyncio.engine": "pbatis.ext.asyncio",
+    "pbatis.ext.asyncio.session": "pbatis.ext.asyncio",
+    "pbatis.util._collections": "pbatis.util",
+    "pbatis.orm.attributes": "pbatis.orm",
+    "pbatis.orm.relationships": "pbatis.orm",
+    "pbatis.orm.interfaces": "pbatis.orm",
+    "pbatis.orm.query": "pbatis.orm",
+    "pbatis.orm.util": "pbatis.orm",
 }
 
 # on the referencing side, a newer zzzeeksphinx extension
 # applies shorthand symbols to references so that we can have short
 # names that are still using absolute references.
 zzzeeksphinx_module_prefixes = {
-    "_sa": "pybatis",
-    "_engine": "pybatis.engine",
-    "_url": "pybatis.engine",
-    "_result": "pybatis.engine",
-    "_row": "pybatis.engine",
-    "_schema": "pybatis.schema",
-    "_types": "pybatis.types",
-    "_sqltypes": "pybatis.types",
-    "_asyncio": "pybatis.ext.asyncio",
-    "_expression": "pybatis.sql.expression",
-    "_sql": "pybatis.sql.expression",
-    "_dml": "pybatis.sql.expression",
-    "_ddl": "pybatis.schema",
-    "_functions": "pybatis.sql.functions",
-    "_pool": "pybatis.pool",
+    "_sa": "pbatis",
+    "_engine": "pbatis.engine",
+    "_url": "pbatis.engine",
+    "_result": "pbatis.engine",
+    "_row": "pbatis.engine",
+    "_schema": "pbatis.schema",
+    "_types": "pbatis.types",
+    "_sqltypes": "pbatis.types",
+    "_asyncio": "pbatis.ext.asyncio",
+    "_expression": "pbatis.sql.expression",
+    "_sql": "pbatis.sql.expression",
+    "_dml": "pbatis.sql.expression",
+    "_ddl": "pbatis.schema",
+    "_functions": "pbatis.sql.functions",
+    "_pool": "pbatis.pool",
     # base event API, like listen() etc.
-    "_event": "pybatis.event",
+    "_event": "pbatis.event",
     # core events like PoolEvents, ConnectionEvents
-    "_events": "pybatis.events",
-    # note Core events are linked as pybatis.event.<cls>
-    # ORM is pybatis.orm.<cls>.
-    "_ormevent": "pybatis.orm",
-    "_ormevents": "pybatis.orm",
-    "_scoping": "pybatis.orm.scoping",
-    "_exc": "pybatis.exc",
-    "_reflection": "pybatis.engine.reflection",
-    "_orm": "pybatis.orm",
-    "_query": "pybatis.orm",
-    "_ormexc": "pybatis.orm.exc",
-    "_roles": "pybatis.sql.roles",
-    "_baked": "pybatis.ext.baked",
-    "_horizontal": "pybatis.ext.horizontal_shard",
-    "_associationproxy": "pybatis.ext.associationproxy",
-    "_automap": "pybatis.ext.automap",
-    "_hybrid": "pybatis.ext.hybrid",
-    "_compilerext": "pybatis.ext.compiler",
-    "_mutable": "pybatis.ext.mutable",
-    "_declarative": "pybatis.ext.declarative",
-    "_future": "pybatis.future",
-    "_futureorm": "pybatis.future.orm",
-    "_postgresql": "pybatis.dialects.postgresql",
-    "_mysql": "pybatis.dialects.mysql",
-    "_mssql": "pybatis.dialects.mssql",
-    "_oracle": "pybatis.dialects.oracle",
-    "_sqlite": "pybatis.dialects.sqlite",
-    "_util": "pybatis.util",
+    "_events": "pbatis.events",
+    # note Core events are linked as pbatis.event.<cls>
+    # ORM is pbatis.orm.<cls>.
+    "_ormevent": "pbatis.orm",
+    "_ormevents": "pbatis.orm",
+    "_scoping": "pbatis.orm.scoping",
+    "_exc": "pbatis.exc",
+    "_reflection": "pbatis.engine.reflection",
+    "_orm": "pbatis.orm",
+    "_query": "pbatis.orm",
+    "_ormexc": "pbatis.orm.exc",
+    "_roles": "pbatis.sql.roles",
+    "_baked": "pbatis.ext.baked",
+    "_horizontal": "pbatis.ext.horizontal_shard",
+    "_associationproxy": "pbatis.ext.associationproxy",
+    "_automap": "pbatis.ext.automap",
+    "_hybrid": "pbatis.ext.hybrid",
+    "_compilerext": "pbatis.ext.compiler",
+    "_mutable": "pbatis.ext.mutable",
+    "_declarative": "pbatis.ext.declarative",
+    "_future": "pbatis.future",
+    "_futureorm": "pbatis.future.orm",
+    "_postgresql": "pbatis.dialects.postgresql",
+    "_mysql": "pbatis.dialects.mysql",
+    "_mssql": "pbatis.dialects.mssql",
+    "_oracle": "pbatis.dialects.oracle",
+    "_sqlite": "pbatis.dialects.sqlite",
+    "_util": "pbatis.util",
 }
 
 
@@ -252,7 +252,7 @@ release = "2.1.4"
 
 release_date = "October 7, 2026"
 
-site_base = os.environ.get("RTD_SITE_BASE", "https://www.pybatis.org")
+site_base = os.environ.get("RTD_SITE_BASE", "https://www.pbatis.org")
 site_adapter_template = "docs_adapter.mako"
 site_adapter_py = "docs_adapter.py"
 
@@ -399,7 +399,7 @@ htmlhelp_basename = "PyBatisdoc"
 latex_documents = [
     (
         "contents",
-        "pybatis_%s.tex" % release.replace(".", "_"),
+        "pbatis_%s.tex" % release.replace(".", "_"),
         "PyBatis Documentation",
         "Mike Bayer",
         "manual",
@@ -442,7 +442,7 @@ latex_preamble = r"\setcounter{tocdepth}{3}"
 man_pages = [
     (
         "index",
-        "pybatis",
+        "pbatis",
         "PyBatis Documentation",
         ["PyBatis authors"],
         1,
@@ -497,7 +497,7 @@ def setup(app):  # noqa: U100
     # defined, but we want to see only the docstring under the attribute
     # itself.
     try:
-        from pybatis.ext.asyncio import AsyncSession
+        from pbatis.ext.asyncio import AsyncSession
     except ImportError:
         pass
     else:

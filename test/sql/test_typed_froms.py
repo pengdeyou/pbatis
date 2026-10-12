@@ -1,25 +1,25 @@
 from typing import Annotated
 
-import pybatis as sa
-from pybatis import Column
-from pybatis import Double
-from pybatis import Integer
-from pybatis import Named
-from pybatis import String
-from pybatis import Table
-from pybatis import TypedColumns
-from pybatis.exc import ArgumentError
-from pybatis.exc import DuplicateColumnError
-from pybatis.exc import InvalidRequestError
-from pybatis.testing import combinations
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import in_
-from pybatis.testing import is_
-from pybatis.testing import is_instance_of
-from pybatis.testing import is_not
-from pybatis.testing import not_in
+import pbatis as sa
+from pbatis import Column
+from pbatis import Double
+from pbatis import Integer
+from pbatis import Named
+from pbatis import String
+from pbatis import Table
+from pbatis import TypedColumns
+from pbatis.exc import ArgumentError
+from pbatis.exc import DuplicateColumnError
+from pbatis.exc import InvalidRequestError
+from pbatis.testing import combinations
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import in_
+from pbatis.testing import is_
+from pbatis.testing import is_instance_of
+from pbatis.testing import is_not
+from pbatis.testing import not_in
 
 
 class TypedTableTest(fixtures.TestBase):
@@ -496,7 +496,7 @@ class TypedTableTest(fixtures.TestBase):
         with expect_raises_message(
             ArgumentError,
             "No type information could be extracted from annotation "
-            "<class 'pybatis.sql.schema.Column'> for attribute "
+            "<class 'pbatis.sql.schema.Column'> for attribute "
             "'bad_anno.id'",
         ):
 
@@ -509,7 +509,7 @@ class TypedTableTest(fixtures.TestBase):
         with expect_raises_message(
             ArgumentError,
             "No type information could be extracted from annotation "
-            "<class 'pybatis.sql._annotated_cols.Named'> for attribute "
+            "<class 'pbatis.sql._annotated_cols.Named'> for attribute "
             "'bad_anno.id'",
         ):
 

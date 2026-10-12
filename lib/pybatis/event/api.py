@@ -46,8 +46,8 @@ def listen(
 
     e.g.::
 
-        from pybatis import event
-        from pybatis.schema import UniqueConstraint
+        from pbatis import event
+        from pbatis.schema import UniqueConstraint
 
 
         def unique_constraint_name(const, table):
@@ -133,8 +133,8 @@ def listens_for(
 
     e.g.::
 
-        from pybatis import event
-        from pybatis.schema import UniqueConstraint
+        from pbatis import event
+        from pbatis.schema import UniqueConstraint
 
 
         @event.listens_for(UniqueConstraint, "after_parent_attach")

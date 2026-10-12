@@ -2,33 +2,33 @@ from decimal import Decimal
 import re
 from unittest.mock import Mock
 
-from pybatis import Column
-from pybatis import event
-from pybatis import exc
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import Numeric
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis.dialects.mssql import base
-from pybatis.dialects.mssql import mssqlpython
-from pybatis.dialects.mssql import pymssql
-from pybatis.dialects.mssql import pyodbc
-from pybatis.engine import url
-from pybatis.exc import DBAPIError
-from pybatis.exc import IntegrityError
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assert_warnings
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import mock
+from pbatis import Column
+from pbatis import event
+from pbatis import exc
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import Numeric
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis.dialects.mssql import base
+from pbatis.dialects.mssql import mssqlpython
+from pbatis.dialects.mssql import pymssql
+from pbatis.dialects.mssql import pyodbc
+from pbatis.engine import url
+from pbatis.exc import DBAPIError
+from pbatis.exc import IntegrityError
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assert_warnings
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import mock
 
 
 class ParseConnectTest(fixtures.TestBase):

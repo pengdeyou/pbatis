@@ -206,7 +206,7 @@ class InstanceEvents(event.Events[ClassManager[Any]]):
 
     e.g.::
 
-        from pybatis import event
+        from pbatis import event
 
 
         def my_load_listener(target, context):
@@ -261,7 +261,7 @@ class InstanceEvents(event.Events[ClassManager[Any]]):
         _InstanceEventsHold.populate(class_, classmanager)
 
     @classmethod
-    @util.preload_module("pybatis.orm")
+    @util.preload_module("pbatis.orm")
     def _accept_with(
         cls,
         target: Union[
@@ -278,9 +278,9 @@ class InstanceEvents(event.Events[ClassManager[Any]]):
             return target.class_manager
         elif target is orm.mapper:  # type: ignore [attr-defined]
             util.warn_deprecated(
-                "The `pybatis.orm.mapper()` symbol is deprecated and "
+                "The `pbatis.orm.mapper()` symbol is deprecated and "
                 "will be removed in a future release. For the mapper-wide "
-                "event target, use the 'pybatis.orm.Mapper' class.",
+                "event target, use the 'pbatis.orm.Mapper' class.",
                 "2.0",
             )
             return ClassManager
@@ -410,7 +410,7 @@ class InstanceEvents(event.Events[ClassManager[Any]]):
         would have had its attributes overwritten by the incoming object. This
         overwrite operation does not use attribute events, instead just
         populating dict directly. Therefore the purpose of this event is so
-        that extensions like pybatis.ext.mutable know that object state has
+        that extensions like pbatis.ext.mutable know that object state has
         changed and incoming state needs to be set up for "parents" etc.
 
         This functionality is acceptable to be made public in a later release.
@@ -728,7 +728,7 @@ class MapperEvents(event.Events[mapperlib.Mapper[Any]]):
 
     e.g.::
 
-        from pybatis import event
+        from pbatis import event
 
 
         def my_before_insert_listener(mapper, connection, target):
@@ -782,9 +782,9 @@ class MapperEvents(event.Events[mapperlib.Mapper[Any]]):
        the operation in progress by the mapper.   Possible return
        values are:
 
-       * ``pybatis.orm.interfaces.EXT_CONTINUE`` - continue event
+       * ``pbatis.orm.interfaces.EXT_CONTINUE`` - continue event
          processing normally.
-       * ``pybatis.orm.interfaces.EXT_STOP`` - cancel all subsequent
+       * ``pbatis.orm.interfaces.EXT_STOP`` - cancel all subsequent
          event handlers in the chain.
        * other values - the return value specified by specific listeners.
 
@@ -802,7 +802,7 @@ class MapperEvents(event.Events[mapperlib.Mapper[Any]]):
         _MapperEventsHold.populate(class_, mapper)
 
     @classmethod
-    @util.preload_module("pybatis.orm")
+    @util.preload_module("pbatis.orm")
     def _accept_with(
         cls,
         target: Union[mapperlib.Mapper[Any], Type[mapperlib.Mapper[Any]]],
@@ -812,9 +812,9 @@ class MapperEvents(event.Events[mapperlib.Mapper[Any]]):
 
         if target is orm.mapper:  # type: ignore [attr-defined]
             util.warn_deprecated(
-                "The `pybatis.orm.mapper()` symbol is deprecated and "
+                "The `pbatis.orm.mapper()` symbol is deprecated and "
                 "will be removed in a future release. For the mapper-wide "
-                "event target, use the 'pybatis.orm.Mapper' class.",
+                "event target, use the 'pbatis.orm.Mapper' class.",
                 "2.0",
             )
             target = mapperlib.Mapper
@@ -973,9 +973,9 @@ class MapperEvents(event.Events[mapperlib.Mapper[Any]]):
         the :attr:`.orm.interfaces.EXT_SKIP` symbol to indicate the mapper
         should be left unconfigured::
 
-            from pybatis import event
-            from pybatis.orm import EXT_SKIP
-            from pybatis.orm import DeclarativeBase
+            from pbatis import event
+            from pbatis.orm import EXT_SKIP
+            from pbatis.orm import DeclarativeBase
 
 
             class DontConfigureBase(DeclarativeBase):
@@ -1087,7 +1087,7 @@ class MapperEvents(event.Events[mapperlib.Mapper[Any]]):
         This event can **only** be applied to the :class:`_orm.Mapper` class,
         and not to individual mappings or mapped classes::
 
-            from pybatis.orm import Mapper
+            from pbatis.orm import Mapper
 
 
             @event.listens_for(Mapper, "before_configured")
@@ -1135,7 +1135,7 @@ class MapperEvents(event.Events[mapperlib.Mapper[Any]]):
         This event can **only** be applied to the :class:`_orm.Mapper` class,
         and not to individual mappings or mapped classes::
 
-            from pybatis.orm import Mapper
+            from pbatis.orm import Mapper
 
 
             @event.listens_for(Mapper, "after_configured")
@@ -1534,8 +1534,8 @@ class SessionEvents(event.Events[Session]):
 
     e.g.::
 
-        from pybatis import event
-        from pybatis.orm import sessionmaker
+        from pbatis import event
+        from pbatis.orm import sessionmaker
 
 
         def my_before_commit(session):
@@ -2409,7 +2409,7 @@ class AttributeEvents(event.Events[QueryableAttribute[Any]]):
     For example, to register a listener that will receive the
     :meth:`_orm.AttributeEvents.append` event::
 
-        from pybatis import event
+        from pbatis import event
 
 
         @event.listens_for(MyClass.collection, "append", propagate=True)
@@ -2670,7 +2670,7 @@ class AttributeEvents(event.Events[QueryableAttribute[Any]]):
         use the symbol :attr:`~.attributes.OP_BULK_REPLACE` to test the
         incoming initiator::
 
-            from pybatis.orm.attributes import OP_BULK_REPLACE
+            from pbatis.orm.attributes import OP_BULK_REPLACE
 
 
             @event.listens_for(SomeObject.collection, "bulk_replace")
@@ -3214,10 +3214,10 @@ class RegistryEvents(event.Events["registry"]):
 
         from typing import Any
 
-        from pybatis import event
-        from pybatis.orm import registry
-        from pybatis.orm import TypeResolve
-        from pybatis.types import TypeEngine
+        from pbatis import event
+        from pbatis.orm import registry
+        from pbatis.orm import TypeResolve
+        from pbatis.types import TypeEngine
 
         reg = registry()
 
@@ -3240,11 +3240,11 @@ class RegistryEvents(event.Events["registry"]):
 
         from typing import Any
 
-        from pybatis import event
-        from pybatis.orm import DeclarativeBase
-        from pybatis.orm import registry as RegistryType
-        from pybatis.orm import TypeResolve
-        from pybatis.types import TypeEngine
+        from pbatis import event
+        from pbatis.orm import DeclarativeBase
+        from pbatis.orm import registry as RegistryType
+        from pbatis.orm import TypeResolve
+        from pbatis.types import TypeEngine
 
 
         class Base(DeclarativeBase):

@@ -228,7 +228,7 @@ def _dive_for_cls_manager(cls: Type[_O]) -> Optional[ClassManager[_O]]:
     return None
 
 
-@util.preload_module("pybatis.orm.decl_api")
+@util.preload_module("pbatis.orm.decl_api")
 def _is_declarative_props(obj: Any) -> bool:
     _declared_attr_common = util.preloaded.orm_decl_api._declared_attr_common
 
@@ -2105,7 +2105,7 @@ class _UnmappedDataclassConfig(_ClassScanAbstractConfig):
                     collected_attributes[name] = obj
 
 
-@util.preload_module("pybatis.orm.decl_api")
+@util.preload_module("pbatis.orm.decl_api")
 def _as_dc_declaredattr(
     field_metadata: Mapping[str, Any], sa_dataclass_metadata_key: str
 ) -> Any:

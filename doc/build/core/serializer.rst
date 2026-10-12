@@ -1,6 +1,6 @@
 Expression Serializer Extension
 ===============================
 
-.. automodule:: pybatis.ext.serializer
+.. automodule:: pbatis.ext.serializer
    :members:
    :undoc-members:

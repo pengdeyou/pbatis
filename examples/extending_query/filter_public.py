@@ -12,20 +12,20 @@ that should be applied on a per-request basis, etc.
 
 """
 
-from pybatis import Boolean
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import event
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import orm
-from pybatis import select
-from pybatis import String
-from pybatis import true
-from pybatis.ext.declarative import declarative_base
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
+from pbatis import Boolean
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import event
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import orm
+from pbatis import select
+from pbatis import String
+from pbatis import true
+from pbatis.ext.declarative import declarative_base
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
 
 
 @event.listens_for(Session, "do_orm_execute")

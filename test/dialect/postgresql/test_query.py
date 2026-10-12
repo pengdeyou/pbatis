@@ -1,49 +1,49 @@
 import datetime
 from typing import Any
 
-from pybatis import and_
-from pybatis import cast
-from pybatis import Column
-from pybatis import column
-from pybatis import Date
-from pybatis import DateTime
-from pybatis import exc
-from pybatis import extract
-from pybatis import Float
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Integer
-from pybatis import JSON
-from pybatis import literal
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import or_
-from pybatis import select
-from pybatis import Sequence
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import text
-from pybatis import Time
-from pybatis import true
-from pybatis import tuple_
-from pybatis import Uuid
-from pybatis import values
-from pybatis.dialects import postgresql
-from pybatis.dialects.postgresql import HSTORE
-from pybatis.dialects.postgresql import JSONB
-from pybatis.dialects.postgresql import REGCONFIG
-from pybatis.sql.expression import type_coerce
-from pybatis.testing import assert_raises
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import mock
-from pybatis.testing.assertsql import CursorSQL
-from pybatis.testing.assertsql import DialectSQL
+from pbatis import and_
+from pbatis import cast
+from pbatis import Column
+from pbatis import column
+from pbatis import Date
+from pbatis import DateTime
+from pbatis import exc
+from pbatis import extract
+from pbatis import Float
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Integer
+from pbatis import JSON
+from pbatis import literal
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import or_
+from pbatis import select
+from pbatis import Sequence
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import text
+from pbatis import Time
+from pbatis import true
+from pbatis import tuple_
+from pbatis import Uuid
+from pbatis import values
+from pbatis.dialects import postgresql
+from pbatis.dialects.postgresql import HSTORE
+from pbatis.dialects.postgresql import JSONB
+from pbatis.dialects.postgresql import REGCONFIG
+from pbatis.sql.expression import type_coerce
+from pbatis.testing import assert_raises
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import mock
+from pbatis.testing.assertsql import CursorSQL
+from pbatis.testing.assertsql import DialectSQL
 
 
 class FunctionTypingTest(fixtures.TestBase, AssertsExecutionResults):
@@ -1428,7 +1428,7 @@ class ExtractTest(fixtures.TablesTest):
 
     @classmethod
     def setup_bind(cls):
-        from pybatis import event
+        from pbatis import event
 
         eng = engines.testing_engine(options={"scope": "class"})
 

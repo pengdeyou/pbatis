@@ -8,55 +8,55 @@ from typing import Optional
 from typing import Set
 import uuid
 
-from pybatis import bindparam
-from pybatis import Computed
-from pybatis import event
-from pybatis import exc
-from pybatis import FetchedValue
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Identity
-from pybatis import insert
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import literal
-from pybatis import literal_column
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import update
-from pybatis.orm import aliased
-from pybatis.orm import Bundle
-from pybatis.orm import column_property
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import DictBundle
-from pybatis.orm import immediateload
-from pybatis.orm import joinedload
-from pybatis.orm import lazyload
-from pybatis.orm import load_only
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import orm_insert_sentinel
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.orm import subqueryload
-from pybatis.sql import coercions
-from pybatis.sql import roles
-from pybatis.testing import config
-from pybatis.testing import eq_
-from pybatis.testing import expect_deprecated
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import mock
-from pybatis.testing import provision
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.assertsql import Conditional
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.types import NullType
+from pbatis import bindparam
+from pbatis import Computed
+from pbatis import event
+from pbatis import exc
+from pbatis import FetchedValue
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Identity
+from pbatis import insert
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import literal
+from pbatis import literal_column
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import update
+from pbatis.orm import aliased
+from pbatis.orm import Bundle
+from pbatis.orm import column_property
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import DictBundle
+from pbatis.orm import immediateload
+from pbatis.orm import joinedload
+from pbatis.orm import lazyload
+from pbatis.orm import load_only
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import orm_insert_sentinel
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.orm import subqueryload
+from pbatis.sql import coercions
+from pbatis.sql import roles
+from pbatis.testing import config
+from pbatis.testing import eq_
+from pbatis.testing import expect_deprecated
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import mock
+from pbatis.testing import provision
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.assertsql import Conditional
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.types import NullType
 
 
 class InsertStmtTest(testing.AssertsExecutionResults, fixtures.TestBase):
@@ -2025,7 +2025,7 @@ class BulkDMLReturningInhTest:
                 result = s.scalars(stmt, upsert_data)
         elif insert_strategy.bulk_w_embedded_bindparam:
             # test related to #9583, specific user case in
-            # https://gitee.com/pybatis/pybatis-plus/discussions/9581#discussioncomment-5504077  # noqa: E501
+            # https://gitee.com/pbatis/PBatis/discussions/9581#discussioncomment-5504077  # noqa: E501
             stmt = stmt.values(
                 y=select(bindparam("qq1", type_=Integer)).scalar_subquery()
             )

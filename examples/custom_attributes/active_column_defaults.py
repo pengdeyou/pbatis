@@ -7,13 +7,13 @@ when an un-set attribute is accessed.
 
 import datetime
 
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import DateTime
-from pybatis import event
-from pybatis import Integer
-from pybatis.ext.declarative import declarative_base
-from pybatis.orm import Session
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import DateTime
+from pbatis import event
+from pbatis import Integer
+from pbatis.ext.declarative import declarative_base
+from pbatis.orm import Session
 
 
 def configure_listener(mapper, class_):

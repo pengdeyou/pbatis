@@ -2,93 +2,93 @@ import contextlib
 import random
 import re
 
-from pybatis import all_
-from pybatis import and_
-from pybatis import any_
-from pybatis import BigInteger
-from pybatis import bindparam
-from pybatis import case
-from pybatis import cast
-from pybatis import CheckConstraint
-from pybatis import Column
-from pybatis import Computed
-from pybatis import CreateView
-from pybatis import Date
-from pybatis import delete
-from pybatis import Enum
-from pybatis import exc
-from pybatis import Float
-from pybatis import ForeignKey
-from pybatis import ForeignKeyConstraint
-from pybatis import func
-from pybatis import Identity
-from pybatis import Index
-from pybatis import Integer
-from pybatis import literal
-from pybatis import MetaData
-from pybatis import null
-from pybatis import PrimaryKeyConstraint
-from pybatis import schema
-from pybatis import select
-from pybatis import Sequence
-from pybatis import SmallInteger
-from pybatis import sql
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import Text
-from pybatis import text
-from pybatis import true
-from pybatis import tuple_
-from pybatis import types as sqltypes
-from pybatis import UniqueConstraint
-from pybatis import update
-from pybatis import VARCHAR
-from pybatis.dialects import postgresql
-from pybatis.dialects.postgresql import aggregate_order_by
-from pybatis.dialects.postgresql import ARRAY as PG_ARRAY
-from pybatis.dialects.postgresql import array
-from pybatis.dialects.postgresql import array_agg as pg_array_agg
-from pybatis.dialects.postgresql import distinct_on
-from pybatis.dialects.postgresql import DOMAIN
-from pybatis.dialects.postgresql import ExcludeConstraint
-from pybatis.dialects.postgresql import HSTORE
-from pybatis.dialects.postgresql import insert
-from pybatis.dialects.postgresql import JSON
-from pybatis.dialects.postgresql import JSONB
-from pybatis.dialects.postgresql import JSONPATH
-from pybatis.dialects.postgresql import Range
-from pybatis.dialects.postgresql import REGCONFIG
-from pybatis.dialects.postgresql import TSQUERY
-from pybatis.dialects.postgresql import TSRANGE
-from pybatis.dialects.postgresql.base import _CompilerSequence
-from pybatis.dialects.postgresql.base import PGDialect
-from pybatis.dialects.postgresql.psycopg2 import PGDialect_psycopg2
-from pybatis.dialects.postgresql.ranges import MultiRange
-from pybatis.orm import aliased
-from pybatis.orm import clear_mappers
-from pybatis.orm import Session
-from pybatis.sql import column
-from pybatis.sql import literal_column
-from pybatis.sql import operators
-from pybatis.sql import quoted_name
-from pybatis.sql import table
-from pybatis.sql import util as sql_util
-from pybatis.sql.functions import GenericFunction
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing.assertions import assert_raises
-from pybatis.testing.assertions import assert_raises_message
-from pybatis.testing.assertions import AssertsCompiledSQL
-from pybatis.testing.assertions import eq_
-from pybatis.testing.assertions import eq_ignore_whitespace
-from pybatis.testing.assertions import expect_deprecated
-from pybatis.testing.assertions import expect_warnings
-from pybatis.testing.assertions import is_
-from pybatis.testing.util import resolve_lambda
-from pybatis.types import TypeEngine
-from pybatis.util import OrderedDict
+from pbatis import all_
+from pbatis import and_
+from pbatis import any_
+from pbatis import BigInteger
+from pbatis import bindparam
+from pbatis import case
+from pbatis import cast
+from pbatis import CheckConstraint
+from pbatis import Column
+from pbatis import Computed
+from pbatis import CreateView
+from pbatis import Date
+from pbatis import delete
+from pbatis import Enum
+from pbatis import exc
+from pbatis import Float
+from pbatis import ForeignKey
+from pbatis import ForeignKeyConstraint
+from pbatis import func
+from pbatis import Identity
+from pbatis import Index
+from pbatis import Integer
+from pbatis import literal
+from pbatis import MetaData
+from pbatis import null
+from pbatis import PrimaryKeyConstraint
+from pbatis import schema
+from pbatis import select
+from pbatis import Sequence
+from pbatis import SmallInteger
+from pbatis import sql
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import Text
+from pbatis import text
+from pbatis import true
+from pbatis import tuple_
+from pbatis import types as sqltypes
+from pbatis import UniqueConstraint
+from pbatis import update
+from pbatis import VARCHAR
+from pbatis.dialects import postgresql
+from pbatis.dialects.postgresql import aggregate_order_by
+from pbatis.dialects.postgresql import ARRAY as PG_ARRAY
+from pbatis.dialects.postgresql import array
+from pbatis.dialects.postgresql import array_agg as pg_array_agg
+from pbatis.dialects.postgresql import distinct_on
+from pbatis.dialects.postgresql import DOMAIN
+from pbatis.dialects.postgresql import ExcludeConstraint
+from pbatis.dialects.postgresql import HSTORE
+from pbatis.dialects.postgresql import insert
+from pbatis.dialects.postgresql import JSON
+from pbatis.dialects.postgresql import JSONB
+from pbatis.dialects.postgresql import JSONPATH
+from pbatis.dialects.postgresql import Range
+from pbatis.dialects.postgresql import REGCONFIG
+from pbatis.dialects.postgresql import TSQUERY
+from pbatis.dialects.postgresql import TSRANGE
+from pbatis.dialects.postgresql.base import _CompilerSequence
+from pbatis.dialects.postgresql.base import PGDialect
+from pbatis.dialects.postgresql.psycopg2 import PGDialect_psycopg2
+from pbatis.dialects.postgresql.ranges import MultiRange
+from pbatis.orm import aliased
+from pbatis.orm import clear_mappers
+from pbatis.orm import Session
+from pbatis.sql import column
+from pbatis.sql import literal_column
+from pbatis.sql import operators
+from pbatis.sql import quoted_name
+from pbatis.sql import table
+from pbatis.sql import util as sql_util
+from pbatis.sql.functions import GenericFunction
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing.assertions import assert_raises
+from pbatis.testing.assertions import assert_raises_message
+from pbatis.testing.assertions import AssertsCompiledSQL
+from pbatis.testing.assertions import eq_
+from pbatis.testing.assertions import eq_ignore_whitespace
+from pbatis.testing.assertions import expect_deprecated
+from pbatis.testing.assertions import expect_warnings
+from pbatis.testing.assertions import is_
+from pbatis.testing.util import resolve_lambda
+from pbatis.types import TypeEngine
+from pbatis.util import OrderedDict
 
 
 class SequenceTest(fixtures.TestBase, AssertsCompiledSQL):
@@ -363,7 +363,7 @@ class CompileTest(fixtures.TestBase, AssertsCompiledSQL):
     def test_cast_double_pg_double(self):
         """test #5465:
 
-        test pybatis Double/DOUBLE to PostgreSQL DOUBLE PRECISION
+        test pbatis Double/DOUBLE to PostgreSQL DOUBLE PRECISION
         """
         d1 = sqltypes.Double
 
@@ -512,7 +512,7 @@ class CompileTest(fixtures.TestBase, AssertsCompiledSQL):
         table = Table(
             "some_table", MetaData(), Column("q", e1), Column("p", e2)
         )
-        from pybatis.schema import CreateTable
+        from pbatis.schema import CreateTable
 
         self.assert_compile(
             CreateTable(table),
@@ -533,7 +533,7 @@ class CompileTest(fixtures.TestBase, AssertsCompiledSQL):
             Column("q", PG_ARRAY(e1)),
             Column("p", PG_ARRAY(e2)),
         )
-        from pybatis.schema import CreateTable
+        from pbatis.schema import CreateTable
 
         self.assert_compile(
             CreateTable(table),
@@ -4776,10 +4776,10 @@ class FullTextSearchTest(fixtures.TestBase, AssertsCompiledSQL):
             exc.CompileError,
             rf"Can't compile \"{to_ts_name}\(\)\" full text search "
             f"function construct that does not originate from the "
-            f'"pybatis.dialects.postgresql" package.  '
-            f'Please ensure "import pybatis.dialects.postgresql" is '
+            f'"pbatis.dialects.postgresql" package.  '
+            f'Please ensure "import pbatis.dialects.postgresql" is '
             f"called before constructing "
-            rf"\"pybatis.func.{to_ts_name}\(\)\" to ensure "
+            rf"\"pbatis.func.{to_ts_name}\(\)\" to ensure "
             f"registration of the correct "
             f"argument and return types.",
         ):

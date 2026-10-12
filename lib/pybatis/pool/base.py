@@ -190,7 +190,7 @@ class Pool(log.Identified, event.EventTarget):
 
         :param logging_name:  String identifier which will be used within
           the "name" field of logging records generated within the
-          "pybatis.pool" logger. Defaults to a hexstring of the object's
+          "pbatis.pool" logger. Defaults to a hexstring of the object's
           id.
 
         :param echo: if True, the connection pool will log

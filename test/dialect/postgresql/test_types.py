@@ -9,102 +9,102 @@ from ipaddress import IPv6Network
 import re
 import uuid
 
-import pybatis as sa
-from pybatis import all_
-from pybatis import any_
-from pybatis import ARRAY
-from pybatis import cast
-from pybatis import Column
-from pybatis import column
-from pybatis import DateTime
-from pybatis import Double
-from pybatis import Enum
-from pybatis import exc
-from pybatis import Float
-from pybatis import func
-from pybatis import insert
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import literal
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import null
-from pybatis import Numeric
-from pybatis import REAL
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import Text
-from pybatis import text
-from pybatis import type_coerce
-from pybatis import TypeDecorator
-from pybatis import types
-from pybatis import Unicode
-from pybatis import util
-from pybatis.dialects import postgresql
-from pybatis.dialects.postgresql import aggregate_order_by
-from pybatis.dialects.postgresql import array
-from pybatis.dialects.postgresql import array_agg
-from pybatis.dialects.postgresql import asyncpg
-from pybatis.dialects.postgresql import base
-from pybatis.dialects.postgresql import BIT
-from pybatis.dialects.postgresql import BitString
-from pybatis.dialects.postgresql import BYTEA
-from pybatis.dialects.postgresql import CITEXT
-from pybatis.dialects.postgresql import DATEMULTIRANGE
-from pybatis.dialects.postgresql import DATERANGE
-from pybatis.dialects.postgresql import DOMAIN
-from pybatis.dialects.postgresql import ENUM
-from pybatis.dialects.postgresql import HSTORE
-from pybatis.dialects.postgresql import hstore
-from pybatis.dialects.postgresql import INT4MULTIRANGE
-from pybatis.dialects.postgresql import INT4RANGE
-from pybatis.dialects.postgresql import INT8MULTIRANGE
-from pybatis.dialects.postgresql import INT8RANGE
-from pybatis.dialects.postgresql import JSON
-from pybatis.dialects.postgresql import JSONB
-from pybatis.dialects.postgresql import NUMMULTIRANGE
-from pybatis.dialects.postgresql import NUMRANGE
-from pybatis.dialects.postgresql import pg8000
-from pybatis.dialects.postgresql import psycopg
-from pybatis.dialects.postgresql import psycopg2
-from pybatis.dialects.postgresql import psycopg2cffi
-from pybatis.dialects.postgresql import Range
-from pybatis.dialects.postgresql import TSMULTIRANGE
-from pybatis.dialects.postgresql import TSRANGE
-from pybatis.dialects.postgresql import TSTZMULTIRANGE
-from pybatis.dialects.postgresql import TSTZRANGE
-from pybatis.dialects.postgresql import UUID
-from pybatis.dialects.postgresql.ranges import MultiRange
-from pybatis.exc import CompileError
-from pybatis.exc import DBAPIError
-from pybatis.orm import declarative_base
-from pybatis.orm import Session
-from pybatis.sql import bindparam
-from pybatis.sql import operators
-from pybatis.sql import sqltypes
-from pybatis.sql.ddl import CheckFirst
-from pybatis.testing import expect_deprecated
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_false
-from pybatis.testing import is_not
-from pybatis.testing import is_true
-from pybatis.testing.assertions import assert_raises
-from pybatis.testing.assertions import assert_raises_message
-from pybatis.testing.assertions import AssertsCompiledSQL
-from pybatis.testing.assertions import AssertsExecutionResults
-from pybatis.testing.assertions import ComparesTables
-from pybatis.testing.assertions import eq_
-from pybatis.testing.assertions import is_
-from pybatis.testing.assertions import ne_
-from pybatis.testing.assertsql import RegexSQL
-from pybatis.testing.schema import pep435_enum
-from pybatis.testing.suite import test_types as suite
-from pybatis.testing.util import round_decimal
-from pybatis.types import UserDefinedType
+import pbatis as sa
+from pbatis import all_
+from pbatis import any_
+from pbatis import ARRAY
+from pbatis import cast
+from pbatis import Column
+from pbatis import column
+from pbatis import DateTime
+from pbatis import Double
+from pbatis import Enum
+from pbatis import exc
+from pbatis import Float
+from pbatis import func
+from pbatis import insert
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import literal
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import null
+from pbatis import Numeric
+from pbatis import REAL
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import Text
+from pbatis import text
+from pbatis import type_coerce
+from pbatis import TypeDecorator
+from pbatis import types
+from pbatis import Unicode
+from pbatis import util
+from pbatis.dialects import postgresql
+from pbatis.dialects.postgresql import aggregate_order_by
+from pbatis.dialects.postgresql import array
+from pbatis.dialects.postgresql import array_agg
+from pbatis.dialects.postgresql import asyncpg
+from pbatis.dialects.postgresql import base
+from pbatis.dialects.postgresql import BIT
+from pbatis.dialects.postgresql import BitString
+from pbatis.dialects.postgresql import BYTEA
+from pbatis.dialects.postgresql import CITEXT
+from pbatis.dialects.postgresql import DATEMULTIRANGE
+from pbatis.dialects.postgresql import DATERANGE
+from pbatis.dialects.postgresql import DOMAIN
+from pbatis.dialects.postgresql import ENUM
+from pbatis.dialects.postgresql import HSTORE
+from pbatis.dialects.postgresql import hstore
+from pbatis.dialects.postgresql import INT4MULTIRANGE
+from pbatis.dialects.postgresql import INT4RANGE
+from pbatis.dialects.postgresql import INT8MULTIRANGE
+from pbatis.dialects.postgresql import INT8RANGE
+from pbatis.dialects.postgresql import JSON
+from pbatis.dialects.postgresql import JSONB
+from pbatis.dialects.postgresql import NUMMULTIRANGE
+from pbatis.dialects.postgresql import NUMRANGE
+from pbatis.dialects.postgresql import pg8000
+from pbatis.dialects.postgresql import psycopg
+from pbatis.dialects.postgresql import psycopg2
+from pbatis.dialects.postgresql import psycopg2cffi
+from pbatis.dialects.postgresql import Range
+from pbatis.dialects.postgresql import TSMULTIRANGE
+from pbatis.dialects.postgresql import TSRANGE
+from pbatis.dialects.postgresql import TSTZMULTIRANGE
+from pbatis.dialects.postgresql import TSTZRANGE
+from pbatis.dialects.postgresql import UUID
+from pbatis.dialects.postgresql.ranges import MultiRange
+from pbatis.exc import CompileError
+from pbatis.exc import DBAPIError
+from pbatis.orm import declarative_base
+from pbatis.orm import Session
+from pbatis.sql import bindparam
+from pbatis.sql import operators
+from pbatis.sql import sqltypes
+from pbatis.sql.ddl import CheckFirst
+from pbatis.testing import expect_deprecated
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_false
+from pbatis.testing import is_not
+from pbatis.testing import is_true
+from pbatis.testing.assertions import assert_raises
+from pbatis.testing.assertions import assert_raises_message
+from pbatis.testing.assertions import AssertsCompiledSQL
+from pbatis.testing.assertions import AssertsExecutionResults
+from pbatis.testing.assertions import ComparesTables
+from pbatis.testing.assertions import eq_
+from pbatis.testing.assertions import is_
+from pbatis.testing.assertions import ne_
+from pbatis.testing.assertsql import RegexSQL
+from pbatis.testing.schema import pep435_enum
+from pbatis.testing.suite import test_types as suite
+from pbatis.testing.util import round_decimal
+from pbatis.types import UserDefinedType
 from ...engine.test_ddlevents import DDLEventWCreateHarness
 
 
@@ -467,7 +467,7 @@ class NamedTypeTest(
 
         with testing.expect_warnings(
             "the native_enum flag does not apply to the "
-            "pybatis.dialects.postgresql.ENUM datatype;"
+            "pbatis.dialects.postgresql.ENUM datatype;"
         ):
             e1 = postgresql.ENUM(
                 "a", "b", "c", name="pgenum", native_enum=False
@@ -4373,7 +4373,7 @@ class HStoreTest(AssertsCompiledSQL, fixtures.TestBase):
         assert_raises(ValueError, proc, '"' + "\\" * 40 + "!")
 
     def test_bind_serialize_psycopg2(self):
-        from pybatis.dialects.postgresql import psycopg2
+        from pbatis.dialects.postgresql import psycopg2
 
         dialect = psycopg2.PGDialect_psycopg2()
         dialect._has_native_hstore = True
@@ -4389,7 +4389,7 @@ class HStoreTest(AssertsCompiledSQL, fixtures.TestBase):
         )
 
     def test_result_deserialize_psycopg2(self):
-        from pybatis.dialects.postgresql import psycopg2
+        from pbatis.dialects.postgresql import psycopg2
 
         dialect = psycopg2.PGDialect_psycopg2()
         dialect._has_native_hstore = True
@@ -5746,7 +5746,7 @@ class _RangeTypeRoundTrip(_RangeComparisonFixtures, fixtures.TablesTest):
         eq_(str(self._col_type()), self._col_str)
 
     def test_reflect(self, connection):
-        from pybatis import inspect
+        from pbatis import inspect
 
         insp = inspect(connection)
         cols = insp.get_columns("data_table")
@@ -6300,7 +6300,7 @@ class _MultiRangeTypeRoundTrip(fixtures.TablesTest, _RangeTests):
         eq_(str(self._col_type()), self._col_str)
 
     def test_reflect(self, connection):
-        from pybatis import inspect
+        from pbatis import inspect
 
         insp = inspect(connection)
         cols = insp.get_columns("data_table")

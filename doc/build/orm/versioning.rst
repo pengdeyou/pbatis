@@ -147,7 +147,7 @@ which provides UPDATE versioning.  We can make use
 of the PostgreSQL ``xmin`` column to version our ``User``
 class as follows::
 
-    from pybatis import FetchedValue
+    from pbatis import FetchedValue
 
 
     class User(Base):

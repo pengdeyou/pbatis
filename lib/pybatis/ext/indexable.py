@@ -16,7 +16,7 @@ The :class:`_types.Indexable` types include types such as
 
 
 
-The :mod:`~pybatis.ext.indexable` extension provides
+The :mod:`~pbatis.ext.indexable` extension provides
 :class:`_schema.Column`-like interface for any element of an
 :class:`_types.Indexable` typed column. In simple cases, it can be
 treated as a :class:`_schema.Column` - mapped attribute.
@@ -29,9 +29,9 @@ While this field may have any number of elements encoded within it,
 we would like to refer to the element called ``name`` individually
 as a dedicated attribute which behaves like a standalone column::
 
-    from pybatis import Column, JSON, Integer
-    from pybatis.ext.declarative import declarative_base
-    from pybatis.ext.indexable import index_property
+    from pbatis import Column, JSON, Integer
+    from pbatis.ext.declarative import declarative_base
+    from pbatis.ext.indexable import index_property
 
     Base = declarative_base()
 
@@ -107,7 +107,7 @@ The attributes are also accessible at the class level.
 Below, we illustrate ``Person.name`` used to generate
 an indexed SQL criteria::
 
-    >>> from pybatis.orm import Session
+    >>> from pbatis.orm import Session
     >>> session = Session()
     >>> query = session.query(Person).filter(Person.name == "Alchemist")
 
@@ -118,9 +118,9 @@ The above query is equivalent to::
 Multiple :class:`.index_property` objects can be chained to produce
 multiple levels of indexing::
 
-    from pybatis import Column, JSON, Integer
-    from pybatis.ext.declarative import declarative_base
-    from pybatis.ext.indexable import index_property
+    from pbatis import Column, JSON, Integer
+    from pbatis.ext.declarative import declarative_base
+    from pbatis.ext.indexable import index_property
 
     Base = declarative_base()
 
@@ -193,9 +193,9 @@ where we want to also include automatic casting plus ``astext()``::
 The above subclass can be used with the PostgreSQL-specific
 version of :class:`_postgresql.JSON`::
 
-    from pybatis import Column, Integer
-    from pybatis.ext.declarative import declarative_base
-    from pybatis.dialects.postgresql import JSON
+    from pbatis import Column, Integer
+    from pbatis.ext.declarative import declarative_base
+    from pbatis.dialects.postgresql import JSON
 
     Base = declarative_base()
 
@@ -255,7 +255,7 @@ class index_property(hybrid_property[_T]):
 
     .. seealso::
 
-        :mod:`pybatis.ext.indexable`
+        :mod:`pbatis.ext.indexable`
 
     """
 

@@ -3,41 +3,41 @@
 import datetime
 import re
 
-import pybatis as sa
-from pybatis import Boolean
-from pybatis import Enum
-from pybatis import event
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Integer
-from pybatis import literal
-from pybatis import literal_column
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.inspection import inspect
-from pybatis.orm import column_property
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm.persistence import _sort_states
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import config
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_true
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.assertsql import AllOf
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.assertsql import Conditional
-from pybatis.testing.entities import BasicEntity
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.provision import normalize_sequence
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.util import OrderedDict
+import pbatis as sa
+from pbatis import Boolean
+from pbatis import Enum
+from pbatis import event
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Integer
+from pbatis import literal
+from pbatis import literal_column
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.inspection import inspect
+from pbatis.orm import column_property
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm.persistence import _sort_states
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import config
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_true
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.assertsql import AllOf
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.assertsql import Conditional
+from pbatis.testing.entities import BasicEntity
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.provision import normalize_sequence
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.util import OrderedDict
 from test.orm import _fixtures
 
 

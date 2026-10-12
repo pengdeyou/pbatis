@@ -16,7 +16,7 @@ import time
 
 import pytest
 
-from pybatis.ext.snowflake import SnowflakeGenerator
+from pbatis.ext.snowflake import SnowflakeGenerator
 
 
 def _gen_many(gen: SnowflakeGenerator, n: int) -> list[int]:

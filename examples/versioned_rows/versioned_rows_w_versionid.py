@@ -7,23 +7,23 @@ as the ability to see which row is the most "current" version.
 
 """
 
-from pybatis import Boolean
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import event
-from pybatis import ForeignKeyConstraint
-from pybatis import func
-from pybatis import Integer
-from pybatis import select
-from pybatis import String
-from pybatis.ext.declarative import declarative_base
-from pybatis.orm import attributes
-from pybatis.orm import backref
-from pybatis.orm import column_property
-from pybatis.orm import make_transient
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
+from pbatis import Boolean
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import event
+from pbatis import ForeignKeyConstraint
+from pbatis import func
+from pbatis import Integer
+from pbatis import select
+from pbatis import String
+from pbatis.ext.declarative import declarative_base
+from pbatis.orm import attributes
+from pbatis.orm import backref
+from pbatis.orm import column_property
+from pbatis.orm import make_transient
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
 
 
 class Versioned:

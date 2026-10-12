@@ -1,40 +1,40 @@
 import copy
 
-from pybatis import exc as sa_exc
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Integer
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import attributes
-from pybatis.orm import backref
-from pybatis.orm import CascadeOptions
-from pybatis.orm import class_mapper
-from pybatis.orm import configure_mappers
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import foreign
-from pybatis.orm import object_mapper
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import util as orm_util
-from pybatis.orm import with_parent
-from pybatis.orm.attributes import instance_state
-from pybatis.orm.collections import attribute_keyed_dict
-from pybatis.orm.decl_api import declarative_base
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import assert_warns_message
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import in_
-from pybatis.testing import not_in
-from pybatis.testing.assertions import uses_deprecated
-from pybatis.testing.assertsql import CompiledSQL
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import exc as sa_exc
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Integer
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import attributes
+from pbatis.orm import backref
+from pbatis.orm import CascadeOptions
+from pbatis.orm import class_mapper
+from pbatis.orm import configure_mappers
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import foreign
+from pbatis.orm import object_mapper
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import util as orm_util
+from pbatis.orm import with_parent
+from pbatis.orm.attributes import instance_state
+from pbatis.orm.collections import attribute_keyed_dict
+from pbatis.orm.decl_api import declarative_base
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import assert_warns_message
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import in_
+from pbatis.testing import not_in
+from pbatis.testing.assertions import uses_deprecated
+from pbatis.testing.assertsql import CompiledSQL
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 from test.orm import _fixtures
 
 
@@ -3114,8 +3114,8 @@ class PendingOrphanTestSingleLevel(fixtures.MappedTest):
 class PendingOrphanTestTwoLevel(fixtures.MappedTest):
     """test usages stated at
 
-    https://article.gmane.org/gmane.comp.python.pybatis.user/3085
-    https://article.gmane.org/gmane.comp.python.pybatis.user/3119
+    https://article.gmane.org/gmane.comp.python.pbatis.user/3085
+    https://article.gmane.org/gmane.comp.python.pbatis.user/3119
     """
 
     @classmethod
@@ -4280,7 +4280,7 @@ class SubclassCascadeTest(fixtures.DeclarativeMappedTest):
         lang = eng.languages[0]
         maven_build = lang.maven_builds[0]
 
-        from pybatis import inspect
+        from pbatis import inspect
 
         state = inspect(obj)
         it = inspect(Company).cascade_iterator("save-update", state)

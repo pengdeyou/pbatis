@@ -1,16 +1,16 @@
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import class_mapper
-from pybatis.orm import polymorphic_union
-from pybatis.orm import relationship
-from pybatis.orm.interfaces import MANYTOONE
-from pybatis.orm.interfaces import ONETOMANY
-from pybatis.testing import fixtures
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import class_mapper
+from pbatis.orm import polymorphic_union
+from pbatis.orm import relationship
+from pbatis.orm.interfaces import MANYTOONE
+from pbatis.orm.interfaces import ONETOMANY
+from pbatis.testing import fixtures
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 def _combinations():

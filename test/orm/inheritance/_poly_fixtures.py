@@ -1,17 +1,17 @@
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis import util
-from pybatis.orm import polymorphic_union
-from pybatis.orm import relationship
-from pybatis.orm import sessionmaker
-from pybatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import config
-from pybatis.testing import fixtures
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis import util
+from pbatis.orm import polymorphic_union
+from pbatis.orm import relationship
+from pbatis.orm import sessionmaker
+from pbatis.sql.selectable import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import config
+from pbatis.testing import fixtures
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class Company(ComparableEntity):

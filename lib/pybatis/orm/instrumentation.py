@@ -17,7 +17,7 @@ and attributes.py which establish per-instance and per-class-attribute
 instrumentation, respectively.
 
 The class instrumentation system can be customized on a per-class
-or global basis using the :mod:`pybatis.ext.instrumentation`
+or global basis using the :mod:`pbatis.ext.instrumentation`
 module, which provides the means to build and specify
 alternate instrumentation forms.
 
@@ -637,11 +637,11 @@ class InstrumentationFactory(EventTarget):
         self.dispatch.class_uninstrument(class_)
 
 
-# this attribute is replaced by pybatis.ext.instrumentation
+# this attribute is replaced by pbatis.ext.instrumentation
 # when imported.
 _instrumentation_factory = InstrumentationFactory()
 
-# these attributes are replaced by pybatis.ext.instrumentation
+# these attributes are replaced by pbatis.ext.instrumentation
 # when a non-standard InstrumentationManager class is first
 # used to instrument a class.
 instance_state = _default_state_getter = base.instance_state

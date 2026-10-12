@@ -275,7 +275,7 @@ class InspectionAttrExtensionType(Enum):
 class NotExtension(InspectionAttrExtensionType):
     NOT_EXTENSION = "not_extension"
     """Symbol indicating an :class:`InspectionAttr` that's
-    not part of pybatis.ext.
+    not part of pbatis.ext.
 
     Is assigned to the :attr:`.InspectionAttr.extension_type`
     attribute.
@@ -334,7 +334,7 @@ if TYPE_CHECKING:
     def instance_dict(instance: object) -> Dict[str, Any]: ...
 
 else:
-    # these can be replaced by pybatis.ext.instrumentation
+    # these can be replaced by pbatis.ext.instrumentation
     # if augmented class instrumentation is enabled.
 
     def manager_of_class(cls):
@@ -404,7 +404,7 @@ def object_mapper(instance: _T) -> Mapper[_T]:
     """Given an object, return the primary Mapper associated with the object
     instance.
 
-    Raises :class:`pybatis.orm.exc.UnmappedInstanceError`
+    Raises :class:`pbatis.orm.exc.UnmappedInstanceError`
     if no mapping is configured.
 
     This function is available via the inspection system as::
@@ -412,7 +412,7 @@ def object_mapper(instance: _T) -> Mapper[_T]:
         inspect(instance).mapper
 
     Using the inspection system will raise
-    :class:`pybatis.exc.NoInspectionAvailable` if the instance is
+    :class:`pbatis.exc.NoInspectionAvailable` if the instance is
     not part of a mapping.
 
     """
@@ -423,7 +423,7 @@ def object_state(instance: _T) -> InstanceState[_T]:
     """Given an object, return the :class:`.InstanceState`
     associated with the object.
 
-    Raises :class:`pybatis.orm.exc.UnmappedInstanceError`
+    Raises :class:`pbatis.orm.exc.UnmappedInstanceError`
     if no mapping is configured.
 
     Equivalent functionality is available via the :func:`_sa.inspect`
@@ -432,7 +432,7 @@ def object_state(instance: _T) -> InstanceState[_T]:
         inspect(instance)
 
     Using the inspection system will raise
-    :class:`pybatis.exc.NoInspectionAvailable` if the instance is
+    :class:`pbatis.exc.NoInspectionAvailable` if the instance is
     not part of a mapping.
 
     """
@@ -570,7 +570,7 @@ def class_mapper(class_: Type[_O], configure: bool = True) -> Mapper[_O]:
         inspect(some_mapped_class)
 
     Using the inspection system will raise
-    :class:`pybatis.exc.NoInspectionAvailable` if the class is not mapped.
+    :class:`pbatis.exc.NoInspectionAvailable` if the class is not mapped.
 
     """
     mapper = _inspect_mapped_class(class_, configure=configure)

@@ -3,18 +3,18 @@ from __future__ import annotations
 from typing import Any
 from typing import Dict
 
-from pybatis import Column
-from pybatis import insert
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import update
-from pybatis import values
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
+from pbatis import Column
+from pbatis import insert
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import update
+from pbatis import values
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
 
 
 class Base(DeclarativeBase):

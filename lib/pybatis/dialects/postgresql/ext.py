@@ -49,7 +49,7 @@ class aggregate_order_by(expression.ColumnElement[_T]):
 
     E.g.::
 
-        from pybatis.dialects.postgresql import aggregate_order_by
+        from pbatis.dialects.postgresql import aggregate_order_by
 
         expr = func.array_agg(aggregate_order_by(table.c.a, table.c.b.desc()))
         stmt = select(expr)
@@ -375,10 +375,10 @@ class to_tsvector(_regconfig_fn):
     and applies a return type of :class:`_postgresql.TSVECTOR`.
 
     Assuming the PostgreSQL dialect has been imported, either by invoking
-    ``from pybatis.dialects import postgresql``, or by creating a PostgreSQL
+    ``from pbatis.dialects import postgresql``, or by creating a PostgreSQL
     engine using ``create_engine("postgresql...")``,
     :class:`_postgresql.to_tsvector` will be used automatically when invoking
-    ``pybatis.func.to_tsvector()``, ensuring the correct argument and return
+    ``pbatis.func.to_tsvector()``, ensuring the correct argument and return
     type handlers are used at compile and execution time.
 
     .. versionadded:: 2.0.0rc1
@@ -397,10 +397,10 @@ class to_tsquery(_regconfig_fn):
     and applies a return type of :class:`_postgresql.TSQUERY`.
 
     Assuming the PostgreSQL dialect has been imported, either by invoking
-    ``from pybatis.dialects import postgresql``, or by creating a PostgreSQL
+    ``from pbatis.dialects import postgresql``, or by creating a PostgreSQL
     engine using ``create_engine("postgresql...")``,
     :class:`_postgresql.to_tsquery` will be used automatically when invoking
-    ``pybatis.func.to_tsquery()``, ensuring the correct argument and return
+    ``pbatis.func.to_tsquery()``, ensuring the correct argument and return
     type handlers are used at compile and execution time.
 
     .. versionadded:: 2.0.0rc1
@@ -419,10 +419,10 @@ class plainto_tsquery(_regconfig_fn):
     and applies a return type of :class:`_postgresql.TSQUERY`.
 
     Assuming the PostgreSQL dialect has been imported, either by invoking
-    ``from pybatis.dialects import postgresql``, or by creating a PostgreSQL
+    ``from pbatis.dialects import postgresql``, or by creating a PostgreSQL
     engine using ``create_engine("postgresql...")``,
     :class:`_postgresql.plainto_tsquery` will be used automatically when
-    invoking ``pybatis.func.plainto_tsquery()``, ensuring the correct
+    invoking ``pbatis.func.plainto_tsquery()``, ensuring the correct
     argument and return type handlers are used at compile and execution time.
 
     .. versionadded:: 2.0.0rc1
@@ -441,10 +441,10 @@ class phraseto_tsquery(_regconfig_fn):
     and applies a return type of :class:`_postgresql.TSQUERY`.
 
     Assuming the PostgreSQL dialect has been imported, either by invoking
-    ``from pybatis.dialects import postgresql``, or by creating a PostgreSQL
+    ``from pbatis.dialects import postgresql``, or by creating a PostgreSQL
     engine using ``create_engine("postgresql...")``,
     :class:`_postgresql.phraseto_tsquery` will be used automatically when
-    invoking ``pybatis.func.phraseto_tsquery()``, ensuring the correct
+    invoking ``pbatis.func.phraseto_tsquery()``, ensuring the correct
     argument and return type handlers are used at compile and execution time.
 
     .. versionadded:: 2.0.0rc1
@@ -463,10 +463,10 @@ class websearch_to_tsquery(_regconfig_fn):
     and applies a return type of :class:`_postgresql.TSQUERY`.
 
     Assuming the PostgreSQL dialect has been imported, either by invoking
-    ``from pybatis.dialects import postgresql``, or by creating a PostgreSQL
+    ``from pbatis.dialects import postgresql``, or by creating a PostgreSQL
     engine using ``create_engine("postgresql...")``,
     :class:`_postgresql.websearch_to_tsquery` will be used automatically when
-    invoking ``pybatis.func.websearch_to_tsquery()``, ensuring the correct
+    invoking ``pbatis.func.websearch_to_tsquery()``, ensuring the correct
     argument and return type handlers are used at compile and execution time.
 
     .. versionadded:: 2.0.0rc1
@@ -485,10 +485,10 @@ class ts_headline(_regconfig_fn):
     and applies a return type of :class:`_types.TEXT`.
 
     Assuming the PostgreSQL dialect has been imported, either by invoking
-    ``from pybatis.dialects import postgresql``, or by creating a PostgreSQL
+    ``from pbatis.dialects import postgresql``, or by creating a PostgreSQL
     engine using ``create_engine("postgresql...")``,
     :class:`_postgresql.ts_headline` will be used automatically when invoking
-    ``pybatis.func.ts_headline()``, ensuring the correct argument and return
+    ``pbatis.func.ts_headline()``, ensuring the correct argument and return
     type handlers are used at compile and execution time.
 
     .. versionadded:: 2.0.0rc1

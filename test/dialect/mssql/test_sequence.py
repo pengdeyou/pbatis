@@ -1,17 +1,17 @@
 from decimal import Decimal
 
-from pybatis import BIGINT
-from pybatis import Column
-from pybatis import DECIMAL
-from pybatis import Integer
-from pybatis import select
-from pybatis import Sequence
-from pybatis import String
-from pybatis import Table
-from pybatis.testing import config
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.provision import normalize_sequence
+from pbatis import BIGINT
+from pbatis import Column
+from pbatis import DECIMAL
+from pbatis import Integer
+from pbatis import select
+from pbatis import Sequence
+from pbatis import String
+from pbatis import Table
+from pbatis.testing import config
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.provision import normalize_sequence
 
 
 class SequenceTest(fixtures.TablesTest):

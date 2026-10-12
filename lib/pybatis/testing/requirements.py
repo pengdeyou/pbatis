@@ -1658,10 +1658,10 @@ class SuiteRequirements(Requirements):
         )
 
     @property
-    def pybatis2_stubs(self):
+    def pbatis2_stubs(self):
         def check(config):
             try:
-                __import__("pybatis-stubs.ext.mypy")
+                __import__("pbatis-stubs.ext.mypy")
             except ImportError:
                 return False
             else:
@@ -1670,10 +1670,10 @@ class SuiteRequirements(Requirements):
         return exclusions.only_if(check)
 
     @property
-    def no_pybatis2_stubs(self):
+    def no_pbatis2_stubs(self):
         def check(config):
             try:
-                __import__("pybatis-stubs.ext.mypy")
+                __import__("pbatis-stubs.ext.mypy")
             except ImportError:
                 return False
             else:
@@ -1791,7 +1791,7 @@ class SuiteRequirements(Requirements):
         )
 
     def _has_sqlite(self):
-        from pybatis import create_engine
+        from pbatis import create_engine
 
         try:
             create_engine("sqlite://")

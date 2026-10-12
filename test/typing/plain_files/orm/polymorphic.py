@@ -1,15 +1,15 @@
 from typing import assert_type
 from typing import TYPE_CHECKING
 
-from pybatis import create_engine
-from pybatis import ForeignKey
-from pybatis import select
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import Session
-from pybatis.orm import with_polymorphic
-from pybatis.orm.util import AliasedClass
+from pbatis import create_engine
+from pbatis import ForeignKey
+from pbatis import select
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import Session
+from pbatis.orm import with_polymorphic
+from pbatis.orm.util import AliasedClass
 
 
 class Base(DeclarativeBase):

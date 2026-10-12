@@ -1,16 +1,16 @@
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import backref
-from pybatis.orm import declarative_base
-from pybatis.orm import relationship
-from pybatis.orm.attributes import instance_state
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import backref
+from pbatis.orm import declarative_base
+from pbatis.orm import relationship
+from pbatis.orm.attributes import instance_state
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
 
 
 class FlushOnPendingTest(AssertsExecutionResults, fixtures.TestBase):

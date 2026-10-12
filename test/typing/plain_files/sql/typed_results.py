@@ -10,37 +10,37 @@ from typing import Tuple
 from typing import Type
 from typing import Unpack
 
-from pybatis import Column
-from pybatis import column
-from pybatis import Connection
-from pybatis import create_engine
-from pybatis import func
-from pybatis import insert
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import NotNullable
-from pybatis import Nullable
-from pybatis import Select
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import table
-from pybatis.engine import Result
-from pybatis.engine.cursor import CursorResult
-from pybatis.engine.result import MappingResult
-from pybatis.engine.result import ScalarResult
-from pybatis.engine.result import TupleResult
-from pybatis.engine.row import Row
-from pybatis.ext.asyncio import AsyncConnection
-from pybatis.ext.asyncio import AsyncSession
-from pybatis.ext.asyncio import create_async_engine
-from pybatis.ext.asyncio.result import AsyncScalarResult
-from pybatis.ext.asyncio.result import AsyncTupleResult
-from pybatis.orm import aliased
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import Session
+from pbatis import Column
+from pbatis import column
+from pbatis import Connection
+from pbatis import create_engine
+from pbatis import func
+from pbatis import insert
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import NotNullable
+from pbatis import Nullable
+from pbatis import Select
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import table
+from pbatis.engine import Result
+from pbatis.engine.cursor import CursorResult
+from pbatis.engine.result import MappingResult
+from pbatis.engine.result import ScalarResult
+from pbatis.engine.result import TupleResult
+from pbatis.engine.row import Row
+from pbatis.ext.asyncio import AsyncConnection
+from pbatis.ext.asyncio import AsyncSession
+from pbatis.ext.asyncio import create_async_engine
+from pbatis.ext.asyncio.result import AsyncScalarResult
+from pbatis.ext.asyncio.result import AsyncTupleResult
+from pbatis.orm import aliased
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import Session
 
 
 class Base(DeclarativeBase):
@@ -173,9 +173,9 @@ def t_entity_varieties() -> None:
     some_mp = cast(Mapped[User], object())
     s4 = select(some_mp, a1, User).where(User.name == "foo")
 
-    # NOTEXPECTED_RE_TYPE: pybatis..*Select\*?\[User\*?, User\*?, User\*?\]
+    # NOTEXPECTED_RE_TYPE: pbatis..*Select\*?\[User\*?, User\*?, User\*?\]
 
-    # pybatis.sql._gen_overloads.Select[User, User, User]
+    # pbatis.sql._gen_overloads.Select[User, User, User]
 
     assert_type(s4, Select[User, User, User])
 

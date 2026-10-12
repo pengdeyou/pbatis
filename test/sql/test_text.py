@@ -1,40 +1,40 @@
 """Test the TextClause and related constructs."""
 
-from pybatis import and_
-from pybatis import asc
-from pybatis import bindparam
-from pybatis import Column
-from pybatis import desc
-from pybatis import exc
-from pybatis import extract
-from pybatis import Float
-from pybatis import func
-from pybatis import Integer
-from pybatis import literal
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import text
-from pybatis import union
-from pybatis import util
-from pybatis.engine import default
-from pybatis.sql import column
-from pybatis.sql import LABEL_STYLE_TABLENAME_PLUS_COL
-from pybatis.sql import quoted_name
-from pybatis.sql import sqltypes
-from pybatis.sql import table
-from pybatis.sql import util as sql_util
-from pybatis.sql.selectable import LABEL_STYLE_DISAMBIGUATE_ONLY
-from pybatis.sql.selectable import LABEL_STYLE_NONE
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.types import NullType
+from pbatis import and_
+from pbatis import asc
+from pbatis import bindparam
+from pbatis import Column
+from pbatis import desc
+from pbatis import exc
+from pbatis import extract
+from pbatis import Float
+from pbatis import func
+from pbatis import Integer
+from pbatis import literal
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import text
+from pbatis import union
+from pbatis import util
+from pbatis.engine import default
+from pbatis.sql import column
+from pbatis.sql import LABEL_STYLE_TABLENAME_PLUS_COL
+from pbatis.sql import quoted_name
+from pbatis.sql import sqltypes
+from pbatis.sql import table
+from pbatis.sql import util as sql_util
+from pbatis.sql.selectable import LABEL_STYLE_DISAMBIGUATE_ONLY
+from pbatis.sql.selectable import LABEL_STYLE_NONE
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.types import NullType
 
 table1 = table(
     "mytable",

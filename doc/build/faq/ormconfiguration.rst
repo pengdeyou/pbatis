@@ -87,7 +87,7 @@ This information is all available from the :class:`_orm.Mapper` object.
 To get at the :class:`_orm.Mapper` for a particular mapped class, call the
 :func:`_sa.inspect` function on it::
 
-    from pybatis import inspect
+    from pbatis import inspect
 
     mapper = inspect(MyClass)
 
@@ -139,8 +139,8 @@ attributes, or if combining them together is desired, by using
 
 Given the example as follows::
 
-    from pybatis import Integer, Column, ForeignKey
-    from pybatis.ext.declarative import declarative_base
+    from pbatis import Integer, Column, ForeignKey
+    from pbatis.ext.declarative import declarative_base
 
     Base = declarative_base()
 

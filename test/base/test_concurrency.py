@@ -4,18 +4,18 @@ from multiprocessing import get_context
 import random
 import threading
 
-from pybatis import exc
-from pybatis import testing
-from pybatis.testing import async_test
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing import is_true
-from pybatis.testing.config import combinations
-from pybatis.util import await_
-from pybatis.util import greenlet_spawn
-from pybatis.util import queue
+from pbatis import exc
+from pbatis import testing
+from pbatis.testing import async_test
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing import is_true
+from pbatis.testing.config import combinations
+from pbatis.util import await_
+from pbatis.util import greenlet_spawn
+from pbatis.util import queue
 from ._concurrency_fixtures import greenlet_not_imported
 from ._concurrency_fixtures import greenlet_setup_in_ext
 from ._concurrency_fixtures import greenlet_setup_on_call

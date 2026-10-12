@@ -3,7 +3,7 @@
 Association Proxy
 =================
 
-.. module:: pybatis.ext.associationproxy
+.. module:: pbatis.ext.associationproxy
 
 ``associationproxy`` is used to create a read/write view of a
 target attribute across a relationship.  It essentially conceals
@@ -33,17 +33,17 @@ exception of an extra attribute added to the ``User`` class called
     from typing import Final
     from typing import List
 
-    from pybatis import Column
-    from pybatis import ForeignKey
-    from pybatis import Integer
-    from pybatis import String
-    from pybatis import Table
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
-    from pybatis.ext.associationproxy import association_proxy
-    from pybatis.ext.associationproxy import AssociationProxy
+    from pbatis import Column
+    from pbatis import ForeignKey
+    from pbatis import Integer
+    from pbatis import String
+    from pbatis import Table
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
+    from pbatis.ext.associationproxy import association_proxy
+    from pbatis.ext.associationproxy import AssociationProxy
 
 
     class Base(DeclarativeBase):
@@ -186,14 +186,14 @@ collection of ``User`` to the ``.keyword`` attribute present on each
     from typing import List
     from typing import Optional
 
-    from pybatis import ForeignKey
-    from pybatis import String
-    from pybatis.ext.associationproxy import association_proxy
-    from pybatis.ext.associationproxy import AssociationProxy
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis import String
+    from pbatis.ext.associationproxy import association_proxy
+    from pbatis.ext.associationproxy import AssociationProxy
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -320,15 +320,15 @@ when new elements are added to the dictionary::
     from __future__ import annotations
     from typing import Dict
 
-    from pybatis import ForeignKey
-    from pybatis import String
-    from pybatis.ext.associationproxy import association_proxy
-    from pybatis.ext.associationproxy import AssociationProxy
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
-    from pybatis.orm.collections import attribute_keyed_dict
+    from pbatis import ForeignKey
+    from pbatis import String
+    from pbatis.ext.associationproxy import association_proxy
+    from pbatis.ext.associationproxy import AssociationProxy
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
+    from pbatis.orm.collections import attribute_keyed_dict
 
 
     class Base(DeclarativeBase):
@@ -410,15 +410,15 @@ present on ``UserKeywordAssociation``::
 
     from __future__ import annotations
 
-    from pybatis import ForeignKey
-    from pybatis import String
-    from pybatis.ext.associationproxy import association_proxy
-    from pybatis.ext.associationproxy import AssociationProxy
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
-    from pybatis.orm.collections import attribute_keyed_dict
+    from pbatis import ForeignKey
+    from pbatis import String
+    from pbatis.ext.associationproxy import association_proxy
+    from pbatis.ext.associationproxy import AssociationProxy
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
+    from pbatis.orm.collections import attribute_keyed_dict
 
 
     class Base(DeclarativeBase):
@@ -497,7 +497,7 @@ One caveat with our example above is that because ``Keyword`` objects are create
 for each dictionary set operation, the example fails to maintain uniqueness for
 the ``Keyword`` objects on their string name, which is a typical requirement for
 a tagging scenario such as this one.  For this use case the recipe
-`UniqueObject <https://www.pybatis.org/trac/wiki/UsageRecipes/UniqueObject>`_, or
+`UniqueObject <https://www.pbatis.org/trac/wiki/UsageRecipes/UniqueObject>`_, or
 a comparable creational strategy, is
 recommended, which will apply a "lookup first, then create" strategy to the constructor
 of the ``Keyword`` class, so that an already existing ``Keyword`` is returned if the
@@ -524,11 +524,11 @@ that refers to a column, as well as an association proxy that refers
 to a related object, as in the example mapping below::
 
     from __future__ import annotations
-    from pybatis import Column, ForeignKey, Integer, String
-    from pybatis.ext.associationproxy import association_proxy, AssociationProxy
-    from pybatis.orm import DeclarativeBase, relationship
-    from pybatis.orm.collections import attribute_keyed_dict
-    from pybatis.orm.collections import Mapped
+    from pbatis import Column, ForeignKey, Integer, String
+    from pbatis.ext.associationproxy import association_proxy, AssociationProxy
+    from pbatis.orm import DeclarativeBase, relationship
+    from pbatis.orm.collections import attribute_keyed_dict
+    from pbatis.orm.collections import Mapped
 
 
     class Base(DeclarativeBase):
@@ -627,11 +627,11 @@ Cascading Scalar Deletes
 Given a mapping as::
 
     from __future__ import annotations
-    from pybatis import Column, ForeignKey, Integer, String
-    from pybatis.ext.associationproxy import association_proxy, AssociationProxy
-    from pybatis.orm import DeclarativeBase, relationship
-    from pybatis.orm.collections import attribute_keyed_dict
-    from pybatis.orm.collections import Mapped
+    from pbatis import Column, ForeignKey, Integer, String
+    from pbatis.ext.associationproxy import association_proxy, AssociationProxy
+    from pbatis.orm import DeclarativeBase, relationship
+    from pbatis.orm.collections import attribute_keyed_dict
+    from pbatis.orm.collections import Mapped
 
 
     class Base(DeclarativeBase):
@@ -694,14 +694,14 @@ object::
 
     from typing import List
 
-    from pybatis import ForeignKey
-    from pybatis import String
-    from pybatis.ext.associationproxy import association_proxy
-    from pybatis.ext.associationproxy import AssociationProxy
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis import String
+    from pbatis.ext.associationproxy import association_proxy
+    from pbatis.ext.associationproxy import AssociationProxy
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):

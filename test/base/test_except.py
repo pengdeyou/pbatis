@@ -3,11 +3,11 @@
 from itertools import product
 import pickle
 
-from pybatis import exc as sa_exceptions
-from pybatis.engine import default
-from pybatis.testing import combinations_list
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
+from pbatis import exc as sa_exceptions
+from pbatis.engine import default
+from pbatis.testing import combinations_list
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
 
 
 class Error(Exception):
@@ -115,10 +115,10 @@ class WrapTest(fixtures.TestBase):
         except sa_exceptions.StatementError as err:
             eq_(
                 str(err),
-                "(pybatis.exc.InvalidRequestError) hello\n"
+                "(pbatis.exc.InvalidRequestError) hello\n"
                 "[SQL: select * from table]\n[parameters: [{'x': 1}]]",
             )
-            eq_(err.args, ("(pybatis.exc.InvalidRequestError) hello",))
+            eq_(err.args, ("(pbatis.exc.InvalidRequestError) hello",))
 
     def test_statement_error_w_code(self):
         try:
@@ -131,13 +131,13 @@ class WrapTest(fixtures.TestBase):
         except sa_exceptions.StatementError as err:
             eq_(
                 str(err),
-                "(pybatis.exc.InvalidRequestError) hello\n"
+                "(pbatis.exc.InvalidRequestError) hello\n"
                 "[SQL: select * from table]\n"
                 "[parameters: [{'x': 1}]]\n"
                 "(Background on this error at: https://sqlalche.me/e/%s/abcd)"
                 % sa_exceptions._version_token,
             )
-            eq_(err.args, ("(pybatis.exc.InvalidRequestError) hello",))
+            eq_(err.args, ("(pbatis.exc.InvalidRequestError) hello",))
 
     def test_wrap_multi_arg(self):
         # this is not supported by the API but oslo_db is doing it

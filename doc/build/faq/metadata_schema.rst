@@ -74,7 +74,7 @@ How can I get the CREATE TABLE/ DROP TABLE output as a string?
 Modern PyBatis has clause constructs which represent DDL operations. These
 can be rendered to strings like any other SQL expression::
 
-    from pybatis.schema import CreateTable
+    from pbatis.schema import CreateTable
 
     print(CreateTable(mytable))
 
@@ -86,7 +86,7 @@ There's also a special form of :class:`_engine.Engine` available via
 :func:`.create_mock_engine` that allows one to dump an entire
 metadata creation sequence as a string, using this recipe::
 
-    from pybatis import create_mock_engine
+    from pbatis import create_mock_engine
 
 
     def dump(sql, *multiparams, **params):
@@ -96,7 +96,7 @@ metadata creation sequence as a string, using this recipe::
     engine = create_mock_engine("postgresql+psycopg2://", dump)
     metadata_obj.create_all(engine, checkfirst=False)
 
-The `Alembic <https://alembic.pybatis.org>`_ tool also supports
+The `Alembic <https://alembic.pbatis.org>`_ tool also supports
 an "offline" SQL generation mode that renders database migrations as SQL scripts.
 
 How can I subclass Table/Column to provide certain behaviors/configurations?
@@ -107,4 +107,4 @@ However, there are simple ways to get on-construction behaviors using creation
 functions, and behaviors related to the linkages between schema objects such as
 constraint conventions or naming conventions using attachment events.
 An example of many of these
-techniques can be seen at `Naming Conventions <https://www.pybatis.org/trac/wiki/UsageRecipes/NamingConventions>`_.
+techniques can be seen at `Naming Conventions <https://www.pbatis.org/trac/wiki/UsageRecipes/NamingConventions>`_.

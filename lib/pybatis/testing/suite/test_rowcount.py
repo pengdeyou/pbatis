@@ -6,17 +6,17 @@
 # the MIT License: https://www.opensource.org/licenses/mit-license.php
 # mypy: ignore-errors
 
-from pybatis import bindparam
-from pybatis import Column
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import text
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
+from pbatis import bindparam
+from pbatis import Column
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import text
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
 
 
 class RowCountTest(fixtures.TablesTest):

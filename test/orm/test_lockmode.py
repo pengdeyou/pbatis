@@ -1,12 +1,12 @@
-from pybatis import exc
-from pybatis import testing
-from pybatis.engine import default
-from pybatis.orm import joinedload
-from pybatis.orm import relationship
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing.fixtures import fixture_session
+from pbatis import exc
+from pbatis import testing
+from pbatis.engine import default
+from pbatis.orm import joinedload
+from pbatis.orm import relationship
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing.fixtures import fixture_session
 from test.orm import _fixtures
 
 
@@ -330,7 +330,7 @@ class CompileTest(_fixtures.FixtureTest, AssertsCompiledSQL):
         )
 
     def test_for_update_on_inner_w_joinedload_no_render_oracle(self):
-        from pybatis.dialects import oracle
+        from pbatis.dialects import oracle
 
         User = self.classes.User
         sess = fixture_session()

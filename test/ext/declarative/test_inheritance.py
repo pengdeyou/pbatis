@@ -1,31 +1,31 @@
-from pybatis import exc as sa_exc
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.ext.declarative import AbstractConcreteBase
-from pybatis.ext.declarative import ConcreteBase
-from pybatis.orm import clear_mappers
-from pybatis.orm import close_all_sessions
-from pybatis.orm import configure_mappers
-from pybatis.orm import declarative_base
-from pybatis.orm import declared_attr
-from pybatis.orm import exc as orm_exc
-from pybatis.orm import has_inherited_table
-from pybatis.orm import polymorphic_union
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.testing import assert_raises_message
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import mock
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.fixtures import RemoveORMEventsGlobally
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import exc as sa_exc
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.ext.declarative import AbstractConcreteBase
+from pbatis.ext.declarative import ConcreteBase
+from pbatis.orm import clear_mappers
+from pbatis.orm import close_all_sessions
+from pbatis.orm import configure_mappers
+from pbatis.orm import declarative_base
+from pbatis.orm import declared_attr
+from pbatis.orm import exc as orm_exc
+from pbatis.orm import has_inherited_table
+from pbatis.orm import polymorphic_union
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.testing import assert_raises_message
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import mock
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.fixtures import RemoveORMEventsGlobally
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 Base = None
 
@@ -220,7 +220,7 @@ class ConcreteInhTest(
             "Class test.ext.declarative.test_inheritance.Employee is a "
             "subclass of AbstractConcreteBase and has a mapping pending "
             "until all subclasses are defined. Call the "
-            r"pybatis.orm.configure_mappers\(\) function after all "
+            r"pbatis.orm.configure_mappers\(\) function after all "
             "subclasses have been defined to complete the "
             "mapping of this class.",
             Session().query,

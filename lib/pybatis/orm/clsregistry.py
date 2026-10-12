@@ -609,11 +609,11 @@ def _resolver(cls: Type[Any], prop: RelationshipProperty[Any]) -> Tuple[
     global _fallback_dict
 
     if _fallback_dict is None:
-        import pybatis
+        import pbatis
         from . import foreign
         from . import remote
 
-        _fallback_dict = util.immutabledict(pybatis.__dict__).union(
+        _fallback_dict = util.immutabledict(pbatis.__dict__).union(
             {"foreign": foreign, "remote": remote}
         )
 

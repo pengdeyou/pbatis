@@ -385,7 +385,7 @@ class CompositeProperty(
 
         self.descriptor = property(fget, fset, fdel)
 
-    @util.preload_module("pybatis.orm.properties")
+    @util.preload_module("pbatis.orm.properties")
     def declarative_scan(
         self,
         decl_scan: _DeclarativeMapperConfig,
@@ -484,8 +484,8 @@ class CompositeProperty(
                     lambda obj: obj.__composite_values__()
                 )
 
-    @util.preload_module("pybatis.orm.properties")
-    @util.preload_module("pybatis.orm.decl_base")
+    @util.preload_module("pbatis.orm.properties")
+    @util.preload_module("pbatis.orm.decl_base")
     def _setup_for_dataclass(
         self,
         decl_scan: _DeclarativeMapperConfig,
@@ -616,7 +616,7 @@ class CompositeProperty(
             context: _ORMCompileState,
             to_load: Optional[Sequence[str]],
         ) -> None:
-            # note this corresponds to pybatis.ext.mutable load_attrs()
+            # note this corresponds to pbatis.ext.mutable load_attrs()
 
             if not to_load or (
                 {self.key}.union(self._attribute_keys)
@@ -1148,7 +1148,7 @@ class SynonymProperty(DescriptorProperty[_T]):
 
         return self._attribute_options
 
-    @util.preload_module("pybatis.orm.properties")
+    @util.preload_module("pbatis.orm.properties")
     def set_parent(self, parent: Mapper[Any], init: bool) -> None:
         properties = util.preloaded.orm_properties
 

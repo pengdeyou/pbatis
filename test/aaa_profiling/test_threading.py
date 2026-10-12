@@ -2,17 +2,17 @@ import random
 import threading
 import time
 
-import pybatis as sa
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import scoped_session
-from pybatis.orm import sessionmaker
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import scoped_session
+from pbatis.orm import sessionmaker
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 NUM_THREADS = 10
 ITERATIONS = 10

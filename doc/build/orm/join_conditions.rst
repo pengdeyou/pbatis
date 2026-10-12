@@ -19,9 +19,9 @@ there are more than one foreign key path between two tables.
 Consider a ``Customer`` class that contains two foreign keys to an ``Address``
 class::
 
-    from pybatis import Integer, ForeignKey, String, Column
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import relationship
+    from pbatis import Integer, ForeignKey, String, Column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -52,7 +52,7 @@ The above mapping, when we attempt to use it, will produce the error:
 
 .. sourcecode:: text
 
-    pybatis.exc.AmbiguousForeignKeysError: Could not determine join
+    pbatis.exc.AmbiguousForeignKeysError: Could not determine join
     condition between parent/child tables on relationship
     Customer.billing_address - there are multiple foreign key
     paths linking the tables.  Specify the 'foreign_keys' argument,
@@ -127,9 +127,9 @@ as well as an ``Address`` class which stores a street address,  we
 create a relationship ``boston_addresses`` which will only
 load those ``Address`` objects which specify a city of "Boston"::
 
-    from pybatis import Integer, ForeignKey, String, Column
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import relationship
+    from pbatis import Integer, ForeignKey, String, Column
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -211,11 +211,11 @@ column to the ``ip_address`` column, which is a PostgreSQL type called ``INET``.
 We need to use :func:`.cast` in order to cast one side of the join to the
 type of the other::
 
-    from pybatis import cast, String, Column, Integer
-    from pybatis.orm import relationship
-    from pybatis.dialects.postgresql import INET
+    from pbatis import cast, String, Column, Integer
+    from pbatis.orm import relationship
+    from pbatis.dialects.postgresql import INET
 
-    from pybatis.orm import DeclarativeBase
+    from pbatis.orm import DeclarativeBase
 
 
     class Base(DeclarativeBase):
@@ -256,7 +256,7 @@ serve to mark exactly the column that is "foreign" or "remote" independent
 of whether that column is stated multiple times or within complex
 SQL expressions::
 
-    from pybatis.orm import foreign, remote
+    from pbatis.orm import foreign, remote
 
 
     class HostEntry(Base):
@@ -335,8 +335,8 @@ two expressions.  The below example illustrates this with the
 `Geoalchemy2 <https://geoalchemy-2.readthedocs.io/>`_ library::
 
     from geoalchemy2 import Geometry
-    from pybatis import Column, Integer, func
-    from pybatis.orm import relationship, foreign
+    from pbatis import Column, Integer, func
+    from pbatis.orm import relationship, foreign
 
 
     class Polygon(Base):
@@ -547,9 +547,9 @@ is when establishing a many-to-many relationship from a class to itself, as show
 
     from typing import List
 
-    from pybatis import Integer, ForeignKey, Column, Table
-    from pybatis.orm import DeclarativeBase, Mapped
-    from pybatis.orm import mapped_column, relationship
+    from pbatis import Integer, ForeignKey, Column, Table
+    from pbatis.orm import DeclarativeBase, Mapped
+    from pbatis.orm import mapped_column, relationship
 
 
     class Base(DeclarativeBase):
@@ -620,8 +620,8 @@ use the string name of the table as it is present in the :class:`_schema.MetaDat
 A classical mapping situation here is similar, where ``node_to_node`` can be joined
 to ``node.c.id``::
 
-    from pybatis import Integer, ForeignKey, String, Column, Table, MetaData
-    from pybatis.orm import relationship, registry
+    from pbatis import Integer, ForeignKey, String, Column, Table, MetaData
+    from pbatis.orm import relationship, registry
 
     metadata_obj = MetaData()
     mapper_registry = registry()
@@ -867,7 +867,7 @@ configure level event hook like :meth:`.MapperEvents.before_mapper_configured`
 may be used, which will invoke the configuration code only when all mappings
 are ready for configuration::
 
-    from pybatis import event
+    from pbatis import event
 
 
     class A(Base):
@@ -1042,7 +1042,7 @@ Building Query-Enabled Properties
 Very ambitious custom join conditions may fail to be directly persistable, and
 in some cases may not even load correctly. To remove the persistence part of
 the equation, use the flag :paramref:`_orm.relationship.viewonly` on the
-:func:`~pybatis.orm.relationship`, which establishes it as a read-only
+:func:`~pbatis.orm.relationship`, which establishes it as a read-only
 attribute (data written to the collection will be ignored on flush()).
 However, in extreme cases, consider using a regular Python property in
 conjunction with :class:`_query.Query` as follows:
@@ -1092,13 +1092,13 @@ To explore this scenario consider this mapping::
 
     import datetime
 
-    from pybatis import and_
-    from pybatis import ForeignKey
-    from pybatis import func
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis import and_
+    from pbatis import ForeignKey
+    from pbatis import func
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -1285,7 +1285,7 @@ technique**, where simpler architectures like ``@property`` or sticking to
 read-only use cases should be examined first.  In our simple example, this
 would be configured as::
 
-    from pybatis import event, inspect
+    from pbatis import event, inspect
 
 
     @event.listens_for(User.all_tasks, "append")

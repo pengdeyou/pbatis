@@ -8,12 +8,12 @@ within a coroutine.
 
 import asyncio
 
-from pybatis import Column
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import String
-from pybatis import Table
-from pybatis.ext.asyncio import create_async_engine
+from pbatis import Column
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import String
+from pbatis import Table
+from pbatis.ext.asyncio import create_async_engine
 
 meta = MetaData()
 
@@ -47,7 +47,7 @@ async def async_main():
 
     async with engine.connect() as conn:
         # the default result object is the
-        # pybatis.engine.Result object
+        # pbatis.engine.Result object
         result = await conn.execute(t1.select())
 
         # the results are buffered so no await call is necessary
@@ -56,7 +56,7 @@ async def async_main():
 
         # for a streaming result that buffers only segments of the
         # result at time, the AsyncConnection.stream() method is used.
-        # this returns a pybatis.ext.asyncio.AsyncResult object.
+        # this returns a pbatis.ext.asyncio.AsyncResult object.
         async_result = await conn.stream(t1.select())
 
         # this object supports async iteration and awaitable

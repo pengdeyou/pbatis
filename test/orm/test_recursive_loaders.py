@@ -1,22 +1,22 @@
 import logging.handlers
 
-import pybatis as sa
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import literal_column
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis.orm import immediateload
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+import pbatis as sa
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import literal_column
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis.orm import immediateload
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 from test.orm import _fixtures
 
 
@@ -261,14 +261,14 @@ class DeepRecursiveTest(_NodeTest, fixtures.MappedTest):
 
     @testing.fixture
     def capture_log(self, testing_engine):
-        existing_level = logging.getLogger("pybatis.engine").level
+        existing_level = logging.getLogger("pbatis.engine").level
 
         buf = logging.handlers.BufferingHandler(100)
-        logging.getLogger("pybatis.engine").addHandler(buf)
-        logging.getLogger("pybatis.engine").setLevel(logging.INFO)
+        logging.getLogger("pbatis.engine").addHandler(buf)
+        logging.getLogger("pbatis.engine").setLevel(logging.INFO)
         yield buf
-        logging.getLogger("pybatis.engine").setLevel(existing_level)
-        logging.getLogger("pybatis.engine").removeHandler(buf)
+        logging.getLogger("pbatis.engine").setLevel(existing_level)
+        logging.getLogger("pbatis.engine").removeHandler(buf)
 
     @testing.combinations(selectinload, immediateload, argnames="loader_fn")
     @testing.combinations(4, 9, 12, 25, 41, 55, argnames="depth")

@@ -4,83 +4,83 @@ import enum
 import pickle
 import re
 
-import pybatis as tsa
-from pybatis import ARRAY
-from pybatis import BigInteger
-from pybatis import bindparam
-from pybatis import BLANK_SCHEMA
-from pybatis import Boolean
-from pybatis import CheckConstraint
-from pybatis import Column
-from pybatis import column
-from pybatis import ColumnDefault
-from pybatis import Computed
-from pybatis import CreateTable
-from pybatis import CreateView
-from pybatis import desc
-from pybatis import DropTable
-from pybatis import Enum
-from pybatis import event
-from pybatis import exc
-from pybatis import Float
-from pybatis import ForeignKey
-from pybatis import ForeignKeyConstraint
-from pybatis import ForeignKeyTarget
-from pybatis import func
-from pybatis import Identity
-from pybatis import Index
-from pybatis import insert_sentinel
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import Numeric
-from pybatis import PrimaryKeyConstraint
-from pybatis import schema
-from pybatis import select
-from pybatis import Sequence
-from pybatis import String
-from pybatis import Table
-from pybatis import table
-from pybatis import testing
-from pybatis import text
-from pybatis import TypeDecorator
-from pybatis import types as sqltypes
-from pybatis import Unicode
-from pybatis import UniqueConstraint
-from pybatis.dialects import mysql
-from pybatis.dialects import postgresql
-from pybatis.dialects import sqlite
-from pybatis.engine import default
-from pybatis.ext.compiler import compiles
-from pybatis.ext.compiler import deregister
-from pybatis.schema import AddConstraint
-from pybatis.schema import CreateIndex
-from pybatis.schema import DefaultClause
-from pybatis.schema import DropIndex
-from pybatis.sql import naming
-from pybatis.sql import operators
-from pybatis.sql.base import _NONE_NAME
-from pybatis.sql.base import DialectKWArgConst
-from pybatis.sql.elements import literal_column
-from pybatis.sql.schema import _InsertSentinelColumnDefault
-from pybatis.sql.schema import RETAIN_SCHEMA
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import combinations
-from pybatis.testing import ComparesTables
-from pybatis.testing import emits_warning
-from pybatis.testing import eq_
-from pybatis.testing import eq_ignore_whitespace
-from pybatis.testing import expect_deprecated
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_false
-from pybatis.testing import is_not_
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing import Variation
+import pbatis as tsa
+from pbatis import ARRAY
+from pbatis import BigInteger
+from pbatis import bindparam
+from pbatis import BLANK_SCHEMA
+from pbatis import Boolean
+from pbatis import CheckConstraint
+from pbatis import Column
+from pbatis import column
+from pbatis import ColumnDefault
+from pbatis import Computed
+from pbatis import CreateTable
+from pbatis import CreateView
+from pbatis import desc
+from pbatis import DropTable
+from pbatis import Enum
+from pbatis import event
+from pbatis import exc
+from pbatis import Float
+from pbatis import ForeignKey
+from pbatis import ForeignKeyConstraint
+from pbatis import ForeignKeyTarget
+from pbatis import func
+from pbatis import Identity
+from pbatis import Index
+from pbatis import insert_sentinel
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import Numeric
+from pbatis import PrimaryKeyConstraint
+from pbatis import schema
+from pbatis import select
+from pbatis import Sequence
+from pbatis import String
+from pbatis import Table
+from pbatis import table
+from pbatis import testing
+from pbatis import text
+from pbatis import TypeDecorator
+from pbatis import types as sqltypes
+from pbatis import Unicode
+from pbatis import UniqueConstraint
+from pbatis.dialects import mysql
+from pbatis.dialects import postgresql
+from pbatis.dialects import sqlite
+from pbatis.engine import default
+from pbatis.ext.compiler import compiles
+from pbatis.ext.compiler import deregister
+from pbatis.schema import AddConstraint
+from pbatis.schema import CreateIndex
+from pbatis.schema import DefaultClause
+from pbatis.schema import DropIndex
+from pbatis.sql import naming
+from pbatis.sql import operators
+from pbatis.sql.base import _NONE_NAME
+from pbatis.sql.base import DialectKWArgConst
+from pbatis.sql.elements import literal_column
+from pbatis.sql.schema import _InsertSentinelColumnDefault
+from pbatis.sql.schema import RETAIN_SCHEMA
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import combinations
+from pbatis.testing import ComparesTables
+from pbatis.testing import emits_warning
+from pbatis.testing import eq_
+from pbatis.testing import eq_ignore_whitespace
+from pbatis.testing import expect_deprecated
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_false
+from pbatis.testing import is_not_
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing import Variation
 
 
 class MetaDataTest(fixtures.TestBase, ComparesTables):
@@ -1159,7 +1159,7 @@ class ToMetaDataTest(fixtures.TestBase, AssertsCompiledSQL, ComparesTables):
 
     @testing.fixture
     def copy_fixture(self, metadata):
-        from pybatis.testing.schema import Table
+        from pbatis.testing.schema import Table
 
         table = Table(
             "mytable",
@@ -2127,7 +2127,7 @@ class TableTest(fixtures.TestBase, AssertsCompiledSQL):
     @testing.requires.temporary_tables
     @testing.skip_if("mssql", "different col format")
     def test_prefixes(self):
-        from pybatis import Table
+        from pbatis import Table
 
         table1 = Table(
             "temporary_table_1",
@@ -3919,7 +3919,7 @@ class ConstraintTest(fixtures.TestBase):
         self._assert_index_col_x(t1, idx, columns=True)
 
     def test_column_associated_w_lowercase_table(self):
-        from pybatis import table
+        from pbatis import table
 
         c = Column("x", Integer)
         table("foo", c)
@@ -4949,9 +4949,9 @@ class ColumnDefinitionTest(AssertsCompiledSQL, fixtures.TestBase):
     def test_custom_subclass_proxy(self):
         """test proxy generation of a Column subclass, can be compiled."""
 
-        from pybatis.schema import Column
-        from pybatis.ext.compiler import compiles
-        from pybatis.sql import select
+        from pbatis.schema import Column
+        from pbatis.ext.compiler import compiles
+        from pbatis.sql import select
 
         class MyColumn(Column):
             def _constructor(self, name, type_, **kw):
@@ -4993,8 +4993,8 @@ class ColumnDefinitionTest(AssertsCompiledSQL, fixtures.TestBase):
         )
 
     def test_custom_subclass_proxy_typeerror(self):
-        from pybatis.schema import Column
-        from pybatis.sql import select
+        from pbatis.schema import Column
+        from pbatis.sql import select
 
         class MyColumn(Column):
             def __init__(self, type_, **kw):
@@ -5559,7 +5559,7 @@ class CatchAllEventsTest(fixtures.RemovesEvents, fixtures.TestBase):
 class DialectKWArgTest(fixtures.TestBase):
     @contextmanager
     def _fixture(self):
-        from pybatis.engine.default import DefaultDialect
+        from pbatis.engine.default import DefaultDialect
 
         class ParticipatingDialect(DefaultDialect):
             construct_arguments = [
@@ -5611,7 +5611,7 @@ class DialectKWArgTest(fixtures.TestBase):
             else:
                 raise exc.NoSuchModuleError("no dialect %r" % dialect_name)
 
-        with mock.patch("pybatis.dialects.registry.load", load):
+        with mock.patch("pbatis.dialects.registry.load", load):
             yield
 
     def teardown_test(self):
@@ -5663,7 +5663,7 @@ class DialectKWArgTest(fixtures.TestBase):
                 exc.ArgumentError,
                 "Argument 'participating_q_p_x' is not accepted by dialect "
                 "'participating' on behalf of "
-                "<class 'pybatis.sql.schema.Index'>",
+                "<class 'pbatis.sql.schema.Index'>",
                 Index,
                 "a",
                 "b",
@@ -5679,7 +5679,7 @@ class DialectKWArgTest(fixtures.TestBase):
                 exc.ArgumentError,
                 "Argument 'participating_q_p_x' is not accepted by dialect "
                 "'participating' on behalf of "
-                "<class 'pybatis.sql.schema.UniqueConstraint'>",
+                "<class 'pbatis.sql.schema.UniqueConstraint'>",
                 UniqueConstraint,
                 "a",
                 "b",
@@ -5785,7 +5785,7 @@ class DialectKWArgTest(fixtures.TestBase):
                 exc.ArgumentError,
                 "Argument 'participating_fake' is not accepted by "
                 "dialect 'participating' on behalf of "
-                "<class 'pybatis.sql.schema.ForeignKeyConstraint'>",
+                "<class 'pbatis.sql.schema.ForeignKeyConstraint'>",
                 Table,
                 "t",
                 m,
@@ -7070,7 +7070,7 @@ class NamingConventionTest(fixtures.TestBase, AssertsCompiledSQL):
 class CopyDialectOptionsTest(fixtures.TestBase):
     @contextmanager
     def _fixture(self):
-        from pybatis.engine.default import DefaultDialect
+        from pbatis.engine.default import DefaultDialect
 
         class CopyDialectOptionsTestDialect(DefaultDialect):
             construct_arguments = [
@@ -7087,7 +7087,7 @@ class CopyDialectOptionsTest(fixtures.TestBase):
             else:
                 raise exc.NoSuchModuleError("no dialect %r" % dialect_name)
 
-        with mock.patch("pybatis.dialects.registry.load", load):
+        with mock.patch("pbatis.dialects.registry.load", load):
             yield
 
     @classmethod

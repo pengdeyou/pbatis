@@ -1,25 +1,25 @@
 import logging.handlers
 import re
 
-import pybatis as tsa
-from pybatis import bindparam
-from pybatis import Column
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import or_
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis.sql import util as sql_util
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import eq_regex
-from pybatis.testing import fixtures
-from pybatis.testing import mock
-from pybatis.testing.util import lazy_gc
+import pbatis as tsa
+from pbatis import bindparam
+from pbatis import Column
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import or_
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis.sql import util as sql_util
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import eq_regex
+from pbatis.testing import fixtures
+from pbatis.testing import mock
+from pbatis.testing.util import lazy_gc
 
 
 def exec_sql(engine, sql, *args, **kwargs):
@@ -43,13 +43,13 @@ class LogParamsTest(fixtures.TestBase):
             "create table if not exists foo (data string)",
         )
         self.buf = logging.handlers.BufferingHandler(100)
-        for log in [logging.getLogger("pybatis.engine")]:
+        for log in [logging.getLogger("pbatis.engine")]:
             log.addHandler(self.buf)
 
     def teardown_test(self):
         self.eng = engines.testing_engine(options={"echo": True})
         exec_sql(self.eng, "drop table if exists foo")
-        for log in [logging.getLogger("pybatis.engine")]:
+        for log in [logging.getLogger("pbatis.engine")]:
             log.removeHandler(self.buf)
 
     def test_log_large_list_of_dict(self):
@@ -421,7 +421,7 @@ class LogParamsTest(fixtures.TestBase):
         with self.no_param_engine.connect() as conn:
             assert_raises_message(
                 tsa.exc.StatementError,
-                r"\(pybatis.exc.InvalidRequestError\) A value is required "
+                r"\(pbatis.exc.InvalidRequestError\) A value is required "
                 r"for bind parameter 'the_data_2'\n"
                 r"\[SQL: SELECT foo.data \nFROM foo \nWHERE "
                 r"foo.data = \? OR foo.data = \?\]\n"
@@ -518,29 +518,29 @@ class LogParamsTest(fixtures.TestBase):
 
 class PoolLoggingTest(fixtures.TestBase):
     def setup_test(self):
-        self.existing_level = logging.getLogger("pybatis.pool").level
+        self.existing_level = logging.getLogger("pbatis.pool").level
 
         self.buf = logging.handlers.BufferingHandler(100)
-        for log in [logging.getLogger("pybatis.pool")]:
+        for log in [logging.getLogger("pbatis.pool")]:
             log.addHandler(self.buf)
 
     def teardown_test(self):
-        for log in [logging.getLogger("pybatis.pool")]:
+        for log in [logging.getLogger("pbatis.pool")]:
             log.removeHandler(self.buf)
-        logging.getLogger("pybatis.pool").setLevel(self.existing_level)
+        logging.getLogger("pbatis.pool").setLevel(self.existing_level)
 
     def _queuepool_echo_fixture(self):
         return tsa.pool.QueuePool(creator=mock.Mock(), echo="debug")
 
     def _queuepool_logging_fixture(self):
-        logging.getLogger("pybatis.pool").setLevel(logging.DEBUG)
+        logging.getLogger("pbatis.pool").setLevel(logging.DEBUG)
         return tsa.pool.QueuePool(creator=mock.Mock())
 
     def _stpool_echo_fixture(self):
         return tsa.pool.SingletonThreadPool(creator=mock.Mock(), echo="debug")
 
     def _stpool_logging_fixture(self):
-        logging.getLogger("pybatis.pool").setLevel(logging.DEBUG)
+        logging.getLogger("pbatis.pool").setLevel(logging.DEBUG)
         return tsa.pool.SingletonThreadPool(creator=mock.Mock())
 
     def _test_queuepool(self, q, dispose=True):
@@ -617,8 +617,8 @@ class LoggingNameTest(fixtures.TestBase):
         assert self.buf.buffer
         for name in [b.name for b in self.buf.buffer]:
             assert name in (
-                "pybatis.engine.Engine.%s" % eng_name,
-                "pybatis.pool.impl.%s.%s"
+                "pbatis.engine.Engine.%s" % eng_name,
+                "pbatis.pool.impl.%s.%s"
                 % (eng.pool.__class__.__name__, pool_name),
             )
 
@@ -628,8 +628,8 @@ class LoggingNameTest(fixtures.TestBase):
         assert self.buf.buffer
         for name in [b.name for b in self.buf.buffer]:
             assert name in (
-                "pybatis.engine.Engine",
-                "pybatis.pool.impl.%s" % eng.pool.__class__.__name__,
+                "pbatis.engine.Engine",
+                "pbatis.pool.impl.%s" % eng.pool.__class__.__name__,
             )
 
     def _named_engine(self, **kw):
@@ -648,15 +648,15 @@ class LoggingNameTest(fixtures.TestBase):
     def setup_test(self):
         self.buf = logging.handlers.BufferingHandler(100)
         for log in [
-            logging.getLogger("pybatis.engine"),
-            logging.getLogger("pybatis.pool"),
+            logging.getLogger("pbatis.engine"),
+            logging.getLogger("pbatis.pool"),
         ]:
             log.addHandler(self.buf)
 
     def teardown_test(self):
         for log in [
-            logging.getLogger("pybatis.engine"),
-            logging.getLogger("pybatis.pool"),
+            logging.getLogger("pbatis.engine"),
+            logging.getLogger("pbatis.pool"),
         ]:
             log.removeHandler(self.buf)
 
@@ -709,7 +709,7 @@ class TransactionContextLoggingTest(fixtures.TestBase):
     def plain_assert_buf(self, plain_logging_engine):
         buf = logging.handlers.BufferingHandler(100)
         for log in [
-            logging.getLogger("pybatis.engine"),
+            logging.getLogger("pbatis.engine"),
         ]:
             log.addHandler(buf)
 
@@ -723,7 +723,7 @@ class TransactionContextLoggingTest(fixtures.TestBase):
 
         yield go
         for log in [
-            logging.getLogger("pybatis.engine"),
+            logging.getLogger("pbatis.engine"),
         ]:
             log.removeHandler(buf)
 
@@ -731,7 +731,7 @@ class TransactionContextLoggingTest(fixtures.TestBase):
     def assert_buf(self, logging_engine):
         buf = logging.handlers.BufferingHandler(100)
         for log in [
-            logging.getLogger("pybatis.engine"),
+            logging.getLogger("pbatis.engine"),
         ]:
             log.addHandler(buf)
 
@@ -745,7 +745,7 @@ class TransactionContextLoggingTest(fixtures.TestBase):
 
         yield go
         for log in [
-            logging.getLogger("pybatis.engine"),
+            logging.getLogger("pbatis.engine"),
         ]:
             log.removeHandler(buf)
 
@@ -767,7 +767,7 @@ class TransactionContextLoggingTest(fixtures.TestBase):
     def plain_logging_engine(self, testing_engine):
         # deliver an engine with logging using the plain logging API,
         # not the echo parameter
-        log = logging.getLogger("pybatis.engine")
+        log = logging.getLogger("pbatis.engine")
         existing_level = log.level
         log.setLevel(logging.DEBUG)
 
@@ -920,7 +920,7 @@ class TransactionContextLoggingTest(fixtures.TestBase):
 
     def _test_log_messages_have_correct_metadata(self, logging_engine):
         buf = logging.handlers.BufferingHandler(100)
-        log = logging.getLogger("pybatis.engine")
+        log = logging.getLogger("pbatis.engine")
         try:
             log.addHandler(buf)
 
@@ -953,13 +953,13 @@ class LoggingTokenTest(fixtures.TestBase):
     def setup_test(self):
         self.buf = logging.handlers.BufferingHandler(100)
         for log in [
-            logging.getLogger("pybatis.engine"),
+            logging.getLogger("pbatis.engine"),
         ]:
             log.addHandler(self.buf)
 
     def teardown_test(self):
         for log in [
-            logging.getLogger("pybatis.engine"),
+            logging.getLogger("pbatis.engine"),
         ]:
             log.removeHandler(self.buf)
 
@@ -1096,14 +1096,14 @@ class LoggingTokenTest(fixtures.TestBase):
 class EchoTest(fixtures.TestBase):
 
     def setup_test(self):
-        self.level = logging.getLogger("pybatis.engine").level
-        logging.getLogger("pybatis.engine").setLevel(logging.WARNING)
+        self.level = logging.getLogger("pbatis.engine").level
+        logging.getLogger("pbatis.engine").setLevel(logging.WARNING)
         self.buf = logging.handlers.BufferingHandler(100)
-        logging.getLogger("pybatis.engine").addHandler(self.buf)
+        logging.getLogger("pbatis.engine").addHandler(self.buf)
 
     def teardown_test(self):
-        logging.getLogger("pybatis.engine").removeHandler(self.buf)
-        logging.getLogger("pybatis.engine").setLevel(self.level)
+        logging.getLogger("pbatis.engine").removeHandler(self.buf)
+        logging.getLogger("pbatis.engine").setLevel(self.level)
 
     def _testing_engine(self):
         e = engines.testing_engine()

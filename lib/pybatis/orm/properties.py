@@ -245,7 +245,7 @@ class ColumnProperty(
             self not in self.parent._readonly_props
         )
 
-    @util.preload_module("pybatis.orm.state", "pybatis.orm.strategies")
+    @util.preload_module("pbatis.orm.state", "pbatis.orm.strategies")
     def _memoized_attr__deferred_column_loader(
         self,
     ) -> _InstallLoaderCallableProto[Any]:
@@ -257,7 +257,7 @@ class ColumnProperty(
             self.key,
         )
 
-    @util.preload_module("pybatis.orm.state", "pybatis.orm.strategies")
+    @util.preload_module("pbatis.orm.state", "pbatis.orm.strategies")
     def _memoized_attr__raise_column_loader(
         self,
     ) -> _InstallLoaderCallableProto[Any]:
@@ -750,7 +750,7 @@ class MappedColumn(
             originating_module,
         )
 
-    @util.preload_module("pybatis.orm.decl_base")
+    @util.preload_module("pbatis.orm.decl_base")
     def declarative_scan_for_composite(
         self,
         decl_scan: _DeclarativeMapperConfig,

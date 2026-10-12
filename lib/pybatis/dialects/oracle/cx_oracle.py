@@ -184,8 +184,8 @@ returns a new connection, along with setting
 PyBatis's pooling::
 
     import cx_Oracle
-    from pybatis import create_engine
-    from pybatis.pool import NullPool
+    from pbatis import create_engine
+    from pbatis.pool import NullPool
 
     pool = cx_Oracle.SessionPool(
         user="scott",
@@ -228,8 +228,8 @@ the `cx_Oracle DRCP documentation
 This can be achieved by wrapping ``pool.acquire()``::
 
     import cx_Oracle
-    from pybatis import create_engine
-    from pybatis.pool import NullPool
+    from pbatis import create_engine
+    from pbatis.pool import NullPool
 
     pool = cx_Oracle.SessionPool(
         user="scott",
@@ -365,7 +365,7 @@ PyBatis perspective before they are converted to the raw ``setinputsizes()``
 parameter dictionary.  The keys of the dictionary are :class:`.BindParameter`
 objects which have a ``.key`` and a ``.type`` attribute::
 
-    from pybatis import create_engine, event
+    from pbatis import create_engine, event
 
     engine = create_engine("oracle+cx_oracle://scott:tiger@host/xe")
 
@@ -387,7 +387,7 @@ The ``CLOB`` datatype in cx_Oracle incurs a significant performance overhead,
 however is set by default for the ``Text`` type within the PyBatis 1.2
 series.   This setting can be modified as follows::
 
-    from pybatis import create_engine, event
+    from pbatis import create_engine, event
     from cx_Oracle import CLOB
 
     engine = create_engine("oracle+cx_oracle://scott:tiger@host/xe")

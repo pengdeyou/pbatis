@@ -2,55 +2,55 @@ import itertools
 from operator import itemgetter
 import re
 
-import pybatis as sa
-from pybatis import BigInteger
-from pybatis import Column
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import ForeignKeyConstraint
-from pybatis import Identity
-from pybatis import Index
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import join
-from pybatis import MetaData
-from pybatis import PrimaryKeyConstraint
-from pybatis import Sequence
-from pybatis import SmallInteger
-from pybatis import String
-from pybatis import Table
-from pybatis import testing
-from pybatis import Text
-from pybatis import text
-from pybatis import UniqueConstraint
-from pybatis.dialects.postgresql import ARRAY
-from pybatis.dialects.postgresql import base as postgresql
-from pybatis.dialects.postgresql import DOMAIN
-from pybatis.dialects.postgresql import ExcludeConstraint
-from pybatis.dialects.postgresql import INET
-from pybatis.dialects.postgresql import INTEGER
-from pybatis.dialects.postgresql import INTERVAL
-from pybatis.dialects.postgresql import pg_catalog
-from pybatis.dialects.postgresql import TSRANGE
-from pybatis.engine import ObjectKind
-from pybatis.engine import ObjectScope
-from pybatis.schema import CreateIndex
-from pybatis.sql import ddl as sa_ddl
-from pybatis.sql.schema import CheckConstraint
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import config
-from pybatis.testing import fixtures
-from pybatis.testing import mock
-from pybatis.testing.assertions import assert_warns
-from pybatis.testing.assertions import AssertsExecutionResults
-from pybatis.testing.assertions import ComparesIndexes
-from pybatis.testing.assertions import eq_
-from pybatis.testing.assertions import expect_raises
-from pybatis.testing.assertions import expect_warnings
-from pybatis.testing.assertions import is_
-from pybatis.testing.assertions import is_false
-from pybatis.testing.assertions import is_true
-from pybatis.types import NullType
+import pbatis as sa
+from pbatis import BigInteger
+from pbatis import Column
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import ForeignKeyConstraint
+from pbatis import Identity
+from pbatis import Index
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import join
+from pbatis import MetaData
+from pbatis import PrimaryKeyConstraint
+from pbatis import Sequence
+from pbatis import SmallInteger
+from pbatis import String
+from pbatis import Table
+from pbatis import testing
+from pbatis import Text
+from pbatis import text
+from pbatis import UniqueConstraint
+from pbatis.dialects.postgresql import ARRAY
+from pbatis.dialects.postgresql import base as postgresql
+from pbatis.dialects.postgresql import DOMAIN
+from pbatis.dialects.postgresql import ExcludeConstraint
+from pbatis.dialects.postgresql import INET
+from pbatis.dialects.postgresql import INTEGER
+from pbatis.dialects.postgresql import INTERVAL
+from pbatis.dialects.postgresql import pg_catalog
+from pbatis.dialects.postgresql import TSRANGE
+from pbatis.engine import ObjectKind
+from pbatis.engine import ObjectScope
+from pbatis.schema import CreateIndex
+from pbatis.sql import ddl as sa_ddl
+from pbatis.sql.schema import CheckConstraint
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import config
+from pbatis.testing import fixtures
+from pbatis.testing import mock
+from pbatis.testing.assertions import assert_warns
+from pbatis.testing.assertions import AssertsExecutionResults
+from pbatis.testing.assertions import ComparesIndexes
+from pbatis.testing.assertions import eq_
+from pbatis.testing.assertions import expect_raises
+from pbatis.testing.assertions import expect_warnings
+from pbatis.testing.assertions import is_
+from pbatis.testing.assertions import is_false
+from pbatis.testing.assertions import is_true
+from pbatis.types import NullType
 
 
 class ReflectionFixtures:
@@ -86,7 +86,7 @@ class ForeignTableReflectionTest(
 
     @classmethod
     def define_tables(cls, metadata):
-        from pybatis.testing import config
+        from pbatis.testing import config
 
         dblink = config.file_config.get(
             "sqla_testing", "postgres_test_db_link"
@@ -872,7 +872,7 @@ class DomainReflectionTest(fixtures.TestBase, AssertsExecutionResults):
         ), "Expected reflected column to be nullable."
 
     def test_unknown_types(self, connection, testtable):
-        from pybatis.dialects.postgresql import base
+        from pbatis.dialects.postgresql import base
 
         ischema_names = base.PGDialect.ischema_names
         base.PGDialect.ischema_names = {}

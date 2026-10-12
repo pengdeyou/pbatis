@@ -12,10 +12,10 @@ it without rediscovering the rationale.
 | 项 | 状态 |
 |---|---|
 | 名称 | PyBatis |
-| 包名 | `pybatis` |
+| 包名 | `pbatis` |
 | 版本起点 | 1.0.0 (2026-10-12)，独立版本号，不再跟随上游 |
 | 协议 | MIT |
-| 远程仓库 | https://gitee.com/pybatis/pybatis-plus |
+| 远程仓库 | https://gitee.com/pbatis/PBatis |
 | 维护者 | pengdeyou <82176754@qq.com> |
 
 **继承**：1.0.0 的所有可运行代码来自 fork 自上游 ORM 2.x 工具包，仅品牌重命名，未做逻辑修改。
@@ -34,9 +34,9 @@ it without rediscovering the rationale.
 
 | 模块 | 改造方向 |
 |---|---|
-| `lib/pybatis/ext/asyncio/` | asyncio 深度优化、错误上下文穿透、metrics、原生 async 路径 |
-| `lib/pybatis/util/typing.py` | 类型系统增强 |
-| `lib/pybatis/testing/` | PyBatis 专属测试夹具 |
+| `lib/pbatis/ext/asyncio/` | asyncio 深度优化、错误上下文穿透、metrics、原生 async 路径 |
+| `lib/pbatis/util/typing.py` | 类型系统增强 |
+| `lib/pbatis/testing/` | PyBatis 专属测试夹具 |
 
 每个 Tier A 模块头部须标注 `# PyBatis-owned module (since v1.0.0)`。
 
@@ -46,8 +46,8 @@ it without rediscovering the rationale.
 
 | 模块 | 增强方向 |
 |---|---|
-| `lib/pybatis/dialects/postgresql/` | JSONB、pgvector、向量检索深度优化 |
-| `lib/pybatis/engine/pool.py` | 自适应连接池、熔断 |
+| `lib/pbatis/dialects/postgresql/` | JSONB、pgvector、向量检索深度优化 |
+| `lib/pbatis/engine/pool.py` | 自适应连接池、熔断 |
 
 ### Tier C — 保持同步
 
@@ -55,9 +55,9 @@ it without rediscovering the rationale.
 
 | 模块 | 备注 |
 |---|---|
-| `lib/pybatis/sql/compiler.py` | SQL 编译核心，复杂度高 |
-| `lib/pybatis/dialects/{mysql,oracle,mssql,sqlite}/` | 多数据库支持 |
-| `lib/pybatis/orm/decl_api.py` | 声明式 API 稳定 |
+| `lib/pbatis/sql/compiler.py` | SQL 编译核心，复杂度高 |
+| `lib/pbatis/dialects/{mysql,oracle,mssql,sqlite}/` | 多数据库支持 |
+| `lib/pbatis/orm/decl_api.py` | 声明式 API 稳定 |
 
 ---
 
@@ -88,9 +88,9 @@ PyBatis 沿用了上游基于 greenlet 的 asyncio 适配方案（用 sync API �
 
 ### 优化方向
 
-PyBatis 在 `lib/pybatis/ext/asyncio/_greenlet_helpers.py`（Tier A）下提供：
+PyBatis 在 `lib/pbatis/ext/asyncio/_greenlet_helpers.py`（Tier A）下提供：
 
-- **`async_context_preserving_spawn`**：在异常上附 `__pybatis_async_task__` 属性，让调试时知道是哪个 async task 触发的
+- **`async_context_preserving_spawn`**：在异常上附 `__pbatis_async_task__` 属性，让调试时知道是哪个 async task 触发的
 - **`batch_in_greenlet`**：将多个 sync 调用合并到一次 greenlet context switch，减少开销
 - **`GreenletMetrics`**：进程级 spawn 计数器，用于性能 profiling
 
@@ -102,7 +102,7 @@ PyBatis 在 `lib/pybatis/ext/asyncio/_greenlet_helpers.py`（Tier A）下提供�
 
 ## 5. 公共 API 表面（Curated `__all__`）
 
-`lib/pybatis/__init__.py` 的 `__all__` 列出**策划过的公开 API**。`from pybatis import *` 只会导入这些符号。
+`lib/pbatis/__init__.py` 的 `__all__` 列出**策划过的公开 API**。`from pbatis import *` 只会导入这些符号。
 
 | 类别 | 数量 | 代表 |
 |---|---|---|
@@ -143,7 +143,7 @@ PyBatis 在 `lib/pybatis/ext/asyncio/_greenlet_helpers.py`（Tier A）下提供�
 
 ### WorkBuddy sandbox 注意
 
-`test/conftest.py` 顶部有 sandbox safe-delete 适配 monkey-patch（`_pybatis_safe_remove`）。在生产环境运行测试时设 `PYBATIS_TEST_NO_SAFE_DELETE=1` 关闭。
+`test/conftest.py` 顶部有 sandbox safe-delete 适配 monkey-patch（`_pbatis_safe_remove`）。在生产环境运行测试时设 `PBATIS_TEST_NO_SAFE_DELETE=1` 关闭。
 
 ---
 

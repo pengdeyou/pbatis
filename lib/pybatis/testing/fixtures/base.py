@@ -14,7 +14,7 @@ from collections.abc import Sequence
 import logging
 import logging.handlers
 
-import pybatis as sa
+import pbatis as sa
 from .. import assertions
 from .. import config
 from ..assertions import eq_
@@ -389,7 +389,7 @@ class TestBase:
         in a buffer.
 
         """
-        log = logging.getLogger("pybatis.engine")
+        log = logging.getLogger("pbatis.engine")
         existing_level = log.level
 
         buf = logging.handlers.BufferingHandler(100)

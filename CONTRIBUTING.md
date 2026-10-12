@@ -33,8 +33,8 @@ conventions.
 ## 4. 开发环境
 
 ```bash
-git clone https://gitee.com/pybatis/pybatis-plus
-cd pybatis
+git clone https://gitee.com/pbatis/PBatis
+cd pbatis
 pip install -e ".[tests-sqlite,asyncio]"
 ```
 
@@ -54,7 +54,7 @@ pip install -e ".[tests-sqlite,asyncio]"
 `test/conftest.py` 顶部有 sandbox safe-delete 适配 monkey-patch。生产 CI / Linux 环境运行时设：
 
 ```bash
-export PYBATIS_TEST_NO_SAFE_DELETE=1
+export PBATIS_TEST_NO_SAFE_DELETE=1
 pytest ...
 ```
 
@@ -86,5 +86,5 @@ pytest ...
 | 项 | 值 |
 |---|---|
 | 维护者 | pengdeyou <82176754@qq.com> |
-| Issue | https://gitee.com/pybatis/pybatis-plus/issues |
-| 远程 | https://gitee.com/pybatis/pybatis-plus |
+| Issue | https://gitee.com/pbatis/PBatis/issues |
+| 远程 | https://gitee.com/pbatis/PBatis |

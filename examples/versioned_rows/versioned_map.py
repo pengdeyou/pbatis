@@ -28,22 +28,22 @@ those additional values.
 
 """
 
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import event
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import String
-from pybatis.ext.associationproxy import association_proxy
-from pybatis.ext.declarative import declarative_base
-from pybatis.orm import attributes
-from pybatis.orm import backref
-from pybatis.orm import make_transient
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
-from pybatis.orm import validates
-from pybatis.orm.collections import attribute_keyed_dict
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import event
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import String
+from pbatis.ext.associationproxy import association_proxy
+from pbatis.ext.declarative import declarative_base
+from pbatis.orm import attributes
+from pbatis.orm import backref
+from pbatis.orm import make_transient
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
+from pbatis.orm import validates
+from pbatis.orm.collections import attribute_keyed_dict
 
 
 @event.listens_for(Session, "before_flush")

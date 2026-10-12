@@ -31,7 +31,7 @@ This dialect should normally be used only with the
 :func:`_asyncio.create_async_engine` engine creation function; connection
 styles are otherwise equivalent to those documented in the pyodbc section::
 
-    from pybatis.ext.asyncio import create_async_engine
+    from pbatis.ext.asyncio import create_async_engine
 
     engine = create_async_engine(
         "mssql+aioodbc://scott:tiger@mssql2017:1433/test?"

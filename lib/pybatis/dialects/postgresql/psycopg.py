@@ -28,7 +28,7 @@ selected depending on how the engine is created:
 * calling :func:`_sa.create_engine` with ``postgresql+psycopg://...`` will
   automatically select the sync version, e.g.::
 
-    from pybatis import create_engine
+    from pbatis import create_engine
 
     sync_engine = create_engine(
         "postgresql+psycopg://scott:tiger@localhost/test"
@@ -38,7 +38,7 @@ selected depending on how the engine is created:
   ``postgresql+psycopg://...`` will automatically select the async version,
   e.g.::
 
-    from pybatis.ext.asyncio import create_async_engine
+    from pbatis.ext.asyncio import create_async_engine
 
     asyncio_engine = create_async_engine(
         "postgresql+psycopg://scott:tiger@localhost/test"
@@ -47,7 +47,7 @@ selected depending on how the engine is created:
 The asyncio version of the dialect may also be specified explicitly using the
 ``psycopg_async`` suffix, as::
 
-    from pybatis.ext.asyncio import create_async_engine
+    from pbatis.ext.asyncio import create_async_engine
 
     asyncio_engine = create_async_engine(
         "postgresql+psycopg_async://scott:tiger@localhost/test"
@@ -73,8 +73,8 @@ Here is an example that uses the sync version of the pool, using
 ``psycopg_pool >= 3.3`` that introduces support for ``close_returns=True``::
 
     import psycopg_pool
-    from pybatis import create_engine
-    from pybatis.pool import NullPool
+    from pbatis import create_engine
+    from pbatis.pool import NullPool
 
     # Create a psycopg_pool connection pool
     my_pool = psycopg_pool.ConnectionPool(
@@ -93,8 +93,8 @@ Here is an example that uses the sync version of the pool, using
 Similarly an the async example::
 
     import psycopg_pool
-    from pybatis.ext.asyncio import create_async_engine
-    from pybatis.pool import NullPool
+    from pbatis.ext.asyncio import create_async_engine
+    from pbatis.pool import NullPool
 
 
     async def define_engine():
@@ -131,7 +131,7 @@ connection pooling::
     the Psycopg 3 documentation for ``psycopg_pool.ConnectionPool``.
 
     `Example for older version of psycopg_pool
-    <https://gitee.com/pybatis/pybatis-plus/discussions/12522#discussioncomment-13024666>`_ -
+    <https://gitee.com/pbatis/PBatis/discussions/12522#discussioncomment-13024666>`_ -
     An example about using the ``psycopg_pool<3.3`` that did not have the
     ``close_returns``` parameter.
 
@@ -201,7 +201,7 @@ if TYPE_CHECKING:
 
     from psycopg import AsyncConnection
 
-logger = logging.getLogger("pybatis.dialects.postgresql")
+logger = logging.getLogger("pbatis.dialects.postgresql")
 
 
 class _PGString(sqltypes.String):
@@ -629,7 +629,7 @@ class AsyncAdapt_psycopg_cursor(AsyncAdapt_dbapi_cursor):
         else:
             result = await self._cursor.execute(operation, parameters)
 
-        # pybatis result is not async, so need to pull all rows here
+        # pbatis result is not async, so need to pull all rows here
         # (assuming not a server side cursor)
         res = self._cursor.pgresult
 

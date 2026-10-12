@@ -3,31 +3,31 @@ from __future__ import annotations
 import re
 import uuid
 
-from pybatis import Computed
-from pybatis import delete
-from pybatis import exc
-from pybatis import FetchedValue
-from pybatis import ForeignKey
-from pybatis import insert
-from pybatis import Integer
-from pybatis import literal
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import update
-from pybatis.engine.interfaces import CacheStats
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import Computed
+from pbatis import delete
+from pbatis import exc
+from pbatis import FetchedValue
+from pbatis import ForeignKey
+from pbatis import insert
+from pbatis import Integer
+from pbatis import literal
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import update
+from pbatis.engine.interfaces import CacheStats
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class LoadFromReturningTest(fixtures.MappedTest):
@@ -406,7 +406,7 @@ class PGIssue11849Test(fixtures.DeclarativeMappedTest):
     @classmethod
     def setup_classes(cls):
 
-        from pybatis.dialects.postgresql import JSONB
+        from pbatis.dialects.postgresql import JSONB
 
         Base = cls.DeclarativeBasic
 

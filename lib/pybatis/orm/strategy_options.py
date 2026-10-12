@@ -141,8 +141,8 @@ class _AbstractLoad(traversals.GenerativeOnTraversal, LoaderOption):
                 util.warn_deprecated(
                     "Passing a string name for the 'alias' argument to "
                     "'contains_eager()` is deprecated, and will not work in a "
-                    "future release.  Please use a pybatis.alias() or "
-                    "pybatis.orm.aliased() construct.",
+                    "future release.  Please use a pbatis.alias() or "
+                    "pbatis.orm.aliased() construct.",
                     version="1.4",
                 )
                 coerced_alias = alias
@@ -514,7 +514,7 @@ class _AbstractLoad(traversals.GenerativeOnTraversal, LoaderOption):
         """Indicate that the given attribute should raise an error if accessed.
 
         A relationship attribute configured with :func:`_orm.raiseload` will
-        raise an :exc:`~pybatis.exc.InvalidRequestError` upon access. The
+        raise an :exc:`~pbatis.exc.InvalidRequestError` upon access. The
         typical way this is useful is when an application is attempting to
         ensure that all relationship attributes that are accessed in a
         particular context would have been already loaded via eager loading.
@@ -596,7 +596,7 @@ class _AbstractLoad(traversals.GenerativeOnTraversal, LoaderOption):
 
         e.g.::
 
-            from pybatis.orm import defer
+            from pbatis.orm import defer
 
             session.query(MyClass).options(
                 defer(MyClass.attribute_one), defer(MyClass.attribute_two)

@@ -20,7 +20,7 @@ entities entering or leaving the collection.  Two decorator approaches are
 provided.  One is a bundle of generic decorators that map function arguments
 and return values to events::
 
-  from pybatis.orm.collections import collection
+  from pbatis.orm.collections import collection
 
 
   class MyClass:

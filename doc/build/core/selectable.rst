@@ -12,7 +12,7 @@ attribute, which is a namespace of all the columns contained within the FROM
 clause (these elements are themselves :class:`_expression.ColumnElement`
 subclasses).
 
-.. currentmodule:: pybatis.sql.expression
+.. currentmodule:: pbatis.sql.expression
 
 .. _selectable_foundational_constructors:
 

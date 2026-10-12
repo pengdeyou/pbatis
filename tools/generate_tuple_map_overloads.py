@@ -29,7 +29,7 @@ import sys
 from tempfile import NamedTemporaryFile
 import textwrap
 
-from pybatis.util.tool_support import code_writer_cmd
+from pbatis.util.tool_support import code_writer_cmd
 
 is_posix = os.name == "posix"
 
@@ -151,11 +151,11 @@ def main(cmd: code_writer_cmd) -> None:
 
 
 entries = [
-    ("pybatis.sql._selectable_constructors", 1),
-    ("pybatis.orm.session", 1),
-    ("pybatis.orm.query", 1),
-    ("pybatis.sql.selectable", 1),
-    ("pybatis.sql.dml", 3),
+    ("pbatis.sql._selectable_constructors", 1),
+    ("pbatis.orm.session", 1),
+    ("pbatis.orm.query", 1),
+    ("pbatis.sql.selectable", 1),
+    ("pbatis.sql.dml", 3),
 ]
 
 if __name__ == "__main__":

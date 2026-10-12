@@ -2,15 +2,15 @@ from typing import Any
 from typing import assert_type
 from typing import List
 
-from pybatis import create_engine
-from pybatis import inspect
-from pybatis.engine.reflection import Inspector
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import DeclarativeBaseNoMeta
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import Mapper
-from pybatis.orm.state import InstanceState
+from pbatis import create_engine
+from pbatis import inspect
+from pbatis.engine.reflection import Inspector
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import DeclarativeBaseNoMeta
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import Mapper
+from pbatis.orm.state import InstanceState
 
 
 class Base(DeclarativeBase):

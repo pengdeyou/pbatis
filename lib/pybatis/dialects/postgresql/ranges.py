@@ -688,8 +688,8 @@ class MultiRange(List[Range[_T]]):
     the proper multi-range SQL type depending on the single range values.
     This is useful when operating on literal multi-ranges::
 
-        import pybatis as sa
-        from pybatis.dialects.postgresql import MultiRange, Range
+        import pbatis as sa
+        from pbatis.dialects.postgresql import MultiRange, Range
 
         value = literal(MultiRange([Range(2, 4)]))
 

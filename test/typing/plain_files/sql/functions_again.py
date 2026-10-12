@@ -1,22 +1,22 @@
 from typing import Any
 from typing import assert_type
 
-from pybatis import column
-from pybatis import func
-from pybatis import Function
-from pybatis import Integer
-from pybatis import Select
-from pybatis import select
-from pybatis.ext.hybrid import hybrid_property
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.sql.expression import FunctionFilter
-from pybatis.sql.expression import Over
-from pybatis.sql.expression import WithinGroup
-from pybatis.sql.functions import coalesce
-from pybatis.sql.functions import max as functions_max
-from pybatis.sql.selectable import TableValuedAlias
+from pbatis import column
+from pbatis import func
+from pbatis import Function
+from pbatis import Integer
+from pbatis import Select
+from pbatis import select
+from pbatis.ext.hybrid import hybrid_property
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.sql.expression import FunctionFilter
+from pbatis.sql.expression import Over
+from pbatis.sql.expression import WithinGroup
+from pbatis.sql.functions import coalesce
+from pbatis.sql.functions import max as functions_max
+from pbatis.sql.selectable import TableValuedAlias
 
 
 class Base(DeclarativeBase):

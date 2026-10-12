@@ -5,107 +5,107 @@ import operator
 import os
 import uuid
 
-import pybatis as sa
-from pybatis import and_
-from pybatis import ARRAY
-from pybatis import BigInteger
-from pybatis import bindparam
-from pybatis import BLOB
-from pybatis import BOOLEAN
-from pybatis import Boolean
-from pybatis import cast
-from pybatis import CHAR
-from pybatis import CLOB
-from pybatis import collate
-from pybatis import DATE
-from pybatis import Date
-from pybatis import DATETIME
-from pybatis import DateTime
-from pybatis import DECIMAL
-from pybatis import dialects
-from pybatis import distinct
-from pybatis import Double
-from pybatis import Enum
-from pybatis import exc
-from pybatis import FLOAT
-from pybatis import Float
-from pybatis import func
-from pybatis import inspection
-from pybatis import INTEGER
-from pybatis import Integer
-from pybatis import Interval
-from pybatis import JSON
-from pybatis import LargeBinary
-from pybatis import literal
-from pybatis import MetaData
-from pybatis import NCHAR
-from pybatis import NUMERIC
-from pybatis import Numeric
-from pybatis import NVARCHAR
-from pybatis import PickleType
-from pybatis import REAL
-from pybatis import select
-from pybatis import SMALLINT
-from pybatis import SmallInteger
-from pybatis import String
-from pybatis import testing
-from pybatis import Text
-from pybatis import text
-from pybatis import TIME
-from pybatis import Time
-from pybatis import TIMESTAMP
-from pybatis import type_coerce
-from pybatis import TypeDecorator
-from pybatis import types
-from pybatis import Unicode
-from pybatis import util
-from pybatis import VARBINARY
-from pybatis import VARCHAR
-import pybatis.dialects.mysql as mysql
-import pybatis.dialects.oracle as oracle
-import pybatis.dialects.postgresql as pg
-from pybatis.engine import default
-from pybatis.engine import interfaces
-from pybatis.schema import AddConstraint
-from pybatis.schema import CheckConstraint
-from pybatis.sql import column
-from pybatis.sql import compiler
-from pybatis.sql import ddl
-from pybatis.sql import elements
-from pybatis.sql import null
-from pybatis.sql import operators
-from pybatis.sql import sqltypes
-from pybatis.sql import table
-from pybatis.sql import type_api
-from pybatis.sql import visitors
-from pybatis.sql.compiler import TypeCompiler
-from pybatis.sql.sqltypes import TypeEngine
-from pybatis.testing import assert_raises
-from pybatis.testing import assert_raises_message
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import AssertsExecutionResults
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import is_not
-from pybatis.testing import is_true
-from pybatis.testing import mock
-from pybatis.testing import pickleable
-from pybatis.testing import unpickle_in_subprocess
-from pybatis.testing.assertions import expect_raises_message
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import pep435_enum
-from pybatis.testing.schema import Table
-from pybatis.testing.util import picklers
-from pybatis.types import UserDefinedType
-from pybatis.util import GenericRepr
+import pbatis as sa
+from pbatis import and_
+from pbatis import ARRAY
+from pbatis import BigInteger
+from pbatis import bindparam
+from pbatis import BLOB
+from pbatis import BOOLEAN
+from pbatis import Boolean
+from pbatis import cast
+from pbatis import CHAR
+from pbatis import CLOB
+from pbatis import collate
+from pbatis import DATE
+from pbatis import Date
+from pbatis import DATETIME
+from pbatis import DateTime
+from pbatis import DECIMAL
+from pbatis import dialects
+from pbatis import distinct
+from pbatis import Double
+from pbatis import Enum
+from pbatis import exc
+from pbatis import FLOAT
+from pbatis import Float
+from pbatis import func
+from pbatis import inspection
+from pbatis import INTEGER
+from pbatis import Integer
+from pbatis import Interval
+from pbatis import JSON
+from pbatis import LargeBinary
+from pbatis import literal
+from pbatis import MetaData
+from pbatis import NCHAR
+from pbatis import NUMERIC
+from pbatis import Numeric
+from pbatis import NVARCHAR
+from pbatis import PickleType
+from pbatis import REAL
+from pbatis import select
+from pbatis import SMALLINT
+from pbatis import SmallInteger
+from pbatis import String
+from pbatis import testing
+from pbatis import Text
+from pbatis import text
+from pbatis import TIME
+from pbatis import Time
+from pbatis import TIMESTAMP
+from pbatis import type_coerce
+from pbatis import TypeDecorator
+from pbatis import types
+from pbatis import Unicode
+from pbatis import util
+from pbatis import VARBINARY
+from pbatis import VARCHAR
+import pbatis.dialects.mysql as mysql
+import pbatis.dialects.oracle as oracle
+import pbatis.dialects.postgresql as pg
+from pbatis.engine import default
+from pbatis.engine import interfaces
+from pbatis.schema import AddConstraint
+from pbatis.schema import CheckConstraint
+from pbatis.sql import column
+from pbatis.sql import compiler
+from pbatis.sql import ddl
+from pbatis.sql import elements
+from pbatis.sql import null
+from pbatis.sql import operators
+from pbatis.sql import sqltypes
+from pbatis.sql import table
+from pbatis.sql import type_api
+from pbatis.sql import visitors
+from pbatis.sql.compiler import TypeCompiler
+from pbatis.sql.sqltypes import TypeEngine
+from pbatis.testing import assert_raises
+from pbatis.testing import assert_raises_message
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import AssertsExecutionResults
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import is_not
+from pbatis.testing import is_true
+from pbatis.testing import mock
+from pbatis.testing import pickleable
+from pbatis.testing import unpickle_in_subprocess
+from pbatis.testing.assertions import expect_raises_message
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import pep435_enum
+from pbatis.testing.schema import Table
+from pbatis.testing.util import picklers
+from pbatis.types import UserDefinedType
+from pbatis.util import GenericRepr
 
 
 def _all_dialect_modules():
     return [
-        importlib.import_module("pybatis.dialects.%s" % d)
+        importlib.import_module("pbatis.dialects.%s" % d)
         for d in dialects.__all__
         if not d.startswith("_")
     ]
@@ -120,7 +120,7 @@ def _dialect_family(module_name):
     name, or None if the module is not part of a specific dialect.
 
     """
-    prefix = "pybatis.dialects."
+    prefix = "pbatis.dialects."
     if module_name.startswith(prefix):
         return module_name[len(prefix) :].split(".")[0]
     return None
@@ -141,7 +141,7 @@ def _all_dialect_impls():
                 submod = getattr(dialect_mod, attr)
                 if (
                     hasattr(submod, "__name__")
-                    and submod.__name__.startswith("pybatis.dialects.")
+                    and submod.__name__.startswith("pbatis.dialects.")
                     and hasattr(submod, "dialect")
                 ):
                     dialect_cls = submod.dialect
@@ -205,7 +205,7 @@ def _all_types_w_their_dialect(omit_special_types=False):
 def _all_types_w_all_dialect_impls(omit_special_types=False):
     """Yield each type with every applicable dialect implementation.
 
-    Core types (defined in ``pybatis.sql.sqltypes``) are paired with
+    Core types (defined in ``pbatis.sql.sqltypes``) are paired with
     :class:`.DefaultDialect` plus every dialect implementation (asyncpg,
     psycopg2, pymssql, cx_oracle, etc.).
 
@@ -346,7 +346,7 @@ class AdaptTest(fixtures.TestBase):
                 if (
                     subcl is not typ
                     and typ is not TypeDecorator
-                    and "pybatis" in subcl.__module__
+                    and "pbatis" in subcl.__module__
                 ):
                     yield "%s.%s" % (
                         subcl.__module__,
@@ -593,7 +593,7 @@ class TypeAffinityTest(fixtures.TestBase):
         eq_(t1._compare_type_affinity(t2), comp, "%s %s" % (t1, t2))
 
     def test_decorator_doesnt_cache(self):
-        from pybatis.dialects import postgresql
+        from pbatis.dialects import postgresql
 
         class MyType(TypeDecorator):
             impl = CHAR
@@ -755,7 +755,7 @@ class PickleTypesTest(fixtures.TestBase):
 
         eq_(
             (fn.__module__, fn.__qualname__),
-            ("pybatis.sql.type_api", "TypeDecorator._reduce_td_comparator"),
+            ("pbatis.sql.type_api", "TypeDecorator._reduce_td_comparator"),
         )
         is_(impl, col.type.impl_instance)
         is_(expr, col)
@@ -804,7 +804,7 @@ class PickleTypesTest(fixtures.TestBase):
         Table("foo", meta, column_type)
 
         code = (
-            "import pybatis; import pickle; import sys; "
+            "import pbatis; import pickle; import sys; "
             "pickle.load(open(sys.argv[1], 'rb'))"
         )
         for target in column_type, meta:
@@ -2896,7 +2896,7 @@ class EnumTest(AssertsCompiledSQL, fixtures.TablesTest):
         )
 
     def test_adapt(self):
-        from pybatis.dialects.postgresql import ENUM
+        from pbatis.dialects.postgresql import ENUM
 
         e1 = Enum("one", "two", "three", native_enum=False)
 
@@ -2938,7 +2938,7 @@ class EnumTest(AssertsCompiledSQL, fixtures.TablesTest):
 
     @testing.combinations(True, False, argnames="native_enum")
     def test_adapt_length(self, native_enum):
-        from pybatis.dialects.postgresql import ENUM
+        from pbatis.dialects.postgresql import ENUM
 
         e1 = Enum("one", "two", "three", length=50, native_enum=native_enum)
 
@@ -4023,7 +4023,7 @@ class ExpressionTest(
         is_(expr.right.type, my_datetime_variant)
 
     def test_bind_typing(self):
-        from pybatis.sql import column
+        from pbatis.sql import column
 
         class MyFoobarType(types.UserDefinedType):
             pass
@@ -4287,7 +4287,7 @@ class CompileTest(fixtures.TestBase, AssertsCompiledSQL):
         self.assert_compile(types.DECIMAL(2, 4), "DECIMAL(2, 4)")
 
     def test_kwarg_legacy_typecompiler(self):
-        from pybatis.sql import compiler
+        from pbatis.sql import compiler
 
         class SomeTypeCompiler(compiler.GenericTypeCompiler):
             # transparently decorated w/ kw decorator

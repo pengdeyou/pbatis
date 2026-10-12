@@ -40,7 +40,7 @@ Enabling / Disabling C Extension builds is only via environment variable
 ------------------------------------------------------------------------
 
 The C Extensions build by default during install as long as it is possible.
-To disable C extension builds, the ``DISABLE_PYBATIS_CEXT`` environment
+To disable C extension builds, the ``DISABLE_PBATIS_CEXT`` environment
 variable was made available as of PyBatis 0.8.6 / 0.9.4.  The previous
 approach of using the ``--without-cextensions`` argument has been removed,
 as it relies on deprecated features of setuptools.
@@ -265,7 +265,7 @@ string value::
 
     >>> some_user = User()
     >>> q = s.query(User).filter(User.name == some_user)
-    pybatis.exc.ArgumentError: Object <__main__.User object at 0x103167e90> is not legal as a SQL literal value
+    pbatis.exc.ArgumentError: Object <__main__.User object at 0x103167e90> is not legal as a SQL literal value
 
 The exception is now immediate when the comparison is made between
 ``User.name == some_user``.  Previously, a comparison like the above
@@ -435,9 +435,9 @@ rollback occurs; if a strong reference to this object remains into the next
 transaction, the fact that this object was not inserted and should be
 removed would be lost, and the flush would incorrectly raise an error::
 
-    from pybatis import Column, create_engine
-    from pybatis.orm import Session
-    from pybatis.ext.declarative import declarative_base
+    from pbatis import Column, create_engine
+    from pbatis.orm import Session
+    from pbatis.ext.declarative import declarative_base
 
     Base = declarative_base()
 
@@ -525,9 +525,9 @@ base table, and not the subclass table, allowing configured ON DELETE CASCADE
 to take place for the configured foreign keys.  This is configured using
 the :paramref:`.orm.mapper.passive_deletes` option::
 
-    from pybatis import Column, Integer, String, ForeignKey, create_engine
-    from pybatis.orm import Session
-    from pybatis.ext.declarative import declarative_base
+    from pbatis import Column, Integer, String, ForeignKey, create_engine
+    from pbatis.orm import Session
+    from pbatis.ext.declarative import declarative_base
 
     Base = declarative_base()
 
@@ -710,7 +710,7 @@ With the change, the expression returned by ``A.some_name`` is wrapped inside
 of its own ``QueryableAttribute`` wrapper::
 
     >>> A.some_name
-    <pybatis.orm.attributes.hybrid_propertyProxy object at 0x7fde03888230>
+    <pbatis.orm.attributes.hybrid_propertyProxy object at 0x7fde03888230>
 
 A lot of testing went into making sure this wrapper works correctly, including
 for elaborate schemes like that of the
@@ -724,7 +724,7 @@ expression.  That is, accessing ``A.some_name.info`` now returns the same
 dictionary that you'd get from ``inspect(A).all_orm_descriptors['some_name'].info``::
 
     >>> A.some_name.info["foo"] = "bar"
-    >>> from pybatis import inspect
+    >>> from pbatis import inspect
     >>> inspect(A).all_orm_descriptors["some_name"].info
     {'foo': 'bar'}
 
@@ -1052,21 +1052,21 @@ when a non-eagerly-loaded attribute is accessed for read.  The two variants
 test for either a lazy load of any variety, including those that would
 only return None or retrieve from the identity map::
 
-    >>> from pybatis.orm import raiseload
+    >>> from pbatis.orm import raiseload
     >>> a1 = s.query(A).options(raiseload(A.some_b)).first()
     >>> a1.some_b
     Traceback (most recent call last):
     ...
-    pybatis.exc.InvalidRequestError: 'A.some_b' is not available due to lazy='raise'
+    pbatis.exc.InvalidRequestError: 'A.some_b' is not available due to lazy='raise'
 
 Or a lazy load only where SQL would be emitted::
 
-    >>> from pybatis.orm import raiseload
+    >>> from pbatis.orm import raiseload
     >>> a1 = s.query(A).options(raiseload(A.some_b, sql_only=True)).first()
     >>> a1.some_b
     Traceback (most recent call last):
     ...
-    pybatis.exc.InvalidRequestError: 'A.bs' is not available due to lazy='raise_on_sql'
+    pbatis.exc.InvalidRequestError: 'A.bs' is not available due to lazy='raise_on_sql'
 
 :ticket:`3512`
 
@@ -1175,7 +1175,7 @@ statement:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import table, column, select, literal, exists
+    >>> from pbatis import table, column, select, literal, exists
     >>> orders = table(
     ...     "orders",
     ...     column("region"),
@@ -1227,7 +1227,7 @@ RANGE and ROWS expressions for window functions:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import func
+    >>> from pbatis import func
 
     >>> print(func.row_number().over(order_by="x", range_=(-5, 10)))
     {printsql}row_number() OVER (ORDER BY x RANGE BETWEEN :param_1 PRECEDING AND :param_2 FOLLOWING){stop}
@@ -1262,7 +1262,7 @@ selectable, e.g. lateral correlation:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import table, column, select, true
+    >>> from pbatis import table, column, select, true
     >>> people = table("people", column("people_id"), column("age"), column("name"))
     >>> books = table("books", column("book_id"), column("owner_id"))
     >>> subq = (
@@ -1296,7 +1296,7 @@ The SQL standard TABLESAMPLE can be rendered using the
 :meth:`_expression.FromClause.tablesample` method, which returns a :class:`_expression.TableSample`
 construct similar to an alias::
 
-    from pybatis import func
+    from pbatis import func
 
     selectable = people.tablesample(func.bernoulli(1), name="alias", seed=func.random())
     stmt = select([selectable.c.people_id])
@@ -1444,7 +1444,7 @@ which on SQLite works for NULL unlike other backends:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.dialects import sqlite
+    >>> from pbatis.dialects import sqlite
     >>> print(column("x").is_distinct_from(None).compile(dialect=sqlite.dialect()))
     {printsql}x IS NOT NULL{stop}
 
@@ -1493,7 +1493,7 @@ that's needed now is the same ordering of columns within the textual SQL
 and the column arguments passed to :meth:`_expression.TextClause.columns`::
 
 
-    from pybatis import text
+    from pbatis import text
 
     stmt = text(
         "SELECT users.id, addresses.id, users.id, "
@@ -1588,7 +1588,7 @@ and return values are the actual enumerated objects, not the
 string/integer/etc values::
 
     import enum
-    from pybatis import Table, MetaData, Column, Enum, create_engine
+    from pbatis import Table, MetaData, Column, Enum, create_engine
 
 
     class MyEnum(enum.Enum):
@@ -1624,7 +1624,7 @@ The :class:`.RowProxy` object now accommodates single negative integer indexes
 like a regular Python sequence, both in the pure Python and C-extension
 version.  Previously, negative values would only work in slices::
 
-    >>> from pybatis import create_engine
+    >>> from pbatis import create_engine
     >>> e = create_engine("sqlite://")
     >>> row = e.execute("select 1, 2, 3").first()
     >>> row[-1], row[-2], row[1], row[-2:2]
@@ -1642,7 +1642,7 @@ in-Python validation of input values when the :paramref:`.Enum.validate_strings`
 flag is used (1.1.0b2)::
 
 
-    >>> from pybatis import Table, MetaData, Column, Enum, create_engine
+    >>> from pbatis import Table, MetaData, Column, Enum, create_engine
     >>> t = Table(
     ...     "data",
     ...     MetaData(),
@@ -1653,7 +1653,7 @@ flag is used (1.1.0b2)::
     >>> e.execute(t.insert(), {"value": "four"})
     Traceback (most recent call last):
       ...
-    pybatis.exc.StatementError: (exceptions.LookupError)
+    pbatis.exc.StatementError: (exceptions.LookupError)
     "four" is not among the defined enum values
     [SQL: u'INSERT INTO data (value) VALUES (?)']
     [parameters: [{'value': 'four'}]]
@@ -1717,21 +1717,21 @@ A large value present as a bound parameter for a SQL statement, as well as a
 large value present in a result row, will now be truncated during display
 within logging, exception reporting, as well as ``repr()`` of the row itself::
 
-    >>> from pybatis import create_engine
+    >>> from pbatis import create_engine
     >>> import random
     >>> e = create_engine("sqlite://", echo="debug")
     >>> some_value = "".join(chr(random.randint(52, 85)) for i in range(5000))
     >>> row = e.execute("select ?", [some_value]).first()
     ... # (lines are wrapped for clarity) ...
-    2016-02-17 13:23:03,027 INFO pybatis.engine.base.Engine select ?
-    2016-02-17 13:23:03,027 INFO pybatis.engine.base.Engine
+    2016-02-17 13:23:03,027 INFO pbatis.engine.base.Engine select ?
+    2016-02-17 13:23:03,027 INFO pbatis.engine.base.Engine
     ('E6@?>9HPOJB<<BHR:@=TS:5ILU=;JLM<4?B9<S48PTNG9>:=TSTLA;9K;9FPM4M8M@;NM6GU
     LUAEBT9QGHNHTHR5EP75@OER4?SKC;D:TFUMD:M>;C6U:JLM6R67GEK<A6@S@C@J7>4=4:P
     GJ7HQ6 ... (4702 characters truncated) ... J6IK546AJMB4N6S9L;;9AKI;=RJP
     HDSSOTNBUEEC9@Q:RCL:I@5?FO<9K>KJAGAO@E6@A7JI8O:J7B69T6<8;F:S;4BEIJS9HM
     K:;5OLPM@JR;R:J6<SOTTT=>Q>7T@I::OTDC:CC<=NGP6C>BC8N',)
-    2016-02-17 13:23:03,027 DEBUG pybatis.engine.base.Engine Col ('?',)
-    2016-02-17 13:23:03,027 DEBUG pybatis.engine.base.Engine
+    2016-02-17 13:23:03,027 DEBUG pbatis.engine.base.Engine Col ('?',)
+    2016-02-17 13:23:03,027 DEBUG pbatis.engine.base.Engine
     Row (u'E6@?>9HPOJB<<BHR:@=TS:5ILU=;JLM<4?B9<S48PTNG9>:=TSTLA;9K;9FPM4M8M@;
     NM6GULUAEBT9QGHNHTHR5EP75@OER4?SKC;D:TFUMD:M>;C6U:JLM6R67GEK<A6@S@C@J7
     >4=4:PGJ7HQ ... (4703 characters truncated) ... J6IK546AJMB4N6S9L;;9AKI;=
@@ -1754,7 +1754,7 @@ JSON support added to Core
 --------------------------
 
 As MySQL now has a JSON datatype in addition to the PostgreSQL JSON datatype,
-the core now gains a :class:`pybatis.types.JSON` datatype that is the basis
+the core now gains a :class:`pbatis.types.JSON` datatype that is the basis
 for both of these.  Using this type allows access to the "getitem" operator
 as well as the "getpath" operator in a way that is agnostic across PostgreSQL
 and MySQL.
@@ -1861,8 +1861,8 @@ should receive a SQL NULL or JSON ``"null"`` value, the constant
 JSON ``"null"``, regardless of what :paramref:`.types.JSON.none_as_null` is set
 to::
 
-    from pybatis import null
-    from pybatis.dialects.postgresql import JSON
+    from pbatis import null
+    from pbatis.dialects.postgresql import JSON
 
     obj1 = MyObject(json_value=null())  # will *always* insert SQL NULL
     obj2 = MyObject(json_value=JSON.NULL)  # will *always* insert JSON string "null"
@@ -1906,7 +1906,7 @@ standalone operator functions :func:`_expression.any_` and
 of the traditional SQL way, allowing a right-side expression form such
 as::
 
-    from pybatis import any_, all_
+    from pbatis import any_, all_
 
     select([mytable]).where(12 == any_(mytable.c.data[5]))
 
@@ -1922,7 +1922,7 @@ databases is limited.  On the PostgreSQL backend, the two operators
 **only accept subquery values**.  On MySQL, one can use an expression
 such as::
 
-    from pybatis import any_, all_
+    from pbatis import any_, all_
 
     subq = select([mytable.c.value])
     select([mytable]).where(12 > any_(subq))
@@ -1938,14 +1938,14 @@ With the new :class:`_types.ARRAY` type we can also implement a pre-typed
 function for the ``array_agg()`` SQL function that returns an array,
 which is now available using :class:`_functions.array_agg`::
 
-    from pybatis import func
+    from pbatis import func
 
     stmt = select([func.array_agg(table.c.value)])
 
 A PostgreSQL element for an aggregate ORDER BY is also added via
 :class:`_postgresql.aggregate_order_by`::
 
-    from pybatis.dialects.postgresql import aggregate_order_by
+    from pbatis.dialects.postgresql import aggregate_order_by
 
     expr = func.array_agg(aggregate_order_by(table.c.a, table.c.b.desc()))
     stmt = select([expr])
@@ -1959,7 +1959,7 @@ Producing:
 The PG dialect itself also provides an :func:`_postgresql.array_agg` wrapper to
 ensure the :class:`_postgresql.ARRAY` type::
 
-    from pybatis.dialects.postgresql import array_agg
+    from pbatis.dialects.postgresql import array_agg
 
     stmt = select([array_agg(table.c.value).contains("foo")])
 
@@ -1968,7 +1968,7 @@ Additionally, functions like ``percentile_cont()``, ``percentile_disc()``,
 ``WITHIN GROUP (ORDER BY <expr>)`` are now available via the
 :meth:`.FunctionElement.within_group` modifier::
 
-    from pybatis import func
+    from pbatis import func
 
     stmt = select(
         [
@@ -2069,7 +2069,7 @@ datatypes:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import table, column
+    >>> from pbatis import table, column
     t>>> t = table('x', column('a'), column('b'))
     >>> print(t.insert().returning(t.c.a, t.c.b))
     {printsql}INSERT INTO x (a, b) VALUES (:a, :b) RETURNING x.a, x.b
@@ -2318,7 +2318,7 @@ Will raise:
 
 .. sourcecode:: text
 
-    pybatis.exc.InvalidRequestError: A validation function for mapped attribute 'data'
+    pbatis.exc.InvalidRequestError: A validation function for mapped attribute 'data'
     on mapper Mapper|A|a already exists.
 
 :ticket:`3776`
@@ -2386,8 +2386,8 @@ passed through the literal quoting system:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.schema import MetaData, Table, Column, CreateTable
-    >>> from pybatis.types import String
+    >>> from pbatis.schema import MetaData, Table, Column, CreateTable
+    >>> from pbatis.types import String
     >>> t = Table("t", MetaData(), Column("x", String(), server_default="hi ' there"))
     >>> print(CreateTable(t))
     {printsql}CREATE TABLE t (
@@ -2471,12 +2471,12 @@ Support for INSERT..ON CONFLICT (DO UPDATE | DO NOTHING)
 
 The ``ON CONFLICT`` clause of ``INSERT`` added to PostgreSQL as of
 version 9.5 is now supported using a PostgreSQL-specific version of the
-:class:`_expression.Insert` object, via :func:`pybatis.dialects.postgresql.dml.insert`.
+:class:`_expression.Insert` object, via :func:`pbatis.dialects.postgresql.dml.insert`.
 This :class:`_expression.Insert` subclass adds two new methods :meth:`_expression.Insert.on_conflict_do_update`
 and :meth:`_expression.Insert.on_conflict_do_nothing` which implement the full syntax
 supported by PostgreSQL 9.5 in this area::
 
-    from pybatis.dialects.postgresql import insert
+    from pbatis.dialects.postgresql import insert
 
     insert_stmt = insert(my_table).values(id="some_id", data="some data to insert")
 
@@ -2657,7 +2657,7 @@ collection.
 The new argument :paramref:`.PGInspector.get_view_names.include`
 allows specification of which sub-types of views should be returned::
 
-    from pybatis import inspect
+    from pbatis import inspect
 
     insp = inspect(engine)
 
@@ -2689,9 +2689,9 @@ The `PyGreSQL <https://pypi.org/project/PyGreSQL>`_ DBAPI is now supported.
 The "postgres" module is removed
 --------------------------------
 
-The ``pybatis.dialects.postgres`` module, long deprecated, is
+The ``pbatis.dialects.postgres`` module, long deprecated, is
 removed; this has emitted a warning for many years and projects
-should be calling upon ``pybatis.dialects.postgresql``.
+should be calling upon ``pbatis.dialects.postgresql``.
 Engine URLs of the form ``postgres://`` will still continue to function,
 however.
 
@@ -2949,14 +2949,14 @@ When reflecting a type such as :class:`.String`, :class:`_expression.TextClause`
 which includes a length, an "un-lengthed" type under SQL Server would
 copy the "length" parameter as the value ``"max"``::
 
-    >>> from pybatis import create_engine, inspect
+    >>> from pbatis import create_engine, inspect
     >>> engine = create_engine("mssql+pyodbc://scott:tiger@ms_2008", echo=True)
     >>> engine.execute("create table s (x varchar(max), y varbinary(max))")
     >>> insp = inspect(engine)
     >>> for col in insp.get_columns("s"):
     ...     print(col["type"].__class__, col["type"].length)
-    <class 'pybatis.sql.sqltypes.VARCHAR'> max
-    <class 'pybatis.dialects.mssql.base.VARBINARY'> max
+    <class 'pbatis.sql.sqltypes.VARCHAR'> max
+    <class 'pbatis.dialects.mssql.base.VARBINARY'> max
 
 The "length" parameter in the base types is expected to be an integer value
 or None only; None indicates unbounded length which the SQL Server dialect
@@ -2965,8 +2965,8 @@ out as None, so that the type objects work in non-SQL Server contexts::
 
     >>> for col in insp.get_columns("s"):
     ...     print(col["type"].__class__, col["type"].length)
-    <class 'pybatis.sql.sqltypes.VARCHAR'> None
-    <class 'pybatis.dialects.mssql.base.VARBINARY'> None
+    <class 'pbatis.sql.sqltypes.VARCHAR'> None
+    <class 'pbatis.dialects.mssql.base.VARBINARY'> None
 
 Applications which may have been relying on a direct comparison of the "length"
 value to the string "max" should consider the value of ``None`` to mean

@@ -1,5 +1,5 @@
 """Illustrates customized class instrumentation, using
-the :mod:`pybatis.ext.instrumentation` extension package.
+the :mod:`pbatis.ext.instrumentation` extension package.
 
 In this example, mapped classes are modified to
 store their state in a dictionary attached to an attribute
@@ -10,21 +10,21 @@ descriptors with a user-defined system.
 
 """
 
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import Table
-from pybatis import Text
-from pybatis.ext.instrumentation import InstrumentationManager
-from pybatis.orm import registry as _reg
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm.attributes import del_attribute
-from pybatis.orm.attributes import get_attribute
-from pybatis.orm.attributes import set_attribute
-from pybatis.orm.instrumentation import is_instrumented
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import Table
+from pbatis import Text
+from pbatis.ext.instrumentation import InstrumentationManager
+from pbatis.orm import registry as _reg
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm.attributes import del_attribute
+from pbatis.orm.attributes import get_attribute
+from pbatis.orm.attributes import set_attribute
+from pbatis.orm.instrumentation import is_instrumented
 
 registry = _reg()
 

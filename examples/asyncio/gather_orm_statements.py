@@ -19,13 +19,13 @@ traditional approach.
 import asyncio
 import random
 
-from pybatis.ext.asyncio import async_sessionmaker
-from pybatis.ext.asyncio import create_async_engine
-from pybatis.future import select
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import merge_frozen_result
+from pbatis.ext.asyncio import async_sessionmaker
+from pbatis.ext.asyncio import create_async_engine
+from pbatis.future import select
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import merge_frozen_result
 
 
 class Base(DeclarativeBase):

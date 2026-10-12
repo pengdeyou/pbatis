@@ -2345,7 +2345,7 @@ class SQLCompiler(Compiled):
 
         return expanded_state
 
-    @util.preload_module("pybatis.engine.cursor")
+    @util.preload_module("pbatis.engine.cursor")
     def _create_result_map(self):
         """utility method used for unit tests only."""
         cursor = util.preloaded.engine_cursor
@@ -2362,7 +2362,7 @@ class SQLCompiler(Compiled):
         return getter
 
     @util.memoized_property
-    @util.preload_module("pybatis.engine.result")
+    @util.preload_module("pbatis.engine.result")
     def _inserted_primary_key_from_lastrowid_getter(self):
         result = util.preloaded.engine_result
 
@@ -2446,7 +2446,7 @@ class SQLCompiler(Compiled):
         return get
 
     @util.memoized_property
-    @util.preload_module("pybatis.engine.result")
+    @util.preload_module("pbatis.engine.result")
     def _inserted_primary_key_from_returning_getter(self):
         result = util.preloaded.engine_result
 
@@ -7031,7 +7031,7 @@ class StrSQLCompiler(SQLCompiler):
     def _fallback_column_name(self, column):
         return "<name unknown>"
 
-    @util.preload_module("pybatis.engine.url")
+    @util.preload_module("pbatis.engine.url")
     def visit_unsupported_compilation(self, element, err, **kw):
         if element.stringify_dialect != "default":
             url = util.preloaded.engine_url
@@ -8324,7 +8324,7 @@ class IdentifierPreparer:
             ident = self.quote_identifier(ident)
         return ident
 
-    @util.preload_module("pybatis.sql.naming")
+    @util.preload_module("pbatis.sql.naming")
     def format_constraint(
         self, constraint: Union[Constraint, Index], _alembic_quote: bool = True
     ) -> Optional[str]:

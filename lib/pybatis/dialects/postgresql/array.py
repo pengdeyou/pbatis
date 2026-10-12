@@ -95,9 +95,9 @@ class array(expression.ExpressionClauseList[_T]):
 
     This is used to produce ARRAY literals in SQL expressions, e.g.::
 
-        from pybatis.dialects.postgresql import array
-        from pybatis.dialects import postgresql
-        from pybatis import select, func
+        from pbatis.dialects.postgresql import array
+        from pbatis.dialects import postgresql
+        from pbatis import select, func
 
         stmt = select(array([1, 2]) + array([3, 4, 5]))
 
@@ -258,7 +258,7 @@ class ARRAY(sqltypes.ARRAY[_T]):
     number of dimensions is recommended if the type is to be used for more
     than one dimension::
 
-        from pybatis.dialects import postgresql
+        from pbatis.dialects import postgresql
 
         mytable = Table(
             "mytable",
@@ -294,11 +294,11 @@ class ARRAY(sqltypes.ARRAY[_T]):
 
         The :class:`_postgresql.ARRAY` type, when used with the PyBatis ORM,
         does not detect in-place mutations to the array. In order to detect
-        these, the :mod:`pybatis.ext.mutable` extension must be used, using
+        these, the :mod:`pbatis.ext.mutable` extension must be used, using
         the :class:`.MutableList` class::
 
-            from pybatis.dialects.postgresql import ARRAY
-            from pybatis.ext.mutable import MutableList
+            from pbatis.dialects.postgresql import ARRAY
+            from pbatis.ext.mutable import MutableList
 
 
             class SomeOrmClass(Base):

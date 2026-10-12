@@ -296,12 +296,12 @@ driven in order to support this new feature.
 Declarative is now integrated into the ORM with new features
 -------------------------------------------------------------
 
-After ten years or so of popularity, the ``pybatis.ext.declarative``
-package is now integrated into the ``pybatis.orm`` namespace, with the
+After ten years or so of popularity, the ``pbatis.ext.declarative``
+package is now integrated into the ``pbatis.orm`` namespace, with the
 exception of the declarative "extension" classes which remain as Declarative
 extensions.
 
-The new classes added to ``pybatis.orm`` include:
+The new classes added to ``pbatis.orm`` include:
 
 * :class:`_orm.registry` - a new class that supersedes the role of the
   "declarative base" class, serving as a registry of mapped classes which
@@ -314,16 +314,16 @@ The new classes added to ``pybatis.orm`` include:
   by the :meth:`_orm.registry.generate_base` method which can be invoked
   from a :class:`_orm.registry` directly.   The :func:`_orm.declarative_base`
   function creates this registry automatically so there is no impact on
-  existing code.    The ``pybatis.ext.declarative.declarative_base`` name
+  existing code.    The ``pbatis.ext.declarative.declarative_base`` name
   is still present, emitting a 2.0 deprecation warning when
   :ref:`2.0 deprecations mode <deprecation_20_mode>` is enabled.
 
 * :func:`_orm.declared_attr` - the same "declared attr" function call now
-  part of ``pybatis.orm``.  The ``pybatis.ext.declarative.declared_attr``
+  part of ``pbatis.orm``.  The ``pbatis.ext.declarative.declared_attr``
   name is still present, emitting a 2.0 deprecation warning when
   :ref:`2.0 deprecations mode <deprecation_20_mode>` is enabled.
 
-* Other names moved into ``pybatis.orm`` include :func:`_orm.has_inherited_table`,
+* Other names moved into ``pbatis.orm`` include :func:`_orm.has_inherited_table`,
   :func:`_orm.synonym_for`, :class:`_orm.DeclarativeMeta`, :func:`_orm.as_declarative`.
 
 In addition, The :func:`_declarative.instrument_declarative` function is
@@ -347,8 +347,8 @@ the :class:`_orm.registry` object, and fall into these categories:
     * Using :meth:`_orm.registry.map_imperatively`
         * :ref:`orm_imperative_dataclasses`
 
-The existing classical mapping function ``pybatis.orm.mapper()`` remains,
-however it is deprecated to call upon ``pybatis.orm.mapper()`` directly; the
+The existing classical mapping function ``pbatis.orm.mapper()`` remains,
+however it is deprecated to call upon ``pbatis.orm.mapper()`` directly; the
 new :meth:`_orm.registry.map_imperatively` method now routes the request
 through the :meth:`_orm.registry` so that it integrates with other declarative
 mappings unambiguously.
@@ -551,7 +551,7 @@ Repaired internal importing conventions such that code linters may work correctl
 PyBatis has for a long time used a parameter-injecting decorator to help resolve
 mutually-dependent module imports, like this::
 
-    @util.dependency_for("pybatis.sql.dml")
+    @util.dependency_for("pbatis.sql.dml")
     def insert(self, dml, *args, **kw): ...
 
 Where the above function would be rewritten to no longer have the ``dml`` parameter
@@ -615,7 +615,7 @@ which will work differently in version 2.0.   The warnings all make use of the
 patterns including the :func:`_sql.select` and :class:`_engine.Engine` constructs, even
 simple applications can generate a lot of warnings until appropriate API
 changes are made.   The warning mode is therefore turned off by default until
-the developer enables the environment variable ``PYBATIS_WARN_20=1``.
+the developer enables the environment variable ``PBATIS_WARN_20=1``.
 
 For a full walkthrough of using 2.0 Deprecations mode, see :ref:`migration_20_deprecations_mode`.
 
@@ -657,9 +657,9 @@ Raising:
 
 .. sourcecode:: text
 
-    pybatis.exc.ArgumentError: Column expression or FROM clause expected,
+    pbatis.exc.ArgumentError: Column expression or FROM clause expected,
     got <...Select object ...>. To create a FROM clause from a <class
-    'pybatis.sql.selectable.Select'> object, use the .subquery() method.
+    'pbatis.sql.selectable.Select'> object, use the .subquery() method.
 
 The correct calling form is instead (noting also that :ref:`brackets are no
 longer required for select() <change_5284>`)::
@@ -880,7 +880,7 @@ and generating new :class:`_engine.URL` objects.  The
 existing mechanism to create a :class:`_engine.URL` object, the
 :func:`_engine.make_url` function, remains unchanged::
 
-     >>> from pybatis.engine import make_url
+     >>> from pbatis.engine import make_url
      >>> url = make_url("postgresql+psycopg2://user:pass@host/dbname")
 
 For programmatic construction, code that may have been using the
@@ -889,7 +889,7 @@ receive a deprecation warning if arguments are passed as keyword arguments
 and not an exact 7-tuple.  The keyword-style constructor is now available
 via the :meth:`_engine.URL.create` method::
 
-    >>> from pybatis.engine import URL
+    >>> from pbatis.engine import URL
     >>> url = URL.create("postgresql", "user", "pass", host="host", database="dbname")
     >>> str(url)
     'postgresql://user:pass@host/dbname'
@@ -935,7 +935,7 @@ The query string retains its existing format as a dictionary of strings
 to strings, using sequences of strings to represent multiple parameters.
 For example::
 
-    >>> from pybatis.engine import make_url
+    >>> from pbatis.engine import make_url
     >>> url = make_url(
     ...     "postgresql://user:pass@host/dbname?alt_host=host1&alt_host=host2&sslcert=%2Fpath%2Fto%2Fcrt"
     ... )
@@ -968,7 +968,7 @@ method should be used to remove consumed arguments from the URL object.  This
 should now be achieved using the :meth:`_engine.CreateEnginePlugin.update_url`
 method.  A backwards compatible approach would look like::
 
-    from pybatis.engine import CreateEnginePlugin
+    from pbatis.engine import CreateEnginePlugin
 
 
     class MyPlugin(CreateEnginePlugin):
@@ -1142,10 +1142,10 @@ Engine logging output shows the ultimate rendered statement as well:
 
 .. sourcecode:: sql
 
-    INFO pybatis.engine.base.Engine SELECT a.id, a.data
+    INFO pbatis.engine.base.Engine SELECT a.id, a.data
     FROM a
     WHERE a.id IN (?, ?, ?)
-    INFO pybatis.engine.base.Engine (1, 2, 3)
+    INFO pbatis.engine.base.Engine (1, 2, 3)
 
 As part of this change, the behavior of "empty IN" expressions, where the list
 parameter is empty, is now standardized on use of the IN operator against a
@@ -1296,7 +1296,7 @@ wanted for example the cartesian product of ``User`` and ``Address``, we can
 JOIN on :func:`.true` so that every row will match with every other; the
 following query will return all rows and produce no warnings::
 
-    from pybatis import true
+    from pbatis import true
 
     # intentional cartesian product
     q = session.query(User).join(Address, true())  # intentional cartesian product
@@ -1307,7 +1307,7 @@ method will not emit a warning unless the linting flag is supplied:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.sql import FROM_LINTING
+    >>> from pbatis.sql import FROM_LINTING
     >>> print(q.statement.compile(linting=FROM_LINTING))
     SAWarning: SELECT statement has a cartesian product between FROM element(s) "addresses" and FROM element "users".  Apply join condition(s) between each element to resolve.
     {printsql}SELECT users.id, users.name, users.fullname, users.nickname
@@ -1475,7 +1475,7 @@ warning will be emitted.   To use the "in" operator as a mapping, use the
 PyBatis 2.0's result object will feature a ``.mappings()`` modifier so that
 these mappings can be received directly::
 
-    # using pybatis.future package
+    # using pbatis.future package
     for row in result.mappings():
         row["id"]
 
@@ -1569,7 +1569,7 @@ the 2.0 transition:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import column, select
+    >>> from pbatis import column, select
     >>> c1, c2, c3, c4 = column("c1"), column("c2"), column("c3"), column("c4")
     >>> stmt = select(c1, c2, c3.label("c2"), c2, c4)
     >>> print(stmt)
@@ -1586,11 +1586,11 @@ such as :class:`.Subquery` and :class:`_expression.Alias`:
 
     >>> list(stmt.selected_columns)
     [
-        <pybatis.sql.elements.ColumnClause at 0x7fa540bcca20; c1>,
-        <pybatis.sql.elements.ColumnClause at 0x7fa540bcc9e8; c2>,
-        <pybatis.sql.elements.Label object at 0x7fa540b3e2e8>,
-        <pybatis.sql.elements.ColumnClause at 0x7fa540bcc9e8; c2>,
-        <pybatis.sql.elements.ColumnClause at 0x7fa540897048; c4>
+        <pbatis.sql.elements.ColumnClause at 0x7fa540bcca20; c1>,
+        <pbatis.sql.elements.ColumnClause at 0x7fa540bcc9e8; c2>,
+        <pbatis.sql.elements.Label object at 0x7fa540b3e2e8>,
+        <pbatis.sql.elements.ColumnClause at 0x7fa540bcc9e8; c2>,
+        <pbatis.sql.elements.ColumnClause at 0x7fa540897048; c4>
     ]
 
     >>> print(stmt.subquery().select())
@@ -1601,7 +1601,7 @@ such as :class:`.Subquery` and :class:`_expression.Alias`:
 when the string "key" is ambiguous::
 
     >>> stmt.selected_columns[2]
-    <pybatis.sql.elements.Label object at 0x7fa540b3e2e8>
+    <pbatis.sql.elements.Label object at 0x7fa540b3e2e8>
 
 To suit the use of :class:`_expression.ColumnCollection` in objects such as
 :class:`_schema.Table` and :class:`.PrimaryKeyConstraint`, the old "deduplicating"
@@ -1617,7 +1617,7 @@ deduplication of implicitly generated labels:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import table
+    >>> from pbatis import table
     >>> user = table("user", column("id"), column("name"))
     >>> stmt = select(user.c.id, user.c.name, user.c.id).apply_labels()
     >>> print(stmt)
@@ -1633,7 +1633,7 @@ as:
 
     >>> s1 = select(user, user.c.id)
     >>> s2 = select(c1, c2, c3)
-    >>> from pybatis import union
+    >>> from pbatis import union
     >>> u = union(s1, s2)
     >>> print(u)
     {printsql}SELECT "user".id, "user".name, "user".id
@@ -2017,9 +2017,9 @@ on the application side:
 
 .. sourcecode:: text
 
-    2020-06-27 19:08:18,166 INFO pybatis.engine.Engine INSERT INTO a (data) VALUES (%(data)s) RETURNING a.id
-    2020-06-27 19:08:18,166 INFO pybatis.engine.Engine [generated in 0.00698s] ({'data': 'data 1'}, {'data': 'data 2'}, {'data': 'data 3'}, {'data': 'data 4'}, {'data': 'data 5'}, {'data': 'data 6'}, {'data': 'data 7'}, {'data': 'data 8'}  ... displaying 10 of 4999 total bound parameter sets ...  {'data': 'data 4998'}, {'data': 'data 4999'})
-    2020-06-27 19:08:18,254 INFO pybatis.engine.Engine COMMIT
+    2020-06-27 19:08:18,166 INFO pbatis.engine.Engine INSERT INTO a (data) VALUES (%(data)s) RETURNING a.id
+    2020-06-27 19:08:18,166 INFO pbatis.engine.Engine [generated in 0.00698s] ({'data': 'data 1'}, {'data': 'data 2'}, {'data': 'data 3'}, {'data': 'data 4'}, {'data': 'data 5'}, {'data': 'data 6'}, {'data': 'data 7'}, {'data': 'data 8'}  ... displaying 10 of 4999 total bound parameter sets ...  {'data': 'data 4998'}, {'data': 'data 4999'})
+    2020-06-27 19:08:18,254 INFO pbatis.engine.Engine COMMIT
 
 The ultimate INSERT statement can be seen by enabling statement logging on the PostgreSQL side:
 
@@ -2667,7 +2667,7 @@ however is not added to ``__dict__`` until it is actually mutated::
     >>> assert (
     ...     "addresses" not in u1.__dict__
     ... )  # but it won't go into __dict__ until it's mutated
-    >>> from pybatis import inspect
+    >>> from pbatis import inspect
     >>> inspect(u1).attrs.addresses.history
     History(added=None, unchanged=None, deleted=None)
 
@@ -2738,7 +2738,7 @@ The change is that the :class:`.FlushError` is altered to be only a warning:
 
 .. sourcecode:: text
 
-    pybatis/orm/persistence.py:408: SAWarning: New instance <Product at 0x7f1ff65e0ba8> with identity key (<class '__main__.Product'>, (1,), None) conflicts with persistent instance <Product at 0x7f1ff60a4550>
+    pbatis/orm/persistence.py:408: SAWarning: New instance <Product at 0x7f1ff65e0ba8> with identity key (<class '__main__.Product'>, (1,), None) conflicts with persistent instance <Product at 0x7f1ff60a4550>
 
 
 Subsequent to that, the condition will attempt to insert the row into the
@@ -2748,7 +2748,7 @@ would be raised if the primary key identity was not already present in the
 
 .. sourcecode:: text
 
-    pybatis.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: product.id
+    pbatis.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: product.id
 
 The rationale is to allow code that is using :class:`.IntegrityError` to catch
 duplicates to function regardless of the existing state of the
@@ -2814,7 +2814,7 @@ The above will raise:
 
 .. sourcecode:: text
 
-    pybatis.exc.ArgumentError: Cascade settings
+    pbatis.exc.ArgumentError: Cascade settings
     "delete, delete-orphan, merge, save-update" apply to persistence
     operations and should not be combined with a viewonly=True relationship.
 
@@ -2862,14 +2862,14 @@ object back:
     SELECT anon_1.type AS anon_1_type, anon_1.id AS anon_1_id
     FROM (SELECT employee.type AS type, employee.id AS id
     FROM employee) AS anon_1
-    2020-01-29 18:04:13,524 INFO pybatis.engine.base.Engine ()
+    2020-01-29 18:04:13,524 INFO pbatis.engine.base.Engine ()
     [<__main__.Engineer object at 0x7f7f5b9a9810>, <__main__.Manager object at 0x7f7f5b9a9750>]
 
 The new behavior is that this condition raises an error:
 
 .. sourcecode:: text
 
-    pybatis.exc.InvalidRequestError: Row with identity key
+    pbatis.exc.InvalidRequestError: Row with identity key
     (<class '__main__.Employee'>, (1,), None) can't be loaded into an object;
     the polymorphic discriminator column '%(140205120401296 anon)s.type'
     refers to mapped class Engineer->engineer, which is not a sub-mapper of
@@ -2890,7 +2890,7 @@ only a ``Manager`` object is returned:
     FROM (SELECT employee.type AS type, employee.id AS id
     FROM employee) AS anon_1
     WHERE anon_1.type IN (?)
-    2020-01-29 18:08:32,975 INFO pybatis.engine.base.Engine ('manager',)
+    2020-01-29 18:08:32,975 INFO pbatis.engine.base.Engine ('manager',)
     [<__main__.Manager object at 0x7ff1b0200d50>]
 
 The :class:`_query.Query` added the "single table inheritance" criteria to the
@@ -2909,10 +2909,10 @@ identity is encountered:
     SELECT anon_1.type AS anon_1_type, anon_1.id AS anon_1_id
     FROM (SELECT employee.type AS type, employee.id AS id
     FROM employee) AS anon_1
-    2020-01-29 18:13:10,554 INFO pybatis.engine.base.Engine ()
+    2020-01-29 18:13:10,554 INFO pbatis.engine.base.Engine ()
     Traceback (most recent call last):
     # ...
-    pybatis.exc.InvalidRequestError: Row with identity key
+    pbatis.exc.InvalidRequestError: Row with identity key
     (<class '__main__.Employee'>, (1,), None) can't be loaded into an object;
     the polymorphic discriminator column '%(140700085268432 anon)s.type'
     refers to mapped class Engineer->employee, which is not a sub-mapper of
@@ -2936,7 +2936,7 @@ discriminator column::
     FROM (SELECT employee.type AS type, employee.id AS id
     FROM employee
     WHERE employee.type = ?) AS anon_1
-    2020-01-29 18:14:49,770 INFO pybatis.engine.base.Engine ('manager',)
+    2020-01-29 18:14:49,770 INFO pbatis.engine.base.Engine ('manager',)
     [<__main__.Manager object at 0x7f70e13fca90>]
 
 

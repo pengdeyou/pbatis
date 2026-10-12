@@ -3,45 +3,45 @@ import functools
 import itertools
 import uuid
 
-from pybatis import and_
-from pybatis import ARRAY
-from pybatis import bindparam
-from pybatis import DateTime
-from pybatis import event
-from pybatis import exc
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Identity
-from pybatis import insert
-from pybatis import insert_sentinel
-from pybatis import INT
-from pybatis import Integer
-from pybatis import literal
-from pybatis import MetaData
-from pybatis import select
-from pybatis import Sequence
-from pybatis import sql
-from pybatis import String
-from pybatis import testing
-from pybatis import TypeDecorator
-from pybatis import Uuid
-from pybatis import VARCHAR
-from pybatis.engine import cursor as _cursor
-from pybatis.sql.compiler import InsertmanyvaluesSentinelOpts
-from pybatis.testing import assert_raises_message
-from pybatis.testing import config
-from pybatis.testing import eq_
-from pybatis.testing import expect_raises
-from pybatis.testing import expect_raises_message
-from pybatis.testing import expect_warnings
-from pybatis.testing import fixtures
-from pybatis.testing import is_
-from pybatis.testing import mock
-from pybatis.testing import provision
-from pybatis.testing.fixtures import insertmanyvalues_fixture
-from pybatis.testing.provision import normalize_sequence
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
+from pbatis import and_
+from pbatis import ARRAY
+from pbatis import bindparam
+from pbatis import DateTime
+from pbatis import event
+from pbatis import exc
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Identity
+from pbatis import insert
+from pbatis import insert_sentinel
+from pbatis import INT
+from pbatis import Integer
+from pbatis import literal
+from pbatis import MetaData
+from pbatis import select
+from pbatis import Sequence
+from pbatis import sql
+from pbatis import String
+from pbatis import testing
+from pbatis import TypeDecorator
+from pbatis import Uuid
+from pbatis import VARCHAR
+from pbatis.engine import cursor as _cursor
+from pbatis.sql.compiler import InsertmanyvaluesSentinelOpts
+from pbatis.testing import assert_raises_message
+from pbatis.testing import config
+from pbatis.testing import eq_
+from pbatis.testing import expect_raises
+from pbatis.testing import expect_raises_message
+from pbatis.testing import expect_warnings
+from pbatis.testing import fixtures
+from pbatis.testing import is_
+from pbatis.testing import mock
+from pbatis.testing import provision
+from pbatis.testing.fixtures import insertmanyvalues_fixture
+from pbatis.testing.provision import normalize_sequence
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
 
 
 class ExpectExpr:
@@ -110,7 +110,7 @@ class InsertExecTest(fixtures.TablesTest):
 
         assert_raises_message(
             exc.StatementError,
-            r"\(pybatis.exc.InvalidRequestError\) A value is required for "
+            r"\(pbatis.exc.InvalidRequestError\) A value is required for "
             "bind parameter 'user_name', in "
             "parameter group 2\n"
             r"\[SQL: u?INSERT INTO users",
@@ -376,7 +376,7 @@ class InsertExecTest(fixtures.TablesTest):
     # TODO: why not in the sqlite suite?
     @testing.only_on("sqlite+pysqlite")
     def test_lastrowid_zero(self, metadata, connection):
-        from pybatis.dialects import sqlite
+        from pbatis.dialects import sqlite
 
         class ExcCtx(sqlite.base.SQLiteExecutionContext):
             def get_lastrowid(self):

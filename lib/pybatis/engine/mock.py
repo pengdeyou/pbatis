@@ -88,7 +88,7 @@ def create_mock_engine(
 
     E.g.::
 
-        from pybatis import create_mock_engine
+        from pbatis import create_mock_engine
 
 
         def dump(sql, *multiparams, **params):

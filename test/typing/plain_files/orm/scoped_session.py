@@ -1,10 +1,10 @@
-from pybatis import inspect
-from pybatis import text
-from pybatis.orm import DeclarativeBase
-from pybatis.orm import Mapped
-from pybatis.orm import mapped_column
-from pybatis.orm import scoped_session
-from pybatis.orm import sessionmaker
+from pbatis import inspect
+from pbatis import text
+from pbatis.orm import DeclarativeBase
+from pbatis.orm import Mapped
+from pbatis.orm import mapped_column
+from pbatis.orm import scoped_session
+from pbatis.orm import sessionmaker
 
 
 class Base(DeclarativeBase):

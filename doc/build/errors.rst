@@ -282,7 +282,7 @@ another.
 To resolve the warning, indicate the intended pool class explicitly, which
 also disables automatic selection entirely::
 
-    from pybatis.pool import QueuePool
+    from pbatis.pool import QueuePool
 
     engine = create_engine(
         "sqlite:///file:mydb?mode=memory&cache=shared&uri=true",
@@ -541,7 +541,7 @@ each, see the section :ref:`faq_new_caching`.
 * Third party or user defined SQL constructs that subclass from classes such
   as :class:`.ClauseElement`, :class:`_schema.Column`, :class:`_dml.Insert`
   etc, including simple subclasses as well as those which are designed to
-  work with the :ref:`pybatis.ext.compiler_toplevel`, should normally
+  work with the :ref:`pbatis.ext.compiler_toplevel`, should normally
   include the :attr:`.HasCacheKey.inherit_cache` attribute set to ``True``
   or ``False`` based on the design of the construct, following the guidelines
   described at :ref:`compilerext_caching`.
@@ -565,7 +565,7 @@ in this case, the error will be against the :class:`.StrSQLCompiler` class.
 In less common cases, it can also occur when the wrong kind of SQL expression
 is used with a particular type of database backend; in those cases, other
 kinds of SQL compiler classes will be named, such as ``SQLCompiler`` or
-``pybatis.dialects.postgresql.PGCompiler``.  The guidance below is
+``pbatis.dialects.postgresql.PGCompiler``.  The guidance below is
 more specific to the "stringification" use case but describes the general
 background as well.
 
@@ -574,7 +574,7 @@ directly, such as when we use ``print()``:
 
 .. sourcecode:: pycon+sql
 
-  >>> from pybatis import column
+  >>> from pbatis import column
   >>> print(column("x") == 5)
   {printsql}x = :x_1
 
@@ -587,8 +587,8 @@ of database dialect, for which the :class:`.StrSQLCompiler` doesn't know how
 to turn into a string, such as the PostgreSQL
 :ref:`postgresql_insert_on_conflict` construct::
 
-  >>> from pybatis.dialects.postgresql import insert
-  >>> from pybatis import table, column
+  >>> from pbatis.dialects.postgresql import insert
+  >>> from pbatis import table, column
   >>> my_table = table("my_table", column("x"), column("y"))
   >>> insert_stmt = insert(my_table).values(x="foo")
   >>> insert_stmt = insert_stmt.on_conflict_do_nothing(index_elements=["y"])
@@ -597,10 +597,10 @@ to turn into a string, such as the PostgreSQL
 
   ...
 
-  pybatis.exc.UnsupportedCompilationError:
-  Compiler <pybatis.sql.compiler.StrSQLCompiler object at 0x7f04fc17e320>
+  pbatis.exc.UnsupportedCompilationError:
+  Compiler <pbatis.sql.compiler.StrSQLCompiler object at 0x7f04fc17e320>
   can't render element of type
-  <class 'pybatis.dialects.postgresql.dml.OnConflictDoNothing'>
+  <class 'pbatis.dialects.postgresql.dml.OnConflictDoNothing'>
 
 In order to stringify constructs that are specific to particular backend,
 the :meth:`_expression.ClauseElement.compile` method must be used, passing either an
@@ -609,7 +609,7 @@ compiler.   Below we use a PostgreSQL dialect:
 
 .. sourcecode:: pycon+sql
 
-  >>> from pybatis.dialects import postgresql
+  >>> from pbatis.dialects import postgresql
   >>> print(insert_stmt.compile(dialect=postgresql.dialect()))
   {printsql}INSERT INTO my_table (x) VALUES (%(x)s) ON CONFLICT (y) DO NOTHING
 
@@ -712,7 +712,7 @@ this error is generated::
 
 .. code-block::
 
- pybatis.exc.StatementError: (pybatis.exc.InvalidRequestError)
+ pbatis.exc.StatementError: (pbatis.exc.InvalidRequestError)
  A value is required for bind parameter 'b', in parameter group 1
  [SQL: u'INSERT INTO t (a, b, c) VALUES (?, ?, ?)']
  [parameters: [{'a': 1, 'c': 3, 'b': 2}, {'a': 2, 'c': 4}, {'a': 3, 'c': 5, 'b': 4}]]
@@ -837,7 +837,7 @@ class itself or an :class:`_orm.aliased` object, in the latter case using the
 
 Join to an alias::
 
-    from pybatis.orm import aliased
+    from pbatis.orm import aliased
 
     a1 = aliased(Address)
 
@@ -936,7 +936,7 @@ embedding the join into a new subquery:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.orm import aliased
+    >>> from pbatis.orm import aliased
     >>> manager_alias = aliased(Manager, flat=True)
     >>> stmt = select(Employee, manager_alias).join(Employee.reports_to.of_type(manager_alias))
     >>> print(stmt)
@@ -1201,7 +1201,7 @@ the scope of the ``B.a`` relationship::
     >>> a1 = A()
     >>> b1.a = a1
     >>> b2.a = a1
-    pybatis.exc.InvalidRequestError: Instance <A at 0x7eff44359350> is
+    pbatis.exc.InvalidRequestError: Instance <A at 0x7eff44359350> is
     already associated with an instance of <class '__main__.B'> via its
     B.a attribute, and is only allowed a single parent.
 
@@ -1299,7 +1299,7 @@ to a particular ``A`` object at once::
     >>> a1 = A()
     >>> b1.a = a1
     >>> b2.a = a1
-    pybatis.exc.InvalidRequestError: Instance <A at 0x7eff44359350> is
+    pbatis.exc.InvalidRequestError: Instance <A at 0x7eff44359350> is
     already associated with an instance of <class '__main__.B'> via its
     B.a attribute, and is only allowed a single parent.
 
@@ -1517,11 +1517,11 @@ dataclass, such as in the example below::
     from typing import Optional
     from uuid import uuid4
 
-    from pybatis import String
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import MappedAsDataclass
+    from pbatis import String
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import MappedAsDataclass
 
 
     class Mixin:
@@ -1547,7 +1547,7 @@ the following error is generated:
 
 .. sourcecode:: none
 
-    pybatis.exc.InvalidRequestError: When transforming <class
+    pbatis.exc.InvalidRequestError: When transforming <class
     '__main__.User'> to a dataclass, attribute(s) 'create_user', 'update_user'
     originates from superclass <class '__main__.Mixin'>, which is not a
     dataclass.  When declaring PyBatis Declarative Dataclasses, ensure that
@@ -1570,12 +1570,12 @@ When using decorators like :func:`_orm.mapped_as_dataclass` to map, the
     from typing import Optional
     from uuid import uuid4
 
-    from pybatis import String
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_as_dataclass
-    from pybatis.orm import mapped_column
-    from pybatis.orm import registry
-    from pybatis.orm import unmapped_dataclass
+    from pbatis import String
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_as_dataclass
+    from pbatis.orm import mapped_column
+    from pbatis.orm import registry
+    from pbatis.orm import unmapped_dataclass
 
 
     @unmapped_dataclass

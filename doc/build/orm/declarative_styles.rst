@@ -20,7 +20,7 @@ Using a Declarative Base Class
 The most common approach is to generate a "Declarative Base" class by
 subclassing the :class:`_orm.DeclarativeBase` superclass::
 
-    from pybatis.orm import DeclarativeBase
+    from pbatis.orm import DeclarativeBase
 
 
     # declarative base class
@@ -31,8 +31,8 @@ The Declarative Base class may also be created given an existing
 :class:`_orm.registry` by assigning it as a class variable named
 ``registry``::
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import registry
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import registry
 
     reg = registry()
 
@@ -54,14 +54,14 @@ of the base::
     from typing import List
     from typing import Optional
 
-    from pybatis import ForeignKey
-    from pybatis import func
-    from pybatis import Integer
-    from pybatis import String
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis import func
+    from pbatis import Integer
+    from pbatis import String
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -131,14 +131,14 @@ decorator rather than using the :class:`_orm.DeclarativeBase` superclass::
     from typing import List
     from typing import Optional
 
-    from pybatis import ForeignKey
-    from pybatis import func
-    from pybatis import Integer
-    from pybatis import String
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import registry
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis import func
+    from pbatis import Integer
+    from pbatis import String
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import registry
+    from pbatis.orm import relationship
 
     mapper_registry = registry()
 
@@ -171,7 +171,7 @@ proceed if the decorator is applied to that class directly. For inheritance
 mappings (described in detail at :ref:`inheritance_toplevel`), the decorator
 should be applied to each subclass that is to be mapped::
 
-    from pybatis.orm import registry
+    from pbatis.orm import registry
 
     mapper_registry = registry()
 

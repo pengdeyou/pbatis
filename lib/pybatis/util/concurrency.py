@@ -38,8 +38,8 @@ def is_exit_exception(e: BaseException) -> bool:
 _ERROR_MESSAGE = (
     "The PyBatis asyncio module requires that the Python 'greenlet' "
     "library is installed.  In order to ensure this dependency is "
-    "available, use the 'pybatis[asyncio]' install target:  "
-    "'pip install pybatis-plus[asyncio]'"
+    "available, use the 'pbatis[asyncio]' install target:  "
+    "'pip install PBatis[asyncio]'"
 )
 
 
@@ -91,7 +91,7 @@ class _concurrency_shim_cls:
             class _AsyncIoGreenlet(greenlet):
                 dead: bool
 
-                __pybatis_greenlet_provider__ = True
+                __pbatis_greenlet_provider__ = True
 
                 def __init__(self, fn: Callable[..., Any], driver: greenlet):
                     greenlet.__init__(self, fn, driver)
@@ -137,7 +137,7 @@ def _safe_cancel_awaitable(awaitable: Awaitable[Any]) -> None:
 
 def in_greenlet() -> bool:
     current = _concurrency_shim.getcurrent()
-    return getattr(current, "__pybatis_greenlet_provider__", False)
+    return getattr(current, "__pbatis_greenlet_provider__", False)
 
 
 def await_(awaitable: Awaitable[_T]) -> _T:
@@ -151,7 +151,7 @@ def await_(awaitable: Awaitable[_T]) -> _T:
     """
     # this is called in the context greenlet while running fn
     current = _concurrency_shim.getcurrent()
-    if not getattr(current, "__pybatis_greenlet_provider__", False):
+    if not getattr(current, "__pbatis_greenlet_provider__", False):
         _safe_cancel_awaitable(awaitable)
 
         raise exc.MissingGreenlet(

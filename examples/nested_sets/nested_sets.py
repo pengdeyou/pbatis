@@ -4,17 +4,17 @@ https://www.intelligententerprise.com/001020/celko.jhtml
 
 """
 
-from pybatis import case
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import event
-from pybatis import func
-from pybatis import Integer
-from pybatis import select
-from pybatis import String
-from pybatis.ext.declarative import declarative_base
-from pybatis.orm import aliased
-from pybatis.orm import Session
+from pbatis import case
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import event
+from pbatis import func
+from pbatis import Integer
+from pbatis import select
+from pbatis import String
+from pbatis.ext.declarative import declarative_base
+from pbatis.orm import aliased
+from pbatis.orm import Session
 
 Base = declarative_base()
 

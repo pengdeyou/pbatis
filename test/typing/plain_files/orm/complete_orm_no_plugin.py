@@ -5,18 +5,18 @@ from typing import List
 from typing import Mapping
 from typing import Optional
 
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import ForeignKey
-from pybatis import Integer
-from pybatis import select
-from pybatis import String
-from pybatis import Table
-from pybatis.orm import registry
-from pybatis.orm import relationship
-from pybatis.orm import Session
-from pybatis.orm.attributes import Mapped
-from pybatis.orm.decl_api import DeclarativeMeta
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import ForeignKey
+from pbatis import Integer
+from pbatis import select
+from pbatis import String
+from pbatis import Table
+from pbatis.orm import registry
+from pbatis.orm import relationship
+from pbatis.orm import Session
+from pbatis.orm.attributes import Mapped
+from pbatis.orm.decl_api import DeclarativeMeta
 
 
 class Base(metaclass=DeclarativeMeta):

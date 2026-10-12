@@ -6,8 +6,8 @@
 # the MIT License: https://www.opensource.org/licenses/mit-license.php
 # mypy: ignore-errors
 
-from pybatis import inspect
-from pybatis import Integer
+from pbatis import inspect
+from pbatis import Integer
 from ... import create_engine
 from ... import exc
 from ...schema import Column

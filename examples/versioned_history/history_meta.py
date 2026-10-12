@@ -2,21 +2,21 @@
 
 import datetime
 
-from pybatis import and_
-from pybatis import Column
-from pybatis import DateTime
-from pybatis import event
-from pybatis import ForeignKeyConstraint
-from pybatis import func
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import PrimaryKeyConstraint
-from pybatis import select
-from pybatis import util
-from pybatis.orm import attributes
-from pybatis.orm import object_mapper
-from pybatis.orm.exc import UnmappedColumnError
-from pybatis.orm.relationships import RelationshipProperty
+from pbatis import and_
+from pbatis import Column
+from pbatis import DateTime
+from pbatis import event
+from pbatis import ForeignKeyConstraint
+from pbatis import func
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import PrimaryKeyConstraint
+from pbatis import select
+from pbatis import util
+from pbatis.orm import attributes
+from pbatis.orm import object_mapper
+from pbatis.orm.exc import UnmappedColumnError
+from pbatis.orm.relationships import RelationshipProperty
 
 
 def col_references_table(col, table):

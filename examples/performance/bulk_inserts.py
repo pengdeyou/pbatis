@@ -1,14 +1,14 @@
 from __future__ import annotations
 
-from pybatis import bindparam
-from pybatis import Column
-from pybatis import create_engine
-from pybatis import Identity
-from pybatis import insert
-from pybatis import Integer
-from pybatis import String
-from pybatis.orm import declarative_base
-from pybatis.orm import Session
+from pbatis import bindparam
+from pbatis import Column
+from pbatis import create_engine
+from pbatis import Identity
+from pbatis import insert
+from pbatis import Integer
+from pbatis import String
+from pbatis.orm import declarative_base
+from pbatis.orm import Session
 from . import Profiler
 
 """This series of tests illustrates different ways to INSERT a large number

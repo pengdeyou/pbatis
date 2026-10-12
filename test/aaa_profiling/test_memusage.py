@@ -4,57 +4,57 @@ import itertools
 import pickle
 import weakref
 
-import pybatis as sa
-from pybatis import and_
-from pybatis import ClauseElement
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import inspect
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import String
-from pybatis import testing
-from pybatis import type_coerce
-from pybatis import types
-from pybatis import Unicode
-from pybatis import util
-from pybatis.dialects import mysql
-from pybatis.dialects import postgresql
-from pybatis.dialects import registry
-from pybatis.dialects import sqlite
-from pybatis.engine import result
-from pybatis.engine.default import DefaultDialect
-from pybatis.engine.processors import to_decimal_processor_factory
-from pybatis.orm import aliased
-from pybatis.orm import attributes
-from pybatis.orm import clear_mappers
-from pybatis.orm import configure_mappers
-from pybatis.orm import declarative_base
-from pybatis.orm import join as orm_join
-from pybatis.orm import joinedload
-from pybatis.orm import Load
-from pybatis.orm import relationship
-from pybatis.orm import selectinload
-from pybatis.orm import Session
-from pybatis.orm import sessionmaker
-from pybatis.orm import subqueryload
-from pybatis.orm.session import _sessions
-from pybatis.sql import column
-from pybatis.sql import util as sql_util
-from pybatis.sql.base import DialectKWArgs
-from pybatis.sql.util import visit_binary_product
-from pybatis.sql.visitors import cloned_traverse
-from pybatis.sql.visitors import replacement_traverse
-from pybatis.testing import engines
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import pickleable
-from pybatis.testing.entities import ComparableEntity
-from pybatis.testing.fixtures import fixture_session
-from pybatis.testing.schema import Column
-from pybatis.testing.schema import Table
-from pybatis.testing.util import gc_collect
+import pbatis as sa
+from pbatis import and_
+from pbatis import ClauseElement
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import inspect
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import String
+from pbatis import testing
+from pbatis import type_coerce
+from pbatis import types
+from pbatis import Unicode
+from pbatis import util
+from pbatis.dialects import mysql
+from pbatis.dialects import postgresql
+from pbatis.dialects import registry
+from pbatis.dialects import sqlite
+from pbatis.engine import result
+from pbatis.engine.default import DefaultDialect
+from pbatis.engine.processors import to_decimal_processor_factory
+from pbatis.orm import aliased
+from pbatis.orm import attributes
+from pbatis.orm import clear_mappers
+from pbatis.orm import configure_mappers
+from pbatis.orm import declarative_base
+from pbatis.orm import join as orm_join
+from pbatis.orm import joinedload
+from pbatis.orm import Load
+from pbatis.orm import relationship
+from pbatis.orm import selectinload
+from pbatis.orm import Session
+from pbatis.orm import sessionmaker
+from pbatis.orm import subqueryload
+from pbatis.orm.session import _sessions
+from pbatis.sql import column
+from pbatis.sql import util as sql_util
+from pbatis.sql.base import DialectKWArgs
+from pbatis.sql.util import visit_binary_product
+from pbatis.sql.visitors import cloned_traverse
+from pbatis.sql.visitors import replacement_traverse
+from pbatis.testing import engines
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import pickleable
+from pbatis.testing.entities import ComparableEntity
+from pbatis.testing.fixtures import fixture_session
+from pbatis.testing.schema import Column
+from pbatis.testing.schema import Table
+from pbatis.testing.util import gc_collect
 from ..orm import _fixtures
 
 
@@ -194,7 +194,7 @@ class MemUsageTest(EnsureZeroed):
     __requires__ = ("cpython", "no_windows")
 
     def test_type_compile(self):
-        from pybatis.dialects.sqlite.base import dialect as SQLiteDialect
+        from pbatis.dialects.sqlite.base import dialect as SQLiteDialect
 
         cast = sa.cast(column("x"), sa.Integer)
 
@@ -1200,7 +1200,7 @@ class CycleTest(_fixtures.FixtureTest):
         go()
 
     def test_proxied_attribute(self):
-        from pybatis.ext import hybrid
+        from pbatis.ext import hybrid
 
         users = self.tables.users
 

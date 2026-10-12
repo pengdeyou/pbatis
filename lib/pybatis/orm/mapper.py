@@ -8,11 +8,11 @@
 
 """Logic to map Python classes to and from selectables.
 
-Defines the :class:`~pybatis.orm.mapper.Mapper` class, the central
+Defines the :class:`~pbatis.orm.mapper.Mapper` class, the central
 configurational unit which associates a class with a database table.
 
 This is a semi-private module; the main configurational API of the ORM is
-available in :class:`~pybatis.orm.`.
+available in :class:`~pbatis.orm.`.
 
 """
 
@@ -580,8 +580,8 @@ class Mapper(
           A typical approach to establishing such a listener
           looks like::
 
-                from pybatis import event
-                from pybatis.orm import object_mapper
+                from pbatis import event
+                from pbatis.orm import object_mapper
 
 
                 @event.listens_for(Employee, "init", propagate=True)
@@ -652,7 +652,7 @@ class Mapper(
            the presence of stale data in a flush.  The methodology is to
            detect if an UPDATE statement does not match the last known
            version id, a
-           :class:`~pybatis.orm.exc.StaleDataError` exception is
+           :class:`~pbatis.orm.exc.StaleDataError` exception is
            thrown.
            By default, the column must be of :class:`.Integer` type,
            unless ``version_id_generator`` specifies an alternative version
@@ -1422,7 +1422,7 @@ class Mapper(
             raise sa_exc.InvalidRequestError(
                 "The _mapper() function and Mapper() constructor may not be "
                 "invoked directly outside of a declarative registry."
-                " Please use the pybatis.orm.registry.map_imperatively() "
+                " Please use the pbatis.orm.registry.map_imperatively() "
                 "function for a classical mapping."
             )
 
@@ -1986,7 +1986,7 @@ class Mapper(
     def _prop_set(self):
         return frozenset(self._props.values())
 
-    @util.preload_module("pybatis.orm.descriptor_props")
+    @util.preload_module("pbatis.orm.descriptor_props")
     def _adapt_inherited_property(self, key, prop, init):
         descriptor_props = util.preloaded.orm_descriptor_props
 
@@ -2015,7 +2015,7 @@ class Mapper(
                     setparent=True,
                 )
 
-    @util.preload_module("pybatis.orm.descriptor_props")
+    @util.preload_module("pbatis.orm.descriptor_props")
     def _configure_property(
         self,
         key: str,
@@ -2289,7 +2289,7 @@ class Mapper(
         )
         return new_prop  # type: ignore[no-any-return]
 
-    @util.preload_module("pybatis.orm.descriptor_props")
+    @util.preload_module("pbatis.orm.descriptor_props")
     def _property_from_column(
         self, key: str, column: KeyedColumnElement[Any], early_setup: bool
     ) -> ColumnProperty[Any]:
@@ -3094,7 +3094,7 @@ class Mapper(
         )
 
     @HasMemoized.memoized_attribute
-    @util.preload_module("pybatis.orm.descriptor_props")
+    @util.preload_module("pbatis.orm.descriptor_props")
     def _pk_synonyms(self) -> Dict[str, str]:
         """return a dictionary of {syn_attribute_name: pk_attr_name} for
         all synonyms that refer to primary key columns
@@ -3112,7 +3112,7 @@ class Mapper(
         }
 
     @HasMemoized.memoized_attribute
-    @util.preload_module("pybatis.orm.descriptor_props")
+    @util.preload_module("pbatis.orm.descriptor_props")
     def synonyms(self) -> util.ReadOnlyProperties[SynonymProperty[Any]]:
         """Return a namespace of all :class:`.Synonym`
         properties maintained by this :class:`_orm.Mapper`.
@@ -3147,7 +3147,7 @@ class Mapper(
         return self._filter_properties(properties.ColumnProperty)
 
     @HasMemoized.memoized_attribute
-    @util.preload_module("pybatis.orm.relationships")
+    @util.preload_module("pbatis.orm.relationships")
     def relationships(
         self,
     ) -> util.ReadOnlyProperties[RelationshipProperty[Any]]:
@@ -3178,7 +3178,7 @@ class Mapper(
         )
 
     @HasMemoized.memoized_attribute
-    @util.preload_module("pybatis.orm.descriptor_props")
+    @util.preload_module("pbatis.orm.descriptor_props")
     def composites(self) -> util.ReadOnlyProperties[CompositeProperty[Any]]:
         """Return a namespace of all :class:`.Composite`
         properties maintained by this :class:`_orm.Mapper`.
@@ -3474,7 +3474,7 @@ class Mapper(
         If the instance's state is expired, calling this method
         will result in a database check to see if the object has been deleted.
         If the row no longer exists,
-        :class:`~pybatis.orm.exc.ObjectDeletedError` is raised.
+        :class:`~pbatis.orm.exc.ObjectDeletedError` is raised.
 
         This value is typically also found on the instance state under the
         attribute name `key`.
@@ -3508,7 +3508,7 @@ class Mapper(
         If the instance's state is expired, calling this method
         will result in a database check to see if the object has been deleted.
         If the row no longer exists,
-        :class:`~pybatis.orm.exc.ObjectDeletedError` is raised.
+        :class:`~pbatis.orm.exc.ObjectDeletedError` is raised.
 
         """
         state = attributes.instance_state(instance)
@@ -3806,7 +3806,7 @@ class Mapper(
 
         return None
 
-    @util.preload_module("pybatis.orm.strategy_options")
+    @util.preload_module("pbatis.orm.strategy_options")
     def _subclass_load_via_in(self, entity, polymorphic_from):
         """Assemble a that can load the columns local to
         this subclass as a SELECT with IN.
@@ -4228,7 +4228,7 @@ def _configure_registries(
     Mapper.dispatch._for_class(Mapper).after_configured()  # type: ignore[arg-type, call-arg, misc]  # noqa: E501
 
 
-@util.preload_module("pybatis.orm.decl_api")
+@util.preload_module("pbatis.orm.decl_api")
 def _do_configure_registries(
     registries: Set[_RegistryType], cascade: bool
 ) -> Iterator[registry]:
@@ -4287,7 +4287,7 @@ def _do_configure_registries(
             )
 
 
-@util.preload_module("pybatis.orm.decl_api")
+@util.preload_module("pbatis.orm.decl_api")
 def _dispose_registries(registries: Set[_RegistryType], cascade: bool) -> None:
     registry = util.preloaded.orm_decl_api.registry
 

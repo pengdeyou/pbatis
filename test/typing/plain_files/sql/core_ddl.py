@@ -1,20 +1,20 @@
-from pybatis import Boolean
-from pybatis import CheckConstraint
-from pybatis import Column
-from pybatis import DateTime
-from pybatis import FetchedValue
-from pybatis import ForeignKey
-from pybatis import func
-from pybatis import Index
-from pybatis import Integer
-from pybatis import literal_column
-from pybatis import MetaData
-from pybatis import PrimaryKeyConstraint
-from pybatis import String
-from pybatis import Table
-from pybatis import text
-from pybatis import true
-from pybatis import UUID
+from pbatis import Boolean
+from pbatis import CheckConstraint
+from pbatis import Column
+from pbatis import DateTime
+from pbatis import FetchedValue
+from pbatis import ForeignKey
+from pbatis import func
+from pbatis import Index
+from pbatis import Integer
+from pbatis import literal_column
+from pbatis import MetaData
+from pbatis import PrimaryKeyConstraint
+from pbatis import String
+from pbatis import Table
+from pbatis import text
+from pbatis import true
+from pbatis import UUID
 
 m = MetaData()
 

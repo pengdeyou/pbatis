@@ -18,12 +18,12 @@ class itself.
 
 An example of some commonly mixed-in idioms is below::
 
-    from pybatis import ForeignKey
-    from pybatis.orm import declared_attr
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis.orm import declared_attr
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -97,7 +97,7 @@ example:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
+    >>> from pbatis import select
     >>> print(select(MyModel).join(MyModel.log_record))
     {printsql}SELECT mymodel.name, mymodel.id, mymodel.log_record_id
     FROM mymodel JOIN logrecord ON logrecord.id = mymodel.log_record_id
@@ -155,12 +155,12 @@ should apply to all classes derived from a particular base.  The example
 below illustrates some of the previous section's example in terms of the
 ``Base`` class::
 
-    from pybatis import ForeignKey
-    from pybatis.orm import declared_attr
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis.orm import declared_attr
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -207,12 +207,12 @@ example below::
 
     # legacy declarative_base() use
 
-    from pybatis import Integer, String
-    from pybatis import ForeignKey
-    from pybatis.orm import declared_attr
-    from pybatis.orm import declarative_base
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis import Integer, String
+    from pbatis import ForeignKey
+    from pbatis.orm import declared_attr
+    from pbatis.orm import declarative_base
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base:
@@ -321,7 +321,7 @@ applied to the target class.
 Mixing in Relationships
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-Relationships created by :func:`~pybatis.orm.relationship` are provided
+Relationships created by :func:`~pbatis.orm.relationship` are provided
 with declarative mixin classes exclusively using the
 :class:`_orm.declared_attr` approach, eliminating any ambiguity
 which could arise when copying a relationship and its possibly column-bound
@@ -329,12 +329,12 @@ contents. Below is an example which combines a foreign key column and a
 relationship so that two classes ``Foo`` and ``Bar`` can both be configured to
 reference a common target class via many-to-one::
 
-    from pybatis import ForeignKey
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import declared_attr
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import declared_attr
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -368,7 +368,7 @@ to ``Target`` accessed along the ``.target`` attribute:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
+    >>> from pbatis import select
     >>> print(select(Foo).join(Foo.target))
     {printsql}SELECT foo.id, foo.target_id
     FROM foo JOIN target ON target.id = foo.target_id{stop}
@@ -414,11 +414,11 @@ other ordinary mapped columns that were declared with :func:`_orm.mapped_column`
 so that they may be used to compose new attributes, as in the example below which adds two
 columns together::
 
-    from pybatis.orm import column_property
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import declared_attr
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis.orm import column_property
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import declared_attr
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -444,7 +444,7 @@ it produces the full expression:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
+    >>> from pbatis import select
     >>> print(select(Something.x_plus_y))
     {printsql}SELECT something.x + something.y AS anon_1
     FROM something
@@ -516,11 +516,11 @@ of ``Person``, but not for the ``Manager`` subclass of ``Person``::
 
     from typing import Optional
 
-    from pybatis import ForeignKey
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import declared_attr
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis import ForeignKey
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import declared_attr
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -593,12 +593,12 @@ so that we may **conditionally** return ``None`` for the table name,
 if a table is already present, thus indicating single-table inheritance
 for inheriting subclasses by default::
 
-    from pybatis import ForeignKey
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import declared_attr
-    from pybatis.orm import has_inherited_table
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis import ForeignKey
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import declared_attr
+    from pbatis.orm import has_inherited_table
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -724,7 +724,7 @@ define on the class itself. The
 here to create user-defined collation routines that pull
 from multiple collections::
 
-    from pybatis.orm import declared_attr
+    from pbatis.orm import declared_attr
 
 
     class MySQLSettings:
@@ -796,14 +796,14 @@ an abstract mapped base::
 
     from uuid import UUID
 
-    from pybatis import CheckConstraint
-    from pybatis import create_engine
-    from pybatis import MetaData
-    from pybatis import UniqueConstraint
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import declared_attr
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis import CheckConstraint
+    from pbatis import create_engine
+    from pbatis import MetaData
+    from pbatis import UniqueConstraint
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import declared_attr
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
     constraint_naming_conventions = {
         "ix": "ix_%(column_0_label)s",

@@ -182,11 +182,11 @@ class Operators:
     """Base of comparison and logical operators.
 
     Implements base methods
-    :meth:`~pybatis.sql.operators.Operators.operate` and
-    :meth:`~pybatis.sql.operators.Operators.reverse_operate`, as well as
-    :meth:`~pybatis.sql.operators.Operators.__and__`,
-    :meth:`~pybatis.sql.operators.Operators.__or__`,
-    :meth:`~pybatis.sql.operators.Operators.__invert__`.
+    :meth:`~pbatis.sql.operators.Operators.operate` and
+    :meth:`~pbatis.sql.operators.Operators.reverse_operate`, as well as
+    :meth:`~pbatis.sql.operators.Operators.__and__`,
+    :meth:`~pbatis.sql.operators.Operators.__or__`,
+    :meth:`~pbatis.sql.operators.Operators.__invert__`.
 
     Usually is used via its most common subclass
     :class:`.ColumnOperators`.
@@ -206,7 +206,7 @@ class Operators:
 
         is equivalent to::
 
-            from pybatis import and_
+            from pbatis import and_
 
             and_(a, b)
 
@@ -231,7 +231,7 @@ class Operators:
 
         is equivalent to::
 
-            from pybatis import or_
+            from pbatis import or_
 
             or_(a, b)
 
@@ -256,7 +256,7 @@ class Operators:
 
         is equivalent to::
 
-            from pybatis import not_
+            from pbatis import not_
 
             not_(a)
 
@@ -474,9 +474,9 @@ class custom_op(OperatorType, Generic[_T]):
     used directly when programmatically constructing expressions.   E.g.
     to represent the "factorial" operation::
 
-        from pybatis.sql import UnaryExpression
-        from pybatis.sql import operators
-        from pybatis import Numeric
+        from pbatis.sql import UnaryExpression
+        from pbatis.sql import operators
+        from pbatis import Numeric
 
         unary = UnaryExpression(
             table.c.somecolumn, modifier=operators.custom_op("!"), type_=Numeric
@@ -668,7 +668,7 @@ class ColumnOperators(OrderingOperators):
     passing in the appropriate operator function from the
     Python builtin ``operator`` module or
     a PyBatis-specific operator function from
-    :mod:`pybatis.expression.operators`.   For example
+    :mod:`pbatis.expression.operators`.   For example
     the ``__eq__`` function::
 
         def __eq__(self, other):
@@ -1063,7 +1063,7 @@ class ColumnOperators(OrderingOperators):
         * A list of tuples may be provided if the comparison is against a
           :func:`.tuple_` containing multiple expressions::
 
-            from pybatis import tuple_
+            from pbatis import tuple_
 
             stmt.where(tuple_(col1, col2).in_([(1, 10), (2, 20), (3, 30)]))
 

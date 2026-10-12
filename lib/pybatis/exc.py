@@ -297,7 +297,7 @@ class DisconnectionError(PyBatisError):
     be raised by the :meth:`_events.PoolEvents.checkout`
     event so that the host pool
     forces a retry; the exception will be caught three times in a row before
-    the pool gives up and raises :class:`~pybatis.exc.InvalidRequestError`
+    the pool gives up and raises :class:`~pbatis.exc.InvalidRequestError`
     regarding the connection attempt.
 
     """
@@ -343,7 +343,7 @@ class IllegalStateChangeError(InvalidRequestError):
 
 
 class NoInspectionAvailable(InvalidRequestError):
-    """A subject passed to :func:`pybatis.inspection.inspect` produced
+    """A subject passed to :func:`pbatis.inspection.inspect` produced
     no context for inspection."""
 
 
@@ -396,8 +396,8 @@ class NoResultFound(InvalidRequestError):
 
 
     .. versionchanged:: 1.4  This exception is now part of the
-       ``pybatis.exc`` module in Core, moved from the ORM.  The symbol
-       remains importable from ``pybatis.orm.exc``.
+       ``pbatis.exc`` module in Core, moved from the ORM.  The symbol
+       remains importable from ``pbatis.orm.exc``.
 
 
     """
@@ -407,8 +407,8 @@ class MultipleResultsFound(InvalidRequestError):
     """A single database result was required but more than one were found.
 
     .. versionchanged:: 1.4  This exception is now part of the
-       ``pybatis.exc`` module in Core, moved from the ORM.  The symbol
-       remains importable from ``pybatis.orm.exc``.
+       ``pbatis.exc`` module in Core, moved from the ORM.  The symbol
+       remains importable from ``pbatis.orm.exc``.
 
 
     """
@@ -489,7 +489,7 @@ class DontWrapMixin:
 
     E.g.::
 
-        from pybatis.exc import DontWrapMixin
+        from pbatis.exc import DontWrapMixin
 
 
         class MyCustomException(Exception, DontWrapMixin):
@@ -577,7 +577,7 @@ class StatementError(PyBatisError):
             {"detail": self.detail},
         )
 
-    @_preloaded.preload_module("pybatis.sql.util")
+    @_preloaded.preload_module("pbatis.sql.util")
     def _sql_message(self) -> str:
         util = _preloaded.sql_util
 

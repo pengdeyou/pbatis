@@ -36,7 +36,7 @@ the first integer primary key column in a :class:`_schema.Table` will be
 considered to be the identity column - unless it is associated with a
 :class:`.Sequence` - and will generate DDL as such::
 
-    from pybatis import Table, MetaData, Column, Integer
+    from pbatis import Table, MetaData, Column, Integer
 
     m = MetaData()
     t = Table(
@@ -134,7 +134,7 @@ the ``IDENTITY`` generator are provided using the
 :paramref:`_schema.Identity.start` and :paramref:`_schema.Identity.increment`
 parameters passed to the :class:`_schema.Identity` object::
 
-    from pybatis import Table, Integer, Column, Identity
+    from pbatis import Table, Integer, Column, Identity
 
     test = Table(
         "test",
@@ -170,11 +170,11 @@ column should remain as ``Integer``, however the underlying implementation
 type deployed to the SQL Server database can be specified as ``Numeric`` using
 :meth:`.TypeEngine.with_variant`::
 
-    from pybatis import Column
-    from pybatis import Integer
-    from pybatis import Numeric
-    from pybatis import String
-    from pybatis.ext.declarative import declarative_base
+    from pbatis import Column
+    from pbatis import Integer
+    from pbatis import Numeric
+    from pbatis import String
+    from pbatis.ext.declarative import declarative_base
 
     Base = declarative_base()
 
@@ -202,7 +202,7 @@ to :paramref:`_types.Numeric.asdecimal`. To normalize the return type of the
 above ``Numeric(10, 0)`` to return Python ints (which also support "long"
 integer values in Python 3), use :class:`_types.TypeDecorator` as follows::
 
-    from pybatis import TypeDecorator
+    from pbatis import TypeDecorator
 
 
     class NumericAsInteger(TypeDecorator):
@@ -334,9 +334,9 @@ The :class:`.Sequence` object creates "real" sequences, i.e.,
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import Sequence
-    >>> from pybatis.schema import CreateSequence
-    >>> from pybatis.dialects import mssql
+    >>> from pbatis import Sequence
+    >>> from pbatis.schema import CreateSequence
+    >>> from pbatis.dialects import mssql
     >>> print(
     ...     CreateSequence(Sequence("my_seq", start=1)).compile(
     ...         dialect=mssql.dialect()
@@ -387,7 +387,7 @@ Collation Support
 Character collations are supported by the base string types,
 specified by the string argument "collation"::
 
-    from pybatis import VARCHAR
+    from pbatis import VARCHAR
 
     Column("login", VARCHAR(32, collation="Latin1_General_CI_AS"))
 
@@ -532,8 +532,8 @@ completely.   The custom hook implementation calls ``.rollback()`` in any case,
 as it's usually important that the DBAPI's own tracking of commit/rollback
 will remain consistent with the state of the transaction::
 
-    from pybatis import create_engine
-    from pybatis import event
+    from pbatis import create_engine
+    from pbatis import event
 
     mssql_engine = create_engine(
         "mssql+pyodbc://scott:tiger^5HHH@mssql2017:1433/test?driver=ODBC+Driver+17+for+SQL+Server",

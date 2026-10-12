@@ -3,11 +3,11 @@
 Indexable
 =========
 
-.. automodule:: pybatis.ext.indexable
+.. automodule:: pbatis.ext.indexable
 
 API Reference
 -------------
 
-.. autoclass:: pybatis.ext.indexable.index_property
+.. autoclass:: pbatis.ext.indexable.index_property
     :members:
 

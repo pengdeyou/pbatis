@@ -1,23 +1,23 @@
 from unittest import mock
 from unittest.mock import Mock
 
-from pybatis import Column
-from pybatis import CreateView
-from pybatis import ForeignKey
-from pybatis import Index
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import schema
-from pybatis import select
-from pybatis import Sequence
-from pybatis import Table
-from pybatis import testing
-from pybatis.sql.ddl import CheckFirst
-from pybatis.sql.ddl import SchemaDropper
-from pybatis.sql.ddl import SchemaGenerator
-from pybatis.testing import eq_
-from pybatis.testing import fixtures
-from pybatis.testing import is_
+from pbatis import Column
+from pbatis import CreateView
+from pbatis import ForeignKey
+from pbatis import Index
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import schema
+from pbatis import select
+from pbatis import Sequence
+from pbatis import Table
+from pbatis import testing
+from pbatis.sql.ddl import CheckFirst
+from pbatis.sql.ddl import SchemaDropper
+from pbatis.sql.ddl import SchemaGenerator
+from pbatis.testing import eq_
+from pbatis.testing import fixtures
+from pbatis.testing import is_
 
 
 class EmitDDLTest(fixtures.TestBase):

@@ -62,7 +62,7 @@ New Typing Support in Core and ORM - Stubs / Extensions no longer used
 
 The approach to typing for Core and ORM has been completely reworked, compared
 to the interim approach that was provided in version 1.4 via the
-pybatis2-stubs_ package.   The new approach begins at the most fundamental
+pbatis2-stubs_ package.   The new approach begins at the most fundamental
 element in PyBatis which is the :class:`_schema.Column`, or more
 accurately the :class:`.ColumnElement` that underlies all SQL
 expressions that have a type.   This expression-level typing then extends into the area of
@@ -93,11 +93,11 @@ Rationale and Overview
   :ref:`whatsnew_20_expression_typing_examples` to just see what the new typing
   looks like.
 
-In pybatis2-stubs_, SQL expressions were typed as generics_ that then
+In pbatis2-stubs_, SQL expressions were typed as generics_ that then
 referred to a :class:`.TypeEngine` object such as :class:`.Integer`,
 :class:`.DateTime`, or :class:`.String` as their generic argument
 (such as ``Column[Integer]``). This was itself a departure from what
-the original Dropbox pybatis-stubs_ package did, where
+the original Dropbox pbatis-stubs_ package did, where
 :class:`.Column` and its foundational constructs were directly generic on
 Python types, such as ``int``, ``datetime`` and ``str``.   It was hoped
 that since :class:`.Integer` / :class:`.DateTime` / :class:`.String` themselves
@@ -111,7 +111,7 @@ lacking capabilities such as
 
 So after a `deep assessment <https://gitee.com/python/typing/discussions/999>`_
 of the current capabilities of :pep:`484`, PyBatis 2.0 has realized the
-original wisdom of pybatis-stubs_ in this area and returned to linking
+original wisdom of pbatis-stubs_ in this area and returned to linking
 column expressions directly to Python types.  This does mean that if one
 has SQL expressions to different subtypes, like ``Column(VARCHAR)`` vs.
 ``Column(Unicode)``, the specifics of those two :class:`.String` subtypes
@@ -141,9 +141,9 @@ a small typing-oriented accessor is added that allows the individual Python
 values to maintain the Python type linked to the SQL expression from which
 they originated (translation: it works).
 
-.. _pybatis-stubs: https://gitee.com/dropbox/pybatis-stubs
+.. _pbatis-stubs: https://gitee.com/dropbox/pbatis-stubs
 
-.. _pybatis2-stubs: https://gitee.com/pybatis/pybatis-plus2-stubs
+.. _pbatis2-stubs: https://gitee.com/pbatis/PBatis2-stubs
 
 .. _generics: https://peps.python.org/pep-0484/#generics
 
@@ -234,9 +234,9 @@ helper):
   :ref:`new type-aware syntaxes <whatsnew_20_orm_declarative_typing>`,
   described in the following section::
 
-      from pybatis.orm import DeclarativeBase
-      from pybatis.orm import Mapped
-      from pybatis.orm import mapped_column
+      from pbatis.orm import DeclarativeBase
+      from pbatis.orm import Mapped
+      from pbatis.orm import mapped_column
 
 
       class Base(DeclarativeBase):
@@ -330,7 +330,7 @@ helper):
 * Legacy :class:`_orm.Query` gains tuple typing as well.
 
   The typing support for :class:`_orm.Query` goes well beyond what
-  pybatis-stubs_ or pybatis2-stubs_ offered, where both scalar-object
+  pbatis-stubs_ or pbatis2-stubs_ offered, where both scalar-object
   as well as tuple-typed :class:`_orm.Query` objects will retain result level
   typing for most cases::
 
@@ -368,7 +368,7 @@ ORM Declarative Models
 ~~~~~~~~~~~~~~~~~~~~~~
 
 PyBatis 1.4 introduced the first PyBatis-native ORM typing support
-using a combination of pybatis2-stubs_ and the Mypy Plugin.
+using a combination of pbatis2-stubs_ and the Mypy Plugin.
 In PyBatis 2.0, the Mypy plugin **remains available, and has been updated
 to work with PyBatis 2.0's typing system**.  However, it should now be
 considered **deprecated**, as applications now have a straightforward path to adopting the
@@ -431,7 +431,7 @@ without plugins, the usual call to :func:`_orm.declarative_base` can be replaced
 with using the :class:`_orm.DeclarativeBase` class, which produces the same
 ``Base`` object as usual, except that typing tools understand it::
 
-    from pybatis.orm import DeclarativeBase
+    from pbatis.orm import DeclarativeBase
 
 
     class Base(DeclarativeBase):
@@ -444,9 +444,9 @@ The :func:`_orm.mapped_column` is an ORM-typing aware construct that can
 be swapped directly for the use of :class:`_schema.Column`.  Given a
 1.x style mapping as::
 
-    from pybatis import Column
-    from pybatis.orm import relationship
-    from pybatis.orm import DeclarativeBase
+    from pbatis import Column
+    from pbatis.orm import relationship
+    from pbatis.orm import DeclarativeBase
 
 
     class Base(DeclarativeBase):
@@ -473,9 +473,9 @@ be swapped directly for the use of :class:`_schema.Column`.  Given a
 We replace :class:`_schema.Column` with :func:`_orm.mapped_column`; no
 arguments need to change::
 
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -523,10 +523,10 @@ be combined with subsequent steps to update mappings more directly::
 
     from typing import List
     from typing import Optional
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -569,10 +569,10 @@ for ten years already ;) )::
 
     from typing import List
     from typing import Optional
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -614,7 +614,7 @@ of :class:`_types.String`, as below where use of an ``Annotated`` ``str`` called
 ``str50`` will indicate ``String(50)``::
 
     from typing_extensions import Annotated
-    from pybatis.orm import DeclarativeBase
+    from pbatis.orm import DeclarativeBase
 
     str50 = Annotated[str, 50]
 
@@ -639,12 +639,12 @@ example below adds additional ``Annotated`` types in addition to our
     from typing_extensions import Annotated
     from typing import List
     from typing import Optional
-    from pybatis import ForeignKey
-    from pybatis import String
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis import String
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
     # declarative base from previous example
     str50 = Annotated[str, 50]
@@ -796,13 +796,13 @@ example mapping from "Step 5" of :ref:`whatsnew_20_orm_declarative_typing`::
     from typing_extensions import Annotated
     from typing import List
     from typing import Optional
-    from pybatis import ForeignKey
-    from pybatis import String
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import MappedAsDataclass
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis import String
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import MappedAsDataclass
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(MappedAsDataclass, DeclarativeBase):
@@ -1088,7 +1088,7 @@ as previously supported by the :meth:`_orm.Session.bulk_update_mappings`
 method.  This feature does not however support RETURNING, as it uses
 a SQL UPDATE statement that is invoked using DBAPI :term:`executemany`::
 
-    >>> from pybatis import update
+    >>> from pbatis import update
     >>> session.execute(
     ...     update(User),
     ...     [
@@ -1110,7 +1110,7 @@ such as those for SQLite, PostgreSQL and MariaDB are also supported.
 These statements may now include :meth:`_dml.Insert.returning` clauses
 with column expressions or full ORM entities::
 
-    >>> from pybatis.dialects.sqlite import insert as sqlite_upsert
+    >>> from pbatis.dialects.sqlite import insert as sqlite_upsert
     >>> stmt = sqlite_upsert(User).values(
     ...     [
     ...         {"name": "spongebob", "fullname": "Spongebob Squarepants"},
@@ -1146,7 +1146,7 @@ used with :meth:`_orm.Session.execute`.  This support has now been upgraded
 to be fully native, including that the ``fetch`` synchronization strategy
 may also proceed whether or not explicit use of RETURNING is present::
 
-    >>> from pybatis import update
+    >>> from pbatis import update
     >>> stmt = (
     ...     update(User)
     ...     .where(User.name == "squidward")
@@ -1208,7 +1208,7 @@ the :paramref:`_orm.relationship.lazy` parameter of :func:`_orm.relationship`,
 or when using :ref:`type annotated mappings <whatsnew_20_orm_declarative_typing>`,
 indicating the :class:`.WriteOnlyMapped` annotation as the mapping style::
 
-    from pybatis.orm import WriteOnlyMapped
+    from pbatis.orm import WriteOnlyMapped
 
 
     class Base(DeclarativeBase):
@@ -1285,7 +1285,7 @@ is now added for "dynamic" relationships in the same way that its available
 for the new ``lazy="write_only"`` approach, using the :class:`_orm.DynamicMapped`
 annotation::
 
-    from pybatis.orm import DynamicMapped
+    from pbatis.orm import DynamicMapped
 
 
     class Base(DeclarativeBase):
@@ -1568,10 +1568,10 @@ specific compilation, including PostgreSQL and Oracle:
 
     >>> import datetime
 
-    >>> from pybatis import DATETIME
-    >>> from pybatis import literal
-    >>> from pybatis.dialects import oracle
-    >>> from pybatis.dialects import postgresql
+    >>> from pbatis import DATETIME
+    >>> from pbatis import literal
+    >>> from pbatis.dialects import oracle
+    >>> from pbatis.dialects import postgresql
 
     >>> date_literal = literal(datetime.datetime.now(), DATETIME)
 
@@ -1954,8 +1954,8 @@ simple ``CREATE SEQUENCE`` DDL, if no additional arguments were specified:
 .. sourcecode:: pycon+sql
 
     >>> # PyBatis 1.3 (and 2.0)
-    >>> from pybatis import Sequence
-    >>> from pybatis.schema import CreateSequence
+    >>> from pbatis import Sequence
+    >>> from pbatis.schema import CreateSequence
     >>> print(CreateSequence(Sequence("my_seq")))
     {printsql}CREATE SEQUENCE my_seq
 
@@ -1967,8 +1967,8 @@ version 1.4 decided to default the DDL to emit a start value of 1, if
 .. sourcecode:: pycon+sql
 
     >>> # PyBatis 1.4 (only)
-    >>> from pybatis import Sequence
-    >>> from pybatis.schema import CreateSequence
+    >>> from pbatis import Sequence
+    >>> from pbatis.schema import CreateSequence
     >>> print(CreateSequence(Sequence("my_seq")))
     {printsql}CREATE SEQUENCE my_seq START WITH 1
 
@@ -1989,8 +1989,8 @@ Therefore, to ensure that the start value is 1 on all backends,
 .. sourcecode:: pycon+sql
 
     >>> # All PyBatis versions
-    >>> from pybatis import Sequence
-    >>> from pybatis.schema import CreateSequence
+    >>> from pbatis import Sequence
+    >>> from pbatis.schema import CreateSequence
     >>> print(CreateSequence(Sequence("my_seq", start=1)))
     {printsql}CREATE SEQUENCE my_seq START WITH 1
 
@@ -2021,8 +2021,8 @@ and pylance.  Given a program as below::
 
     import typing
 
-    from pybatis import String
-    from pybatis.dialects.mysql import VARCHAR
+    from pbatis import String
+    from pbatis.dialects.mysql import VARCHAR
 
     type_ = String(255).with_variant(VARCHAR(255, charset="utf8mb4"), "mysql", "mariadb")
 
@@ -2132,13 +2132,13 @@ error case looks like:
 .. sourcecode:: text
 
     Traceback (most recent call last):
-    File "/home/classic/dev/pybatis/test3.py", line 30, in worker
+    File "/home/classic/dev/pbatis/test3.py", line 30, in worker
         sess.execute(select(A)).all()
-    File "/home/classic/tmp/pybatis/lib/pybatis/orm/session.py", line 1691, in execute
+    File "/home/classic/tmp/pbatis/lib/pbatis/orm/session.py", line 1691, in execute
         conn = self._connection_for_bind(bind)
-    File "/home/classic/tmp/pybatis/lib/pybatis/orm/session.py", line 1532, in _connection_for_bind
+    File "/home/classic/tmp/pbatis/lib/pbatis/orm/session.py", line 1532, in _connection_for_bind
         return self._transaction._connection_for_bind(
-    File "/home/classic/tmp/pybatis/lib/pybatis/orm/session.py", line 754, in _connection_for_bind
+    File "/home/classic/tmp/pbatis/lib/pbatis/orm/session.py", line 754, in _connection_for_bind
         if self.session.twophase and self._parent is None:
     AttributeError: 'NoneType' object has no attribute 'twophase'
 
@@ -2148,14 +2148,14 @@ originator of the state change throws the error instead:
 
 .. sourcecode:: text
 
-    File "/home/classic/dev/pybatis/lib/pybatis/orm/session.py", line 1785, in close
+    File "/home/classic/dev/pbatis/lib/pbatis/orm/session.py", line 1785, in close
        self._close_impl(invalidate=False)
-    File "/home/classic/dev/pybatis/lib/pybatis/orm/session.py", line 1827, in _close_impl
+    File "/home/classic/dev/pbatis/lib/pbatis/orm/session.py", line 1827, in _close_impl
        transaction.close(invalidate)
     File "<string>", line 2, in close
-    File "/home/classic/dev/pybatis/lib/pybatis/orm/session.py", line 506, in _go
+    File "/home/classic/dev/pbatis/lib/pbatis/orm/session.py", line 506, in _go
        raise sa_exc.InvalidRequestError(
-    pybatis.exc.InvalidRequestError: Method 'close()' can't be called here;
+    pbatis.exc.InvalidRequestError: Method 'close()' can't be called here;
     method '_connection_for_bind()' is already in progress and this would cause
     an unexpected state change to symbol('CLOSED')
 
@@ -2209,7 +2209,7 @@ accompany the addition of :class:`_sqltypes.Double` and database-specific
 "binary precision" parameter that per Oracle documentation is roughly a
 standard "precision" value divided by 0.3103::
 
-    from pybatis.dialects import oracle
+    from pbatis.dialects import oracle
 
     Table("some_table", metadata, Column("value", oracle.FLOAT(126)))
 
@@ -2227,8 +2227,8 @@ a precision value against the Oracle backend.  To specify a
 supporting backends, while also supporting other backends, use
 the :meth:`_types.TypeEngine.with_variant` method as follows::
 
-    from pybatis.types import Float
-    from pybatis.dialects import oracle
+    from pbatis.types import Float
+    from pbatis.dialects import oracle
 
     Table(
         "some_table",

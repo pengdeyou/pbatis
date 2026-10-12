@@ -1,23 +1,23 @@
-from pybatis import Column
-from pybatis import column
-from pybatis import Integer
-from pybatis import MetaData
-from pybatis import select
-from pybatis import Table
-from pybatis import table
-from pybatis.ext.compiler import compiles
-from pybatis.sql import ClauseElement
-from pybatis.sql import coercions
-from pybatis.sql import roles
-from pybatis.sql import util as sql_util
-from pybatis.sql.base import SyntaxExtension
-from pybatis.sql.dml import Delete
-from pybatis.sql.dml import Update
-from pybatis.sql.visitors import _TraverseInternalsType
-from pybatis.sql.visitors import InternalTraversal
-from pybatis.testing import AssertsCompiledSQL
-from pybatis.testing import expect_raises_message
-from pybatis.testing import fixtures
+from pbatis import Column
+from pbatis import column
+from pbatis import Integer
+from pbatis import MetaData
+from pbatis import select
+from pbatis import Table
+from pbatis import table
+from pbatis.ext.compiler import compiles
+from pbatis.sql import ClauseElement
+from pbatis.sql import coercions
+from pbatis.sql import roles
+from pbatis.sql import util as sql_util
+from pbatis.sql.base import SyntaxExtension
+from pbatis.sql.dml import Delete
+from pbatis.sql.dml import Update
+from pbatis.sql.visitors import _TraverseInternalsType
+from pbatis.sql.visitors import InternalTraversal
+from pbatis.testing import AssertsCompiledSQL
+from pbatis.testing import expect_raises_message
+from pbatis.testing import fixtures
 
 
 class PostSelectClause(SyntaxExtension, ClauseElement):

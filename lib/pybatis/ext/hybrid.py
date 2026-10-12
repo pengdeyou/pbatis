@@ -10,7 +10,7 @@ r"""Define attributes on ORM-mapped classes that have "hybrid" behavior.
 "hybrid" means the attribute has distinct behaviors defined at the
 class level and at the instance level.
 
-The :mod:`~pybatis.ext.hybrid` extension provides a special form of
+The :mod:`~pbatis.ext.hybrid` extension provides a special form of
 method decorator and has minimal dependencies on the rest of PyBatis.
 Its basic theory of operation can work with any descriptor-based expression
 system.
@@ -24,11 +24,11 @@ may receive the class directly, depending on context::
 
     from __future__ import annotations
 
-    from pybatis.ext.hybrid import hybrid_method
-    from pybatis.ext.hybrid import hybrid_property
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis.ext.hybrid import hybrid_method
+    from pbatis.ext.hybrid import hybrid_property
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -74,7 +74,7 @@ returns a new SQL expression:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
+    >>> from pbatis import select
     >>> print(select(Interval.length))
     {printsql}SELECT interval."end" - interval.start AS length
     FROM interval{stop}
@@ -140,15 +140,15 @@ within the ``Interval.contains`` and ``Interval.intersects`` methods was
 fortunate, considering our functions operated on two boolean values to return a
 new one. In many cases, the construction of an in-Python function and a
 PyBatis SQL expression have enough differences that two separate Python
-expressions should be defined. The :mod:`~pybatis.ext.hybrid` decorator
+expressions should be defined. The :mod:`~pbatis.ext.hybrid` decorator
 defines a **modifier** :meth:`.hybrid_property.expression` for this purpose. As an
 example we'll define the radius of the interval, which requires the usage of
 the absolute value function::
 
-    from pybatis import ColumnElement
-    from pybatis import Float
-    from pybatis import func
-    from pybatis import type_coerce
+    from pbatis import ColumnElement
+    from pbatis import Float
+    from pbatis import func
+    from pbatis import type_coerce
 
 
     class Interval(Base):
@@ -187,7 +187,7 @@ at the class level:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
+    >>> from pbatis import select
     >>> print(select(Interval).filter(Interval.radius > 5))
     {printsql}SELECT interval.id, interval.start, interval."end"
     FROM interval
@@ -356,7 +356,7 @@ In the example below, the ``total_price`` hybrid will derive the ``price``
 column, by taking the given "total price" value and dividing it by a
 ``tax_rate`` value that is also present in the :meth:`.ValuesBase.values` call::
 
-    from pybatis import from_dml_column
+    from pbatis import from_dml_column
 
 
     class Product(Base):
@@ -385,7 +385,7 @@ updated in the same statement:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import update
+    >>> from pbatis import update
     >>> print(
     ...     update(Product).values(
     ...         {Product.tax_rate: 0.08, Product.total_price: 125.00}
@@ -399,7 +399,7 @@ using the original column:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import update
+    >>> from pbatis import update
     >>> print(update(Product).values({Product.total_price: 125.00}))
     {printsql}UPDATE product SET price=(:total_price / (tax_rate + :param_1))
 
@@ -482,15 +482,15 @@ mapping which relates a ``User`` to a ``SavingsAccount``::
     from typing import List
     from typing import Optional
 
-    from pybatis import ForeignKey
-    from pybatis import Numeric
-    from pybatis import String
-    from pybatis import SQLColumnExpression
-    from pybatis.ext.hybrid import hybrid_property
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis import Numeric
+    from pbatis import String
+    from pbatis import SQLColumnExpression
+    from pbatis.ext.hybrid import hybrid_property
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -560,7 +560,7 @@ be used in an appropriate context such that an appropriate join to
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
+    >>> from pbatis import select
     >>> print(
     ...     select(User, User.balance)
     ...     .join(User.accounts)
@@ -578,8 +578,8 @@ would use an outer join:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
-    >>> from pybatis import or_
+    >>> from pbatis import select
+    >>> from pbatis import or_
     >>> print(
     ...     select(User, User.balance)
     ...     .outerjoin(User.accounts)
@@ -606,17 +606,17 @@ we can adjust our ``SavingsAccount`` example to aggregate the balances for
     from decimal import Decimal
     from typing import List
 
-    from pybatis import ForeignKey
-    from pybatis import func
-    from pybatis import Numeric
-    from pybatis import select
-    from pybatis import SQLColumnExpression
-    from pybatis import String
-    from pybatis.ext.hybrid import hybrid_property
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.orm import relationship
+    from pbatis import ForeignKey
+    from pbatis import func
+    from pbatis import Numeric
+    from pbatis import select
+    from pbatis import SQLColumnExpression
+    from pbatis import String
+    from pbatis.ext.hybrid import hybrid_property
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.orm import relationship
 
 
     class Base(DeclarativeBase):
@@ -661,7 +661,7 @@ a correlated SELECT:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
+    >>> from pbatis import select
     >>> print(select(User).filter(User.balance > 400))
     {printsql}SELECT "user".id, "user".name
     FROM "user"
@@ -694,13 +694,13 @@ named ``word_insensitive``::
 
     from typing import Any
 
-    from pybatis import ColumnElement
-    from pybatis import func
-    from pybatis.ext.hybrid import Comparator
-    from pybatis.ext.hybrid import hybrid_property
-    from pybatis.orm import DeclarativeBase
-    from pybatis.orm import Mapped
-    from pybatis.orm import mapped_column
+    from pbatis import ColumnElement
+    from pbatis import func
+    from pbatis.ext.hybrid import Comparator
+    from pbatis.ext.hybrid import hybrid_property
+    from pbatis.orm import DeclarativeBase
+    from pbatis.orm import Mapped
+    from pbatis.orm import mapped_column
 
 
     class Base(DeclarativeBase):
@@ -732,7 +732,7 @@ SQL function to both sides:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import select
+    >>> from pbatis import select
     >>> print(select(SearchWord).filter_by(word_insensitive="Trucks"))
     {printsql}SELECT searchword.id, searchword.word
     FROM searchword
@@ -832,8 +832,8 @@ are treated, both on the SQL expression side as well as the Python value side.
 Replacing the previous ``CaseInsensitiveComparator`` class with a new
 ``CaseInsensitiveWord`` class::
 
-    from pybatis import func
-    from pybatis.ext.hybrid import Comparator
+    from pbatis import func
+    from pbatis.ext.hybrid import Comparator
 
 
     class CaseInsensitiveWord(Comparator):
@@ -877,8 +877,8 @@ example by subclassing :class:`.hybrid.Comparator` and overriding the
     dataclass comparison features, as the :class:`.hybrid.Comparator` class
     provides these::
 
-        from pybatis import func
-        from pybatis.ext.hybrid import Comparator
+        from pbatis import func
+        from pbatis.ext.hybrid import Comparator
         from dataclasses import dataclass
 
 
@@ -931,7 +931,7 @@ comparison behavior universally, including SQL expression and Python expression
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis.orm import aliased
+    >>> from pbatis.orm import aliased
     >>> sw1 = aliased(SearchWord)
     >>> sw2 = aliased(SearchWord)
     >>> print(
@@ -982,9 +982,9 @@ example of ``Point`` and ``Vertex`` from that section using hybrids, where
 
     from dataclasses import dataclass
 
-    from pybatis import tuple_
-    from pybatis.ext.hybrid import Comparator
-    from pybatis import SQLColumnExpression
+    from pbatis import tuple_
+    from pbatis.ext.hybrid import Comparator
+    from pbatis import SQLColumnExpression
 
 
     @dataclass(eq=False)
@@ -1006,9 +1006,9 @@ in a SQL context, and boolean "and" in a Python boolean context.
 Following from there, the owning ``Vertex`` class now uses hybrids to
 represent ``start`` and ``end``::
 
-    from pybatis.orm import DeclarativeBase, Mapped
-    from pybatis.orm import mapped_column
-    from pybatis.ext.hybrid import hybrid_property
+    from pbatis.orm import DeclarativeBase, Mapped
+    from pbatis.orm import mapped_column
+    from pbatis.ext.hybrid import hybrid_property
 
 
     class Base(DeclarativeBase):
@@ -1093,7 +1093,7 @@ This allows UPDATE statements to work with the composite value:
 
 .. sourcecode:: pycon+sql
 
-    >>> from pybatis import update
+    >>> from pbatis import update
     >>> print(
     ...     update(Location)
     ...     .where(Location.id == 5)
@@ -1312,7 +1312,7 @@ class hybrid_method(interfaces.InspectionAttrInfo, Generic[_P, _R]):
 
         Usage is typically via decorator::
 
-            from pybatis.ext.hybrid import hybrid_method
+            from pbatis.ext.hybrid import hybrid_method
 
 
             class SomeClass:
@@ -1411,7 +1411,7 @@ class hybrid_property(interfaces.InspectionAttrInfo, ORMDescriptor[_T]):
 
         Usage is typically via decorator::
 
-            from pybatis.ext.hybrid import hybrid_property
+            from pbatis.ext.hybrid import hybrid_property
 
 
             class SomeClass:
