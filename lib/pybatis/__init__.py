@@ -102,7 +102,7 @@ __all__ = [
     # ---- Inspection ----
     "inspect",
     # ---- Submodules (also public) ----
-    "exc", "event", "util",
+    "exc", "event", "util", "i18n",
     "orm", "sql", "schema", "types",
     "engine", "pool", "dialects", "ext", "testing",
     # ---- Version ----
@@ -404,8 +404,18 @@ def __go(lcls: Any) -> None:
     _util.preloaded.import_prefix("pybatis")
 
     from . import exc
+    from . import i18n  # noqa: F401  # ensure submodule imported
 
     exc._version_token = "".join(__version__.split(".")[0:2])
 
 
 __go(locals())
+
+
+# ---- 公开 API 边界（#1 优化）----
+# dir(pybatis) 只显示 __all__ 里的符号，隐藏 vendored 上游的内部 re-export。
+# 用户仍可通过 `from pybatis.engine import X` 访问内部符号，但 tab 补全不会
+# 推荐这些内部符号。
+def __dir__() -> list[str]:
+    return sorted(__all__) + ["annotations", "__version__", "__doc__"]
+

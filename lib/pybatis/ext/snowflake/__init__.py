@@ -69,6 +69,12 @@ from .types import (
     snowflake_id,
 )
 
+# FastAPI 集成（按需 import，避免硬依赖 fastapi）
+try:
+    from . import fastapi as _fastapi
+except ImportError:  # fastapi not installed
+    _fastapi = None  # type: ignore
+
 __all__ = [
     # Generator
     "SnowflakeGenerator",
