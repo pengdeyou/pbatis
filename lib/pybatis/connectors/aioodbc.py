@@ -26,7 +26,7 @@ class AsyncAdapt_aioodbc_cursor(AsyncAdapt_dbapi_cursor):
     __slots__ = ()
 
     def setinputsizes(self, *inputsizes):
-        # see https://github.com/aio-libs/aioodbc/issues/451
+        # see https://gitee.com/aio-libs/aioodbc/issues/451
         return self._cursor._impl.setinputsizes(*inputsizes)
 
         # how it's supposed to work
@@ -58,7 +58,7 @@ class AsyncAdapt_aioodbc_connection(AsyncAdapt_dbapi_connection):
 
     @autocommit.setter
     def autocommit(self, value):
-        # https://github.com/aio-libs/aioodbc/issues/448
+        # https://gitee.com/aio-libs/aioodbc/issues/448
         # self._connection.autocommit = value
 
         self._connection._conn.autocommit = value

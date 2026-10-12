@@ -1433,7 +1433,7 @@ this could only be fixed by having an explicit class-based construct that
 allows one to compose an explicit :class:`_engine.Row` with explicit fields
 up front, which would be verbose and not automatic.
 
-.. [1] https://github.com/python/typing/discussions/1001#discussioncomment-1897813
+.. [1] https://gitee.com/python/typing/discussions/1001#discussioncomment-1897813
 
 :ticket:`10635`
 

@@ -1,7 +1,7 @@
 [gerrit]
-host=ssh.gerrit.sqlalchemy.org
-project=sqlalchemy/sqlalchemy
+host=ssh.gerrit.pybatis.org
+project=pybatis/pybatis
 defaultbranch=main
 
 # non-standard config, used by publishthing
-httphost=gerrit.sqlalchemy.org
+httphost=gerrit.pybatis.org

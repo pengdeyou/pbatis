@@ -153,7 +153,7 @@ class MypyTest(TestBase):
                         expected_msg = f'Revealed type is "{expected_msg}"'
 
                     # use_or_syntax
-                    # https://github.com/python/mypy/blob/304997bfb85200fb521ac727ee0ce3e6085e5278/mypy/options.py#L368  # noqa: E501
+                    # https://gitee.com/python/mypy/blob/304997bfb85200fb521ac727ee0ce3e6085e5278/mypy/options.py#L368  # noqa: E501
                     expected_msg = re.sub(
                         r"Optional\[(.*?)\]",
                         lambda m: f"{m.group(1)} | None",

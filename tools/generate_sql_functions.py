@@ -236,7 +236,7 @@ assert_type(stmt{count}, Select[str])
                         python_expr = python_type.__name__
                         argspec = inspect.getfullargspec(fn_class)
                         if fn_class.__name__ == "next_value":
-                            args = "SqlAlchemySequence('x_seq')"
+                            args = "PyBatisSequence('x_seq')"
                         else:
                             args = ", ".join(
                                 'column("x")' for elem in argspec.args[1:]

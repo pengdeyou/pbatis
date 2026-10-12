@@ -870,5 +870,5 @@ constraint:
 
 
 
-.. _Pylance: https://github.com/microsoft/pylance-release
+.. _Pylance: https://gitee.com/microsoft/pylance-release
 

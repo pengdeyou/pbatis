@@ -130,7 +130,7 @@ class MySQLDialect_pymysql(MySQLDialect_mysqldb):
         or removed the 'reconnect' argument of connection.ping().
 
         See #10492 and
-        https://github.com/PyMySQL/mysqlclient/discussions/651#discussioncomment-7308971
+        https://gitee.com/PyMySQL/mysqlclient/discussions/651#discussioncomment-7308971
         for background.
 
         Revised as part of #13306

@@ -169,7 +169,7 @@ class QueryTest(testing.AssertsExecutionResults, fixtures.TestBase):
         to fire upon each insert and subsequently perform an
         insert into a different table.
 
-        SQLALchemy's MSSQL dialect by default will attempt to
+        PYBatis's MSSQL dialect by default will attempt to
         use an OUTPUT_INSERTED clause, which in this case will
         raise the following error:
 

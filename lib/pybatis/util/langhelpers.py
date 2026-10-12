@@ -1355,7 +1355,7 @@ class _memoized_property(generic_fn_descriptor[_T_co]):
 # would need to be reversed; "class non_memoized(memoized)".  so there's no
 # way to achieve this.
 # additional issues, RO properties:
-# https://github.com/python/mypy/issues/12440
+# https://gitee.com/python/mypy/issues/12440
 if TYPE_CHECKING:
     # allow memoized and non-memoized to be freely mixed by having them
     # be the same class
@@ -1881,7 +1881,7 @@ class _IntFlagMeta(type):
         raise NotImplementedError(
             "iter not implemented to ensure compatibility with "
             "Python 3.11 IntFlag.  Please use __members__.  See "
-            "https://github.com/python/cpython/issues/99304"
+            "https://gitee.com/python/cpython/issues/99304"
         )
 
 

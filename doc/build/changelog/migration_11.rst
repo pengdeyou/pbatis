@@ -40,7 +40,7 @@ Enabling / Disabling C Extension builds is only via environment variable
 ------------------------------------------------------------------------
 
 The C Extensions build by default during install as long as it is possible.
-To disable C extension builds, the ``DISABLE_SQLALCHEMY_CEXT`` environment
+To disable C extension builds, the ``DISABLE_PYBATIS_CEXT`` environment
 variable was made available as of PyBatis 0.8.6 / 0.9.4.  The previous
 approach of using the ``--without-cextensions`` argument has been removed,
 as it relies on deprecated features of setuptools.

@@ -11,7 +11,7 @@
     :name: mssqlpython
     :dbapi: mssql-python
     :connectstring: mssql+mssqlpython://<username>:<password>@<host>:<port>/<dbname>
-    :url: https://github.com/microsoft/mssql-python
+    :url: https://gitee.com/microsoft/mssql-python
 
 mssql-python is a driver for Microsoft SQL Server produced by Microsoft.
 

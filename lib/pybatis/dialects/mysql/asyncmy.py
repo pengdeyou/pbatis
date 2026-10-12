@@ -10,7 +10,7 @@ r"""
     :name: asyncmy
     :dbapi: asyncmy
     :connectstring: mysql+asyncmy://user:password@host:port/dbname[?key=value&key=value...]
-    :url: https://github.com/long2ice/asyncmy
+    :url: https://gitee.com/long2ice/asyncmy
 
 Using a special asyncio mediation layer, the asyncmy dialect is usable
 as the backend for the :ref:`PyBatis asyncio <asyncio_toplevel>`

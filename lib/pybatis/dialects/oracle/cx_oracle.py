@@ -493,7 +493,7 @@ from ...sql.base import NO_ARG
 from ...sql.sqltypes import Boolean
 
 # source:
-# https://github.com/oracle/python-cx_Oracle/issues/596#issuecomment-999243649
+# https://gitee.com/oracle/python-cx_Oracle/issues/596#issuecomment-999243649
 _CX_ORACLE_MAGIC_LOB_SIZE = 131072
 
 # largest JSON we can deserialize if we are not using
@@ -635,7 +635,7 @@ class _OracleJson(JSON):
 
 class _OracleInteger(sqltypes.Integer):
     def get_dbapi_type(self, dbapi):
-        # see https://github.com/oracle/python-cx_Oracle/issues/
+        # see https://gitee.com/oracle/python-cx_Oracle/issues/
         # 208#issuecomment-409715955
         return int
 

@@ -1294,7 +1294,7 @@ class TIME(sqltypes.TIME):
                 )
             elif isinstance(value, datetime.time):
                 """issue #5339
-                per: https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#time-columns
+                per: https://gitee.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#time-columns
                 pass TIME value as string
                 """  # noqa
                 value = str(value)

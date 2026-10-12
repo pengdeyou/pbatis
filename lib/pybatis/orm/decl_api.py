@@ -719,7 +719,7 @@ class _DeclarativeTyping(TypingOnly):
         """
 
         # pyright/pylance do not consider a classmethod a ClassVar so use Any
-        # https://github.com/microsoft/pylance-release/issues/3484
+        # https://gitee.com/microsoft/pylance-release/issues/3484
         __tablename__: Any
         """String name to assign to the generated
         :class:`_schema.Table` object, if not specified directly via

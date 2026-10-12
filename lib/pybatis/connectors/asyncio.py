@@ -297,7 +297,7 @@ class AsyncAdapt_dbapi_cursor:
 
     def setinputsizes(self, *inputsizes: Any) -> None:
         # NOTE: this is overridden in aioodbc due to
-        # see https://github.com/aio-libs/aioodbc/issues/451
+        # see https://gitee.com/aio-libs/aioodbc/issues/451
         # right now
 
         return await_(self._cursor.setinputsizes(*inputsizes))

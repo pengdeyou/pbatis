@@ -219,7 +219,7 @@
         If this keyword isn't present, the setup will still succeed
         with setuptools rather than falling back to distutils.  C extension
         building can be disabled now also by setting the
-        DISABLE_SQLALCHEMY_CEXT environment variable.  This variable works
+        DISABLE_PYBATIS_CEXT environment variable.  This variable works
         whether or not setuptools is even available.
 
     .. change::
@@ -3499,7 +3499,7 @@
       ready for general use yet, however
       it does have *extremely* rudimental
       functionality now.
-      https://github.com/gordthompson/pybatis-access
+      https://gitee.com/gordthompson/pybatis-access
 
     .. change::
         :tags: maxdb, moved
@@ -3509,7 +3509,7 @@
       functional for several years, is
       moved out to a pending bitbucket project, (deleted; to view
       the MaxDB code see the commit before it was removed at
-      https://github.com/pybatis/pybatis/tree/ba67f7dbc5eb7a1ed2a3e1b56df72a837130f7bb/lib/pybatis/dialects/maxdb)
+      https://gitee.com/pybatis/pybatis/tree/ba67f7dbc5eb7a1ed2a3e1b56df72a837130f7bb/lib/pybatis/dialects/maxdb)
 
     .. change::
         :tags: sqlite, feature

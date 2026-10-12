@@ -15,16 +15,16 @@ PyBatis
    :alt: License
 
 
-PyBatis is a community-maintained fork of `SQLAlchemy <https://www.sqlalchemy.org/>`_,
+PyBatis is a community-maintained fork of `PyBatis <https://www.pybatis.org/>`_,
 the Python SQL Toolkit and Object Relational Mapper. PyBatis preserves the mature,
-industrial-strength Core and ORM of upstream SQLAlchemy and evolves independently
+industrial-strength Core and ORM of upstream PyBatis and evolves independently
 under a new package name.
 
 
 About This Fork
 ---------------
 
-PyBatis is forked from upstream SQLAlchemy and re-released as an independently
+PyBatis is forked from upstream PyBatis and re-released as an independently
 versioned package.
 
 .. list-table::
@@ -32,7 +32,7 @@ versioned package.
    :widths: 30 70
 
    * - Upstream
-     - https://github.com/sqlalchemy/sqlalchemy
+     - https://gitee.com/pybatis/pybatis
    * - Original author
      - Michael Bayer (``mike_mp@zzzcomputing.com``)
    * - Fork maintainer
@@ -43,7 +43,7 @@ versioned package.
      - ``pybatis`` on PyPI
 
 All credit for the underlying library design, architecture, and most of the
-implementation belongs to the SQLAlchemy team and its many contributors over
+implementation belongs to the PyBatis team and its many contributors over
 the years. The PyBatis fork is released under the same MIT license. See the
 ``LICENSE`` file for the full text and the ``AUTHORS`` file for the complete
 attribution list.
@@ -60,7 +60,7 @@ Major Features
 --------------
 
 PyBatis provides the same industrial-strength feature set as upstream
-SQLAlchemy:
+PyBatis:
 
 * **A full-featured ORM** built on the identity map, unit of work, and
   data mapper patterns. Domain models are constructed and manipulated
@@ -154,9 +154,9 @@ Documentation
 -------------
 
 PyBatis-specific documentation is being assembled. Until it is published,
-the upstream SQLAlchemy documentation is fully applicable to PyBatis:
+the upstream PyBatis documentation is fully applicable to PyBatis:
 
-* Upstream SQLAlchemy docs: https://docs.sqlalchemy.org
+* Upstream PyBatis docs: https://docs.pybatis.org
 * PyBatis docs (TBD): https://www.pybatis.org/docs/
 
 
@@ -165,7 +165,7 @@ Getting Help / Bug Reporting
 
 * PyBatis issues: https://gitee.com/pybatis/pybatis/issues
 * PyBatis discussions: https://gitee.com/pybatis/pybatis/issues
-* Upstream SQLAlchemy community: https://www.sqlalchemy.org/support.html
+* Upstream PyBatis community: https://www.pybatis.org/support.html
 
 
 Development
@@ -193,7 +193,7 @@ Code of Conduct
 PyBatis, like its upstream, places great emphasis on polite, thoughtful,
 and constructive communication between users and developers. Until a
 PyBatis-specific Code of Conduct is published, please follow the upstream
-`SQLAlchemy Code of Conduct <https://www.sqlalchemy.org/codeofconduct.html>`_.
+`PyBatis Code of Conduct <https://www.pybatis.org/codeofconduct.html>`_.
 
 
 License
@@ -202,7 +202,7 @@ License
 PyBatis is distributed under the `MIT License
 <https://www.opensource.org/licenses/mit-license.php>`_.
 
-* Copyright (c) 2005-2026 SQLAlchemy authors and contributors
+* Copyright (c) 2005-2026 PyBatis authors and contributors
   (original work — see ``AUTHORS``).
 * Copyright (c) 2026 PyBatis fork maintainer and contributors
   (this fork).

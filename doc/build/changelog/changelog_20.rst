@@ -3777,7 +3777,7 @@
 
         Removed unused placeholder method :meth:`.TypeEngine.compare_against_backend`
         This method was used by very old versions of Alembic.
-        See https://github.com/pybatis/alembic/issues/1293 for details.
+        See https://gitee.com/pybatis/alembic/issues/1293 for details.
 
     .. change::
         :tags: bug, orm
@@ -7540,7 +7540,7 @@
         Declarative without raising an error and without being interpreted in an
         ORM runtime context. Additionally improved the error message generated when
         this condition is detected, and added more documentation for how this
-        situation should be handled. Unfortunately the 1.4 WARN_SQLALCHEMY_20
+        situation should be handled. Unfortunately the 1.4 WARN_PYBATIS_20
         migration warning cannot detect this particular configurational issue at
         runtime with its current architecture.
 
@@ -9079,7 +9079,7 @@
         Removed support for multiple deprecated drivers:
 
             - pypostgresql for PostgreSQL. This is available as an
-              external driver at https://github.com/PyGreSQL
+              external driver at https://gitee.com/PyGreSQL
             - pygresql for PostgreSQL.
 
         Please switch to one of the supported drivers or to the external

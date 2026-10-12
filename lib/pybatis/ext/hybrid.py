@@ -248,7 +248,7 @@ However, the above approach is not compatible with typing tools such as
 mypy and pyright.  Python's own ``@property`` decorator does not have this
 limitation only because
 `these tools hardcode the behavior of @property
-<https://github.com/python/typing/discussions/1102>`_, meaning this syntax
+<https://gitee.com/python/typing/discussions/1102>`_, meaning this syntax
 is not available to PyBatis under :pep:`484` compliance.
 
 In order to produce a reasonable syntax while remaining typing compliant,

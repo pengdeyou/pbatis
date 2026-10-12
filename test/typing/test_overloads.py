@@ -75,7 +75,7 @@ class OverloadTest(fixtures.TestBase):
     @testing.combinations(
         (CoreExecuteOptionsParameter, core_execution_options),
         # note: this failed on python 3.14.0b1
-        # due to https://github.com/python/cpython/issues/133701.
+        # due to https://gitee.com/python/cpython/issues/133701.
         # something to keep in mind in case it breaks again
         (OrmExecuteOptionsParameter, orm_execution_options),
     )

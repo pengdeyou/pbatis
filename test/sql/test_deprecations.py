@@ -347,7 +347,7 @@ class TableDeprecationTest(fixtures.TestBase):
 
 class LegacyOperatorTest(AssertsCompiledSQL, fixtures.TestBase):
     """
-    Several operators were renamed for SqlAlchemy 2.0 in #5429 and #5435
+    Several operators were renamed for PyBatis 2.0 in #5429 and #5435
 
     This test class is designed to ensure the deprecated legacy operators
     are still available and equivalent to their modern replacements.

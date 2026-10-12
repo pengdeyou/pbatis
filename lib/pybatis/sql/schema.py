@@ -6456,7 +6456,7 @@ class MetaData(HasSchemaAttr):
         )
 
     # overload needed to work around mypy this mypy
-    # https://github.com/python/mypy/issues/17093
+    # https://gitee.com/python/mypy/issues/17093
     @overload
     def reflect(
         self,

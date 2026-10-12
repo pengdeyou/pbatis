@@ -23,13 +23,13 @@ except ImportError:
     HAS_CYTHON = False
 
 IS_CPYTHON = platform.python_implementation() == "CPython"
-DISABLE_EXTENSION = bool(os.environ.get("DISABLE_SQLALCHEMY_CEXT"))
-REQUIRE_EXTENSION = bool(os.environ.get("REQUIRE_SQLALCHEMY_CEXT"))
+DISABLE_EXTENSION = bool(os.environ.get("DISABLE_PYBATIS_CEXT"))
+REQUIRE_EXTENSION = bool(os.environ.get("REQUIRE_PYBATIS_CEXT"))
 
 if DISABLE_EXTENSION and REQUIRE_EXTENSION:
     raise RuntimeError(
-        "Cannot set both 'DISABLE_SQLALCHEMY_CEXT' and "
-        "'REQUIRE_SQLALCHEMY_CEXT' environment variables"
+        "Cannot set both 'DISABLE_PYBATIS_CEXT' and "
+        "'REQUIRE_PYBATIS_CEXT' environment variables"
     )
 
 # when adding a cython module, also update the imports in _has_cython
@@ -86,7 +86,7 @@ elif REQUIRE_EXTENSION:
     if not IS_CPYTHON:
         reasons.append("Not CPython, build is supported only on it")
     raise RuntimeError(
-        "Cython extension build is required because REQUIRE_SQLALCHEMY_CEXT "
+        "Cython extension build is required because REQUIRE_PYBATIS_CEXT "
         f"is set but it was deselected because: {'; '.join(reasons)}; "
         "will not degrade to pure python install"
     )

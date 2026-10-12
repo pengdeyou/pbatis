@@ -144,9 +144,9 @@ a prepared statement is prepared::
 
 .. seealso::
 
-   https://github.com/MagicStack/asyncpg/issues/837
+   https://gitee.com/MagicStack/asyncpg/issues/837
 
-   https://github.com/pybatis/pybatis/issues/6467
+   https://gitee.com/pybatis/pybatis/issues/6467
 
 .. warning:: When using PGBouncer, to prevent a buildup of useless prepared statements in
    your application, it's important to use the :class:`.NullPool` pool
@@ -158,7 +158,7 @@ a prepared statement is prepared::
 Disabling the PostgreSQL JIT to improve ENUM datatype handling
 ---------------------------------------------------------------
 
-Asyncpg has an `issue <https://github.com/MagicStack/asyncpg/issues/727>`_ when
+Asyncpg has an `issue <https://gitee.com/MagicStack/asyncpg/issues/727>`_ when
 using PostgreSQL ENUM datatypes, where upon the creation of new database
 connections, an expensive query may be emitted in order to retrieve metadata
 regarding custom types which has been shown to negatively affect performance.
@@ -172,7 +172,7 @@ client using this setting passed to :func:`_asyncio.create_async_engine`::
 
 .. seealso::
 
-    https://github.com/MagicStack/asyncpg/issues/727
+    https://gitee.com/MagicStack/asyncpg/issues/727
 
 """  # noqa
 
@@ -1297,7 +1297,7 @@ class PGDialect_asyncpg(PGDialect):
         A major component of this for asyncpg is to set up type decoders at the
         asyncpg level.
 
-        See https://github.com/MagicStack/asyncpg/issues/623 for
+        See https://gitee.com/MagicStack/asyncpg/issues/623 for
         notes on JSON/JSONB implementation.
 
         """

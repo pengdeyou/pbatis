@@ -55,7 +55,7 @@ copybutton_prompt_is_regexp = True
 
 # workaround
 # https://sphinx-copybutton-exclude-issue.readthedocs.io/en/v0.5.1-go/
-# https://github.com/executablebooks/sphinx-copybutton/issues/185
+# https://gitee.com/executablebooks/sphinx-copybutton/issues/185
 # while we're at it, add our SQL css classes to also not be copied
 copybutton_exclude = ".linenos .show_sql .show_sql_print .popup_sql"
 
@@ -110,8 +110,8 @@ changelog_inner_tag_sort = [
 changelog_render_ticket = "https://www.pybatis.org/trac/ticket/%s"
 
 changelog_render_pullreq = {
-    "default": "https://github.com/pybatis/pybatis/pull/%s",
-    "github": "https://github.com/pybatis/pybatis/pull/%s",
+    "default": "https://gitee.com/pybatis/pybatis/pull/%s",
+    "github": "https://gitee.com/pybatis/pybatis/pull/%s",
 }
 
 changelog_render_changeset = "https://www.pybatis.org/trac/changeset/%s"

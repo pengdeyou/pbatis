@@ -1004,7 +1004,7 @@ class _BulkUDCompileState(_ORMDMLState):
         if crit:
             eval_condition = evaluator_compiler.process(*crit)
         else:
-            # workaround for mypy https://github.com/python/mypy/issues/14027
+            # workaround for mypy https://gitee.com/python/mypy/issues/14027
             def _eval_condition(obj):
                 return True
 

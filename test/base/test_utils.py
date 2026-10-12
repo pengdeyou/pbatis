@@ -3994,7 +3994,7 @@ class CyExtensionTest(fixtures.TestBase):
             mock.patch("setuptools.setup", mock.MagicMock()),
             mock.patch.dict(
                 "os.environ",
-                {"DISABLE_SQLALCHEMY_CEXT": "", "REQUIRE_SQLALCHEMY_CEXT": ""},
+                {"DISABLE_PYBATIS_CEXT": "", "REQUIRE_PYBATIS_CEXT": ""},
             ),
         ):
             import setup

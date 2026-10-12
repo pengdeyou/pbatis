@@ -607,7 +607,7 @@ class ClsRegistryTest(fixtures.TestBase):
         cls.metadata.
 
         See https://bugs.launchpad.net/nova/+bug/2154165,
-        https://github.com/pybatis/pybatis/discussions/8619
+        https://gitee.com/pybatis/pybatis/discussions/8619
         """
 
         use_backref = bool(relationship_style.backref)

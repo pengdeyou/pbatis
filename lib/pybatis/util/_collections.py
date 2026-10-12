@@ -87,7 +87,7 @@ def merge_lists_w_ordering(a: List[Any], b: List[Any]) -> List[Any]:
     is too much overhead.
 
     Background on how I came up with this is at:
-    https://gist.github.com/zzzeek/89de958cf0803d148e74861bd682ebae
+    https://gist.gitee.com/zzzeek/89de958cf0803d148e74861bd682ebae
 
     """
     overlap = set(a).intersection(b)

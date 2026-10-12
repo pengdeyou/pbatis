@@ -149,7 +149,7 @@ def _setup_for_driver(
         dbdrivers.update(extra_drivers["greenlet"])
 
     # use equals sign so that we avoid
-    # https://github.com/pytest-dev/pytest/issues/13913
+    # https://gitee.com/pytest-dev/pytest/issues/13913
     cmd.extend([f"--dbdriver={dbdriver}" for dbdriver in dbdrivers])
 
 
@@ -264,7 +264,7 @@ def test_wheel(session: nox.Session, scope: str) -> None:
 
     # a wheel with no compiled extensions must fail here rather than
     # silently skipping the suites that require them
-    session.env["REQUIRE_SQLALCHEMY_CEXT"] = "1"
+    session.env["REQUIRE_PYBATIS_CEXT"] = "1"
 
     cmd = ["python", "-m", "pytest"]
     cmd.extend(os.environ.get("TOX_WORKERS", "-n4").split())
@@ -321,12 +321,12 @@ def _tests(
         # on py3.14.3t.  but we assume newer python now.
         # greenlet = False
 
-    session.env["SQLALCHEMY_WARN_20"] = "1"
+    session.env["PYBATIS_WARN_20"] = "1"
 
     if cext == "cext":
-        session.env["REQUIRE_SQLALCHEMY_CEXT"] = "1"
+        session.env["REQUIRE_PYBATIS_CEXT"] = "1"
     elif cext == "nocext":
-        session.env["DISABLE_SQLALCHEMY_CEXT"] = "1"
+        session.env["DISABLE_PYBATIS_CEXT"] = "1"
 
     includes_excludes: dict[str, list[str]] = {"k": [], "m": []}
 
@@ -408,7 +408,7 @@ def _tests(
 
     if database in ["oracle", "mssql", "sqlite_file"]:
         # use equals sign so that we avoid
-        # https://github.com/pytest-dev/pytest/issues/13913
+        # https://gitee.com/pytest-dev/pytest/issues/13913
         cmd.extend(["--write-idents=db_idents.txt"])
 
     cmd.extend(posargs)
@@ -506,9 +506,9 @@ def profiles(session: nox.Session, cext: str, database: str) -> None:
     session.env["PYTHONNOUSERSITE"] = "1"
 
     if cext == "cext":
-        session.env["REQUIRE_SQLALCHEMY_CEXT"] = "1"
+        session.env["REQUIRE_PYBATIS_CEXT"] = "1"
     else:
-        session.env["DISABLE_SQLALCHEMY_CEXT"] = "1"
+        session.env["DISABLE_PYBATIS_CEXT"] = "1"
 
     _remove_generated_cython_files(session)
     session.install(".")

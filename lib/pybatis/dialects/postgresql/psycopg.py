@@ -131,7 +131,7 @@ connection pooling::
     the Psycopg 3 documentation for ``psycopg_pool.ConnectionPool``.
 
     `Example for older version of psycopg_pool
-    <https://github.com/pybatis/pybatis/discussions/12522#discussioncomment-13024666>`_ -
+    <https://gitee.com/pybatis/pybatis/discussions/12522#discussioncomment-13024666>`_ -
     An example about using the ``psycopg_pool<3.3`` that did not have the
     ``close_returns``` parameter.
 
@@ -452,7 +452,7 @@ class PGDialect_psycopg(_PGDialect_common_psycopg):
                 set_json_dumps(self._json_serializer, adapters_map)
 
     def create_connect_args(self, url):
-        # see https://github.com/psycopg/psycopg/issues/83
+        # see https://gitee.com/psycopg/psycopg/issues/83
         cargs, cparams = super().create_connect_args(url)
 
         if self._psycopg_adapters_map:

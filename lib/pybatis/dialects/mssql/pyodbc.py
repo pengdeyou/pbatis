@@ -93,7 +93,7 @@ Pass through exact Pyodbc string
 
 A PyODBC connection string can also be sent in pyodbc's format directly, as
 specified in `the PyODBC documentation
-<https://github.com/mkleehammer/pyodbc/wiki/Connecting-to-databases>`_,
+<https://gitee.com/mkleehammer/pyodbc/wiki/Connecting-to-databases>`_,
 using the parameter ``odbc_connect``.  A :class:`_sa.engine.URL` object
 can help make this easier::
 
@@ -233,7 +233,7 @@ send long string parameters (greater than 4000 SBCS characters or 2000 Unicode
 characters) as TEXT/NTEXT values. TEXT and NTEXT have been deprecated for many
 years and are starting to cause compatibility issues with newer versions of
 SQL_Server/Azure. For example, see `this
-issue <https://github.com/mkleehammer/pyodbc/issues/835>`_.
+issue <https://gitee.com/mkleehammer/pyodbc/issues/835>`_.
 
 Starting with ODBC Driver 18 for SQL Server we can override the legacy
 behavior and pass long strings as varchar(max)/nvarchar(max) using the
@@ -255,7 +255,7 @@ Pyodbc Pooling / connection close behavior
 ------------------------------------------
 
 PyODBC uses internal `pooling
-<https://github.com/mkleehammer/pyodbc/wiki/The-pyodbc-Module#pooling>`_ by
+<https://gitee.com/mkleehammer/pyodbc/wiki/The-pyodbc-Module#pooling>`_ by
 default, which means connections will be longer lived than they are within
 PyBatis itself.  As PyBatis has its own pooling behavior, it is often
 preferable to disable this behavior.  This behavior can only be disabled
@@ -275,7 +275,7 @@ disposed.
 
 .. seealso::
 
-    `pooling <https://github.com/mkleehammer/pyodbc/wiki/The-pyodbc-Module#pooling>`_ -
+    `pooling <https://gitee.com/mkleehammer/pyodbc/wiki/The-pyodbc-Module#pooling>`_ -
     in the PyODBC documentation.
 
 Driver / Unicode Support
@@ -327,7 +327,7 @@ Server dialect supports this parameter by passing the
 
 .. seealso::
 
-    `fast executemany <https://github.com/mkleehammer/pyodbc/wiki/Features-beyond-the-DB-API#fast_executemany>`_
+    `fast executemany <https://gitee.com/mkleehammer/pyodbc/wiki/Features-beyond-the-DB-API#fast_executemany>`_
     - on github
 
 .. _mssql_pyodbc_setinputsizes:

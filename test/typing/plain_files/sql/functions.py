@@ -12,7 +12,7 @@ from pybatis import func
 from pybatis import Integer
 from pybatis import Select
 from pybatis import select
-from pybatis import Sequence as SqlAlchemySequence
+from pybatis import Sequence as PyBatisSequence
 from pybatis import String
 from pybatis.sql import functions
 
@@ -182,10 +182,10 @@ assert_type(stmt16, Select[int])
 # test the next_value() function.
 # this function is fixed to the SQL INTEGER class, or the int type.
 
-fn17 = func.next_value(SqlAlchemySequence("x_seq"))
+fn17 = func.next_value(PyBatisSequence("x_seq"))
 assert_type(fn17, functions.next_value)
 
-stmt17 = select(func.next_value(SqlAlchemySequence("x_seq")))
+stmt17 = select(func.next_value(PyBatisSequence("x_seq")))
 assert_type(stmt17, Select[int])
 
 

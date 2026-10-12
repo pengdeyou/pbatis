@@ -2324,7 +2324,7 @@ emits these defaults as a server side behavior.
 
 .. _mypy: https://mypy.readthedocs.io/en/stable/
 
-.. _pylance: https://github.com/microsoft/pylance-release
+.. _pylance: https://gitee.com/microsoft/pylance-release
 
 .. _generic: https://peps.python.org/pep-0484/#generics
 

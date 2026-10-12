@@ -10,7 +10,7 @@ r"""
     :name: aiomysql
     :dbapi: aiomysql
     :connectstring: mysql+aiomysql://user:password@host:port/dbname[?key=value&key=value...]
-    :url: https://github.com/aio-libs/aiomysql
+    :url: https://gitee.com/aio-libs/aiomysql
 
 The aiomysql dialect is PyBatis's second Python asyncio dialect.
 

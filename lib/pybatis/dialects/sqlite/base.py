@@ -326,8 +326,8 @@ as well as long historical conversations on how things got to their current stat
 * `Isolation in SQLite <https://www.sqlite.org/isolation.html>`_ - on the SQLite website
 * `Transaction control <https://docs.python.org/3/library/sqlite3.html#transaction-control>`_ - describes the sqlite3 autocommit attribute as well
   as the legacy isolation_level attribute.
-* `sqlite3 SELECT does not BEGIN a transaction, but should according to spec <https://github.com/python/cpython/issues/54133>`_ - imported Python standard library issue on github
-* `sqlite3 module breaks transactions and potentially corrupts data <https://github.com/python/cpython/issues/54949>`_ - imported Python standard library issue on github
+* `sqlite3 SELECT does not BEGIN a transaction, but should according to spec <https://gitee.com/python/cpython/issues/54133>`_ - imported Python standard library issue on github
+* `sqlite3 module breaks transactions and potentially corrupts data <https://gitee.com/python/cpython/issues/54949>`_ - imported Python standard library issue on github
 
 
 INSERT/UPDATE/DELETE...RETURNING
@@ -2197,7 +2197,7 @@ class SQLiteDialect(default.DefaultDialect):
     supports_default_metavalue = False
 
     # sqlite issue:
-    # https://github.com/python/cpython/issues/93421
+    # https://gitee.com/python/cpython/issues/93421
     # note this parameter is no longer used by the ORM or default dialect
     # see #9414
     supports_sane_rowcount_returning = False

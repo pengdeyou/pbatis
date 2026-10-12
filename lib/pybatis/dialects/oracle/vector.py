@@ -307,7 +307,7 @@ class VECTOR(types.TypeEngine):
                 value = array.array(typecode, value)
                 return value
 
-            # Convert SqlAlchemy SparseVector to oracledb SparseVector object
+            # Convert PyBatis SparseVector to oracledb SparseVector object
             elif isinstance(value, SparseVector):
                 return dialect.dbapi.SparseVector(
                     value.num_dimensions,
@@ -339,7 +339,7 @@ class VECTOR(types.TypeEngine):
             elif isinstance(value, array.array):
                 return list(value)
 
-            # Convert Oracledb SparseVector to SqlAlchemy SparseVector object
+            # Convert Oracledb SparseVector to PyBatis SparseVector object
             elif isinstance(value, dialect.dbapi.SparseVector):
                 return SparseVector(
                     num_dimensions=value.num_dimensions,

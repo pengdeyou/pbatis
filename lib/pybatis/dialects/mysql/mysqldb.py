@@ -21,7 +21,7 @@ The mysqlclient DBAPI is a maintained fork of the
 that is no longer maintained.  `mysqlclient`_ supports Python 2 and Python 3
 and is very stable.
 
-.. _mysqlclient: https://github.com/PyMySQL/mysqlclient-python
+.. _mysqlclient: https://gitee.com/PyMySQL/mysqlclient-python
 
 .. _mysqldb_unicode:
 

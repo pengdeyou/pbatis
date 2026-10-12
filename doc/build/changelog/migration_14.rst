@@ -615,7 +615,7 @@ which will work differently in version 2.0.   The warnings all make use of the
 patterns including the :func:`_sql.select` and :class:`_engine.Engine` constructs, even
 simple applications can generate a lot of warnings until appropriate API
 changes are made.   The warning mode is therefore turned off by default until
-the developer enables the environment variable ``SQLALCHEMY_WARN_20=1``.
+the developer enables the environment variable ``PYBATIS_WARN_20=1``.
 
 For a full walkthrough of using 2.0 Deprecations mode, see :ref:`migration_20_deprecations_mode`.
 

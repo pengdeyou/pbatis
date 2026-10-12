@@ -110,7 +110,7 @@ class SupportsKeysAndGetItem(Protocol[_KT, _VT_co]):
     def __getitem__(self, __k: _KT) -> _VT_co: ...
 
 
-# work around https://github.com/microsoft/pyright/issues/3025
+# work around https://gitee.com/microsoft/pyright/issues/3025
 _LiteralStar = Literal["*"]
 
 

@@ -482,7 +482,7 @@ def pytest_runtest_teardown(item, nextitem):
     # finalized. Since pytest v7 this finalizer can no longer be added in
     # pytest_runtest_setup since the class has not yet been setup at that
     # time.
-    # See https://github.com/pytest-dev/pytest/issues/9343
+    # See https://gitee.com/pytest-dev/pytest/issues/9343
 
     global _current_class, _current_report, _current_warning_context
 

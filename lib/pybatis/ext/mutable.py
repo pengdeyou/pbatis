@@ -812,7 +812,7 @@ class MutableDict(Mutable, Dict[_KT, _VT]):
         self.changed()
 
     if TYPE_CHECKING:
-        # from https://github.com/python/mypy/issues/14858
+        # from https://gitee.com/python/mypy/issues/14858
 
         @overload
         def setdefault(

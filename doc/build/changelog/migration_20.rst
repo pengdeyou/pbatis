@@ -200,7 +200,7 @@ PyBatis 1.4 features a conditional deprecation warning system inspired
 by the Python "-3" flag that would indicate legacy patterns in a running
 application.   For PyBatis 1.4, the :class:`_exc.RemovedIn20Warning`
 deprecation class is emitted only when an environment variable
-``SQLALCHEMY_WARN_20`` is set to either of ``true`` or ``1``.
+``PYBATIS_WARN_20`` is set to either of ``true`` or ``1``.
 
 Given the example program below::
 
@@ -230,13 +230,13 @@ program against 1.4, it returns a single line:
   $ python test3.py
   [(1,)]
 
-To enable "2.0 deprecations mode", we enable the ``SQLALCHEMY_WARN_20=1``
+To enable "2.0 deprecations mode", we enable the ``PYBATIS_WARN_20=1``
 variable, and additionally ensure that a `warnings filter`_ that will not
 suppress any warnings is selected:
 
 .. sourcecode:: text
 
-    SQLALCHEMY_WARN_20=1 python -W always::DeprecationWarning test3.py
+    PYBATIS_WARN_20=1 python -W always::DeprecationWarning test3.py
 
 Since the reported warning location is not always in the correct place, locating
 the offending code may be difficult without the full stacktrace. This can be achieved
@@ -249,7 +249,7 @@ With warnings turned on, our program now has a lot to say:
 
 .. sourcecode:: text
 
-  $ SQLALCHEMY_WARN_20=1 python -W always::DeprecationWarning test3.py
+  $ PYBATIS_WARN_20=1 python -W always::DeprecationWarning test3.py
   test3.py:9: RemovedIn20Warning: The Engine.execute() function/method is considered legacy as of the 1.x series of PyBatis and will be removed in 2.0. All statement execution in PyBatis 2.0 is performed by the Connection.execute() method of Connection, or in the ORM by the Session.execute() method of Session. (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9) (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)
     engine.execute("CREATE TABLE foo (id integer)")
   /home/classic/dev/pybatis/lib/pybatis/engine/base.py:2856: RemovedIn20Warning: Passing a string to Connection.execute() is deprecated and will be removed in version 2.0.  Use the text() construct, or the Connection.exec_driver_sql() method to invoke a driver-level SQL string. (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)
@@ -307,7 +307,7 @@ Migration to 2.0 Step Three - Resolve all RemovedIn20Warnings
 Code can be developed iteratively to resolve these warnings.  Within
 the PyBatis project itself, the approach taken is as follows:
 
-1. enable the ``SQLALCHEMY_WARN_20=1`` environment variable in the test suite,
+1. enable the ``PYBATIS_WARN_20=1`` environment variable in the test suite,
    for PyBatis this is in the tox.ini file
 
 2. Within the setup for the test suite, set up a series of warnings filters
@@ -438,7 +438,7 @@ See the section :ref:`orm_session_vs_engine` for a comparison of
 :class:`_orm.Session` creational patterns compared to those of
 :class:`_engine.Connection`.
 
-Once the application passes all tests/ runs with ``SQLALCHEMY_WARN_20=1``
+Once the application passes all tests/ runs with ``PYBATIS_WARN_20=1``
 and all ``exc.RemovedIn20Warning`` occurrences set to raise an error,
 **the application is ready!**.
 

@@ -24,7 +24,7 @@ communication.
 Note that the default driver for a ``mariadb://`` connection URI continues to
 be ``mysqldb``. ``mariadb+mariadbconnector://`` is required to use this driver.
 
-.. mariadb: https://github.com/mariadb-corporation/mariadb-connector-python
+.. mariadb: https://gitee.com/mariadb-corporation/mariadb-connector-python
 
 """  # noqa
 

@@ -144,7 +144,7 @@ class MySQLDialect_pyodbc(PyODBCConnector, MySQLDialect):
                 super_(conn)
 
             # declare Unicode encoding for pyodbc as per
-            #   https://github.com/mkleehammer/pyodbc/wiki/Unicode
+            #   https://gitee.com/mkleehammer/pyodbc/wiki/Unicode
             pyodbc_SQL_CHAR = 1  # pyodbc.SQL_CHAR
             pyodbc_SQL_WCHAR = -8  # pyodbc.SQL_WCHAR
             conn.setdecoding(pyodbc_SQL_CHAR, encoding="utf-8")

@@ -199,7 +199,7 @@ def _oracle_post_configure_engine(url, engine, follower_ident):
     @event.listens_for(engine, "checkin")
     def checkin(dbapi_connection, connection_record):
         # this was meant to work around this issue:
-        # https://github.com/oracle/python-cx_Oracle/issues/530
+        # https://gitee.com/oracle/python-cx_Oracle/issues/530
         # invalidate oracle connections that had 2pc set up
         # however things are too complex with some of the 2pc tests,
         # so just block cx_oracle from being used in 2pc tests (use oracledb
@@ -208,7 +208,7 @@ def _oracle_post_configure_engine(url, engine, follower_ident):
         #    connection_record.invalidate()
 
         # clear statement cache on all connections that were used
-        # https://github.com/oracle/python-cx_Oracle/issues/519
+        # https://gitee.com/oracle/python-cx_Oracle/issues/519
         # TODO: oracledb claims to have this feature built in somehow,
         # see if that's in use and/or if it needs to be enabled
         # (or if this doesn't even apply to the newer oracle's we're using)

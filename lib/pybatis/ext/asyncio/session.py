@@ -659,7 +659,7 @@ class AsyncSession(ReversibleProxy[Session]):
         return await _ensure_sync_result(result, self.execute)
 
     # special case to handle mypy issue:
-    # https://github.com/python/mypy/issues/20651
+    # https://gitee.com/python/mypy/issues/20651
     @overload
     async def scalar(
         self,

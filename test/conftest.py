@@ -12,7 +12,7 @@ import sys
 
 import pytest
 
-os.environ["SQLALCHEMY_WARN_20"] = "true"
+os.environ["PYBATIS_WARN_20"] = "true"
 
 # WorkBuddy sandbox safe-delete intercepts bulk unlink of .db files inside
 # the project root, which causes test/orm fixtures that create+drop

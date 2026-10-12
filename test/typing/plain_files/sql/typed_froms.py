@@ -182,7 +182,7 @@ def test_row_pos() -> None:
 
     assert_type(select(user), Select[int, str, int])
     # NOTE: mypy seems not to understand multiple unpacks...
-    # https://github.com/python/mypy/issues/20188
+    # https://gitee.com/python/mypy/issues/20188
     # assert_type(select(item, user), Select[str, float, int, str, int])
     assert_type(select(item, user), Select[str, float])
     assert_type(select(item, user, item), Select[Unpack[tuple[Any, ...]]])
@@ -209,6 +209,6 @@ def test_row_pos() -> None:
     join = user.join(item).with_cols(item_cols)
     assert_type(join, Join[item_cols])
     # NOTE: mypy does not understand annotations on self
-    # https://github.com/python/mypy/issues/14243
+    # https://gitee.com/python/mypy/issues/14243
     # assert_type(join.select(), Select[str, float])
     assert_type(join.select(), Select[Unpack[tuple[Any, ...]]])

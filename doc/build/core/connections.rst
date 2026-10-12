@@ -1408,7 +1408,7 @@ cache.
 After changes like the above have been made as appropriate, the
 :attr:`.Dialect.supports_statement_cache` flag should be set to ``True``.
 It is strongly recommended that third party dialects make use of the
-`dialect third party test suite <https://github.com/pybatis/pybatis/blob/main/README.dialects.rst>`_
+`dialect third party test suite <https://gitee.com/pybatis/pybatis/blob/main/README.dialects.rst>`_
 which will assert that operations like
 SELECTs with LIMIT/OFFSET are correctly rendered and cached.
 

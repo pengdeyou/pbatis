@@ -491,7 +491,7 @@ def _expect_raises(except_cls, msg=None, check_context=False):
     # of the except: block, but in this case especially we seem to have
     # hit some bug in either python 3.10.0b2 or greenlet or both which
     # this seems to fix:
-    # https://github.com/python-greenlet/greenlet/issues/242
+    # https://gitee.com/python-greenlet/greenlet/issues/242
     del ec
 
     # assert outside the block so it works for AssertionError too !

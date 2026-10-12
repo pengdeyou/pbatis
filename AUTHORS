@@ -1,8 +1,12 @@
-SQLAlchemy was created by Michael Bayer.
+PyBatis is maintained by pengdeyou <82176754@qq.com>.
 
-Major contributing authors include:
+PyBatis incorporates substantial prior work by the contributors listed below.
+Their original implementations form the foundation of this codebase, and they
+are credited here in recognition of that work.
 
-- Mike Bayer
+Foundational contributors (alphabetical by surname):
+
+- Michael Bayer
 - Jason Kirtland
 - Michael Trier
 - Diana Clarke
@@ -28,3 +32,5 @@ Major contributing authors include:
 - Dobes Vandermeer
 - Ville Skytta
 - Rodrigo Menezes
+
+Additional contributors are listed in the project's commit history.

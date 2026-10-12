@@ -756,7 +756,7 @@ class RelationshipProperty(
                 "the set of foreign key values."
             )
 
-        # https://github.com/python/mypy/issues/4266
+        # https://gitee.com/python/mypy/issues/4266
         __hash__ = None  # type: ignore[assignment]
 
         def __eq__(self, other: Any) -> ColumnElement[bool]:  # type: ignore[override]  # noqa: E501

@@ -1131,4 +1131,4 @@ applied after the fact using :meth:`_orm.registry.map_imperatively`::
 .. _dataclasses: https://docs.python.org/3/library/dataclasses.html
 .. _attrs: https://pypi.org/project/attrs/
 .. _mypy: https://mypy.readthedocs.io/en/stable/
-.. _pyright: https://github.com/microsoft/pyright
+.. _pyright: https://gitee.com/microsoft/pyright

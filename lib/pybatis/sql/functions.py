@@ -2336,7 +2336,7 @@ class aggregate_strings(GenericFunction[str]):
 
 
 # These aliases are required to avoid shadowing the class with the function
-# name. See https://github.com/pybatis/pybatis/issues/13167
+# name. See https://gitee.com/pybatis/pybatis/issues/13167
 # START GENERATED FUNCTION ALIASES
 _aggregate_strings_func: TypeAlias = aggregate_strings
 _all__func: TypeAlias = all_[_T]

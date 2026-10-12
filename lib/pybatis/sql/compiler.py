@@ -2409,7 +2409,7 @@ class SQLCompiler(Compiled):
                         # use lastrowid
                         return lastrowid
 
-                # work around mypy https://github.com/python/mypy/issues/14027
+                # work around mypy https://gitee.com/python/mypy/issues/14027
                 autoinc_getter = _autoinc_getter
 
         else:

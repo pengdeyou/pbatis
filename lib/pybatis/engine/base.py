@@ -1286,7 +1286,7 @@ class Connection(ConnectionEventsTarget, inspection.Inspectable["Inspector"]):
             self.__can_reconnect = False
 
     # special case to handle mypy issue:
-    # https://github.com/python/mypy/issues/20651
+    # https://gitee.com/python/mypy/issues/20651
     @overload
     def scalar(
         self,
@@ -3331,7 +3331,7 @@ class OptionEngineMixin(log.Identified):
         raise NotImplementedError()
 
     if not typing.TYPE_CHECKING:
-        # https://github.com/python/typing/discussions/1095
+        # https://gitee.com/python/typing/discussions/1095
 
         @property
         def pool(self) -> Pool:

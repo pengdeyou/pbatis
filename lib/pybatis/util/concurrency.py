@@ -81,12 +81,12 @@ class _concurrency_shim_cls:
             self._has_greenlet = True
             # If greenlet.gr_context is present in current version of greenlet,
             # it will be set with the current context on creation.
-            # Refs: https://github.com/python-greenlet/greenlet/pull/198
+            # Refs: https://gitee.com/python-greenlet/greenlet/pull/198
             _has_gr_context = hasattr(getcurrent(), "gr_context")
 
             # implementation based on snaury gist at
-            # https://gist.github.com/snaury/202bf4f22c41ca34e56297bae5f33fef
-            # Issue for context: https://github.com/python-greenlet/greenlet/issues/173 # noqa: E501
+            # https://gist.gitee.com/snaury/202bf4f22c41ca34e56297bae5f33fef
+            # Issue for context: https://gitee.com/python-greenlet/greenlet/issues/173 # noqa: E501
 
             class _AsyncIoGreenlet(greenlet):
                 dead: bool

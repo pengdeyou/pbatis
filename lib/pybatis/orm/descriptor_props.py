@@ -811,7 +811,7 @@ class CompositeProperty(
 
         """
 
-        # https://github.com/python/mypy/issues/4266
+        # https://gitee.com/python/mypy/issues/4266
         __hash__ = None  # type: ignore[assignment]
 
         prop: RODescriptorReference[Composite[_PT]]

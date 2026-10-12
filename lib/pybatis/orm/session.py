@@ -2480,7 +2480,7 @@ class Session(_SessionClassMethods, EventTarget):
         )
 
     # special case to handle mypy issue:
-    # https://github.com/python/mypy/issues/20651
+    # https://gitee.com/python/mypy/issues/20651
     @overload
     def scalar(
         self,
@@ -3144,7 +3144,7 @@ class Session(_SessionClassMethods, EventTarget):
             primary_key_identity, identity_token=identity_token
         )
 
-        # work around: https://github.com/python/typing/discussions/1143
+        # work around: https://gitee.com/python/typing/discussions/1143
         return_value = loading.get_from_identity(self, mapper, key, passive)
         return return_value
 

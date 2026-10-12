@@ -183,7 +183,7 @@ def _is_has_entity_namespace(element: Any) -> TypeGuard[_HasEntityNamespace]:
     return hasattr(element, "entity_namespace")
 
 
-# Remove when https://github.com/python/mypy/issues/14640 will be fixed
+# Remove when https://gitee.com/python/mypy/issues/14640 will be fixed
 _Self = TypeVar("_Self", bound=Any)
 
 
@@ -2164,7 +2164,7 @@ class ColumnCollection(Generic[_COLKEY, _COL_co]):
             ", ".join(str(c) for c in self),
         )
 
-    # https://github.com/python/mypy/issues/4266
+    # https://gitee.com/python/mypy/issues/4266
     __hash__: Optional[int] = None  # type: ignore[assignment]
 
     def contains_column(self, col: ColumnElement[Any]) -> bool:

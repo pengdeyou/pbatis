@@ -509,7 +509,7 @@ def select(
 
 # NOTE: this seems to currently be interpreted by mypy as not allowed.
 # https://peps.python.org/pep-0646/#multiple-type-variable-tuples-not-allowed
-# https://github.com/python/mypy/issues/20188
+# https://gitee.com/python/mypy/issues/20188
 @overload
 def select(
     __table: FromClause[HasRowPos[Unpack[_Ts]]],  # type: ignore[type-var]

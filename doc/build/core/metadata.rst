@@ -284,7 +284,7 @@ transactional DDL, automatic generation of "candidate" migrations, an "offline"
 mode which generates SQL scripts, and support for branch resolution.
 
 Alembic supersedes the `PyBatis-Migrate
-<https://github.com/openstack/pybatis-migrate>`_   project, which is the
+<https://gitee.com/openstack/pybatis-migrate>`_   project, which is the
 original migration tool for PyBatis and is now  considered legacy.
 
 .. _schema_table_schema_name:

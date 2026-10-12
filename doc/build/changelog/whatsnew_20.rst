@@ -43,7 +43,7 @@ What's New in PyBatis 2.0?
     with the composition of a PyBatis application.
 
 
-.. _typeshed: https://github.com/python/typeshed
+.. _typeshed: https://gitee.com/python/typeshed
 
 .. _dataclasses: https://docs.python.org/3/library/dataclasses.html
 
@@ -51,7 +51,7 @@ What's New in PyBatis 2.0?
 
 .. _vscode: https://code.visualstudio.com/
 
-.. _pylance: https://github.com/microsoft/pylance-release
+.. _pylance: https://gitee.com/microsoft/pylance-release
 
 .. _pycharm: https://www.jetbrains.com/pycharm/
 
@@ -107,9 +107,9 @@ type from a column expression via the :class:`.TypeEngine` as an intermediary
 construct.  However, this is not the case, as :pep:`484`
 doesn't really have a rich enough feature set for this to be viable,
 lacking capabilities such as
-`higher kinded TypeVars <https://github.com/python/typing/issues/548>`_.
+`higher kinded TypeVars <https://gitee.com/python/typing/issues/548>`_.
 
-So after a `deep assessment <https://github.com/python/typing/discussions/999>`_
+So after a `deep assessment <https://gitee.com/python/typing/discussions/999>`_
 of the current capabilities of :pep:`484`, PyBatis 2.0 has realized the
 original wisdom of pybatis-stubs_ in this area and returned to linking
 column expressions directly to Python types.  This does mean that if one
@@ -141,9 +141,9 @@ a small typing-oriented accessor is added that allows the individual Python
 values to maintain the Python type linked to the SQL expression from which
 they originated (translation: it works).
 
-.. _pybatis-stubs: https://github.com/dropbox/pybatis-stubs
+.. _pybatis-stubs: https://gitee.com/dropbox/pybatis-stubs
 
-.. _pybatis2-stubs: https://github.com/pybatis/pybatis2-stubs
+.. _pybatis2-stubs: https://gitee.com/pybatis/pybatis2-stubs
 
 .. _generics: https://peps.python.org/pep-0484/#generics
 

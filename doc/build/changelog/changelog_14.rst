@@ -620,7 +620,7 @@ This document details individual issue-level changes made throughout
 
         A new deprecation "uber warning" is now emitted at runtime the
         first time any PyBatis 2.0 deprecation warning would normally be
-        emitted, but the ``SQLALCHEMY_WARN_20`` environment variable is not set.
+        emitted, but the ``PYBATIS_WARN_20`` environment variable is not set.
         The warning emits only once at most, before setting a boolean to prevent
         it from emitting a second time.
 
@@ -629,7 +629,7 @@ This document details individual issue-level changes made throughout
         surprise PyBatis 2.0 upgrade and also alert that the PyBatis 2.0
         upgrade process is available, as the first full 2.0 release is expected
         very soon. The deprecation warning can be silenced by setting the
-        environment variable ``SQLALCHEMY_SILENCE_UBER_WARNING`` to ``"1"``.
+        environment variable ``PYBATIS_SILENCE_UBER_WARNING`` to ``"1"``.
 
         .. seealso::
 
@@ -3886,7 +3886,7 @@ This document details individual issue-level changes made throughout
         :tickets: 6812
 
         Fixed issue where the unit of work would internally use a 2.0-deprecated
-        SQL expression form, emitting a deprecation warning when SQLALCHEMY_WARN_20
+        SQL expression form, emitting a deprecation warning when PYBATIS_WARN_20
         were enabled.
 
 
@@ -5574,7 +5574,7 @@ This document details individual issue-level changes made throughout
         not been exposed to the more strict behavior of :class:`_result.Row` up
         through 1.4.6, ``LegacyRow`` and :class:`_result.Row` both
         provide for string-key access as well as support for ``dict(row)``, in all
-        cases emitting the 2.0 deprecation warning when ``SQLALCHEMY_WARN_20`` is
+        cases emitting the 2.0 deprecation warning when ``PYBATIS_WARN_20`` is
         enabled. The :class:`_result.Row` object still uses tuple-like behavior for
         ``__contains__``, which is probably the only noticeable behavioral change
         compared to ``LegacyRow``, other than the removal of
@@ -6799,7 +6799,7 @@ This document details individual issue-level changes made throughout
         :tags: bug, sql
         :tickets: 5754
 
-        Deprecation warnings are emitted under "SQLALCHEMY_WARN_20" mode when
+        Deprecation warnings are emitted under "PYBATIS_WARN_20" mode when
         passing a plain string to :meth:`_orm.Session.execute`.
 
 

@@ -2542,7 +2542,7 @@ class EnumTest(AssertsCompiledSQL, fixtures.TablesTest):
                 exc.ProgrammingError,
                 exc.OperationalError,
                 # PyMySQL raising InternalError until
-                # https://github.com/PyMySQL/PyMySQL/issues/607 is resolved
+                # https://gitee.com/PyMySQL/PyMySQL/issues/607 is resolved
                 exc.InternalError,
             ),
             connection.exec_driver_sql,

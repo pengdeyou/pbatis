@@ -624,7 +624,7 @@ class TypesTest(fixtures.TestBase):
             [("nan",), ("nan",)],
         )
 
-    # needs https://github.com/oracle/python-cx_Oracle/
+    # needs https://gitee.com/oracle/python-cx_Oracle/
     # issues/184#issuecomment-391399292
     def _dont_test_numeric_nan_decimal(self, metadata, connection):
         m = metadata

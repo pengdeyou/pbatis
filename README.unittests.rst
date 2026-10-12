@@ -1,5 +1,5 @@
 =====================
-SQLALCHEMY UNIT TESTS
+PYBATIS UNIT TESTS
 =====================
 
 Basic Test Running

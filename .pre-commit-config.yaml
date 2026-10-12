@@ -3,17 +3,17 @@ default_language_version:
     python: python3.14
 
 repos:
--   repo: https://github.com/python/black
+-   repo: https://gitee.com/python/black
     rev: 26.3.1
     hooks:
     -   id: black
 
--   repo: https://github.com/sqlalchemyorg/zimports
+-   repo: https://gitee.com/pybatisorg/zimports
     rev: v0.7.0
     hooks:
     -   id: zimports
 
--   repo: https://github.com/pycqa/flake8
+-   repo: https://gitee.com/pycqa/flake8
     rev: 7.3.0
     hooks:
     -   id: flake8

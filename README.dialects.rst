@@ -46,7 +46,7 @@ The file structure of a dialect is typically similar to the following:
                                               ...
 
 An example of this structure can be seen in the MS Access dialect at
-https://github.com/gordthompson/pybatis-access .
+https://gitee.com/gordthompson/pybatis-access .
 
 Key aspects of this file layout include:
 

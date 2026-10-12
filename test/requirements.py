@@ -369,7 +369,7 @@ class DefaultRequirements(SuiteRequirements):
         """target DBAPI must work fully with binary values"""
 
         # for pymssql
-        # see https://github.com/pymssql/pymssql/issues/504
+        # see https://gitee.com/pymssql/pymssql/issues/504
         #
         # for mssqlpython:
         # Streaming parameters is not yet supported. Parameter size must be
@@ -1860,7 +1860,7 @@ class DefaultRequirements(SuiteRequirements):
     def percent_schema_names(self):
         return skip_if(
             ["mysql+aiomysql", "mariadb+aiomysql"],
-            "see pr https://github.com/aio-libs/aiomysql/pull/545",
+            "see pr https://gitee.com/aio-libs/aiomysql/pull/545",
         )
 
     @property

@@ -222,14 +222,14 @@ message and re-run the build without the Cython extensions upon completion,
 reporting final status.
 
 To run the build/install without even attempting to compile the Cython
-extensions, the ``DISABLE_SQLALCHEMY_CEXT`` environment variable may be
+extensions, the ``DISABLE_PYBATIS_CEXT`` environment variable may be
 specified. The use case for this is either for special testing circumstances,
 or in the rare case of compatibility/build issues not overcome by the usual
 "rebuild" mechanism:
 
 .. sourcecode:: text
 
-  export DISABLE_SQLALCHEMY_CEXT=1; python setup.py install
+  export DISABLE_PYBATIS_CEXT=1; python setup.py install
 
 
 .. _Cython: https://cython.org/

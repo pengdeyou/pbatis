@@ -210,7 +210,7 @@ def compare_type_by_string(a, b):
     which still presents changing rules but at least are easy to diagnose
     and correct for different python versions.
 
-    See discussion at https://github.com/python/cpython/issues/129463
+    See discussion at https://gitee.com/python/cpython/issues/129463
     for background
 
     """

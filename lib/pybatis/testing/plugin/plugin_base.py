@@ -395,14 +395,14 @@ def _register_sqlite_numeric_dialect(opt, file_config):
 
 @post
 def __ensure_cext(opt, file_config):
-    if os.environ.get("REQUIRE_SQLALCHEMY_CEXT", "0") == "1":
+    if os.environ.get("REQUIRE_PYBATIS_CEXT", "0") == "1":
         from pybatis.util import has_compiled_ext
 
         try:
             has_compiled_ext(raise_=True)
         except ImportError as err:
             raise AssertionError(
-                "REQUIRE_SQLALCHEMY_CEXT is set but can't import the "
+                "REQUIRE_PYBATIS_CEXT is set but can't import the "
                 "cython extensions"
             ) from err
 

@@ -5979,7 +5979,7 @@ class SecondaryCanBeUsedForRelatedJoinTest(fixtures.DeclarativeMappedTest):
 
     def test_viewonly_association_table(self):
         """
-        Example pulled from Sqlalchemy documentation, with the only
+        Example pulled from PYBatis documentation, with the only
         changes was to include "viewonly=True" to the secondary
         relationship.
         """

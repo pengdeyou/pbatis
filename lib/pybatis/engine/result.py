@@ -1118,7 +1118,7 @@ class Result(_WithKeys, ResultInternal[Row[Unpack[_Ts]]]):
         )
 
     # special case to handle mypy issue:
-    # https://github.com/python/mypy/issues/20651
+    # https://gitee.com/python/mypy/issues/20651
     @overload
     def scalar(self: Result[Never, Unpack[TupleAny]]) -> Optional[Any]:
         pass
