@@ -397,7 +397,7 @@ from .orm import composite as composite
 from .orm import mapped_column as mapped_column
 from .orm import synonym as synonym
 
-__version__ = "1.1.1"
+__version__ = "1.1.2"
 
 
 def __go(lcls: Any) -> None:

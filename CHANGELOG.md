@@ -2,6 +2,15 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.1.2] - 2026-10-13
+
+### Added
+- docs/pbatis-logo.png: product logo (red dragon + 'PBatis ORM' text)
+- README.rst: logo image at top (centered, 280px)
+
+### Fixed
+- MANIFEST.in: include docs/*.png (previous build missing logo in sdist)
+
 ## [1.1.1] - 2026-10-13
 
 ### Fixed
