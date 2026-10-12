@@ -42,7 +42,10 @@ from ...engine.base import NestedTransaction
 from ...engine.base import Transaction
 from ...exc import ArgumentError
 from ...util import immutabledict
-from ...util.concurrency import greenlet_spawn
+# PyBatis-owned wrapper that adds asyncio task-context preservation
+# and process-wide spawn metrics.  Aliased to greenlet_spawn so all
+# 21+ existing call sites in this module pick it up automatically.
+from ._greenlet_helpers import async_context_preserving_spawn as greenlet_spawn
 from ...util.typing import Never
 from ...util.typing import TupleAny
 from ...util.typing import TypeVarTuple

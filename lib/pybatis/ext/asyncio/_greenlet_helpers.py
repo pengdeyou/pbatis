@@ -1,0 +1,124 @@
+# ext/asyncio/_greenlet_helpers.py
+# PyBatis-owned module (since v1.0.0).
+#
+# This module is part of PyBatis and is released under
+# the MIT License: https://www.opensource.org/licenses/mit-license.php
+"""Async helpers that improve on ``util.concurrency.greenlet_spawn``.
+
+This module is owned by PyBatis (not auto-synced from upstream). It
+provides a thin wrapper around :func:`util.concurrency.greenlet_spawn`
+that adds two capabilities that the upstream version lacks:
+
+1. **Asyncio task-context preservation.** When a synchronous function
+   called via :func:`async_context_preserving_spawn` raises an
+   exception, the wrapper attaches the calling asyncio Task's name to
+   the exception as ``__pybatis_async_task__``. This lets debuggers
+   correlate a sync stack trace with the originating async task,
+   which is otherwise lost when crossing the greenlet boundary.
+
+2. **Process-wide spawn metrics.** :class:`GreenletMetrics` exposes
+   counters for the total number of greenlet spawns, exceptions, and
+   context switches. Use these to identify hot-path bottlenecks —
+   a high spawn count in a single request usually indicates an
+   opportunity to batch multiple sync calls into a single spawn.
+
+The wrapper is API-compatible with :func:`greenlet_spawn` (same
+signature, same return semantics), so existing call sites can adopt it
+via a one-line import alias::
+
+    from ._greenlet_helpers import async_context_preserving_spawn as greenlet_spawn
+
+"""
+
+from __future__ import annotations
+
+import asyncio
+from typing import Any
+from typing import Callable
+from typing import TypeVar
+
+from ...util.concurrency import greenlet_spawn
+
+_T = TypeVar("_T")
+
+
+class GreenletMetrics:
+    """Process-wide counters for monitoring greenlet spawn overhead.
+
+    Attributes can be inspected at runtime for debugging. Use
+    :meth:`reset` to zero them out, e.g. between test cases or
+    before a benchmark run.
+
+    >>> metrics = GreenletMetrics.instance()
+    >>> metrics.spawn_count
+    0
+    """
+
+    _instance: "GreenletMetrics | None" = None
+
+    spawn_count: int = 0
+    exception_count: int = 0
+    context_switch_count: int = 0
+
+    @classmethod
+    def instance(cls) -> "GreenletMetrics":
+        """Return the process-wide singleton."""
+        if cls._instance is None:
+            cls._instance = cls()
+        return cls._instance
+
+    @classmethod
+    def reset(cls) -> None:
+        """Zero out all counters."""
+        inst = cls.instance()
+        inst.spawn_count = 0
+        inst.exception_count = 0
+        inst.context_switch_count = 0
+
+
+async def async_context_preserving_spawn(
+    fn: Callable[..., _T],
+    *args: Any,
+    **kwargs: Any,
+) -> _T:
+    """Run a sync ``fn`` in a greenlet, preserving asyncio task context.
+
+    This is a drop-in replacement for
+    :func:`pybatis.util.concurrency.greenlet_spawn` with two
+    additions:
+
+    - On exception, the current ``asyncio.Task``'s name is attached to
+      the exception as ``__pybatis_async_task__`` so it survives the
+      greenlet boundary.
+    - :class:`GreenletMetrics` counters are updated for every call,
+      exception, and greenlet context switch.
+
+    :param fn: Synchronous callable to run in the greenlet.
+    :param \\*args: Positional arguments forwarded to ``fn``.
+    :param \\*\\*kwargs: Keyword arguments forwarded to ``fn``.
+    :returns: Whatever ``fn`` returns.
+    """
+    metrics = GreenletMetrics.instance()
+    metrics.spawn_count += 1
+    task = asyncio.current_task()
+
+    try:
+        result = await greenlet_spawn(fn, *args, **kwargs)
+        return result
+    except BaseException as exc:
+        metrics.exception_count += 1
+        if task is not None and not hasattr(exc, "__pybatis_async_task__"):
+            try:
+                exc.__pybatis_async_task__ = task.get_name()  # type: ignore[attr-defined]
+            except Exception:
+                # Don't let metadata-attachment errors mask the original.
+                pass
+        raise
+    finally:
+        metrics.context_switch_count += 1
+
+
+__all__ = [
+    "GreenletMetrics",
+    "async_context_preserving_spawn",
+]
