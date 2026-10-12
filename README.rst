@@ -12,41 +12,41 @@ Python 数据库工具与对象关系映射（ORM）框架。
 
 .. code-block:: bash
 
-    pip install pybatis-plus
+    pip install pbatis
 
 按需安装特定方言驱动：
 
 .. code-block:: bash
 
     # SQLite（标准库自带 pysqlite，无需额外安装）
-    pip install pybatis-plus[aiosqlite]        # 异步 SQLite
-    pip install pybatis-plus[sqlcipher]        # 加密 SQLite
+    pip install pbatis[aiosqlite]        # 异步 SQLite
+    pip install pbatis[sqlcipher]        # 加密 SQLite
 
     # MySQL / MariaDB
-    pip install pybatis-plus[mysql]            # mysqlclient
-    pip install pybatis-plus[pymysql]          # PyMySQL（纯 Python）
-    pip install pybatis-plus[mysql-connector]  # mysql-connector-python
-    pip install pybatis-plus[mariadb-connector]# mariadb 官方驱动
-    pip install pybatis-plus[aiomysql]
-    pip install pybatis-plus[asyncmy]
+    pip install pbatis[mysql]            # mysqlclient
+    pip install pbatis[pymysql]          # PyMySQL（纯 Python）
+    pip install pbatis[mysql-connector]  # mysql-connector-python
+    pip install pbatis[mariadb-connector]# mariadb 官方驱动
+    pip install pbatis[aiomysql]
+    pip install pbatis[asyncmy]
 
     # PostgreSQL
-    pip install pybatis-plus[postgresql]              # psycopg 3
-    pip install pybatis-plus[postgresql-psycopg2binary]  # psycopg2-binary
-    pip install pybatis-plus[postgresql-pg8000]
-    pip install pybatis-plus[postgresql-asyncpg]
+    pip install pbatis[postgresql]              # psycopg 3
+    pip install pbatis[postgresql-psycopg2binary]  # psycopg2-binary
+    pip install pbatis[postgresql-pg8000]
+    pip install pbatis[postgresql-asyncpg]
 
     # Oracle
-    pip install pybatis-plus[oracle]            # oracledb（推荐）
-    pip install pybatis-plus[oracle-cxoracle]   # cx_Oracle
+    pip install pbatis[oracle]            # oracledb（推荐）
+    pip install pbatis[oracle-cxoracle]   # cx_Oracle
 
     # Microsoft SQL Server
-    pip install pybatis-plus[mssql]             # pyodbc
-    pip install pybatis-plus[mssql-pymssql]
-    pip install pybatis-plus[mssql-python]      # mssql-python
+    pip install pbatis[mssql]             # pyodbc
+    pip install pbatis[mssql-pymssql]
+    pip install pbatis[mssql-python]      # mssql-python
 
     # 异步支持（greenlet）
-    pip install pybatis-plus[asyncio]
+    pip install pbatis[asyncio]
 
 要求 Python 3.11 及以上。
 

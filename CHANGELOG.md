@@ -2,6 +2,16 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.1.1] - 2026-10-13
+
+### Fixed
+- rename package to `pbatis` (was pybatis-plus)
+- pyproject.toml: name = "pbatis", version = "1.1.1"
+- setup.py: module_prefix = "pbatis."
+- README.rst: pip install pbatis
+- gitee remote: gitee.com/pbatis/pbatis
+- 24+ core files rebranded to pbatis (lib/, test/, examples/, doc/, tools/)
+
 ## [1.0.1] - 2026-10-13
 
 ### Added
