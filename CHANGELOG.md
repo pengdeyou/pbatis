@@ -2,6 +2,23 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.1.3] - 2026-10-13
+
+### Fixed (CRITICAL)
+- rename lib/pybatis/ -> lib/pbatis/ (package directory now matches
+  import path)
+- setup.py: add packages=find_packages() and package_dir=lib
+  (so pip install actually puts pbatis/ on sys.path)
+- pyproject.toml: add typing_extensions to build-system requires
+- delete stale Cython .c/.so artifacts (which had hardcoded
+  'pybatis' module names and broke imports)
+
+### Result
+- pbatis 1.1.2 on PyPI was BROKEN (import pbatis failed with
+  ModuleNotFoundError). This 1.1.3 fix restores import.
+- Both sdist and wheel now build and pass twine check.
+- import pbatis now works after pip install pbatis.
+
 ## [1.1.2] - 2026-10-13
 
 ### Added
