@@ -2,6 +2,7 @@
 # so all extensions are explicit.
 
 recursive-include doc *.html *.css *.txt *.js *.png *.py Makefile *.rst *.sty
+recursive-include docs *.png *.svg *.jpg *.gif
 recursive-include examples *.py *.xml
 recursive-include test *.py *.dat *.testpatch
 recursive-include tools *.py

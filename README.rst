@@ -1,6 +1,11 @@
 PyBatis
 =======
 
+.. image:: docs/pbatis-logo.png
+   :alt: PyBatis ORM Logo
+   :align: center
+   :width: 280px
+
 Python 数据库工具与对象关系映射（ORM）框架。
 
 提供 SQL 表达式语言、连接池、Schema 元数据、声明式 ORM 和跨方言的数据库访问能力，支持同步与异步两种编程模型，覆盖 SQLite、MySQL/MariaDB、PostgreSQL、Oracle、Microsoft SQL Server 等主流关系型数据库。
