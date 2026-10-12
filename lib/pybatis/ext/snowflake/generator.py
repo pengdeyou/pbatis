@@ -52,6 +52,16 @@ class SnowflakeGenerator:
         worker_id 位数，默认 5。
     datacenter_id_bits
         datacenter_id 位数，默认 5。
+    clock
+        可选的 callable，签名 ``() -> int``，返回当前 Unix 毫秒时间戳。
+        用于测试时注入伪时钟。默认 ``None``（用 ``time.time()``）。
+
+    Raises
+    ------
+    TypeError
+        任一参数类型错误（如 ``worker_id="1"`` 字符串）。
+    ValueError
+        参数超出合法范围（如 ``worker_id=32`` 超过 5-bit 最大值 31）。
 
     Examples
     --------
@@ -60,6 +70,13 @@ class SnowflakeGenerator:
     1537200202186752
     >>> gen.next_id() > _
     True
+
+    测试时注入伪时钟::
+
+        from unittest.mock import MagicMock
+        gen = SnowflakeGenerator(worker_id=1, datacenter_id=1,
+                                 clock=MagicMock(return_value=1_700_000_000_000))
+        gen.next_id()
     """
 
     def __init__(
@@ -72,10 +89,33 @@ class SnowflakeGenerator:
         datacenter_id_bits: int = 5,
         clock: Optional["Callable[[], int]"] = None,
     ) -> None:
+        # #6 优化：早期 TypeError 边界检查（避免在位运算时才挂）
+        for arg_name, arg_val in [
+            ("worker_id", worker_id),
+            ("datacenter_id", datacenter_id),
+            ("epoch", epoch),
+            ("sequence_bits", sequence_bits),
+            ("worker_id_bits", worker_id_bits),
+            ("datacenter_id_bits", datacenter_id_bits),
+        ]:
+            if not isinstance(arg_val, int) or isinstance(arg_val, bool):
+                raise TypeError(
+                    f"{arg_name} must be int, got {type(arg_val).__name__}: {arg_val!r}"
+                )
+        if clock is not None and not callable(clock):
+            raise TypeError(
+                f"clock must be a callable returning int, got {type(clock).__name__}"
+            )
+
         if sequence_bits < 0:
             raise ValueError("sequence_bits must be non-negative")
         if worker_id_bits < 0 or datacenter_id_bits < 0:
             raise ValueError("id bit widths must be non-negative")
+        if sequence_bits + worker_id_bits + datacenter_id_bits > 22:
+            # 41 位时间戳 + 1 符号位 = 42，留 22 给 ID 部分
+            raise ValueError(
+                "sequence_bits + worker_id_bits + datacenter_id_bits must be <= 22"
+            )
 
         max_worker = (1 << worker_id_bits) - 1
         max_datacenter = (1 << datacenter_id_bits) - 1

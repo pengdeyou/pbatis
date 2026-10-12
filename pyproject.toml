@@ -35,7 +35,9 @@ requires-python = ">=3.11"
 dependencies = [
     "typing-extensions >= 4.6.0",
 ]
-dynamic = ["version"]
+# version is statically declared below; lib/pybatis/__init__.py is the
+# runtime source of truth — keep both in sync.
+version = "1.0.1"
 
 [project.urls]
 Homepage = "https://www.pybatis.org"
@@ -208,8 +210,10 @@ include-package-data = true
 where = ["lib"]
 namespaces = false
 
-[tool.setuptools.dynamic]
-version = {attr = "pybatis.__version__"}
+# version is declared statically at [project].version above; the
+# dynamic block is kept for legacy readers but is no longer used.
+# [tool.setuptools.dynamic]
+# version = {attr = "pybatis.__version__"}
 
 
 [tool.black]
