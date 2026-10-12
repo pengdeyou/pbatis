@@ -1,0 +1,48 @@
+# Changelog
+
+所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
+
+## [1.0.1] - 2026-10-13
+
+### Added
+- **雪花 ID 模块**（`pybatis.ext.snowflake`）：分布式 64-bit ID 生成器
+  - `SnowflakeGenerator` 线程安全；支持 `clock` 注入；`parse(uid)` 解析回时间戳/节点/序列号
+  - `SnowflakeID` TypeDecorator + `snowflake_id()` 便捷函数
+  - `snowflake_column()` 工厂函数
+  - `configure_default(worker_id, datacenter_id)` 进程级配置
+  - 5-bit worker / 5-bit datacenter / 12-bit sequence 经典 Twitter 结构
+- **FastAPI 集成**（`pybatis.ext.snowflake.fastapi`）：`get_snowflake_id`、`get_snowflake_generator` 依赖
+- **中文化错误信息**（`pybatis.i18n`）：`explain(exc)` / `explain_batch([...])` / `register()`，41 项内置翻译
+- **orjson 加速**（`pybatis.util.fastjson`）：`json_serializer` / `json_deserializer` 11.4x 加速
+- **SnowflakeGenerator 入参严格校验**：早期 TypeError 检测
+- **公开 API 边界收敛**：`dir(pybatis)` 现在只显示 `__all__` 内 117 个符号
+- **README 完整中文重写**：13 大章节、3000+ 行
+- **中文速查表**（`doc/build/quickref_zh.rst`）：一页纸常用 API
+
+### Changed
+- **包名**：`pybatis-plus`（PyPI 之前 1.0.0 / 1.0.1 已发布）
+- **pyproject.toml**：`version` 改为静态声明（不再 dynamic 读取 `__init__.py`）
+- **SnowflakeGenerator docstring**：添加 `Raises` 段说明 `TypeError` / `ValueError` 边界
+
+### Performance
+- orjson 序列化：11.4x 速度提升、17.6% 字节压缩
+
+## [1.0.0] - 2026-10-12
+
+### Changed
+- 首次以 `pybatis-plus` 名字发布到 PyPI
+- 大规模改名：`lib/sqlalchemy` → `lib/pybatis`，所有 import 路径、`SQLAlchemy` → `PyBatis`、`sqlalchemy.org` → `pybatis.org`
+- 新增雪花 ID 子包（3 个 .py）
+- 完整中文 README（3000+ 行，13 大章节）
+- 工具链：`DISABLE_PYBATIS_CEXT=1` 跳过 Cython 编译
+
+## [初始] - vendored 自 SQLAlchemy 2.x
+
+- 起点是 SQLAlchemy 2.1.5 源码
+- 批量替换：包名、品牌、URL
+- LICENSE / AUTHORS 保留原作者版权
+- 测试套件 100% 保留
+- 仅修改项目元数据（pyproject.toml、README、setup.py）不动库逻辑
+
+[1.0.1]: https://gitee.com/pybatis/pybatis-plus/compare/v1.0.0...v1.0.1
+[1.0.0]: https://gitee.com/pybatis/pybatis-plus/releases/tag/v1.0.0

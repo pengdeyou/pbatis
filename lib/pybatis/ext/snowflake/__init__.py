@@ -69,6 +69,12 @@ from .types import (
     snowflake_id,
 )
 
+# 异步生成器（asyncio.Lock 版）
+try:
+    from .async_generator import AsyncSnowflakeGenerator
+except ImportError:  # asyncio not available
+    AsyncSnowflakeGenerator = None  # type: ignore
+
 # FastAPI 集成（按需 import，避免硬依赖 fastapi）
 try:
     from . import fastapi as _fastapi
@@ -78,6 +84,7 @@ except ImportError:  # fastapi not installed
 __all__ = [
     # Generator
     "SnowflakeGenerator",
+    "AsyncSnowflakeGenerator",
     "TWITTER_EPOCH",
     "ClockMovedBackwardsError",
     # Type / helpers
