@@ -21,7 +21,7 @@ CHANGELOG
   of this codebase (sorted alphabetically by surname).
 * **README rewritten** as a PyBatis fork self-description that
   acknowledges the upstream lineage without naming it.
-* **Project URLs migrated** from GitHub to https://gitee.com/pybatis/pybatis.
+* **Project URLs migrated** from GitHub to https://gitee.com/pybatis/pybatis-plus.
 * **Maintenance policy.** This release is committed in full and serves
   as the v1.0.0 baseline. Subsequent PyBatis versions will diverge from
   upstream per the project's moderate-independence policy (see

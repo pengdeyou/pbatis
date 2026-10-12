@@ -3509,7 +3509,7 @@
       functional for several years, is
       moved out to a pending bitbucket project, (deleted; to view
       the MaxDB code see the commit before it was removed at
-      https://gitee.com/pybatis/pybatis/tree/ba67f7dbc5eb7a1ed2a3e1b56df72a837130f7bb/lib/pybatis/dialects/maxdb)
+      https://gitee.com/pybatis/pybatis-plus/tree/ba67f7dbc5eb7a1ed2a3e1b56df72a837130f7bb/lib/pybatis/dialects/maxdb)
 
     .. change::
         :tags: sqlite, feature

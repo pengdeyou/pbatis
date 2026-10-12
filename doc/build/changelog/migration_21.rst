@@ -1879,7 +1879,7 @@ or via the ``pybatis[postgresql]`` extra:
     pip install "psycopg[binary]"
 
     # or use PyBatis's postgresql extra (now installs psycopg)
-    pip install pybatis[postgresql]
+    pip install pybatis-plus[postgresql]
 
 .. seealso::
 
@@ -2395,7 +2395,7 @@ or via the ``pybatis[oracle]`` extra:
     pip install oracledb
 
     # or use PyBatis's oracle extra (now installs oracledb)
-    pip install pybatis[oracle]
+    pip install pybatis-plus[oracle]
 
 .. seealso::
 

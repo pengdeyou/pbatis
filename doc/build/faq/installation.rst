@@ -18,7 +18,7 @@ to the ``pip install`` command:
 
 .. sourcecode:: text
 
-    pip install pybatis[asyncio]
+    pip install pybatis-plus[asyncio]
 
 For more background, see :ref:`asyncio_install`.
 

@@ -1,13 +1,13 @@
 blank_issues_enabled: false
 contact_links:
   - name: Usage Questions (GitHub Discussions)
-    url: https://gitee.com/pybatis/pybatis/discussions/new?category=Usage-Questions
+    url: https://gitee.com/pybatis/pybatis-plus/discussions/new?category=Usage-Questions
     about: Questions and Answers for PyBatis Users
   - name: Live Chat on Gitter
     url: https://gitter.im/pybatis/community
     about: Searchable Web-Based Chat
   - name: Ideas / Feature Proposal (GitHub Discussions)
-    url: https://gitee.com/pybatis/pybatis/discussions/new?category=Ideas
+    url: https://gitee.com/pybatis/pybatis-plus/discussions/new?category=Ideas
     about: Use this for initial discussion for new features and suggestions
   - name: PyBatis Community Guide
     url: https://www.pybatis.org/support.html

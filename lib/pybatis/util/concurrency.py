@@ -39,7 +39,7 @@ _ERROR_MESSAGE = (
     "The PyBatis asyncio module requires that the Python 'greenlet' "
     "library is installed.  In order to ensure this dependency is "
     "available, use the 'pybatis[asyncio]' install target:  "
-    "'pip install pybatis[asyncio]'"
+    "'pip install pybatis-plus[asyncio]'"
 )
 
 

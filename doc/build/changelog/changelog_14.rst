@@ -3913,7 +3913,7 @@ This document details individual issue-level changes made throughout
         don't support ``greenlet``, excluding any asyncio features. In order to
         install with the ``greenlet`` dependency included on a machine architecture
         outside of the above list, the ``[asyncio]`` extra may be included by
-        running ``pip install pybatis[asyncio]`` which will then attempt to
+        running ``pip install pybatis-plus[asyncio]`` which will then attempt to
         install ``greenlet``.
 
         Additionally, the test suite has been repaired so that tests can complete

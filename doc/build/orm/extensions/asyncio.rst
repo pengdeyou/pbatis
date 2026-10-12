@@ -34,7 +34,7 @@ as follows, which will include also instruct ``pip`` to install ``greenlet``:
 
 .. sourcecode:: text
 
-  pip install pybatis[asyncio]
+  pip install pybatis-plus[asyncio]
 
 Note that installation of ``greenlet`` on platforms that do not have a pre-built
 wheel file means that ``greenlet`` will be built from source, which requires

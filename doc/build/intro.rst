@@ -120,7 +120,7 @@ downloaded from PyPI and installed in one step:
 
 .. sourcecode:: text
 
-    pip install pybatis
+    pip install pybatis-plus
 
 This command will download the latest **released** version of PyBatis from
 the `Python Cheese Shop <https://pypi.org/project/PyBatis>`_ and install it
@@ -146,7 +146,7 @@ is not included by default.   To install with asyncio support, run this command:
 
 .. sourcecode:: text
 
-    pip install pybatis[asyncio]
+    pip install pybatis-plus[asyncio]
 
 This installation will include the greenlet dependency in the installation.
 See the section :ref:`asyncio_install` for

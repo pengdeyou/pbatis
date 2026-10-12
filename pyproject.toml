@@ -7,15 +7,17 @@ requires = [
 
 
 [project]
-name = "PyBatis"
-description = "Database Abstraction Library"
+name = "pybatis-plus"
+description = "Python 数据库工具与对象关系映射（ORM）框架"
 readme = "README.rst"
-authors = [{name = "Mike Bayer", email = "mike_mp@zzzcomputing.com"}]
+authors = [{name = "pengdeyou", email = "82176754@qq.com"}]
 license = "MIT"
 license-files = ["LICENSE", "AUTHORS"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
+    "Natural Language :: Chinese (Simplified)",
+    "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
@@ -27,6 +29,7 @@ classifiers = [
     "Programming Language :: Python :: Implementation :: CPython",
     "Programming Language :: Python :: Implementation :: PyPy",
     "Topic :: Database :: Front-Ends",
+    "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 requires-python = ">=3.11"
 dependencies = [
@@ -38,9 +41,9 @@ dynamic = ["version"]
 Homepage = "https://www.pybatis.org"
 Documentation = "https://docs.pybatis.org"
 Changelog = "https://docs.pybatis.org/latest/changelog/index.html"
-"Source Code" = "https://gitee.com/pybatis/pybatis"
-"Issue Tracker" = "https://gitee.com/pybatis/pybatis/issues"
-Discussions = "https://gitee.com/pybatis/pybatis/issues"
+"Source Code" = "https://gitee.com/pybatis/pybatis-plus"
+"Issue Tracker" = "https://gitee.com/pybatis/pybatis-plus/issues"
+Discussions = "https://gitee.com/pybatis/pybatis-plus/issues"
 
 [project.optional-dependencies]
 asyncio = ["greenlet>=1"]
