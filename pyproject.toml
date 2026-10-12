@@ -38,9 +38,9 @@ dynamic = ["version"]
 Homepage = "https://www.pybatis.org"
 Documentation = "https://docs.pybatis.org"
 Changelog = "https://docs.pybatis.org/latest/changelog/index.html"
-"Source Code" = "https://github.com/pybatis/pybatis"
-"Issue Tracker" = "https://github.com/pybatis/pybatis/issues"
-Discussions = "https://github.com/pybatis/pybatis/discussions"
+"Source Code" = "https://gitee.com/pybatis/pybatis"
+"Issue Tracker" = "https://gitee.com/pybatis/pybatis/issues"
+Discussions = "https://gitee.com/pybatis/pybatis/issues"
 
 [project.optional-dependencies]
 asyncio = ["greenlet>=1"]

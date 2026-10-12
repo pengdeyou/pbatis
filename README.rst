@@ -1,158 +1,211 @@
+======
 PyBatis
-==========
+======
 
-|PyPI| |Python| |Downloads|
+.. image:: https://img.shields.io/pypi/v/pybatis
+   :target: https://pypi.org/project/pybatis
+   :alt: PyPI
 
-.. |PyPI| image:: https://img.shields.io/pypi/v/pybatis
-    :target: https://pypi.org/project/pybatis
-    :alt: PyPI
+.. image:: https://img.shields.io/pypi/pyversions/pybatis
+   :target: https://pypi.org/project/pybatis
+   :alt: Python Versions
 
-.. |Python| image:: https://img.shields.io/pypi/pyversions/pybatis
-    :target: https://pypi.org/project/pybatis
-    :alt: PyPI - Python Version
-
-.. |Downloads| image:: https://static.pepy.tech/badge/pybatis/month
-    :target: https://pepy.tech/project/pybatis
-    :alt: PyPI - Downloads
+.. image:: https://img.shields.io/badge/license-MIT-green
+   :target: https://opensource.org/licenses/MIT
+   :alt: License
 
 
-The Python SQL Toolkit and Object Relational Mapper
+PyBatis is a community-maintained fork of `SQLAlchemy <https://www.sqlalchemy.org/>`_,
+the Python SQL Toolkit and Object Relational Mapper. PyBatis preserves the mature,
+industrial-strength Core and ORM of upstream SQLAlchemy and evolves independently
+under a new package name.
 
-Introduction
--------------
 
-PyBatis is the Python SQL toolkit and Object Relational Mapper
-that gives application developers the full power and
-flexibility of SQL. PyBatis provides a full suite
-of well known enterprise-level persistence patterns,
-designed for efficient and high-performing database
-access, adapted into a simple and Pythonic domain
-language.
+About This Fork
+---------------
 
-Major PyBatis features include:
+PyBatis is forked from upstream SQLAlchemy and re-released as an independently
+versioned package.
 
-* An industrial strength ORM, built
-  from the core on the identity map, unit of work,
-  and data mapper patterns.   These patterns
-  allow transparent persistence of objects
-  using a declarative configuration system.
-  Domain models
-  can be constructed and manipulated naturally,
-  and changes are synchronized with the
-  current transaction automatically.
-* A relationally-oriented query system, exposing
-  the full range of SQL's capabilities
-  explicitly, including joins, subqueries,
-  correlation, and most everything else,
-  in terms of the object model.
-  Writing queries with the ORM uses the same
-  techniques of relational composition you use
-  when writing SQL.  While you can drop into
-  literal SQL at any time, it's virtually never
-  needed.
-* A comprehensive and flexible system
-  of eager loading for related collections and objects.
-  Collections are cached within a session,
-  and can be loaded on individual access, all
-  at once using joins, or by query per collection
-  across the full result set.
-* A Core SQL construction system and DBAPI
-  interaction layer.  The PyBatis Core is
-  separate from the ORM and is a full database
-  abstraction layer in its own right, and includes
-  an extensible Python-based SQL expression
-  language, schema metadata, connection pooling,
-  type coercion, and custom types.
-* All primary and foreign key constraints are
-  assumed to be composite and natural.  Surrogate
-  integer primary keys are of course still the
-  norm, but PyBatis never assumes or hardcodes
-  to this model.
-* Database introspection and generation.  Database
-  schemas can be "reflected" in one step into
-  Python structures representing database metadata;
-  those same structures can then generate
-  CREATE statements right back out - all within
-  the Core, independent of the ORM.
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
 
-PyBatis's philosophy:
+   * - Upstream
+     - https://github.com/sqlalchemy/sqlalchemy
+   * - Original author
+     - Michael Bayer (``mike_mp@zzzcomputing.com``)
+   * - Fork maintainer
+     - pengdeyou (``82176754@qq.com``)
+   * - License
+     - MIT (preserved from upstream)
+   * - Package name
+     - ``pybatis`` on PyPI
 
-* SQL databases behave less and less like object
-  collections the more size and performance start to
-  matter; object collections behave less and less like
-  tables and rows the more abstraction starts to matter.
-  PyBatis aims to accommodate both of these
-  principles.
-* An ORM doesn't need to hide the "R".   A relational
-  database provides rich, set-based functionality
-  that should be fully exposed.   PyBatis's
-  ORM provides an open-ended set of patterns
-  that allow a developer to construct a custom
-  mediation layer between a domain model and
-  a relational schema, turning the so-called
-  "object relational impedance" issue into
-  a distant memory.
-* The developer, in all cases, makes all decisions
-  regarding the design, structure, and naming conventions
-  of both the object model as well as the relational
-  schema.   PyBatis only provides the means
-  to automate the execution of these decisions.
-* With PyBatis, there's no such thing as
-  "the ORM generated a bad query" - you
-  retain full control over the structure of
-  queries, including how joins are organized,
-  how subqueries and correlation is used, what
-  columns are requested.  Everything PyBatis
-  does is ultimately the result of a developer-initiated 
-  decision.
-* Don't use an ORM if the problem doesn't need one.
-  PyBatis consists of a Core and separate ORM
-  component.   The Core offers a full SQL expression
-  language that allows Pythonic construction
-  of SQL constructs that render directly to SQL
-  strings for a target database, returning
-  result sets that are essentially enhanced DBAPI
-  cursors.
-* Transactions should be the norm.  With PyBatis's
-  ORM, nothing goes to permanent storage until
-  commit() is called.  PyBatis encourages applications
-  to create a consistent means of delineating
-  the start and end of a series of operations.
-* Never render a literal value in a SQL statement.
-  Bound parameters are used to the greatest degree
-  possible, allowing query optimizers to cache
-  query plans effectively and making SQL injection
-  attacks a non-issue.
+All credit for the underlying library design, architecture, and most of the
+implementation belongs to the SQLAlchemy team and its many contributors over
+the years. The PyBatis fork is released under the same MIT license. See the
+``LICENSE`` file for the full text and the ``AUTHORS`` file for the complete
+attribution list.
+
+.. note::
+
+   PyBatis targets feature parity with upstream at the moment of fork. New
+   development is expected to be limited in the near term; please prefer
+   upstream for the most actively maintained codebase unless you specifically
+   need PyBatis.
+
+
+Major Features
+--------------
+
+PyBatis provides the same industrial-strength feature set as upstream
+SQLAlchemy:
+
+* **A full-featured ORM** built on the identity map, unit of work, and
+  data mapper patterns. Domain models are constructed and manipulated
+  naturally; changes are synchronized with the current transaction
+  automatically.
+
+* **A relationally-oriented query system** that exposes the full range of
+  SQL capabilities — joins, subqueries, correlation, window functions,
+  CTEs — in terms of the object model. Literal SQL escape hatches remain
+  available at any time.
+
+* **Comprehensive eager loading** for related collections and objects,
+  with select-, joined-, and subquery-loading strategies plus per-query
+  overrides.
+
+* **A Core SQL construction system** with a Pythonic expression language,
+  schema metadata, connection pooling, type coercion, and extensible
+  custom types. Core is fully usable independently of the ORM.
+
+* **Schema reflection and DDL generation.** Database schemas can be
+  reflected into Python metadata in one step; the same metadata generates
+  ``CREATE`` statements right back out.
+
+* **Broad dialect support** including PostgreSQL, MySQL / MariaDB, Oracle,
+  MSSQL, SQLite, and others, with both synchronous and ``asyncio`` APIs.
+
+
+Design Philosophy
+-----------------
+
+* **SQL is the target, not the enemy.** PyBatis does not hide SQL behind
+  objects. The ORM is a thin, well-defined mediation layer that lets the
+  developer make every structural decision — joins, subqueries, column
+  lists — while automating execution.
+
+* **Core and ORM are separable.** Use the Core on its own as a database
+  abstraction layer, or layer the ORM on top. Neither depends on the other
+  for basic operation.
+
+* **Bound parameters, never string interpolation.** Values are rendered
+  as bound parameters by default. SQL injection is structurally prevented;
+  query optimizers can cache plans effectively.
+
+* **Transactions are explicit.** Nothing reaches permanent storage until
+  ``commit()`` is called. PyBatis encourages a consistent unit-of-work
+  boundary for every operation.
+
+* **No implicit primary-key assumptions.** Composite and natural keys
+  are first-class. Surrogate integer keys are common but never assumed.
+
+* **Don't use the ORM if you don't need it.** The Core is a complete data
+  access layer in its own right. Use whichever fits the problem.
+
+
+Requirements
+------------
+
+* **Python 3.11 or later** (CPython or PyPy).
+* ``typing-extensions >= 4.6.0`` (installed automatically).
+* An optional DBAPI driver for your target database
+  (see the extras below).
+
+
+Installation
+------------
+
+Install PyBatis from PyPI:
+
+.. code-block:: bash
+
+   pip install pybatis
+
+Install with an optional database driver:
+
+.. code-block:: bash
+
+   pip install pybatis[postgresql]    # psycopg v3
+   pip install pybatis[mysql]         # mysqlclient
+   pip install pybatis[pymysql]       # pure-Python MySQL
+   pip install pybatis[oracle]
+   pip install pybatis[mssql]
+   pip install pybatis[sqlite]
+   pip install pybatis[asyncio]       # greenlet-based async
+
+The ``asyncio`` extra is a prerequisite for the ``aiopg``, ``aiomysql``,
+``asyncmy``, and ``aiosqlite`` extras. See ``pyproject.toml`` for the
+complete extras matrix.
+
 
 Documentation
 -------------
 
-Latest documentation is at:
+PyBatis-specific documentation is being assembled. Until it is published,
+the upstream SQLAlchemy documentation is fully applicable to PyBatis:
 
-https://www.pybatis.org/docs/
+* Upstream SQLAlchemy docs: https://docs.sqlalchemy.org
+* PyBatis docs (TBD): https://www.pybatis.org/docs/
 
-Installation / Requirements
----------------------------
 
-Full documentation for installation is at
-`Installation <https://www.pybatis.org/docs/intro.html#installation>`_.
+Getting Help / Bug Reporting
+----------------------------
 
-Getting Help / Development / Bug reporting
-------------------------------------------
+* PyBatis issues: https://gitee.com/pybatis/pybatis/issues
+* PyBatis discussions: https://gitee.com/pybatis/pybatis/issues
+* Upstream SQLAlchemy community: https://www.sqlalchemy.org/support.html
 
-Please refer to the `PyBatis Community Guide <https://www.pybatis.org/support.html>`_.
+
+Development
+-----------
+
+Clone the repository and install in editable mode with the local SQLite
+test extras:
+
+.. code-block:: bash
+
+   git clone https://gitee.com/pybatis/pybatis
+   cd pybatis
+   pip install -e ".[tests-sqlite]"
+
+Run the test suite:
+
+.. code-block:: bash
+
+   pytest -q test/
+
 
 Code of Conduct
 ---------------
 
-Above all, PyBatis places great emphasis on polite, thoughtful, and
-constructive communication between users and developers.
-Please see our current Code of Conduct at
-`Code of Conduct <https://www.pybatis.org/codeofconduct.html>`_.
+PyBatis, like its upstream, places great emphasis on polite, thoughtful,
+and constructive communication between users and developers. Until a
+PyBatis-specific Code of Conduct is published, please follow the upstream
+`SQLAlchemy Code of Conduct <https://www.sqlalchemy.org/codeofconduct.html>`_.
+
 
 License
 -------
 
-PyBatis is distributed under the `MIT license
+PyBatis is distributed under the `MIT License
 <https://www.opensource.org/licenses/mit-license.php>`_.
 
+* Copyright (c) 2005-2026 SQLAlchemy authors and contributors
+  (original work — see ``AUTHORS``).
+* Copyright (c) 2026 PyBatis fork maintainer and contributors
+  (this fork).
+
+Both the original work and the PyBatis-specific modifications are released
+under the same MIT license terms.
