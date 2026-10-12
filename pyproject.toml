@@ -3,6 +3,7 @@ build-backend = "setuptools.build_meta"
 requires = [
     "setuptools>=77.0.3",
     "cython>=3.3; platform_python_implementation == 'CPython'", # Skip cython when using pypy
+    "typing_extensions>=4.6.0",  # needed for build-time imports
 ]
 
 

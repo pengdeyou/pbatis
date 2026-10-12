@@ -8,7 +8,12 @@ from typing import cast
 from typing import Dict
 from typing import TYPE_CHECKING
 
-from setuptools import setup
+from setuptools import setup, find_packages
+
+# 读 pbatis 包版本
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "lib"))
+from pbatis import __version__  # noqa: E402
 
 if TYPE_CHECKING:
     from setuptools import Extension
@@ -95,4 +100,11 @@ else:
     ext_modules = []
     cmdclass = {}
 
-setup(cmdclass=cmdclass, ext_modules=ext_modules)
+setup(
+    name="pbatis",
+    version=__version__,
+    packages=find_packages(where="lib"),
+    package_dir={"": "lib"},
+    cmdclass=cmdclass,
+    ext_modules=ext_modules,
+)
