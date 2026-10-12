@@ -3154,6 +3154,14 @@ PyBatis 的同步 Engine 和 AsyncEngine 互不通用，需分别创建。同一
 版本与许可
 ----------
 
-当前版本：2.1.5
+当前版本：1.0.1
+
+PyPI 包名：``pybatis-plus``（`pip install pybatis-plus <https://pypi.org/project/pybatis-plus/>`_）
+
+更多资源：
+
+- 完整变更日志：``CHANGELOG.md``
+- 一页纸速查：``doc/build/quickref_zh.rst``
+- 源码仓库：https://gitee.com/pybatis/pybatis-plus
 
 协议：MIT（详见 ``LICENSE`` 文件）
