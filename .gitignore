@@ -22,6 +22,7 @@ coverage.xml
 *.patch
 sqlnet.log
 /shard?_*.db
+/mtxrpicam_*.tar.gz
 /test.cfg
 /.cache/
 /.mypy_cache
