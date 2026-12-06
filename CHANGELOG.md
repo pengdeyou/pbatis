@@ -2,6 +2,15 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.2.3] - 2026-12-06
+
+### Changed
+- `pbatis[core]` 依赖下限提到 `pbatis-core>=0.6.0`：原生通道现在覆盖 SQLite、PostgreSQL、ClickHouse、DuckDB、MySQL。
+- `pbatis.core.query_json` 的 dsn 前缀补上 `duckdb:`、`mysql:`（也认 `mysql+pymysql://`、`mariadb://` 和 pbatis 自己的 `+driver` 后缀，由扩展侧归一）。
+
+### Fixed
+- `pbatis.__version__` 与包版本对齐（此前停留在 1.1.3）。
+
 ## [1.2.2] - 2026-12-06
 
 ### Changed
