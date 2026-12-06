@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
       - run: pip install build
       - run: python -m build --sdist --outdir dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist-sdist
           path: dist
@@ -50,7 +50,7 @@ jobs:
           # 不跑完整测试套件（那是开发期的事），只做一次导入 + 版本冒烟
           CIBW_TEST_COMMAND: >-
             python -c "import pbatis, sys; print('pbatis', pbatis.__version__, sys.version)"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist-${{ matrix.os }}-${{ strategy.job-index }}
           path: ./wheelhouse/*.whl
