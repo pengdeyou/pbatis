@@ -2,6 +2,16 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.2.4] - 2026-12-06
+
+### Changed
+- pbatis-core 0.7.0 起 **DuckDB 移出原生通道**（bundled libduckdb 让 .so 从 7 MB 涨到 63 MB）。
+  `pbatis.core.query_json("duckdb://…")` 现在自动回退到 `duckdb` 这个 Python 包：语义不变，
+  但慢约 3 倍、不走连接池；DECIMAL 退化成浮点，需要精度就自己在 SQL 里 CAST。
+- `pbatis.core.query_count` 同样支持 DuckDB 回退（会解析一遍 JSON，别用在大结果上）。
+- 新增可选依赖 `pbatis[duckdb]`（`duckdb>=1.0`）。
+- 需要原生 DuckDB 通道的话，锁 `pbatis-core==0.6.*`。
+
 ## [1.2.3] - 2026-12-06
 
 ### Changed
