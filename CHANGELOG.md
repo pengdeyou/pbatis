@@ -10,6 +10,8 @@
   不构造 Python 对象；6 万行 × 4 列 SQLite 实测 43.5 ms（纯 Python 取数 + dumps 约 272 ms）。
 - `pbatis.native()`：探测原生扩展是否可用，未安装返回 `None`，调用方回退纯 Python 路径。
 - 可选依赖 `pbatis[core]`。
+- `pbatis.core.Pool`：只读连接池（fork 安全、等连接不持 GIL），
+  小查询 0.358 ms → 0.060 ms。
 
 ### Notes
 不改变任何既有行为；`pbatis.core` 只覆盖只读查询，写路径与事务仍由 pbatis 自己的连接池处理。

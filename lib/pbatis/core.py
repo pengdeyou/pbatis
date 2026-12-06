@@ -6,13 +6,13 @@
 """
 
 try:
-    from pbatis_core import dialects, query_count, query_json
+    from pbatis_core import Pool, dialects, query_count, query_json
 except ImportError as exc:  # pragma: no cover - 取决于是否装了扩展
     raise ImportError(
         "pbatis.core 需要原生扩展，请先安装：pip install pbatis-core"
     ) from exc
 
-__all__ = ["query_json", "query_count", "dialects"]
+__all__ = ["query_json", "query_count", "dialects", "Pool"]
 
 #: 扩展的协议版本，用于上层做兼容判断。
 try:
