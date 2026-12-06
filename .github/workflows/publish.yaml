@@ -40,7 +40,7 @@ jobs:
           - "cp313-* cp314-* cp315-*"
     steps:
       - uses: actions/checkout@v4
-      - uses: pypa/cibuildwheel@v4.2.1
+      - uses: pypa/cibuildwheel@v4.3.5
         env:
           CIBW_BUILD: ${{ matrix.py }}
           # linux：x86 机器出 x86_64，arm 机器出 aarch64（交叉编译 Cython 扩展容易踩坑）
