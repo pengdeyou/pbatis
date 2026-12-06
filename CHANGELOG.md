@@ -2,6 +2,12 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.2.2] - 2026-12-06
+
+### Changed
+- `pbatis[core]` 依赖下限提到 `pbatis-core>=0.4.0`：原生通道现在覆盖 SQLite、PostgreSQL、ClickHouse。
+- `pbatis.core.query_json` 的 dsn 前缀：`sqlite:`、`postgres:`、`clickhouse:`（CH 走服务端参数 `{name:Type}`）。
+
 ## [1.2.1] - 2026-12-06
 
 ### Added
