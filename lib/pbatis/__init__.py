@@ -46,6 +46,9 @@ __all__ = [
     "Session",
     "sessionmaker",
     "close_all_sessions",
+    # ---- DTO mapping ----
+    "dto",
+    "DTO",
     # ---- Result ----
     "Result",
     "Row",
@@ -108,6 +111,8 @@ __all__ = [
     # ---- Version ----
     "__version__",
 ]
+from .dto import DTO as DTO
+from .dto import dto as dto
 from .engine import AdaptedConnection as AdaptedConnection
 from .engine import BaseRow as BaseRow
 from .engine import BindTyping as BindTyping

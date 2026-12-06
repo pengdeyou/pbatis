@@ -2,6 +2,22 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.2.0] - 2026-12-06
+
+### Added
+- `pbatis.dto`: `@dto` 装饰器把普通类变成 `__slots__` 只读行对象
+  （`dataclasses.dataclass(slots=True)` + `from_rows` / `to_dict` / `keys`）。
+- `pbatis.dto.map_rows(dto_class, rows, keys)`：按结果集列名把行装进 DTO，
+  同序走位置解包，乱序按名字重排，缺列抛 `TypeError`。
+- `Result.dtos(dto_class)`：`session.execute(select(User.id, User.name)).dtos(UserOut)`。
+
+### Why
+只读查询（列表、报表、导出）不需要 ORM 实例的 identity map 与脏检查状态。
+6 万行实测：`scalars().all()` 983 ms，DTO 映射 190 ms 左右。
+
+### Notes
+纯 Python 实现，不改变任何既有行为；Cython 加速留待单独评估。
+
 ## [1.1.3] - 2026-10-13
 
 ### Fixed (CRITICAL)

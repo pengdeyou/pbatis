@@ -788,6 +788,32 @@ class Result(_WithKeys, ResultInternal[Row[Unpack[_Ts]]]):
 
         return MappingResult(self)
 
+    def dtos(self, dto_class: Any) -> list[Any]:
+        """Map all rows into ``@dto`` objects and return them as a list.
+
+        ``@dto`` classes are plain ``__slots__`` objects rather than mapped
+        instances, so a read-only query skips the per-row state that ORM
+        instances carry.  Column order is matched to the declared field
+        order; a different order is matched by name, and a missing field
+        raises ``TypeError``.
+
+        .. code-block:: python
+
+            @dto
+            class UserOut:
+                id: int
+                name: str
+
+            rows = session.execute(
+                select(User.id, User.name)
+            ).dtos(UserOut)
+
+        .. versionadded:: 1.2
+        """
+        from ..dto import map_rows
+
+        return map_rows(dto_class, self.all(), tuple(self.keys()))
+
     @property
     @deprecated(
         "2.1.0",
