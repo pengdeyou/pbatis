@@ -93,3 +93,47 @@ def test_dtos_matches_orm_values(session: Session) -> None:
     orm = session.execute(select(Item)).scalars().all()
     mapped = session.execute(select(Item.id, Item.title)).dtos(Row)
     assert [(r.id, r.title) for r in mapped] == [(m.id, m.title) for m in orm]
+
+def test_session_dtos_skips_row():
+    """Session.dtos 直接出 DTO，与 execute().dtos() 结果一致。"""
+    e = create_engine("sqlite://")
+    Item.__table__.create(e)
+    s = Session(e)
+    try:
+        s.execute(
+            Item.__table__.insert(),
+            [{"id": 1, "title": "n1"}, {"id": 2, "title": "n2"}],
+        )
+        stmt = select(Item.id, Item.title)
+        fast = s.dtos(stmt, Row)
+        slow = s.execute(stmt).dtos(Row)
+        assert [(u.id, u.title) for u in fast] == [(1, "n1"), (2, "n2")]
+        assert [u.to_dict() for u in fast] == [u.to_dict() for u in slow]
+    finally:
+        s.close()
+
+
+def test_cursor_dtos_applies_type_processors():
+    """快路径不能跳过 DBAPI 类型处理器：Date 列必须还是 date。"""
+    import datetime
+
+    from pbatis import Date, Table
+
+    e = create_engine("sqlite://")
+    t = Table(
+        "dt",
+        Base.metadata,
+        Column("id", Integer, primary_key=True),
+        Column("d", Date),
+    )
+    Base.metadata.create_all(e)
+    d = datetime.date(2026, 12, 6)
+    with e.begin() as conn:
+        conn.execute(t.insert(), {"id": 1, "d": d})
+        @dto
+        class RowDTO:
+            id: int
+            d: datetime.date
+
+        (row,) = conn.execute(select(t.c.id, t.c.d)).dtos(RowDTO)
+    assert row.d == d and isinstance(row.d, datetime.date)

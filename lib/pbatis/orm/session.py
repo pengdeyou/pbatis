@@ -2479,6 +2479,45 @@ class Session(_SessionClassMethods, EventTarget):
             _add_event=_add_event,
         )
 
+    def dtos(
+        self,
+        statement: Executable,
+        dto_class: Any,
+        params: Optional[_CoreAnyExecuteParams] = None,
+        *,
+        execution_options: OrmExecuteOptionsParameter = util.EMPTY_DICT,
+        bind_arguments: Optional[_BindArguments] = None,
+    ) -> List[Any]:
+        """Execute a column-only statement and map every row into a ``@dto``.
+
+        Shortcut for ``session.execute(stmt).dtos(dto_class)`` that executes on
+        the connection directly.  Going through :meth:`.execute` builds a
+        :class:`.Row` for every row first, only to convert it into a DTO right
+        afterwards; this method skips that intermediate object.
+
+        Only use it for statements that select plain columns: it does not emit
+        :meth:`.SessionEvents.do_orm_execute`, and no ORM loading options or
+        entity uniquing take part.
+
+        .. code-block:: python
+
+            rows = session.dtos(
+                select(User.id, User.name), UserOut
+            )
+
+        .. versionadded:: 1.2
+        """
+        statement = coercions.expect(roles.StatementRole, statement)
+        if self.autoflush:
+            self._autoflush()
+        conn = self.connection(bind_arguments=bind_arguments)
+        result = conn.execute(
+            statement, params, execution_options=util.coerce_to_immutabledict(
+                execution_options
+            )
+        )
+        return result.dtos(dto_class)
+
     # special case to handle mypy issue:
     # https://gitee.com/python/mypy/issues/20651
     @overload

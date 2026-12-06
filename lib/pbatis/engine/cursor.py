@@ -2375,6 +2375,32 @@ class CursorResult(Result[Unpack[_Ts]]):
 
     def _fetchall_impl(self) -> Any:
         return self.cursor_strategy.fetchall(self, self.cursor)
+    def _dto_rows(self) -> Any:
+        """Raw DBAPI rows for :meth:`.Result.dtos`.
+
+        ``dtos()`` only needs the column values, so building a
+        :class:`_engine.Row` per row first (which is what ``all()`` does) is
+        wasted work.  DBAPI type processors still have to run, otherwise
+        columns such as ``Date`` would come back as whatever the driver
+        returned.
+        """
+        processors = self._dto_processors()
+        rows = self._fetchall_impl()
+        if processors is None:
+            return rows
+        from ._row_cy import _apply_processors
+
+        return [_apply_processors(processors, row) for row in rows]
+
+    def _dto_processors(self) -> Any:
+        metadata = getattr(self, "_metadata", None)
+        processors = getattr(metadata, "_effective_processors", None)
+        if processors is None:
+            processors = getattr(metadata, "_processors", None)
+        if processors and any(processors):
+            return processors
+        return None
+
 
     def _fetchmany_impl(self, size: Optional[int] = None) -> Any:
         return self.cursor_strategy.fetchmany(self, self.cursor, size)

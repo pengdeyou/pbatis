@@ -812,7 +812,15 @@ class Result(_WithKeys, ResultInternal[Row[Unpack[_Ts]]]):
         """
         from ..dto import map_rows
 
-        return map_rows(dto_class, self.all(), tuple(self.keys()))
+        return map_rows(dto_class, self._dto_rows(), tuple(self.keys()))
+
+    def _dto_rows(self) -> Sequence[Any]:
+        """Rows feeding :meth:`.dtos`; by default the same as :meth:`.all`.
+
+        ``CursorResult`` overrides this to hand over raw DBAPI rows instead of
+        building a :class:`_engine.Row` per row only to throw it away.
+        """
+        return self.all()
 
     @property
     @deprecated(
