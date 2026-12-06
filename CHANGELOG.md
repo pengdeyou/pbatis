@@ -2,6 +2,18 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.2.1] - 2026-12-06
+
+### Added
+- `pbatis.core`：原生快通道入口，实现在独立的 `pbatis-core`（Rust 扩展）。
+  `query_json(dsn, sql, params=None, fmt="json")` 把查询结果直接写成 JSON bytes，
+  不构造 Python 对象；6 万行 × 4 列 SQLite 实测 43.5 ms（纯 Python 取数 + dumps 约 272 ms）。
+- `pbatis.native()`：探测原生扩展是否可用，未安装返回 `None`，调用方回退纯 Python 路径。
+- 可选依赖 `pbatis[core]`。
+
+### Notes
+不改变任何既有行为；`pbatis.core` 只覆盖只读查询，写路径与事务仍由 pbatis 自己的连接池处理。
+
 ## [1.2.0] - 2026-12-06
 
 ### Added

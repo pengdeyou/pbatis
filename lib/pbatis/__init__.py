@@ -35,6 +35,7 @@ from . import util as _util
 # symbols.  Anything else is accessible via explicit ``from pbatis.X
 # import Y`` but is not advertised as part of the supported surface.
 __all__ = [
+    "native",
     # ---- Engine & Connection ----
     "create_engine",
     "engine_from_config",
@@ -424,3 +425,15 @@ __go(locals())
 def __dir__() -> list[str]:
     return sorted(__all__) + ["annotations", "__version__", "__doc__"]
 
+
+
+def native():
+    """返回原生快通道模块（``pbatis.core``）；未安装 ``pbatis-core`` 时返回 None。
+
+    只做探测，不改变任何默认行为：拿不到就是 None，调用方回退到纯 Python 路径。
+    """
+    try:
+        from . import core as _core
+    except ImportError:
+        return None
+    return _core

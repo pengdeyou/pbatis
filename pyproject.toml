@@ -38,7 +38,7 @@ dependencies = [
 ]
 # version is statically declared below; lib/pbatis/__init__.py is the
 # runtime source of truth — keep both in sync.
-version = "1.2.0"
+version = "1.2.1"
 
 [project.urls]
 Homepage = "https://www.pbatis.org"
@@ -50,6 +50,7 @@ Discussions = "https://gitee.com/pbatis/pbatis/issues"
 
 [project.optional-dependencies]
 asyncio = ["greenlet>=1"]
+core = ["pbatis-core>=0.1.0"]
 mypy = [
     "mypy >= 2.4",
     "types-greenlet >= 2",
