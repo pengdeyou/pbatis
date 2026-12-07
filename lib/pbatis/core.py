@@ -37,8 +37,10 @@ except ImportError as exc:  # pragma: no cover - 取决于是否装了扩展
 #: Arrow 输出是 pbatis-core 0.9.0 才有的，老扩展没有这个符号。
 try:
     from pbatis_core import query_arrow as _native_query_arrow
+    from pbatis_core import supports_arrow as _native_supports_arrow
 except ImportError:  # pragma: no cover - 0.8.x
     _native_query_arrow = None
+    _native_supports_arrow = None
 
 #: 写与事务是 pbatis-core 0.8.0 才有的；老扩展只做查询，这里降级成明确报错。
 try:
@@ -63,6 +65,7 @@ __all__ = [
     "close_pools",
     "query_arrow",
     "arrow_available",
+    "supports_arrow",
     "Transaction",
 ]
 
@@ -223,6 +226,20 @@ def query_json(
 def arrow_available() -> bool:
     """原生扩展是否支持 Arrow IPC 输出（pbatis-core 0.9.0+）。"""
     return _native_query_arrow is not None
+
+
+def supports_arrow(dsn: str) -> bool:
+    """这个 dsn 背后的方言能不能出 Arrow（只看能力位，不连库）。
+
+    没有 ``supports_arrow`` 的旧扩展一律按 True 返回——那时只有 sqlite 接了，
+    用它去试 sqlite 是对的，试别的方言会在查询时报错。
+    """
+    if _native_query_arrow is None:
+        return False
+    if _native_supports_arrow is None:  # pragma: no cover - 0.9.0 必有
+        return True
+    supported: bool = _native_supports_arrow(dsn)
+    return supported
 
 
 def query_arrow(

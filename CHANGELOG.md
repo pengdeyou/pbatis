@@ -2,6 +2,12 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.3.1]
+
+- `pbatis.core.supports_arrow(dsn)`：只查方言能力位、不连库，回答「这个 dsn 能不能
+  出 Arrow」。配套 pbatis-core 0.9.1，Arrow 已从 sqlite 扩到 PostgreSQL / MySQL。
+- `pbatis_core` 没有 `supports_arrow` 的旧扩展下按 True 返回，行为与 1.3.0 一致。
+
 ## [1.3.0] - 2026-12-07
 
 ### Added

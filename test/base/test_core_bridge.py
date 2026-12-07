@@ -104,3 +104,32 @@ class CorePoolTest(fixtures.TestBase):
             assert table.column("name").to_pylist() == ["a", "b"]
         finally:
             mod.close_pools()
+
+
+class CoreArrowTest(fixtures.TestBase):
+    """Arrow 能力探测：只问方言，不连库。"""
+
+    def _core(self):
+        if pbatis.native() is None:
+            pytest.skip("pbatis-core 未安装")
+        from pbatis import core
+
+        return core
+
+    def test_available_flag(self):
+        core = self._core()
+        assert core.arrow_available() is True
+
+    def test_supports_arrow_per_dialect(self):
+        core = self._core()
+        if not hasattr(core, "supports_arrow"):
+            pytest.skip("pbatis-core<0.9.1 没有 supports_arrow")
+        assert core.supports_arrow("sqlite:///tmp/x.db") is True
+        assert core.supports_arrow("postgresql://u:p@localhost/db") is True
+        assert core.supports_arrow("mysql://u:p@localhost/db") is True
+
+    def test_supports_arrow_false_for_clickhouse(self):
+        core = self._core()
+        if not hasattr(core, "supports_arrow"):
+            pytest.skip("pbatis-core<0.9.1 没有 supports_arrow")
+        assert core.supports_arrow("clickhouse://localhost:8123/db") is False
