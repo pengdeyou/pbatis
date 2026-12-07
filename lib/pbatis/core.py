@@ -294,6 +294,39 @@ def execute(
     return rowcount
 
 
+def stream_json(
+    dsn: str,
+    sql: str,
+    params: Any = None,
+    *,
+    fmt: str = "ndjson",
+    chunk: int = 65536,
+    readonly: bool = True,
+) -> Any:
+    """分块执行只读查询：返回一个迭代器，一次给一块 JSON bytes。
+
+    与 :func:`query_json` 一次攒满整个结果不同，这里数据边查边给——第一个字节
+    在「查完」之前就能发出去，内存只占 ``chunk`` 那么多。结果语义与
+    ``query_json`` 完全一致（同样的行顺序、同样的 JSON 文本），把两块拼起来就
+    等于一次性查询的输出。
+
+    ``chunk`` 是每块的字节下限（实际一块会凑到不小于它）。返回的对象带
+    ``close()``：客户端中途断开时调它，生产端下一次要发就知道该收手，连接照常
+    归还——不要靠丢掉迭代器来取消，那样会一直等到下一块数据。
+
+    需要 pbatis-core >= 0.11.0。
+    """
+    try:
+        from pbatis_core import stream_json as _native_stream_json
+    except ImportError as exc:  # pragma: no cover - 取决于扩展版本
+        raise ImportError(
+            "分块查询需要 pbatis-core >= 0.11.0，请升级：pip install -U pbatis-core"
+        ) from exc
+    return _native_stream_json(
+        dsn, sql, params, fmt=fmt, chunk=chunk, readonly=readonly
+    )
+
+
 def query_count(
     dsn: str,
     sql: str,

@@ -2,6 +2,14 @@
 CHANGELOG
 =========
 
+1.3.2
+=====
+
+* **新增 ``pbatis.core.stream_json()``.** 分块只读查询：返回可迭代对象，每块是
+  一块 JSON bytes，拼起来与 ``query_json()`` 逐字节一致。返回的对象带 ``close()``，
+  客户端断开时调它就能让生产端立刻收手（需要 ``pbatis-core>=0.11.0``）。
+* 老版本 core 上调它会明确提示升级，不会给个看不懂的 ``AttributeError``。
+
 1.3.0
 =====
 
