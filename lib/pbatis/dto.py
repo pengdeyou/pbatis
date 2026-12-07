@@ -38,6 +38,9 @@ __all__ = ["DTO", "dto", "map_rows"]
 
 _T = t.TypeVar("_T", bound="DTO")
 _TCls = t.TypeVar("_TCls", bound=type)
+#: ``map_rows`` 的返回类型：``@dto`` 生成的类并不继承 :class:`DTO`，
+#: 所以这里不能把类型变量绑到 DTO 上，否则任何 ``map_rows(Row, ...)`` 都报类型不符。
+_R = t.TypeVar("_R")
 
 
 class DTO:
@@ -114,10 +117,10 @@ def dto(
 
 
 def map_rows(
-    dto_class: type[_T],
+    dto_class: type[_R],
     rows: t.Iterable[t.Sequence[t.Any]],
     keys: t.Sequence[str],
-) -> list[_T]:
+) -> list[_R]:
     """按结果集列名把行装进 ``dto_class``。
 
     列名与字段名完全同序时走位置解包（最快），否则按名字重排；有字段在结果集里
@@ -125,7 +128,7 @@ def map_rows(
 
     .. versionadded:: 1.2
     """
-    fields = dto_class._dto_fields
+    fields = t.cast("t.Any", dto_class)._dto_fields
     mapping = tuple(keys)
 
     if mapping == fields:

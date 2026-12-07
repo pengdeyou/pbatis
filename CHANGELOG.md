@@ -2,6 +2,12 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.2.7] - 2026-12-07
+
+### Fixed
+- `map_rows` 的类型变量不再绑到 `DTO` 上：`@dto` 生成的类并不继承 `DTO`，
+  之前任何 `map_rows(Row, rows, keys)` 都会被类型检查器判为类型不符。
+
 ## [1.2.6] - 2026-12-07
 
 ### Changed
