@@ -2,6 +2,13 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.2.11] - 2026-12-07
+
+### Fixed
+- 1.2.10 的错误码文档链接写成了 `https://docs.pbatis.org/latest/errors/index.html#error-<code>`，
+  与仓库里既有的 `docs.pbatis.org/en/latest/...` 约定不一致；改成
+  `https://docs.pbatis.org/en/latest/errors.html#error-<code>`。
+
 ## [1.2.10] - 2026-12-07
 
 ### Changed

@@ -2,6 +2,13 @@
 CHANGELOG
 =========
 
+1.2.11
+======
+
+* **修正错误码文档链接的路径.** 1.2.10 写成 ``/latest/errors/index.html``，与仓库既有
+  的 ``/en/latest/...`` 约定不一致；现改为
+  ``https://docs.pbatis.org/en/latest/errors.html#error-<code>``。
+
 1.2.10
 ======
 
