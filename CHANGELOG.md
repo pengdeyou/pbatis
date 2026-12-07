@@ -2,6 +2,14 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.2.9] - 2026-12-07
+
+### Fixed
+- `test/ext/asyncio/test_greenlet_helpers.py` 在没装 greenlet 的环境（CI 的 cext/nocext 分片）
+  里 16 个用例全部 `ImportError`：该文件现在依赖 greenlet 才能跑，而 greenlet 是运行期
+  才 lazy 导入的。`test/conftest.py` 加一条 `collect_ignore_glob`，greenlet 导不进来时
+  整个文件不收集，装了 greenlet 的分片照旧全跑。
+
 ## [1.2.8] - 2026-12-07
 
 ### Fixed

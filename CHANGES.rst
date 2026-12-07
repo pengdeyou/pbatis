@@ -2,6 +2,14 @@
 CHANGELOG
 =========
 
+1.2.9
+=====
+
+* **没装 greenlet 的环境不再误红.** ``test/ext/asyncio/test_greenlet_helpers.py``
+  依赖 greenlet，而 greenlet 在运行期才 lazy 导入；没有 greenlet 的 CI 分片里 16 个
+  用例全部 ImportError。``test/conftest.py`` 现在检测不到 greenlet 时整文件不收集，
+  装了 greenlet 的分片照常全跑。
+
 1.2.8
 =====
 

@@ -35,6 +35,13 @@ collect_ignore_glob = []
 if sys.version_info < (3, 14):
     collect_ignore_glob.append("*_py314.py")
 
+# greenlet 封装用例依赖 greenlet 本身：没装的环境（CI 的 cext/nocext、
+# 无 greenlet 的轻量安装）里跑到 spawn 才会 ImportError，直接不收集。
+try:
+    import greenlet  # noqa: F401
+except ImportError:
+    collect_ignore_glob.append("ext/asyncio/test_greenlet_helpers.py")
+
 # this requires that pbatis.testing was not already
 # imported in order to work
 pytest.register_assert_rewrite("pbatis.testing.assertions")
