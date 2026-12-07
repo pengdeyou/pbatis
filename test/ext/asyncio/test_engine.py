@@ -824,9 +824,7 @@ class AsyncEngineTest(EngineFixture):
 
     def test_async_engine_from_config(self):
         config = {
-            "pbatis.url": testing.db.url.render_as_string(
-                hide_password=False
-            ),
+            "pbatis.url": testing.db.url.render_as_string(hide_password=False),
             "pbatis.echo": "true",
         }
         engine = async_engine_from_config(config)

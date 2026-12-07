@@ -853,12 +853,21 @@ class _MutableListTestBase(_MutableListTestFixture):
         # return
 
         pickles = [
-            b'cpbatis.ext.mutable\nMutableList\np0\n((lp1\nI1\naI2\natp2\nRp3\n.',
-            b'cpbatis.ext.mutable\nMutableList\nq\x00(]q\x01(K\x01K\x02etq\x02Rq\x03.',
-            b'\x80\x02cpbatis.ext.mutable\nMutableList\nq\x00]q\x01(K\x01K\x02e\x85q\x02Rq\x03.',
-            b'\x80\x03cpbatis.ext.mutable\nMutableList\nq\x00]q\x01(K\x01K\x02e\x85q\x02Rq\x03.',
-            b'\x80\x04\x953\x00\x00\x00\x00\x00\x00\x00\x8c\x13pbatis.ext.mutable\x94\x8c\x0bMutableList\x94\x93\x94]\x94(K\x01K\x02e\x85\x94R\x94.',
-            b'\x80\x05\x953\x00\x00\x00\x00\x00\x00\x00\x8c\x13pbatis.ext.mutable\x94\x8c\x0bMutableList\x94\x93\x94]\x94(K\x01K\x02e\x85\x94R\x94.',
+            b"cpbatis.ext.mutable\nMutableList\np0\n"
+            b"((lp1\nI1\naI2\natp2\nRp3\n.",
+            b"cpbatis.ext.mutable\nMutableList\nq\x00"
+            b"(]q\x01(K\x01K\x02etq\x02Rq\x03.",
+            b"\x80\x02cpbatis.ext.mutable\nMutableList\nq\x00"
+            b"]q\x01(K\x01K\x02e\x85q\x02Rq\x03.",
+            b"\x80\x03cpbatis.ext.mutable\nMutableList\nq\x00"
+            b"]q\x01(K\x01K\x02e\x85q\x02Rq\x03.",
+            # protocol 4/5：紧跟协议头的 FRAME 长度按真实 dump 写
+            b"\x80\x04\x952\x00\x00\x00\x00\x00\x00\x00"
+            b"\x8c\x12pbatis.ext.mutable\x94\x8c\x0bMutableList"
+            b"\x94\x93\x94]\x94(K\x01K\x02e\x85\x94R\x94.",
+            b"\x80\x05\x952\x00\x00\x00\x00\x00\x00\x00"
+            b"\x8c\x12pbatis.ext.mutable\x94\x8c\x0bMutableList"
+            b"\x94\x93\x94]\x94(K\x01K\x02e\x85\x94R\x94.",
         ]
 
         for pickle_ in pickles:

@@ -37,8 +37,8 @@ Examples
 
 from __future__ import annotations
 
-from typing import Any, Iterable, Mapping
-
+from typing import Iterable
+from typing import Mapping
 
 # ---- 中英对照翻译表 ----
 # 优先匹配子类（按声明顺序）；用 MRO 顺序查找。
@@ -130,7 +130,9 @@ def explain(
         name = cls.__name__
         if name in templates:
             try:
-                return templates[name].format(message=str(exc) or "(无详细信息)")
+                return templates[name].format(
+                    message=str(exc) or "(无详细信息)"
+                )
             except (KeyError, IndexError):
                 return f"[{name}] {exc}"
 

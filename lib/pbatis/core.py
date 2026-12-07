@@ -1,3 +1,9 @@
+# core.py
+# Copyright (C) 2005-2026 the PyBatis authors and contributors
+# <see AUTHORS file>
+#
+# This module is part of PyBatis and is released under
+# the MIT License: https://www.opensource.org/licenses/mit-license.php
 """原生快通道的入口：`pbatis.core`。
 
 真正的实现是可选依赖 `pbatis-core`（Rust 扩展），它把「查询 → JSON bytes」
@@ -14,10 +20,12 @@ import base64
 import datetime
 import decimal
 import json
+from typing import Any
 import uuid
 
 try:
-    from pbatis_core import Pool, dialects
+    from pbatis_core import dialects
+    from pbatis_core import Pool
     from pbatis_core import query_count as _native_query_count
     from pbatis_core import query_json as _native_query_json
 except ImportError as exc:  # pragma: no cover - 取决于是否装了扩展
@@ -30,14 +38,22 @@ try:
     from pbatis_core import Transaction
     from pbatis_core import execute as _native_execute
 except ImportError:  # pragma: no cover - 0.7.x
-    Transaction = None  # type: ignore[assignment]
+    Transaction = None
 
-    def _native_execute(*args, **kwargs):
+    def _native_execute(*args: Any, **kwargs: Any) -> Any:
         raise RuntimeError(
             "写入需要 pbatis-core>=0.8.0，请升级：pip install -U pbatis-core"
         )
 
-__all__ = ["query_json", "query_count", "execute", "dialects", "Pool", "Transaction"]
+
+__all__ = [
+    "query_json",
+    "query_count",
+    "execute",
+    "dialects",
+    "Pool",
+    "Transaction",
+]
 
 #: 扩展的协议版本，用于上层做兼容判断。
 try:
@@ -46,7 +62,7 @@ except ImportError:  # pragma: no cover
     protocol = 0
 
 
-def _duckdb_path(dsn):
+def _duckdb_path(dsn: str) -> str:
     """`duckdb:///a/b.db` / `duckdb://a.db` / `duckdb:a.db` → 文件路径。
 
     规则和原生侧的 dsn 归一保持一致：`:memory:` 原样保留。
@@ -60,7 +76,7 @@ def _duckdb_path(dsn):
     return body
 
 
-def _duckdb_default(value):
+def _duckdb_default(value: Any) -> Any:
     """duckdb 会把 DECIMAL/DATE/时间/UUID/BLOB 直接给成 Python 对象，这里对齐原生通道的文本形态。"""
     if isinstance(value, decimal.Decimal):
         # 原生通道按十进制文本写出，这里不丢精度的做法是转成 int/float 之外的字符串；
@@ -77,11 +93,18 @@ def _duckdb_default(value):
     raise TypeError(f"无法序列化为 JSON 的 DuckDB 值：{type(value).__name__}")
 
 
-def _is_duckdb(dsn, exc):
+def _is_duckdb(dsn: str, exc: BaseException) -> bool:
     return dsn.lstrip().lower().startswith("duckdb:") and "duckdb" in str(exc)
 
 
-def _duckdb_query_json(dsn, sql, params=None, *, fmt="json", readonly=True):
+def _duckdb_query_json(
+    dsn: str,
+    sql: str,
+    params: Any = None,
+    *,
+    fmt: str = "json",
+    readonly: bool = True,
+) -> bytes:
     """DuckDB 回退：走 duckdb 这个 Python 包，输出对齐原生通道。"""
     import duckdb
 
@@ -112,29 +135,43 @@ def _duckdb_query_json(dsn, sql, params=None, *, fmt="json", readonly=True):
     ).encode()
 
 
-def query_json(dsn, sql, params=None, *, fmt="json", readonly=True):
+def query_json(
+    dsn: str,
+    sql: str,
+    params: Any = None,
+    *,
+    fmt: str = "json",
+    readonly: bool = True,
+) -> bytes:
     """执行只读查询，返回 JSON bytes（对象数组，或 ``fmt="ndjson"`` 的每行一个对象）。"""
     try:
-        return _native_query_json(dsn, sql, params, fmt=fmt, readonly=readonly)
+        result: bytes = _native_query_json(
+            dsn, sql, params, fmt=fmt, readonly=readonly
+        )
+        return result
     except RuntimeError as exc:
         if not _is_duckdb(dsn, exc):
             raise
         return _duckdb_query_json(dsn, sql, params, fmt=fmt, readonly=readonly)
 
 
-def execute(dsn, sql, params=None):
+def execute(dsn: str, sql: str, params: Any = None) -> int:
     """单次写：临时开一条连接执行后即关，返回影响行数（DDL 给 0）。
 
     要复用连接、要事务，请用 ``Pool(dsn, readonly=False)``；这条函数是给
     "就跑一条 UPDATE" 的场景准备的，省掉池的簿记。
     """
-    return _native_execute(dsn, sql, params)
+    rowcount: int = _native_execute(dsn, sql, params)
+    return rowcount
 
 
-def query_count(dsn, sql, params=None, *, readonly=True):
+def query_count(
+    dsn: str, sql: str, params: Any = None, *, readonly: bool = True
+) -> int:
     """只返回行数；DuckDB 走同一条 Python 回退（解析一遍 JSON，别用在大结果上）。"""
     try:
-        return _native_query_count(dsn, sql, params, readonly=readonly)
+        total: int = _native_query_count(dsn, sql, params, readonly=readonly)
+        return total
     except RuntimeError as exc:
         if not _is_duckdb(dsn, exc):
             raise

@@ -1831,9 +1831,7 @@ class BasicStaleChecksTest(fixtures.MappedTest):
         with patch.object(
             config.db.dialect, "supports_sane_multi_rowcount", False
         ):
-            with patch(
-                "pbatis.engine.cursor.CursorResult.rowcount", rowcount
-            ):
+            with patch("pbatis.engine.cursor.CursorResult.rowcount", rowcount):
                 Parent, Child = self._fixture()
                 sess = fixture_session()
                 p1 = Parent(id=1, data=2)
@@ -1861,9 +1859,7 @@ class BasicStaleChecksTest(fixtures.MappedTest):
         with patch.object(
             config.db.dialect, "supports_sane_multi_rowcount", False
         ):
-            with patch(
-                "pbatis.engine.cursor.CursorResult.rowcount", rowcount
-            ):
+            with patch("pbatis.engine.cursor.CursorResult.rowcount", rowcount):
                 Parent, Child = self._fixture()
                 sess = fixture_session()
                 p1 = Parent(id=1, data=2)
@@ -1891,9 +1887,7 @@ class BasicStaleChecksTest(fixtures.MappedTest):
         with patch.object(
             config.db.dialect, "supports_sane_multi_rowcount", False
         ):
-            with patch(
-                "pbatis.engine.cursor.CursorResult.rowcount", rowcount
-            ):
+            with patch("pbatis.engine.cursor.CursorResult.rowcount", rowcount):
                 Parent, Child = self._fixture()
                 sess = fixture_session()
                 p1 = Parent(id=1, data=1)

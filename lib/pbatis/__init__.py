@@ -15,10 +15,19 @@ surface.
 Curated quick-start::
 
     from pbatis import (
-        create_engine, Column, Integer, String,
-        Table, MetaData, ForeignKey,
-        select, insert, update, delete,
-        Session, sessionmaker,
+        create_engine,
+        Column,
+        Integer,
+        String,
+        Table,
+        MetaData,
+        ForeignKey,
+        select,
+        insert,
+        update,
+        delete,
+        Session,
+        sessionmaker,
         relationship,
     )
 
@@ -74,45 +83,102 @@ __all__ = [
     "UniqueConstraint",
     "PrimaryKeyConstraint",
     # ---- Types ----
-    "Integer", "BigInteger", "SmallInteger",
-    "String", "Text", "Unicode", "UnicodeText",
-    "Float", "Numeric", "Double",
+    "Integer",
+    "BigInteger",
+    "SmallInteger",
+    "String",
+    "Text",
+    "Unicode",
+    "UnicodeText",
+    "Float",
+    "Numeric",
+    "Double",
     "Boolean",
-    "Date", "Time", "DateTime", "Interval",
-    "JSON", "LargeBinary",
-    "Enum", "PickleType",
-    "TypeDecorator", "UserDefinedType",
+    "Date",
+    "Time",
+    "DateTime",
+    "Interval",
+    "JSON",
+    "LargeBinary",
+    "Enum",
+    "PickleType",
+    "TypeDecorator",
+    "UserDefinedType",
     "ARRAY",
     # ---- SQL expression ----
-    "select", "insert", "update", "delete",
-    "and_", "or_", "not_",
-    "func", "case", "cast", "type_coerce", "try_cast",
-    "text", "literal", "literal_column", "bindparam",
-    "union", "union_all", "intersect", "intersect_all",
-    "except_", "except_all",
-    "asc", "desc",
-    "nulls_first", "nulls_last",
-    "true", "false", "null",
-    "tuple_", "all_", "any_",
-    "column", "table",
-    "over", "within_group", "filter",
+    "select",
+    "insert",
+    "update",
+    "delete",
+    "and_",
+    "or_",
+    "not_",
+    "func",
+    "case",
+    "cast",
+    "type_coerce",
+    "try_cast",
+    "text",
+    "literal",
+    "literal_column",
+    "bindparam",
+    "union",
+    "union_all",
+    "intersect",
+    "intersect_all",
+    "except_",
+    "except_all",
+    "asc",
+    "desc",
+    "nulls_first",
+    "nulls_last",
+    "true",
+    "false",
+    "null",
+    "tuple_",
+    "all_",
+    "any_",
+    "column",
+    "table",
+    "over",
+    "within_group",
+    "filter",
     "quoted_name",
     # ---- ORM Declarative (also re-exported here for ergonomic imports) ----
-    "relationship", "backref", "deferred", "column_property",
-    "composite", "mapped_column", "synonym",
+    "relationship",
+    "backref",
+    "deferred",
+    "column_property",
+    "composite",
+    "mapped_column",
+    "synonym",
     # ---- Pool ----
-    "Pool", "QueuePool", "NullPool", "StaticPool", "AssertionPool",
+    "Pool",
+    "QueuePool",
+    "NullPool",
+    "StaticPool",
+    "AssertionPool",
     "AsyncAdaptedQueuePool",
     # ---- Inspection ----
     "inspect",
     # ---- Submodules (also public) ----
-    "exc", "event", "util", "i18n",
-    "orm", "sql", "schema", "types",
-    "engine", "pool", "dialects", "ext", "testing",
+    "exc",
+    "event",
+    "util",
+    "i18n",
+    "orm",
+    "sql",
+    "schema",
+    "types",
+    "engine",
+    "pool",
+    "dialects",
+    "ext",
+    "testing",
     # ---- Version ----
     "__version__",
 ]
-from .dto import DTO as DTO
+from .dto import DTO as DTO  # noqa: I202
 from .dto import dto as dto
 from .engine import AdaptedConnection as AdaptedConnection
 from .engine import BaseRow as BaseRow
@@ -395,15 +461,17 @@ from .types import VARCHAR as VARCHAR
 # submodule path.  Only symbols that actually live in ``pbatis.orm``
 # are re-exported here; for the rest, use the explicit submodule
 # import (e.g. ``from pbatis.orm import class_mapper``).
-from .orm import relationship as relationship
-from .orm import backref as backref
-from .orm import deferred as deferred
+# 这些必须在 .types 之后导入：orm.interfaces 依赖顶层已定义的名字，
+# 提前导入会形成循环导入。排序规则这里刻意不满足。
+from .orm import backref as backref  # noqa: I100,I202
 from .orm import column_property as column_property
 from .orm import composite as composite
+from .orm import deferred as deferred
 from .orm import mapped_column as mapped_column
+from .orm import relationship as relationship
 from .orm import synonym as synonym
 
-__version__ = "1.2.7"
+__version__ = "1.2.8"
 
 
 def __go(lcls: Any) -> None:
@@ -426,8 +494,7 @@ def __dir__() -> list[str]:
     return sorted(__all__) + ["annotations", "__version__", "__doc__"]
 
 
-
-def native():
+def native() -> Any:
     """返回原生快通道模块（``pbatis.core``）；未安装 ``pbatis-core`` 时返回 None。
 
     只做探测，不改变任何默认行为：拿不到就是 None，调用方回退到纯 Python 路径。

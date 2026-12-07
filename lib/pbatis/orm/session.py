@@ -2512,9 +2512,9 @@ class Session(_SessionClassMethods, EventTarget):
             self._autoflush()
         conn = self.connection(bind_arguments=bind_arguments)
         result = conn.execute(
-            statement, params, execution_options=util.coerce_to_immutabledict(
-                execution_options
-            )
+            statement,
+            params,
+            execution_options=util.coerce_to_immutabledict(execution_options),
         )
         return result.dtos(dto_class)
 

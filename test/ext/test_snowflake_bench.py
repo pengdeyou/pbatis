@@ -1,20 +1,23 @@
 """Snowflake ID 生成器性能基准。
 
-跑法::
+跑法：
+
+.. code-block:: text
 
     .venv/bin/python -m pytest test/ext/test_snowflake_bench.py -v -s
 
-或纯 Python::
+或纯 Python：
 
-    .venv/bin/python -c "from test.ext.test_snowflake_bench import bench; bench()"
+.. code-block:: text
+
+    .venv/bin/python -c \
+        "from test.ext.test_snowflake_bench import bench; bench()"
 """
 
 from __future__ import annotations
 
 import threading
 import time
-
-import pytest
 
 from pbatis.ext.snowflake import SnowflakeGenerator
 
@@ -32,7 +35,7 @@ def bench() -> None:
     ids = _gen_many(gen, 100_000)
     sync_elapsed = time.perf_counter() - t
     assert len(set(ids)) == 100_000, f"unique: {len(set(ids))}"
-    print(f"\n[bench] 100K sync: {sync_elapsed*1000:.0f}ms")
+    print(f"\n[bench] 100K sync: {sync_elapsed * 1000:.0f}ms")
     assert sync_elapsed < 2.0, f"sync too slow: {sync_elapsed:.2f}s"
 
     # 2) 4 线程
@@ -53,11 +56,14 @@ def bench() -> None:
     for th in threads:
         th.join()
     par_elapsed = time.perf_counter() - t
-    assert len(set(all_ids)) == 100_000, f"unique parallel: {len(set(all_ids))}"
-    print(f"[bench] 4x25K parallel: {par_elapsed*1000:.0f}ms")
+    assert (
+        len(set(all_ids)) == 100_000
+    ), f"unique parallel: {len(set(all_ids))}"
+    print(f"[bench] 4x25K parallel: {par_elapsed * 1000:.0f}ms")
     assert par_elapsed < 3.0, f"parallel too slow: {par_elapsed:.2f}s"
 
-    print(f"[bench] monotonic: {all(ids[i] < ids[i+1] for i in range(len(ids)-1))}")
+    monotonic = all(ids[i] < ids[i + 1] for i in range(len(ids) - 1))
+    print(f"[bench] monotonic: {monotonic}")
 
 
 def test_snowflake_benchmark() -> None:

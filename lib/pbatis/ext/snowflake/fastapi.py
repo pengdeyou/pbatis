@@ -29,7 +29,9 @@ Examples
     from pbatis.ext.snowflake import SnowflakeGenerator
 
     @app.post("/orders")
-    def create_order(gen: SnowflakeGenerator = Depends(get_snowflake_generator)):
+    def create_order(
+        gen: SnowflakeGenerator = Depends(get_snowflake_generator),
+    ):
         return {"id": gen.next_id()}
 
 用法 3：在应用启动时配置 worker_id
@@ -50,8 +52,7 @@ from __future__ import annotations
 from typing import Optional
 
 from .generator import SnowflakeGenerator
-from .types import _default_generator, get_default_generator
-
+from .types import get_default_generator
 
 _app_generator: Optional[SnowflakeGenerator] = None
 

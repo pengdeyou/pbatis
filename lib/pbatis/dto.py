@@ -14,14 +14,14 @@ ORM 实例为了脏检查、identity map 与关系加载，每行都要建一套
 
     from pbatis import create_engine, select, dto
 
+
     @dto
     class UserOut:
         id: int
         name: str
 
-    rows = session.execute(
-        select(User.id, User.name)
-    ).dtos(UserOut)
+
+    rows = session.execute(select(User.id, User.name)).dtos(UserOut)
 
 字段按查询列的先后顺序赋值；列名与字段名一致但顺序不同，会按名字重排；
 有字段在结果集里找不到就抛 ``TypeError``，不静默留空。
@@ -64,7 +64,9 @@ class DTO:
         return cls(*row)
 
     @classmethod
-    def from_rows(cls: t.Type[_T], rows: t.Iterable[t.Sequence[t.Any]]) -> list[_T]:
+    def from_rows(
+        cls: t.Type[_T], rows: t.Iterable[t.Sequence[t.Any]]
+    ) -> list[_T]:
         """批量构造，返回列表。"""
         return [cls(*row) for row in rows]
 

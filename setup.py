@@ -8,10 +8,10 @@ from typing import cast
 from typing import Dict
 from typing import TYPE_CHECKING
 
-from setuptools import setup, find_packages
+from setuptools import find_packages
+from setuptools import setup
 
 # 读 pbatis 包版本
-import os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "lib"))
 from pbatis import __version__  # noqa: E402
 

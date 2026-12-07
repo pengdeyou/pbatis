@@ -28,10 +28,10 @@ Examples
 from __future__ import annotations
 
 import asyncio
-import time
-from typing import Optional
+from typing import Any
 
-from .generator import ClockMovedBackwardsError, TWITTER_EPOCH, SnowflakeGenerator
+from .generator import SnowflakeGenerator
+from .generator import TWITTER_EPOCH
 
 
 class AsyncSnowflakeGenerator:
@@ -78,7 +78,7 @@ class AsyncSnowflakeGenerator:
         async with self._lock:
             return self._sync.next_id()
 
-    def parse(self, snowflake_id: int) -> dict:
+    def parse(self, snowflake_id: int) -> dict[str, Any]:
         """解析雪花 ID（同步，无锁）。"""
         return self._sync.parse(snowflake_id)
 

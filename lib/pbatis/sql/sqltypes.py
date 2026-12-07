@@ -15,7 +15,6 @@ import datetime as dt
 import decimal
 import enum
 import functools
-import json
 import pickle
 from typing import Any
 from typing import Callable
@@ -65,6 +64,7 @@ from .. import inspection
 from .. import util
 from ..engine import processors
 from ..util import deprecated_params
+from ..util import fastjson
 from ..util import langhelpers
 from ..util import OrderedDict
 from ..util import warn_deprecated
@@ -2982,7 +2982,9 @@ class JSON(Indexable, TypeEngine[_T_JSON]):
             return None
 
         string_process = self._str_impl.bind_processor(dialect)
-        json_serializer = dialect._json_serializer or json.dumps
+        json_serializer = (
+            dialect._json_serializer or fastjson.default_serializer
+        )
 
         return self._make_bind_processor(string_process, json_serializer)
 
@@ -3001,7 +3003,9 @@ class JSON(Indexable, TypeEngine[_T_JSON]):
             return None
 
         string_process = self._str_impl.result_processor(dialect, coltype)
-        json_deserializer = dialect._json_deserializer or json.loads
+        json_deserializer = (
+            dialect._json_deserializer or fastjson.default_deserializer
+        )
 
         def process(value):
             if value is None:

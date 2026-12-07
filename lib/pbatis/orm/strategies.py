@@ -176,7 +176,7 @@ class _UninstrumentedColumnLoader(LoaderStrategy):
 
     """
 
-    __slots__ = ("columns",)
+    __slots__: tuple[str, ...] = ("columns",)
 
     def __init__(self, parent, strategy_key):
         super().__init__(parent, strategy_key)
@@ -216,7 +216,7 @@ class _UninstrumentedColumnLoader(LoaderStrategy):
 class _ColumnLoader(LoaderStrategy):
     """Provide loading behavior for a :class:`.ColumnProperty`."""
 
-    __slots__ = "columns", "is_composite"
+    __slots__: tuple[str, ...] = "columns", "is_composite"
 
     def __init__(self, parent, strategy_key):
         super().__init__(parent, strategy_key)
@@ -414,7 +414,7 @@ class _ExpressionColumnLoader(_ColumnLoader):
 class _DeferredColumnLoader(LoaderStrategy):
     """Provide loading behavior for a deferred :class:`.ColumnProperty`."""
 
-    __slots__ = "columns", "group", "raiseload"
+    __slots__: tuple[str, ...] = "columns", "group", "raiseload"
 
     def __init__(self, parent, strategy_key):
         super().__init__(parent, strategy_key)
@@ -614,7 +614,7 @@ class _LoadDeferredColumns:
 class _AbstractRelationshipLoader(LoaderStrategy):
     """LoaderStratgies which deal with related objects."""
 
-    __slots__ = "mapper", "target", "uselist", "entity"
+    __slots__: tuple[str, ...] = "mapper", "target", "uselist", "entity"
 
     def __init__(self, parent, strategy_key):
         super().__init__(parent, strategy_key)
@@ -669,7 +669,7 @@ class _NoLoader(_AbstractRelationshipLoader):
 
     """
 
-    __slots__ = ()
+    __slots__: tuple[str, ...] = ()
 
     @util.deprecated(
         "2.1",
@@ -722,7 +722,7 @@ class _LazyLoader(
 
     """
 
-    __slots__ = (
+    __slots__: tuple[str, ...] = (
         "_lazywhere",
         "_rev_lazywhere",
         "_lazyload_reverse_option",
@@ -1318,7 +1318,7 @@ class _LoadLazyAttribute:
 class _PostLoader(_AbstractRelationshipLoader):
     """A relationship loader that emits a second SELECT statement."""
 
-    __slots__ = ()
+    __slots__: tuple[str, ...] = ()
 
     def _setup_for_recursion(self, context, path, loadopt, join_depth=None):
         effective_path = (
@@ -1393,7 +1393,7 @@ class _PostLoader(_AbstractRelationshipLoader):
 
 @relationships.RelationshipProperty.strategy_for(lazy="immediate")
 class _ImmediateLoader(_PostLoader):
-    __slots__ = ("join_depth",)
+    __slots__: tuple[str, ...] = ("join_depth",)
 
     def __init__(self, parent, strategy_key):
         super().__init__(parent, strategy_key)
@@ -1494,7 +1494,7 @@ class _ImmediateLoader(_PostLoader):
 @log.class_logger
 @relationships.RelationshipProperty.strategy_for(lazy="subquery")
 class _SubqueryLoader(_PostLoader):
-    __slots__ = ("join_depth",)
+    __slots__: tuple[str, ...] = ("join_depth",)
 
     def __init__(self, parent, strategy_key):
         super().__init__(parent, strategy_key)
@@ -1810,7 +1810,7 @@ class _SubqueryLoader(_PostLoader):
 
         """
 
-        __slots__ = (
+        __slots__: tuple[str, ...] = (
             "session",
             "execution_options",
             "load_options",
@@ -2160,7 +2160,7 @@ class _JoinedLoader(_AbstractRelationshipLoader):
 
     """
 
-    __slots__ = "join_depth"
+    __slots__: tuple[str, ...] = "join_depth"
 
     def __init__(self, parent, strategy_key):
         super().__init__(parent, strategy_key)
@@ -2975,7 +2975,7 @@ class _JoinedLoader(_AbstractRelationshipLoader):
 @log.class_logger
 @relationships.RelationshipProperty.strategy_for(lazy="selectin")
 class _SelectInLoader(_PostLoader, util.MemoizedSlots):
-    __slots__ = (
+    __slots__: tuple[str, ...] = (
         "join_depth",
         "omit_join",
         "_parent_alias",

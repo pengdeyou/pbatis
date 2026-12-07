@@ -1531,9 +1531,7 @@ datatype::
 
 
     class Base(DeclarativeBase):
-        type_annotation_map = {
-            Status: pbatis.Enum(Status, length=50, native_enum=False)
-        }
+        type_annotation_map = {Status: pbatis.Enum(Status, length=50, native_enum=False)}
 
 By default :class:`_sqltypes.Enum` that are automatically generated are not
 associated with the :class:`_sql.MetaData` instance used by the ``Base``, so if

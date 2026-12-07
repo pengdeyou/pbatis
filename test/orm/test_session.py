@@ -2539,6 +2539,8 @@ class SessionInterface(fixtures.MappedTest):
             "get",
             "get_one",
             "bind_table",
+            # pbatis 专有：收的是 Executable + dto 类，不接 ORM 实例
+            "dtos",
         }
         specials = {"__iter__", "__contains__"}
         ok = set()

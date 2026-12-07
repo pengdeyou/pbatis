@@ -20,11 +20,13 @@ os.environ["PBATIS_WARN_20"] = "true"
 # so it silently ignores PermissionError on test scratch files.
 if "PBATIS_TEST_NO_SAFE_DELETE" not in os.environ:
     _orig_remove = os.remove
+
     def _pbatis_safe_remove(path, *a, **kw):
         try:
             return _orig_remove(path, *a, **kw)
         except (PermissionError, FileNotFoundError):
             return None
+
     os.remove = _pbatis_safe_remove
 
 collect_ignore_glob = []

@@ -55,31 +55,27 @@ ORM 用法：
 
 from __future__ import annotations
 
-from .generator import (
-    ClockMovedBackwardsError,
-    SnowflakeGenerator,
-    TWITTER_EPOCH,
-)
-from .types import (
-    SnowflakeID,
-    configure_default,
-    get_default_generator,
-    set_default_generator,
-    snowflake_column,
-    snowflake_id,
-)
+from .generator import ClockMovedBackwardsError
+from .generator import SnowflakeGenerator
+from .generator import TWITTER_EPOCH
+from .types import configure_default
+from .types import get_default_generator
+from .types import set_default_generator
+from .types import snowflake_column
+from .types import snowflake_id
+from .types import SnowflakeID
 
 # 异步生成器（asyncio.Lock 版）
 try:
     from .async_generator import AsyncSnowflakeGenerator
 except ImportError:  # asyncio not available
-    AsyncSnowflakeGenerator = None  # type: ignore
+    AsyncSnowflakeGenerator = None  # type: ignore[assignment,misc]
 
 # FastAPI 集成（按需 import，避免硬依赖 fastapi）
 try:
     from . import fastapi as _fastapi
 except ImportError:  # fastapi not installed
-    _fastapi = None  # type: ignore
+    _fastapi = None  # type: ignore[assignment]
 
 __all__ = [
     # Generator

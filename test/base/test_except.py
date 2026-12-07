@@ -3,6 +3,7 @@
 from itertools import product
 import pickle
 
+from pbatis import __version__
 from pbatis import exc as sa_exceptions
 from pbatis.engine import default
 from pbatis.testing import combinations_list
@@ -47,14 +48,11 @@ class SpecificIntegrityError(WrongNameError):
 
 class WrapTest(fixtures.TestBase):
     def test_version_token(self):
-        assert sa_exceptions._version_token in (
-            "13",
-            "14",
-            "15",
-            "16",
-            "20",
-            "21",
-            "22",
+        # token 拼的是主次版本号，用在错误信息的文档链接里。
+        # 这里按本包的 __version__ 算，不再列上游的版本清单：
+        # 本包从 1.0 起编号，写死 "20"/"21" 只是把上游的号抄过来。
+        assert sa_exceptions._version_token == "".join(
+            __version__.split(".")[:2]
         )
 
     def _translating_dialect_fixture(self):

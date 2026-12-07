@@ -1,4 +1,10 @@
 # ext/asyncio/_greenlet_helpers.py
+# Copyright (C) 2005-2026 the PyBatis authors and contributors
+# <see AUTHORS file>
+#
+# This module is part of PyBatis and is released under
+# the MIT License: https://www.opensource.org/licenses/mit-license.php
+
 # PyBatis-owned module (since v1.0.0).
 #
 # This module is part of PyBatis and is released under
@@ -26,7 +32,9 @@ The wrapper is API-compatible with :func:`greenlet_spawn` (same
 signature, same return semantics), so existing call sites can adopt it
 via a one-line import alias::
 
-    from ._greenlet_helpers import async_context_preserving_spawn as greenlet_spawn
+    from ._greenlet_helpers import (
+        async_context_preserving_spawn as greenlet_spawn,
+    )
 
 """
 
@@ -109,7 +117,8 @@ async def async_context_preserving_spawn(
         metrics.exception_count += 1
         if task is not None and not hasattr(exc, "__pbatis_async_task__"):
             try:
-                exc.__pbatis_async_task__ = task.get_name()  # type: ignore[attr-defined]
+                name = task.get_name()
+                exc.__pbatis_async_task__ = name  # type: ignore[attr-defined]
             except Exception:
                 # Don't let metadata-attachment errors mask the original.
                 pass
@@ -166,7 +175,8 @@ async def batch_in_greenlet(
         metrics.exception_count += 1
         if task is not None and not hasattr(exc, "__pbatis_async_task__"):
             try:
-                exc.__pbatis_async_task__ = task.get_name()  # type: ignore[attr-defined]
+                name = task.get_name()
+                exc.__pbatis_async_task__ = name  # type: ignore[attr-defined]
             except Exception:
                 pass
         raise

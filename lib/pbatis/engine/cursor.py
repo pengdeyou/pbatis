@@ -2375,6 +2375,7 @@ class CursorResult(Result[Unpack[_Ts]]):
 
     def _fetchall_impl(self) -> Any:
         return self.cursor_strategy.fetchall(self, self.cursor)
+
     def _dto_rows(self) -> Any:
         """Raw DBAPI rows for :meth:`.Result.dtos`.
 
@@ -2400,7 +2401,6 @@ class CursorResult(Result[Unpack[_Ts]]):
         if processors and any(processors):
             return processors
         return None
-
 
     def _fetchmany_impl(self, size: Optional[int] = None) -> Any:
         return self.cursor_strategy.fetchmany(self, self.cursor, size)

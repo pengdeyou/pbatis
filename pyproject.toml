@@ -38,7 +38,7 @@ dependencies = [
 ]
 # version is statically declared below; lib/pbatis/__init__.py is the
 # runtime source of truth — keep both in sync.
-version = "1.2.7"
+version = "1.2.8"
 
 [project.urls]
 Homepage = "https://www.pbatis.org"
@@ -264,9 +264,7 @@ unused-arguments-ignore-stub-functions=true
 unused-arguments-ignore-dunder=true
 
 [tool.slotscheck]
-exclude-modules = '''
-^pbatis\.testing
-'''
+exclude-modules = "^pbatis\\.(testing|core)"
 
 
 # disable isort, for IDEs that just default isort to be turned on, e.g. vscode.
@@ -338,6 +336,11 @@ strict = true
 [[tool.mypy.overrides]]
 
 module = ["cython", "cython.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+
+module = ["pbatis_core", "pbatis_core.*", "duckdb", "duckdb.*", "orjson"]
 ignore_missing_imports = true
 
 [tool.cibuildwheel]

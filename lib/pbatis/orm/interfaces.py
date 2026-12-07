@@ -118,7 +118,7 @@ _TLS = TypeVar("_TLS", bound="Type[LoaderStrategy]")
 
 
 class ORMStatementRole(roles.StatementRole):
-    __slots__ = ()
+    __slots__: tuple[str, ...] = ()
     _role_name = (
         "Executable SQL or text() construct, including ORM aware objects"
     )
@@ -127,18 +127,18 @@ class ORMStatementRole(roles.StatementRole):
 class ORMColumnsClauseRole(
     roles.ColumnsClauseRole, roles.TypedColumnsClauseRole[_T]
 ):
-    __slots__ = ()
-    _role_name = "ORM mapped entity, aliased entity, or Column expression"
+    __slots__: Tuple[str, ...] = ()
+    _role_name: str = "ORM mapped entity, aliased entity, or Column expression"
 
 
 class ORMEntityColumnsClauseRole(ORMColumnsClauseRole[_T]):
-    __slots__ = ()
-    _role_name = "ORM mapped or aliased entity"
+    __slots__: Tuple[str, ...] = ()
+    _role_name: str = "ORM mapped or aliased entity"
 
 
 class ORMFromClauseRole(roles.FromClauseRole):
-    __slots__ = ()
-    _role_name = "ORM mapped entity, aliased entity, or FROM expression"
+    __slots__: Tuple[str, ...] = ()
+    _role_name: str = "ORM mapped entity, aliased entity, or FROM expression"
 
 
 class ORMColumnDescription(TypedDict):
@@ -152,7 +152,7 @@ class ORMColumnDescription(TypedDict):
 
 
 class _IntrospectsAnnotations:
-    __slots__ = ()
+    __slots__: tuple[str, ...] = ()
 
     @classmethod
     def _mapper_property_name(cls) -> str:
@@ -369,7 +369,7 @@ class _DCAttributeOptions:
 
     """
 
-    __slots__ = ()
+    __slots__: tuple[str, ...] = ()
 
     _attribute_options: _AttributeOptions
     """behavioral options for ORM-enabled Python attributes
@@ -391,7 +391,7 @@ class _DCAttributeOptions:
 
 
 class _DataclassDefaultsDontSet(_DCAttributeOptions):
-    __slots__ = ()
+    __slots__: tuple[str, ...] = ()
 
     _default_scalar_value: Any
 
@@ -443,7 +443,7 @@ class _MapsColumns(_DCAttributeOptions, _MappedAttribute[_T]):
     Column objects to the declarative process to be part of a Table.
     """
 
-    __slots__ = ()
+    __slots__: tuple[str, ...] = ()
 
     @property
     def mapper_property_to_assign(self) -> Optional[MapperProperty[_T]]:
@@ -487,7 +487,7 @@ class MapperProperty(
 
     """
 
-    __slots__ = (
+    __slots__: tuple[str, ...] = (
         "_configure_started",
         "_configure_finished",
         "_attribute_options",
@@ -864,7 +864,7 @@ class PropComparator(SQLORMOperations[_T_co], Generic[_T_co], ColumnOperators):
 
     """
 
-    __slots__ = "prop", "_parententity", "_adapt_to_entity"
+    __slots__: tuple[str, ...] = "prop", "_parententity", "_adapt_to_entity"
 
     __visit_name__ = "orm_prop_comparator"
 
@@ -1098,7 +1098,7 @@ class StrategizedProperty(MapperProperty[_T]):
 
     """
 
-    __slots__ = (
+    __slots__: tuple[str, ...] = (
         "_strategies",
         "strategy",
         "_wildcard_token",
@@ -1283,7 +1283,7 @@ class ORMOption(ExecutableOption):
 
     """
 
-    __slots__ = ()
+    __slots__: tuple[str, ...] = ()
 
     _is_legacy_option = False
 
@@ -1373,7 +1373,7 @@ class CompileStateOption(HasCacheKey, ORMOption):
 
     """
 
-    __slots__ = ()
+    __slots__: tuple[str, ...] = ()
 
     _is_compile_state = True
 
@@ -1411,7 +1411,7 @@ class LoaderOption(CompileStateOption):
 
     """
 
-    __slots__ = ()
+    __slots__: tuple[str, ...] = ()
 
     def process_compile_state_replaced_entities(
         self,
@@ -1429,7 +1429,7 @@ class CriteriaOption(CompileStateOption):
 
     """
 
-    __slots__ = ()
+    __slots__: tuple[str, ...] = ()
 
     _is_criteria_option = True
 
@@ -1446,7 +1446,7 @@ class UserDefinedOption(ORMOption):
 
     """
 
-    __slots__ = ("payload",)
+    __slots__: tuple[str, ...] = ("payload",)
 
     _is_legacy_option = False
 
@@ -1476,7 +1476,7 @@ class UserDefinedOption(ORMOption):
 class MapperOption(ORMOption):
     """Describe a modification to a Query"""
 
-    __slots__ = ()
+    __slots__: tuple[str, ...] = ()
 
     _is_legacy_option = True
 
@@ -1528,7 +1528,7 @@ class LoaderStrategy:
 
     """
 
-    __slots__ = (
+    __slots__: tuple[str, ...] = (
         "parent_property",
         "is_class_level",
         "parent",

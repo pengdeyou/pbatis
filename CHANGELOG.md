@@ -2,6 +2,31 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.2.8] - 2026-12-07
+
+### Fixed
+- GitHub CI 三条红灯线全部转绿：`Run tests`、`pep484`（mypy）、`pep8`（flake8/black/slotscheck/tools）。
+- `pbatis.util.fastjson.install_default()` 之前是坏的：它去 `pbatis.util` 里找不存在的 `json`
+  子模块，调用即 `ImportError`。现在改成模块级钩子 `default_serializer` /
+  `default_deserializer`，`install_default()` 直接替换；`pbatis.JSON` 没拿到方言实现时
+  也回退到这两个钩子，所以 orjson 版真的会生效。
+- 多重继承下 `__slots__` / `_role_name` 缺注解导致 mypy 报 “Cannot determine type of … in
+  base class”：`orm/interfaces.py`、`orm/strategies.py` 全量补 `tuple[str, ...]` / `str` 注解。
+- `pbatis.core` 的 `_native_*` 快通道补全类型注解，不再往 `Any` 里漏返回。
+- `ext/snowflake` 各模块补注解与精确 ignore 码，`SnowflakeID` 标成 `TypeDecorator[int]`。
+- `tools/generate_proxy_methods.py --check` 的 `KeyError: 'scoped_session'`：`pbatis` 顶层
+  re-export 会让 `scoping` 在钩子装上之前被导入，现在发现类没登记时重新 reload 模块。
+
+### Changed
+- `pyproject.toml`：`pbatis_core` / `duckdb` / `orjson` 统一走 `ignore_missing_imports` 覆盖，
+  源码里散落的 `# type: ignore[import-not-found]` 全部删除；`slotscheck` 的
+  `exclude-modules` 改成单条正则 `^pbatis\.(testing|core)`（原来多行写法一条都匹配不到，
+  既没排除也扫错了模块数）。
+- 测试：`test/ext/asyncio/test_greenlet_helpers.py` 改为同步用例 + `asyncio.run(...)`，
+  四个类继承 `fixtures.TestBase`——之前是裸 class，仓库自带的收集插件从来不收它们。
+- 文档代码块里 4 处被当成 Python 解析的字面输出改成 `.. code-block:: text`；
+  `black` 统一格式化 25 个文件。
+
 ## [1.2.7] - 2026-12-07
 
 ### Fixed

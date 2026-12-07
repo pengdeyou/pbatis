@@ -33,7 +33,9 @@ Examples
     from pbatis.util.fastjson import install_default
     install_default()    # 之后所有 Engine 自动用 orjson
 
-Benchmark（在 M2 Pro / Python 3.13）::
+Benchmark（在 M2 Pro / Python 3.13）：
+
+.. code-block:: text
 
     json.dumps:    2292ms  (5738 bytes)
     orjson.dumps:  200ms   (4731 bytes)  ← 11.4x 速度，17.6% 小
@@ -41,10 +43,12 @@ Benchmark（在 M2 Pro / Python 3.13）::
 
 from __future__ import annotations
 
+import json
 from typing import Any
+from typing import Callable
 
 try:
-    import orjson as _orjson  # type: ignore[import-untyped]
+    import orjson as _orjson
 
     _HAS_ORJSON = True
 except ImportError:
@@ -62,9 +66,8 @@ def json_serializer(obj: Any) -> str:
     orjson 返回 bytes，这里转 str 返回以兼容 SQLAlchemy 接口。
     """
     if _HAS_ORJSON:
-        return _orjson.dumps(obj).decode("utf-8")
-    import json
-
+        payload: str = _orjson.dumps(obj).decode("utf-8")
+        return payload
     return json.dumps(obj, ensure_ascii=False)
 
 
@@ -74,20 +77,25 @@ def json_deserializer(s: str | bytes) -> Any:
         if isinstance(s, str):
             s = s.encode("utf-8")
         return _orjson.loads(s)
-    import json
-
     return json.loads(s)
 
 
+#: :class:`~pbatis.JSON` 在方言没有显式指定时使用的默认实现。
+#: :func:`install_default` 会把它们换成 orjson 版。
+default_serializer: Callable[[Any], str] = json_serializer
+default_deserializer: Callable[[str | bytes], Any] = json_deserializer
+
+
 def install_default() -> None:
-    """全局注册到 SQLAlchemy 默认 JSON 行为。
+    """全局注册为 :class:`~pbatis.JSON` 的默认序列化实现。
 
-    调用后，所有未显式传 ``json_serializer`` 的 Engine 都用 orjson。
+    调用后，所有没有显式传 ``json_serializer`` / ``json_deserializer``
+    的 Engine 都用 orjson 版（装了 orjson 才真的换，否则这两个函数
+    本身就是标准库实现）。
     """
-    from pbatis import util
-
-    util.json._default_serializer = json_serializer  # type: ignore[attr-defined]
-    util.json._default_deserializer = json_deserializer  # type: ignore[attr-defined]
+    global default_serializer, default_deserializer
+    default_serializer = json_serializer
+    default_deserializer = json_deserializer
 
 
 __all__ = [
@@ -95,4 +103,6 @@ __all__ = [
     "json_serializer",
     "json_deserializer",
     "install_default",
+    "default_serializer",
+    "default_deserializer",
 ]

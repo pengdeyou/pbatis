@@ -23,6 +23,9 @@ from typing import TypeVar
 from typing import Union
 
 from . import exc as async_exc
+from ._greenlet_helpers import (
+    async_context_preserving_spawn as greenlet_spawn,
+)
 from .base import _run_to_completion
 from .base import asyncstartablecontext
 from .base import GeneratorStartableContext
@@ -42,14 +45,14 @@ from ...engine.base import NestedTransaction
 from ...engine.base import Transaction
 from ...exc import ArgumentError
 from ...util import immutabledict
-# PyBatis-owned wrapper that adds asyncio task-context preservation
-# and process-wide spawn metrics.  Aliased to greenlet_spawn so all
-# 21+ existing call sites in this module pick it up automatically.
-from ._greenlet_helpers import async_context_preserving_spawn as greenlet_spawn
 from ...util.typing import Never
 from ...util.typing import TupleAny
 from ...util.typing import TypeVarTuple
 from ...util.typing import Unpack
+
+# PyBatis-owned wrapper that adds asyncio task-context preservation
+# and process-wide spawn metrics.  Aliased to greenlet_spawn so all
+# 21+ existing call sites in this module pick it up automatically.
 
 if TYPE_CHECKING:
     from ...engine.cursor import CursorResult

@@ -852,8 +852,7 @@ class DialectKWArgs:
             except exc.NoSuchModuleError:
                 util.warn(
                     "Can't validate argument %r; can't "
-                    "locate any PyBatis dialect named %r"
-                    % (k, dialect_name)
+                    "locate any PyBatis dialect named %r" % (k, dialect_name)
                 )
                 self.dialect_options[dialect_name] = d = _DialectArgDict()
                 d._defaults.update({"*": None})

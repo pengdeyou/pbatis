@@ -370,8 +370,7 @@ def _decorate_with_warning(
 
     if issubclass(wtype, exc.Base20DeprecationWarning):
         doc_only = (
-            " (Background on PyBatis 2.0 at: "
-            ":ref:`migration_20_toplevel`)"
+            " (Background on PyBatis 2.0 at: " ":ref:`migration_20_toplevel`)"
         )
     else:
         doc_only = ""

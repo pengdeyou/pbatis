@@ -12,12 +12,13 @@ ORM/INSERT 之前会自动调用生成器填充主键。
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any
+from typing import Optional
 
-from pbatis import BigInteger, TypeDecorator
-
-from .generator import SnowflakeGenerator, TWITTER_EPOCH
-
+from pbatis import BigInteger
+from pbatis import TypeDecorator
+from .generator import SnowflakeGenerator
+from .generator import TWITTER_EPOCH
 
 _default_generator = SnowflakeGenerator()
 
@@ -60,7 +61,7 @@ def snowflake_id() -> int:
     return _default_generator.next_id()
 
 
-class SnowflakeID(TypeDecorator):
+class SnowflakeID(TypeDecorator[int]):
     """雪花 ID 的 Column 类型。
 
     用作主键列时，INSERT 之前会自动调用生成器填充。
@@ -72,7 +73,9 @@ class SnowflakeID(TypeDecorator):
         from pbatis import Table, Column, MetaData
         from pbatis.ext.snowflake import SnowflakeID
 
-        users = Table("users", MetaData(),
+        users = Table(
+            "users",
+            MetaData(),
             Column("id", SnowflakeID, primary_key=True),
             Column("name", String),
         )
@@ -81,6 +84,7 @@ class SnowflakeID(TypeDecorator):
 
         from pbatis.orm import Base, Mapped, mapped_column
         from pbatis.ext.snowflake import SnowflakeID
+
 
         class User(Base):
             __tablename__ = "users"
@@ -96,7 +100,12 @@ class SnowflakeID(TypeDecorator):
     impl = BigInteger
     cache_ok = True
 
-    def __init__(self, *args: Any, generator: Optional[SnowflakeGenerator] = None, **kwargs: Any) -> None:
+    def __init__(
+        self,
+        *args: Any,
+        generator: Optional[SnowflakeGenerator] = None,
+        **kwargs: Any,
+    ) -> None:
         super().__init__(*args, **kwargs)
         self.generator = generator  # 留到 process_bind_param 时再解析默认
 
@@ -119,14 +128,16 @@ class SnowflakeID(TypeDecorator):
         return self._gen.next_id()
 
 
-def snowflake_column(*args: Any, **kwargs: Any):
+def snowflake_column(*args: Any, **kwargs: Any) -> Any:
     """快捷方式：返回 ``Column(..., SnowflakeID, default=snowflake_id)`` 等价物。
 
     Examples
     --------
     >>> from pbatis import Table, Column, MetaData, String
     >>> from pbatis.ext.snowflake import snowflake_column
-    >>> t = Table("users", MetaData(),
+    >>> t = Table(
+    ...     "users",
+    ...     MetaData(),
     ...     snowflake_column("id", primary_key=True),
     ...     Column("name", String(50)),
     ... )
@@ -137,4 +148,4 @@ def snowflake_column(*args: Any, **kwargs: Any):
     if "default" not in kwargs and "server_default" not in kwargs:
         kwargs["default"] = snowflake_id
     # 第一个位置参数约定为列名 "id"，紧跟类型 SnowflakeID
-    return Column(*args, SnowflakeID, **kwargs)
+    return Column(*args, SnowflakeID, **kwargs)  # type: ignore[arg-type]

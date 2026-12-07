@@ -232,6 +232,9 @@ class ScopedSessionTest(fixtures.MappedTest):
             "bind_table",
             "enable_relationship_loading",
             "dispatch",
+            # dtos 是 pbatis 加的、按 Session 缓存 DTO 的构造入口，
+            # scoped_session 不必代理它
+            "dtos",
         }
 
         SM = scoped_session(sa.orm.sessionmaker(testing.db))

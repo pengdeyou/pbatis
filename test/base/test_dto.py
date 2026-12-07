@@ -5,16 +5,16 @@ import typing as t
 import pytest
 
 from pbatis import Column
-from pbatis import Integer
-from pbatis import String
 from pbatis import create_engine
 from pbatis import dto
+from pbatis import Integer
 from pbatis import select
+from pbatis import String
 from pbatis.dto import map_rows
 from pbatis.orm import DeclarativeBase
 from pbatis.orm import Mapped
-from pbatis.orm import Session
 from pbatis.orm import mapped_column
+from pbatis.orm import Session
 
 
 @dto
@@ -94,6 +94,7 @@ def test_dtos_matches_orm_values(session: Session) -> None:
     mapped = session.execute(select(Item.id, Item.title)).dtos(Row)
     assert [(r.id, r.title) for r in mapped] == [(m.id, m.title) for m in orm]
 
+
 def test_session_dtos_skips_row():
     """Session.dtos 直接出 DTO，与 execute().dtos() 结果一致。"""
     e = create_engine("sqlite://")
@@ -117,7 +118,8 @@ def test_cursor_dtos_applies_type_processors():
     """快路径不能跳过 DBAPI 类型处理器：Date 列必须还是 date。"""
     import datetime
 
-    from pbatis import Date, Table
+    from pbatis import Date
+    from pbatis import Table
 
     e = create_engine("sqlite://")
     t = Table(
@@ -130,6 +132,7 @@ def test_cursor_dtos_applies_type_processors():
     d = datetime.date(2026, 12, 6)
     with e.begin() as conn:
         conn.execute(t.insert(), {"id": 1, "d": d})
+
         @dto
         class RowDTO:
             id: int

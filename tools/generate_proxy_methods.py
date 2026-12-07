@@ -493,6 +493,12 @@ def process_module(modname: str, filename: str, cmd: code_writer_cmd) -> str:
 def run_module(modname: str, cmd: code_writer_cmd) -> None:
     cmd.write_status(f"importing module {modname}\n")
     mod = importlib.import_module(modname)
+    if not classes.get(modname):
+        # pbatis/__init__.py 在末尾 re-export 了一批 orm 名字，因此
+        # orm.scoping 之类的模块可能在 main() 装上 create_proxy_methods
+        # 钩子之前就被导入过，decorator 跑的是原来的函数，没有登记进来。
+        # 钩子装好之后 reload 一次即可（只影响本生成工具）。
+        mod = importlib.reload(mod)
     destination_path = mod.__file__
     assert destination_path is not None
 

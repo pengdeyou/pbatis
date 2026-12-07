@@ -3645,9 +3645,7 @@ class OnConnectTest(fixtures.TestBase):
         def handle_error(ctx):
             assert ctx.engine is eng
             assert ctx.connection is conn
-            assert isinstance(
-                ctx.pbatis_exception, tsa.exc.ProgrammingError
-            )
+            assert isinstance(ctx.pbatis_exception, tsa.exc.ProgrammingError)
             raise MySpecialException("failed operation")
 
         conn = eng.connect()
@@ -3669,9 +3667,7 @@ class OnConnectTest(fixtures.TestBase):
         def handle_error(ctx):
             assert ctx.engine is eng
             assert ctx.connection is conn
-            assert isinstance(
-                ctx.pbatis_exception, tsa.exc.ProgrammingError
-            )
+            assert isinstance(ctx.pbatis_exception, tsa.exc.ProgrammingError)
             raise MySpecialException("failed operation")
 
         conn = eng.connect()

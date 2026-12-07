@@ -34,5 +34,10 @@ def test_native_query_matches_python(tmp_path):
 
     import json
 
-    raw = mod.query_json(f"sqlite:///{path}", "select id, name from t order by id")
-    assert json.loads(raw) == [{"id": 1, "name": "中文"}, {"id": 2, "name": None}]
+    raw = mod.query_json(
+        f"sqlite:///{path}", "select id, name from t order by id"
+    )
+    assert json.loads(raw) == [
+        {"id": 1, "name": "中文"},
+        {"id": 2, "name": None},
+    ]

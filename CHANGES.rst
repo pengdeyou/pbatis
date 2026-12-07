@@ -2,6 +2,26 @@
 CHANGELOG
 =========
 
+1.2.8
+=====
+
+* **CI 全绿.** ``Run tests`` / ``pep484`` / ``pep8`` 三条流水线全部通过：修复 10 个失败
+  用例与 4 个收集错误，mypy 从 48 个错误清零，flake8 / black / slotscheck / tools
+  六项检查全过。
+* **``fastjson.install_default()`` 修复** — 该函数此前调用即 ``ImportError``（去
+  ``pbatis.util`` 找不存在的 ``json`` 子模块）。现在改为模块级钩子
+  ``default_serializer`` / ``default_deserializer``，``pbatis.JSON`` 的默认回退也走这两个
+  钩子，orjson 实现真正生效。
+* **类型注解补全** — 多重继承下的 ``__slots__`` / ``_role_name``、
+  ``pbatis.core`` 的原生快通道、``ext.snowflake`` 各模块均补齐注解；
+  ``pbatis_core`` / ``duckdb`` / ``orjson`` 的缺失存根统一收敛到 pyproject 覆盖。
+* **``slotscheck`` 配置修正** — ``exclude-modules`` 只接受单条正则，原先的多行写法实际
+  未排除任何模块。
+* **``tools/generate_proxy_methods.py``** — 修掉顶层 re-export 造成的
+  ``KeyError: 'scoped_session'``。
+* **测试调整** — ``test_greenlet_helpers.py`` 改为同步用例，类继承
+  ``fixtures.TestBase``（此前从未被收集）。
+
 1.0.0 (2026-10-12)
 ==================
 

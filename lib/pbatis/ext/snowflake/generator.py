@@ -6,7 +6,9 @@
 # the MIT License: https://www.opensource.org/licenses/mit-license.php
 """Twitter-style Snowflake ID generator.
 
-Generates 64-bit unique identifiers with the following structure::
+Generates 64-bit unique identifiers with the following structure:
+
+.. code-block:: text
 
     0 | 00000...0000000000 | 00000 | 00000 | 000000000000
     ^        41 bits         ^ 5 bits ^ 5 bits ^   12 bits
@@ -28,8 +30,9 @@ from __future__ import annotations
 
 import threading
 import time
+from typing import Any
+from typing import Callable
 from typing import Optional
-
 
 # Twitter's original Snowflake epoch: 2010-11-04 01:42:54.657 UTC
 TWITTER_EPOCH = 1288834974657
@@ -74,8 +77,12 @@ class SnowflakeGenerator:
     测试时注入伪时钟::
 
         from unittest.mock import MagicMock
-        gen = SnowflakeGenerator(worker_id=1, datacenter_id=1,
-                                 clock=MagicMock(return_value=1_700_000_000_000))
+
+        gen = SnowflakeGenerator(
+            worker_id=1,
+            datacenter_id=1,
+            clock=MagicMock(return_value=1_700_000_000_000),
+        )
         gen.next_id()
     """
 
@@ -100,11 +107,13 @@ class SnowflakeGenerator:
         ]:
             if not isinstance(arg_val, int) or isinstance(arg_val, bool):
                 raise TypeError(
-                    f"{arg_name} must be int, got {type(arg_val).__name__}: {arg_val!r}"
+                    f"{arg_name} must be int, got "
+                    f"{type(arg_val).__name__}: {arg_val!r}"
                 )
         if clock is not None and not callable(clock):
             raise TypeError(
-                f"clock must be a callable returning int, got {type(clock).__name__}"
+                "clock must be a callable returning int, got "
+                f"{type(clock).__name__}"
             )
 
         if sequence_bits < 0:
@@ -114,7 +123,8 @@ class SnowflakeGenerator:
         if sequence_bits + worker_id_bits + datacenter_id_bits > 22:
             # 41 位时间戳 + 1 符号位 = 42，留 22 给 ID 部分
             raise ValueError(
-                "sequence_bits + worker_id_bits + datacenter_id_bits must be <= 22"
+                "sequence_bits + worker_id_bits + datacenter_id_bits "
+                "must be <= 22"
             )
 
         max_worker = (1 << worker_id_bits) - 1
@@ -188,7 +198,7 @@ class SnowflakeGenerator:
                 | self._sequence
             )
 
-    def parse(self, snowflake_id: int) -> dict:
+    def parse(self, snowflake_id: int) -> dict[str, Any]:
         """解析雪花 ID，返回其组成字段。
 
         Returns
@@ -198,7 +208,8 @@ class SnowflakeGenerator:
             ``datetime``（UTC datetime 对象）、
             ``datacenter_id``、``worker_id``、``sequence``。
         """
-        from datetime import datetime, timezone
+        from datetime import datetime
+        from datetime import timezone
 
         sequence = snowflake_id & self.sequence_mask
         worker = (snowflake_id >> self.worker_id_shift) & (
@@ -211,7 +222,9 @@ class SnowflakeGenerator:
 
         return {
             "timestamp": ts_ms,
-            "datetime": datetime.fromtimestamp(ts_ms / 1000.0, tz=timezone.utc),
+            "datetime": datetime.fromtimestamp(
+                ts_ms / 1000.0, tz=timezone.utc
+            ),
             "datacenter_id": datacenter,
             "worker_id": worker,
             "sequence": sequence,

@@ -197,9 +197,7 @@ def pytest_collection_finish(session):
 
         def _filter(filename):
             filename = os.path.normpath(os.path.abspath(filename))
-            if "lib/pbatis" not in os.path.commonpath(
-                [filename, lib_pbatis]
-            ):
+            if "lib/pbatis" not in os.path.commonpath([filename, lib_pbatis]):
                 return None
             if "testing" in filename:
                 return None

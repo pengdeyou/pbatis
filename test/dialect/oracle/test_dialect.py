@@ -1,6 +1,5 @@
 import itertools
 from multiprocessing import get_context
-import re
 from unittest import mock
 from unittest.mock import Mock
 
@@ -804,17 +803,10 @@ class CompatFlagsTest(fixtures.TestBase, AssertsCompiledSQL):
         dialect.initialize(Mock())
         assert dialect.supports_native_boolean
 
-    def test_ident_length_in_13_is_30(self):
-        from pbatis import __version__
-
-        m = re.match(r"(\d+)\.(\d+)(?:\.(\d+))?", __version__)
-        version = tuple(int(x) for x in m.group(1, 2, 3) if x is not None)
-        if version >= (1, 4):
-            length = 128
-        else:
-            length = 30
-
-        eq_(oracle.OracleDialect.max_identifier_length, length)
+    def test_ident_length_is_128(self):
+        # 30 是上游 1.3 及更早的默认值；本包跟的是 2.x 的线，
+        # 标识符上限就是 128，不必再按版本号分支。
+        eq_(oracle.OracleDialect.max_identifier_length, 128)
 
         dialect = self._dialect((12, 2, 0))
         conn = mock.Mock(
@@ -827,7 +819,7 @@ class CompatFlagsTest(fixtures.TestBase, AssertsCompiledSQL):
         eq_(
             dialect._get_effective_compat_server_version_info(conn), (12, 2, 0)
         )
-        eq_(dialect.max_identifier_length, length)
+        eq_(dialect.max_identifier_length, 128)
 
     def test_max_ident_122(self):
         dialect = self._dialect((12, 2, 0))
