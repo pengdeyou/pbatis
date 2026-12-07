@@ -37,6 +37,7 @@ import typing as t
 __all__ = ["DTO", "dto", "map_rows"]
 
 _T = t.TypeVar("_T", bound="DTO")
+_TCls = t.TypeVar("_TCls", bound=type)
 
 
 class DTO:
@@ -78,8 +79,9 @@ class DTO:
         return f"{type(self).__name__}({body})"
 
 
+@t.dataclass_transform()
 def dto(
-    cls: type | None = None,
+    cls: _TCls | None = None,
     /,
     *,
     frozen: bool = False,
@@ -93,17 +95,18 @@ def dto(
     .. versionadded:: 1.2
     """
 
-    def wrap(target: type) -> type:
-        built = dataclasses.dataclass(  # type: ignore[call-overload]
+    def wrap(target: _TCls) -> _TCls:
+        built: t.Any = dataclasses.dataclass(
             target, slots=True, frozen=frozen, kw_only=kw_only
         )
+        # 动态挂方法：对 Any 赋值，省掉逐条 ``# type: ignore``
         built._dto_fields = tuple(f.name for f in dataclasses.fields(built))
-        built.from_row = classmethod(DTO.from_row.__func__)  # type: ignore[attr-defined]
-        built.from_rows = classmethod(DTO.from_rows.__func__)  # type: ignore[attr-defined]
-        built.to_dict = DTO.to_dict  # type: ignore[attr-defined]
-        built.keys = classmethod(DTO.keys.__func__)  # type: ignore[attr-defined]
-        built.__repr__ = DTO.__repr__  # type: ignore[attr-defined]
-        return built
+        built.from_row = classmethod(t.cast("t.Any", DTO.from_row).__func__)
+        built.from_rows = classmethod(t.cast("t.Any", DTO.from_rows).__func__)
+        built.to_dict = DTO.to_dict
+        built.keys = classmethod(t.cast("t.Any", DTO.keys).__func__)
+        built.__repr__ = DTO.__repr__
+        return t.cast("_TCls", built)
 
     if cls is None:
         return wrap
@@ -122,7 +125,7 @@ def map_rows(
 
     .. versionadded:: 1.2
     """
-    fields = dto_class._dto_fields  # type: ignore[attr-defined]
+    fields = dto_class._dto_fields
     mapping = tuple(keys)
 
     if mapping == fields:

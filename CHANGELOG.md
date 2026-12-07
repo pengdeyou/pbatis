@@ -2,6 +2,17 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.2.6] - 2026-12-07
+
+### Changed
+- `pbatis.dto.dto` 标上 `@dataclass_transform`：`@dto` 装饰出来的类，mypy/pyright
+  现在能看懂 `Row(1, "a")` 这种位置参数构造，构造参数写错会报错而不是静默放过。
+  之前 pboot-pbatis 的测试之所以过不了类型检查，就是卡在这里。
+
+### Fixed
+- `pbatis.dto` 里那串 `# type: ignore` 换成对 `Any` 赋值，动态挂载不再依赖
+  具体 mypy 版本的错码。
+
 ## [1.2.5] - 2026-12-07
 
 ### Added
