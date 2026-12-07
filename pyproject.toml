@@ -38,7 +38,7 @@ dependencies = [
 ]
 # version is statically declared below; lib/pbatis/__init__.py is the
 # runtime source of truth — keep both in sync.
-version = "1.2.4"
+version = "1.2.5"
 
 [project.urls]
 Homepage = "https://www.pbatis.org"

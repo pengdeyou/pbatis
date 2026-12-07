@@ -25,7 +25,19 @@ except ImportError as exc:  # pragma: no cover - 取决于是否装了扩展
         "pbatis.core 需要原生扩展，请先安装：pip install pbatis-core"
     ) from exc
 
-__all__ = ["query_json", "query_count", "dialects", "Pool"]
+#: 写与事务是 pbatis-core 0.8.0 才有的；老扩展只做查询，这里降级成明确报错。
+try:
+    from pbatis_core import Transaction
+    from pbatis_core import execute as _native_execute
+except ImportError:  # pragma: no cover - 0.7.x
+    Transaction = None  # type: ignore[assignment]
+
+    def _native_execute(*args, **kwargs):
+        raise RuntimeError(
+            "写入需要 pbatis-core>=0.8.0，请升级：pip install -U pbatis-core"
+        )
+
+__all__ = ["query_json", "query_count", "execute", "dialects", "Pool", "Transaction"]
 
 #: 扩展的协议版本，用于上层做兼容判断。
 try:
@@ -108,6 +120,15 @@ def query_json(dsn, sql, params=None, *, fmt="json", readonly=True):
         if not _is_duckdb(dsn, exc):
             raise
         return _duckdb_query_json(dsn, sql, params, fmt=fmt, readonly=readonly)
+
+
+def execute(dsn, sql, params=None):
+    """单次写：临时开一条连接执行后即关，返回影响行数（DDL 给 0）。
+
+    要复用连接、要事务，请用 ``Pool(dsn, readonly=False)``；这条函数是给
+    "就跑一条 UPDATE" 的场景准备的，省掉池的簿记。
+    """
+    return _native_execute(dsn, sql, params)
 
 
 def query_count(dsn, sql, params=None, *, readonly=True):

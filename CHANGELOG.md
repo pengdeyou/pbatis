@@ -2,6 +2,13 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.2.5] - 2026-12-07
+
+### Added
+- `pbatis.core` 转发写入与事务（需要 `pbatis-core>=0.8.0`）：`core.execute(dsn, sql, params)`
+  单次写返回影响行数；`core.Transaction` 与 `core.Pool(dsn, readonly=False)` 可直接拿来做事务。
+  老扩展（0.7.x）仍然只做查询，调 `execute` 会提示升级而不是 AttributeError。
+
 ## [1.2.4] - 2026-12-06
 
 ### Changed
