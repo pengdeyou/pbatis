@@ -127,9 +127,5 @@ class CoreArrowTest(fixtures.TestBase):
         assert core.supports_arrow("sqlite:///tmp/x.db") is True
         assert core.supports_arrow("postgresql://u:p@localhost/db") is True
         assert core.supports_arrow("mysql://u:p@localhost/db") is True
-
-    def test_supports_arrow_false_for_clickhouse(self):
-        core = self._core()
-        if not hasattr(core, "supports_arrow"):
-            pytest.skip("pbatis-core<0.9.1 没有 supports_arrow")
-        assert core.supports_arrow("clickhouse://localhost:8123/db") is False
+        # 0.9.2 起 ClickHouse 走服务端 FORMAT ArrowStream
+        assert core.supports_arrow("clickhouse://localhost:8123/db") is True
