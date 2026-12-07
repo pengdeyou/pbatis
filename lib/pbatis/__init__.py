@@ -471,7 +471,7 @@ from .orm import mapped_column as mapped_column
 from .orm import relationship as relationship
 from .orm import synonym as synonym
 
-__version__ = "1.2.11"
+__version__ = "1.2.12"
 
 
 def __go(lcls: Any) -> None:

@@ -4,11 +4,13 @@
 """
 
 import importlib
+import json
 import sqlite3
 
 import pytest
 
 import pbatis
+from pbatis.testing import fixtures
 
 
 def test_native_probe_is_optional():
@@ -41,3 +43,49 @@ def test_native_query_matches_python(tmp_path):
         {"id": 1, "name": "中文"},
         {"id": 2, "name": None},
     ]
+
+
+class CorePoolTest(fixtures.TestBase):
+    """core 的读/写默认复用同 dsn 的池。"""
+
+    def _db(self, tmp_path):
+        path = tmp_path / "pool.db"
+        con = sqlite3.connect(path)
+        con.execute("create table t (id integer, name text)")
+        con.executemany("insert into t values (?,?)", [(1, "a"), (2, "b")])
+        con.commit()
+        con.close()
+        return f"sqlite:///{path}"
+
+    def test_query_json_reuses_one_pool(self, tmp_path):
+        mod = pbatis.native()
+        if mod is None:
+            pytest.skip("pbatis-core 未安装")
+        dsn = self._db(tmp_path)
+        try:
+            first = mod.query_json(dsn, "select id, name from t order by id")
+            second = mod.query_json(dsn, "select id, name from t order by id")
+            assert json.loads(first) == json.loads(second)
+            assert list(mod._POOLS) == [(dsn, True, 8)]
+        finally:
+            mod.close_pools()
+
+    def test_pooled_false_skips_cache(self, tmp_path):
+        mod = pbatis.native()
+        if mod is None:
+            pytest.skip("pbatis-core 未安装")
+        dsn = self._db(tmp_path)
+        try:
+            mod.query_json(dsn, "select id from t order by id", pooled=False)
+            assert not mod._POOLS
+        finally:
+            mod.close_pools()
+
+    def test_memory_dsn_is_not_pooled(self):
+        mod = pbatis.native()
+        if mod is None:
+            pytest.skip("pbatis-core 未安装")
+        assert mod._poolable("sqlite:///:memory:") is False
+        assert mod._poolable("sqlite://") is False
+        assert mod._poolable("sqlite:////tmp/x.db") is True
+        assert mod._poolable("duckdb:////tmp/x.db") is False

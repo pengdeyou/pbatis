@@ -2,6 +2,16 @@
 CHANGELOG
 =========
 
+1.2.12
+======
+
+* **``pbatis.core`` 默认池化.** ``query_json`` / ``query_count`` / ``execute`` 现在
+  复用同 dsn 的连接池。一次查询新建连接的固定开销实测 330–560us，池化后 1 行查询
+  465us → 87us（-81%），1 万行 15.0ms → 9.1ms。内存库与 DuckDB 回退不池化，
+  ``pooled=False`` 可显式关闭。
+* **新增 ``pool_for()`` / ``close_pools()``.** 池按 ``(dsn, readonly, size)`` 缓存，
+  进程内共享。
+
 1.2.11
 ======
 

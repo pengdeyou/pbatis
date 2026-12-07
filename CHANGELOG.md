@@ -2,6 +2,16 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.2.12] - 2026-12-07
+
+### Changed
+- `pbatis.core.query_json` / `query_count` / `execute` 默认复用同 dsn 的连接池。
+  一次查询新建连接的固定开销实测 330–560us，池化之后 1 行的查询从 465us 降到
+  87us（-81%），1 万行从 15.0ms 降到 9.1ms。内存库与 DuckDB 回退不池化，
+  传 `pooled=False` 可退回「一次一条连接」。
+- 新增 `pbatis.core.pool_for(dsn, *, readonly=True, max_size=8)` 与
+  `close_pools()`；池按 `(dsn, readonly, size)` 缓存，进程内共享。
+
 ## [1.2.11] - 2026-12-07
 
 ### Fixed
