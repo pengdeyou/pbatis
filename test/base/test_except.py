@@ -3,7 +3,6 @@
 from itertools import product
 import pickle
 
-from pbatis import __version__
 from pbatis import exc as sa_exceptions
 from pbatis.engine import default
 from pbatis.testing import combinations_list
@@ -47,14 +46,6 @@ class SpecificIntegrityError(WrongNameError):
 
 
 class WrapTest(fixtures.TestBase):
-    def test_version_token(self):
-        # token 拼的是主次版本号，用在错误信息的文档链接里。
-        # 这里按本包的 __version__ 算，不再列上游的版本清单：
-        # 本包从 1.0 起编号，写死 "20"/"21" 只是把上游的号抄过来。
-        assert sa_exceptions._version_token == "".join(
-            __version__.split(".")[:2]
-        )
-
     def _translating_dialect_fixture(self):
         d = default.DefaultDialect()
         d.dbapi_exception_translation_map = {
@@ -80,8 +71,8 @@ class WrapTest(fixtures.TestBase):
                 str(exc),
                 "(test.base.test_except.OperationalError) \n"
                 "[SQL: this is a message]\n"
-                "(Background on this error at: https://sqlalche.me/e/%s/e3q8)"
-                % sa_exceptions._version_token,
+                "(Background on this error at: "
+                "%s#error-e3q8)" % sa_exceptions._error_doc_url,
             )
 
     def test_tostring_with_newlines(self):
@@ -98,8 +89,8 @@ class WrapTest(fixtures.TestBase):
                 "(test.base.test_except.OperationalError) \n"
                 "[SQL: this is a message\nthis is the next line\n"
                 "the last line]\n"
-                "(Background on this error at: https://sqlalche.me/e/%s/e3q8)"
-                % sa_exceptions._version_token,
+                "(Background on this error at: "
+                "%s#error-e3q8)" % sa_exceptions._error_doc_url,
             )
 
     def test_statement_error_no_code(self):
@@ -132,8 +123,8 @@ class WrapTest(fixtures.TestBase):
                 "(pbatis.exc.InvalidRequestError) hello\n"
                 "[SQL: select * from table]\n"
                 "[parameters: [{'x': 1}]]\n"
-                "(Background on this error at: https://sqlalche.me/e/%s/abcd)"
-                % sa_exceptions._version_token,
+                "(Background on this error at: "
+                "%s#error-abcd)" % sa_exceptions._error_doc_url,
             )
             eq_(err.args, ("(pbatis.exc.InvalidRequestError) hello",))
 
@@ -144,8 +135,8 @@ class WrapTest(fixtures.TestBase):
         eq_(
             str(orig),
             "(2006, 'Test raise operational error')\n"
-            "(Background on this error at: https://sqlalche.me/e/%s/dbapi)"
-            % sa_exceptions._version_token,
+            "(Background on this error at: "
+            "%s#error-dbapi)" % sa_exceptions._error_doc_url,
         )
 
     def test_wrap_unicode_arg(self):
@@ -155,7 +146,7 @@ class WrapTest(fixtures.TestBase):
         eq_(
             str(orig),
             "méil\n(Background on this error at: "
-            "https://sqlalche.me/e/%s/dbapi)" % sa_exceptions._version_token,
+            "%s#error-dbapi)" % sa_exceptions._error_doc_url,
         )
         eq_(orig.args, ("méil",))
 
@@ -227,8 +218,8 @@ class WrapTest(fixtures.TestBase):
                 "[SQL: this is a message]\n"
                 "[parameters: [{1: 1}, {1: 1}, {1: 1}, {1: 1}, {1: 1},"
                 " {1: 1}, {1: 1}, {1: 1}, {1: 1}, {1: 1}]]\n"
-                "(Background on this error at: https://sqlalche.me/e/%s/e3q8)"
-                % sa_exceptions._version_token,
+                "(Background on this error at: "
+                "%s#error-e3q8)" % sa_exceptions._error_doc_url,
             )
             eq_(
                 exc.args,
@@ -263,8 +254,8 @@ class WrapTest(fixtures.TestBase):
                 "{1: 1}, {1: 1}, {1: 1}, {1: 1}, {1: 1}, "
                 "{1: 1}, {1: 1}  ... displaying 10 of 11 total "
                 "bound parameter sets ...  {1: 1}, {1: 1}]]\n"
-                "(Background on this error at: https://sqlalche.me/e/%s/e3q8)"
-                % sa_exceptions._version_token,
+                "(Background on this error at: "
+                "%s#error-e3q8)" % sa_exceptions._error_doc_url,
             )
         try:
             raise sa_exceptions.DBAPIError.instance(
@@ -281,8 +272,8 @@ class WrapTest(fixtures.TestBase):
                 "[SQL: this is a message]\n"
                 "[parameters: [(1,), "
                 "(1,), (1,), (1,), (1,), (1,), (1,), (1,), (1,), (1,)]]\n"
-                "(Background on this error at: https://sqlalche.me/e/%s/e3q8)"
-                % sa_exceptions._version_token,
+                "(Background on this error at: "
+                "%s#error-e3q8)" % sa_exceptions._error_doc_url,
             )
         try:
             raise sa_exceptions.DBAPIError.instance(
@@ -313,8 +304,8 @@ class WrapTest(fixtures.TestBase):
                 "(1,), (1,), (1,), (1,), (1,), (1,), (1,)  "
                 "... displaying 10 of 11 total bound "
                 "parameter sets ...  (1,), (1,)]]\n"
-                "(Background on this error at: https://sqlalche.me/e/%s/e3q8)"
-                % sa_exceptions._version_token,
+                "(Background on this error at: "
+                "%s#error-e3q8)" % sa_exceptions._error_doc_url,
             )
 
     def test_db_error_busted_dbapi(self):

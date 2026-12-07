@@ -34,11 +34,8 @@ if typing.TYPE_CHECKING:
     from .sql.compiler import TypeCompiler
     from .sql.elements import ClauseElement
 
-if typing.TYPE_CHECKING:
-    _version_token: str
-else:
-    # set by __init__.py
-    _version_token = None
+#: 错误码文档的入口。文档站路径若变化，只改这一处。
+_error_doc_url = "https://docs.pbatis.org/en/latest/errors.html"
 
 
 class HasDescriptionCode:
@@ -60,7 +57,7 @@ class HasDescriptionCode:
         else:
             return (
                 f"(Background on this {self._what_are_we} at: "
-                f"https://sqlalche.me/e/{_version_token}/{self.code})"
+                f"{_error_doc_url}#error-{self.code})"
             )
 
     def __str__(self) -> str:
@@ -909,7 +906,7 @@ class Base20DeprecationWarning(SADeprecationWarning):
     def __str__(self) -> str:
         return (
             super().__str__()
-            + " (Background on PyBatis 2.0 at: https://sqlalche.me/e/b8d9)"
+            + f" (Background on PyBatis 2.0 at: {_error_doc_url}#error-b8d9)"
         )
 
 

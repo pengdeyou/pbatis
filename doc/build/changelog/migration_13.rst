@@ -1780,7 +1780,7 @@ This means that an error message that previously looked like this:
 
     pbatis.exc.StatementError: (pbatis.exc.InvalidRequestError) A value is
     required for bind parameter 'id' [SQL: 'select * from reviews\nwhere id = ?']
-    (Background on this error at: https://sqlalche.me/e/cd3x)
+    (Background on this error at: https://docs.pbatis.org/en/latest/errors.html#error-cd3x)
 
 Will now look like this:
 
@@ -1789,7 +1789,7 @@ Will now look like this:
     pbatis.exc.StatementError: (pbatis.exc.InvalidRequestError) A value is required for bind parameter 'id'
     [SQL: select * from reviews
     where id = ?]
-    (Background on this error at: https://sqlalche.me/e/cd3x)
+    (Background on this error at: https://docs.pbatis.org/en/latest/errors.html#error-cd3x)
 
 The primary impact of this change is that consumers can no longer assume that
 a complete exception message is on a single line, however the original

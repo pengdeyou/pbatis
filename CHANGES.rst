@@ -2,6 +2,17 @@
 CHANGELOG
 =========
 
+1.2.10
+======
+
+* **异常信息的文档链接改为本项目自己的文档站.** 之前每个带错误码的异常都以
+  "Background on this error at: https://<上游>.me/e/.../<code>" 结尾，指向别人的站点、
+  版本段也对不上。现在统一指向
+  ``https://docs.pbatis.org/en/latest/errors.html#error-<code>``，前缀收在
+  ``pbatis.exc._error_doc_url`` 一处。
+* **``pbatis.exc._version_token`` 删除.** 它只为拼上面那个链接的版本段存在，
+  链接改造后无用途；对应测试用例一并移除。
+
 1.2.9
 =====
 

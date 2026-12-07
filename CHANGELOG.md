@@ -2,6 +2,15 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.2.10] - 2026-12-07
+
+### Changed
+- 异常信息里的"背景链接"不再指向上游的错误文档站。所有错误码现在指向本项目的
+  `https://docs.pbatis.org/en/latest/errors.html#error-<code>`，站点前缀收敛在
+  `pbatis.exc._error_doc_url` 一处，换域名只改这一行。
+- `pbatis.exc._version_token`（原来只用来拼上游链接里的版本段）随之删除，
+  `test_version_token` 一并去掉；`Base20DeprecationWarning` 的 2.0 提示同源改造。
+
 ## [1.2.9] - 2026-12-07
 
 ### Fixed
