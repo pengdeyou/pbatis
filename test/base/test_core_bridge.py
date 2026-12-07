@@ -89,3 +89,18 @@ class CorePoolTest(fixtures.TestBase):
         assert mod._poolable("sqlite://") is False
         assert mod._poolable("sqlite:////tmp/x.db") is True
         assert mod._poolable("duckdb:////tmp/x.db") is False
+
+    def test_query_arrow_roundtrip(self, tmp_path):
+        mod = pbatis.native()
+        if mod is None or not mod.arrow_available():
+            pytest.skip("pbatis-core 未装或不支持 Arrow")
+        pa = pytest.importorskip("pyarrow")
+        ipc = pytest.importorskip("pyarrow.ipc")
+        dsn = self._db(tmp_path)
+        try:
+            raw = mod.query_arrow(dsn, "select id, name from t order by id")
+            table = ipc.open_stream(pa.BufferReader(raw)).read_all()
+            assert table.column("id").to_pylist() == [1, 2]
+            assert table.column("name").to_pylist() == ["a", "b"]
+        finally:
+            mod.close_pools()

@@ -2,6 +2,17 @@
 CHANGELOG
 =========
 
+1.3.0
+=====
+
+* **新增 ``pbatis.core.query_arrow()``.** 只读查询直接返回带 schema 的 Arrow IPC
+  stream，配合 ``pboot.web.arrow_bytes_response()`` 交给前端
+  ``tableFromIPC()``。``arrow_available()`` 用于探测；目前 sqlite 接好，其它方言
+  明确报错。类型按列推断（整数 / 浮点 / 文本 / 二进制 / NULL）。
+* **定位**：Arrow 省的不是服务端时间——1 万行 5 列 json 16.8ms / 874KB，
+  arrow 22.3ms / 613KB，服务端多花约 33% 换体积 -30%，收益在客户端解码。
+  默认仍是 JSON，按需切。
+
 1.2.12
 ======
 

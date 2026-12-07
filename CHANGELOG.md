@@ -2,6 +2,21 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.3.0] - 2026-12-07
+
+### Added
+- `pbatis.core.query_arrow(dsn, sql, params)`：只读查询直出 **Arrow IPC stream**
+  （含 schema），配合 `pboot.web.arrow_bytes_response()` 给前端 `tableFromIPC()`
+  解码。`pbatis.core.arrow_available()` 先探测扩展是否支持。
+  目前 sqlite 接好，其它方言抛 `RuntimeError`，不会静默退化。
+- 类型按列推断：全整数 → `int64`；混入浮点 → `double`；文本或混合 → `string`；
+  二进制 → `binary`；NULL 原样保留。
+
+### Notes
+- Arrow 不是服务端的性能优化：1 万行 5 列 json 16.8ms / 874KB，arrow 22.3ms /
+  613KB——多花约 33% 时间换体积 -30%，省的是**前端解码**。默认仍走 JSON，
+  只在大结果集表格这类场景按需切换。
+
 ## [1.2.12] - 2026-12-07
 
 ### Changed

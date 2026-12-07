@@ -34,6 +34,12 @@ except ImportError as exc:  # pragma: no cover - 取决于是否装了扩展
         "pbatis.core 需要原生扩展，请先安装：pip install pbatis-core"
     ) from exc
 
+#: Arrow 输出是 pbatis-core 0.9.0 才有的，老扩展没有这个符号。
+try:
+    from pbatis_core import query_arrow as _native_query_arrow
+except ImportError:  # pragma: no cover - 0.8.x
+    _native_query_arrow = None
+
 #: 写与事务是 pbatis-core 0.8.0 才有的；老扩展只做查询，这里降级成明确报错。
 try:
     from pbatis_core import Transaction
@@ -55,6 +61,8 @@ __all__ = [
     "Pool",
     "pool_for",
     "close_pools",
+    "query_arrow",
+    "arrow_available",
     "Transaction",
 ]
 
@@ -210,6 +218,43 @@ def query_json(
         if not _is_duckdb(dsn, exc):
             raise
         return _duckdb_query_json(dsn, sql, params, fmt=fmt, readonly=readonly)
+
+
+def arrow_available() -> bool:
+    """原生扩展是否支持 Arrow IPC 输出（pbatis-core 0.9.0+）。"""
+    return _native_query_arrow is not None
+
+
+def query_arrow(
+    dsn: str,
+    sql: str,
+    params: Any = None,
+    *,
+    readonly: bool = True,
+    pooled: bool | None = None,
+) -> bytes:
+    """执行只读查询，返回 **Arrow IPC stream** 字节（含 schema）。
+
+    给「列式直出」用：前端拿 ``tableFromIPC(await res.arrayBuffer())`` 就能
+    还原成表，不再走一遍 JSON。代价是整列先攒齐，超大结果集会占内存。
+
+    不是所有方言都接了 Arrow（目前 sqlite），其它方言会抛 ``RuntimeError``；
+    调用前可以用 :func:`arrow_available` 和 :func:`dialects` 先探测。
+    """
+    if _native_query_arrow is None:
+        raise RuntimeError(
+            "Arrow 输出需要 pbatis-core>=0.9.0，请升级：pip install -U pbatis-core"
+        )
+    if pooled is None:
+        pooled = readonly and _poolable(dsn)
+    if pooled:
+        native_pool = pool_for(dsn)
+        arrow = getattr(native_pool, "query_arrow", None)
+        if arrow is not None:
+            arrow_body: bytes = arrow(sql, params)
+            return arrow_body
+    result: bytes = _native_query_arrow(dsn, sql, params, readonly=readonly)
+    return result
 
 
 def execute(
