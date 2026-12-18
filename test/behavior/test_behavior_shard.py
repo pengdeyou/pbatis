@@ -12,6 +12,16 @@ import pbatis as sa
 from pbatis import Integer
 from pbatis import String
 from pbatis import select
+
+try:  # pragma: no cover - 兼容不同导入路径
+    from pbatis.sql import visitors as sql_visitors
+except ImportError:  # pragma: no cover
+    from pbatis import sql as sql_visitors
+
+try:  # pragma: no cover
+    from pbatis.sql import operators
+except ImportError:  # pragma: no cover
+    from pbatis import operators
 from pbatis.ext.horizontal_shard import ShardedSession
 from pbatis.orm import declarative_base
 from pbatis.orm import Mapped
@@ -63,8 +73,24 @@ def shard_session():
         return list(SHARDS)
 
     def execute_chooser(orm_context):
-        # 查询路径：不做条件解析 → 广播全部分片
-        return list(SHARDS)
+        # 查询路径：从 whereclause 解析分片键；解析不到 → 广播全部分片
+        statement = orm_context.statement
+        found = []
+
+        class FindShardKey(sql_visitors.ClauseVisitor):
+            def visit_binary(self, binary):
+                if binary.left.shares_lineage(order_model.shard_key):
+                    if binary.operator == operators.eq:
+                        found.append(binary.right.value)
+                    elif binary.operator == operators.in_op:
+                        found.extend(binary.right.value)
+
+        whereclause = getattr(statement, "whereclause", None)
+        if whereclause is not None:
+            FindShardKey().traverse(whereclause)
+        if not found:
+            return list(SHARDS)
+        return sorted({"s%d" % (int(v) % len(SHARDS)) for v in found})
 
     factory = sessionmaker(class_=ShardedSession, autoflush=True)
     factory.configure(
@@ -126,3 +152,18 @@ class BehaviorShardTest(fixtures.TestBase):
                     sa.text("SELECT COUNT(*) FROM behavior_shard_order")
                 ).scalar()
         assert total == 4, "B34 计数应为各分片之和，实际 %d" % total
+
+    # ---------- B32 分片查询命中 ----------
+
+    def test_behavior_B32_shard_query_hit(self, shard_session):
+        """带分片键的查询只应返回命中的分片数据。"""
+        sess, engines, order_model = shard_session
+        for i in range(4):
+            sess.add(order_model(shard_key=i, amount=i * 10))
+        sess.commit()
+
+        rows = sess.execute(
+            select(order_model).where(order_model.shard_key == 2)
+        ).scalars().all()
+        assert len(rows) == 1, "B32 带分片键的查询只应命中一个分片，实际 %d 条" % len(rows)
+        assert rows[0].shard_key == 2
