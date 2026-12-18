@@ -10,6 +10,7 @@ import pytest
 
 import pbatis as sa
 from pbatis import Integer
+from pbatis import insert
 from pbatis import or_
 from pbatis import String
 from pbatis import delete
@@ -258,3 +259,22 @@ class BehaviorCoreTest(fixtures.TestBase):
         loaded = db_session.get(book_model, book.id)
         assert loaded is not None
         assert loaded.author_id == author.id
+
+    # ---------- B16 批量插入 ----------
+
+    def test_behavior_B16_bulk_insert(self, db_session, models):
+        """批量插入应返回受影响行数，且数据全部落库。"""
+        _, user_model, _, _, _ = models
+        # 用 Core 层批量执行：返回 CursorResult 才带受影响行数
+        result = db_session.execute(
+            user_model.__table__.insert(),
+            [
+                {"name": "甲", "age": 10},
+                {"name": "乙", "age": 20},
+                {"name": "丙", "age": 30},
+            ],
+        )
+        db_session.commit()
+        assert result.rowcount == 3, "B16 批量插入应返回受影响行数"
+        rows = db_session.execute(select(user_model)).scalars().all()
+        assert len(rows) == 3, "B16 批量插入后应有 3 条记录"
