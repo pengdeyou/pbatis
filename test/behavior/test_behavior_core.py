@@ -6,9 +6,12 @@
 以隔离其它测试 teardown 时 `clear_mappers()` 对全局映射的清空。
 """
 
+from datetime import datetime
+
 import pytest
 
 import pbatis as sa
+from pbatis import DateTime
 from pbatis import Integer
 from pbatis import insert
 from pbatis import or_
@@ -36,6 +39,9 @@ def _make_models():
         name: Mapped[str] = mapped_column(String(50))
         email: Mapped[str] = mapped_column(String(120), nullable=True)
         age: Mapped[int] = mapped_column(Integer, nullable=True)
+        created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
+        updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now,
+                                                     onupdate=datetime.now)
 
     class BehaviorAuthor(base):
         __tablename__ = "behavior_author"
@@ -299,3 +305,21 @@ class BehaviorCoreTest(fixtures.TestBase):
         assert result.rowcount == 2, "B17 批量更新应返回受影响行数"
         ages = sorted(row.age for row in db_session.execute(select(user_model)).scalars().all())
         assert ages == [99, 99], "B17 批量更新后数据应真的被修改"
+
+    # ---------- B09 自动时间戳 ----------
+
+    def test_behavior_B09_auto_timestamp(self, db_session, models):
+        """创建/更新时间由框架自动填充。"""
+        _, user_model, _, _, _ = models
+        user = user_model(name="甲", age=1)
+        db_session.add(user)
+        db_session.commit()
+
+        assert user.created_at is not None, "B09 创建时间应自动填充"
+        assert user.updated_at is not None, "B09 更新时间应自动填充"
+
+        created = user.created_at
+        user.age = 2
+        db_session.commit()
+        assert user.updated_at is not None, "B09 更新后更新时间应存在"
+        assert user.updated_at >= created, "B09 更新时间不应早于创建时间"
