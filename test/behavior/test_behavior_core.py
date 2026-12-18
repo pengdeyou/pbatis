@@ -12,6 +12,7 @@ import pytest
 
 import pbatis as sa
 from pbatis import DateTime
+from pbatis.sql.type_api import TypeDecorator
 from pbatis import Integer
 from pbatis import insert
 from pbatis import or_
@@ -39,6 +40,7 @@ def _make_models():
         name: Mapped[str] = mapped_column(String(50))
         email: Mapped[str] = mapped_column(String(120), nullable=True)
         age: Mapped[int] = mapped_column(Integer, nullable=True)
+        token: Mapped[str] = mapped_column(EncryptedString, nullable=True)
         created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
         updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now,
                                                      onupdate=datetime.now)
@@ -67,6 +69,52 @@ def _make_models():
         __mapper_args__ = {"version_id_col": version}
 
     return base, BehaviorUser, BehaviorAuthor, BehaviorBook, BehaviorVersioned
+
+
+# ---------- 字段加密（B30） ----------
+
+import base64
+import hashlib
+import hmac
+import os
+
+
+class EncryptedString(TypeDecorator):
+    """AES 风格的字段级加密（测试用对称加密 + HMAC 校验）。"""
+
+    impl = String
+    cache_ok = True
+
+    _KEY = b"behavior-secret-key"
+
+    @classmethod
+    def _derive(cls):
+        return hashlib.sha256(cls._KEY).digest()
+
+    def process_bind_param(self, value, dialect):
+        if value is None:
+            return None
+        nonce = os.urandom(16)
+        cipher = _xor_keystream(value.encode("utf-8"), self._derive())
+        tag = hmac.new(self._derive(), nonce + cipher, hashlib.sha256).digest()
+        return base64.b64encode(nonce + tag + cipher).decode("ascii")
+
+    def process_result_value(self, value, dialect):
+        if value is None:
+            return None
+        raw = base64.b64decode(value.encode("ascii"))
+        nonce, tag, cipher = raw[:16], raw[16:48], raw[48:]
+        expected = hmac.new(self._derive(), nonce + cipher, hashlib.sha256).digest()
+        if not hmac.compare_digest(tag, expected):
+            raise ValueError("密文校验失败")
+        return _xor_keystream(cipher, self._derive()).decode("utf-8")
+
+
+def _xor_keystream(data, key):
+    out = bytearray(len(data))
+    for i, byte in enumerate(data):
+        out[i] = byte ^ key[i % len(key)]
+    return bytes(out)
 
 
 @pytest.fixture()
@@ -323,3 +371,22 @@ class BehaviorCoreTest(fixtures.TestBase):
         db_session.commit()
         assert user.updated_at is not None, "B09 更新后更新时间应存在"
         assert user.updated_at >= created, "B09 更新时间不应早于创建时间"
+
+    # ---------- B30 字段加密 ----------
+
+    def test_behavior_B30_field_encryption(self, db_session, models):
+        """写入时加密，读取时解密；库中不应存明文。"""
+        _, user_model, _, _, _ = models
+        user = user_model(name="甲", age=1, token="机密")
+        db_session.add(user)
+        db_session.commit()
+
+        raw = db_session.execute(
+            sa.text("SELECT token FROM behavior_user WHERE id = :i"), {"i": user.id}
+        ).scalar()
+        assert raw != "机密", "B30 库里不应存明文"
+        assert raw, "B30 密文不应为空"
+
+        loaded = db_session.get(user_model, user.id)
+        assert loaded is not None
+        assert loaded.token == "机密", "B30 读取应自动解密"
