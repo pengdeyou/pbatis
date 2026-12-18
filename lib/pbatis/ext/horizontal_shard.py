@@ -26,10 +26,15 @@ the source distribution.
 
 from __future__ import annotations
 
+import datetime
+import numbers
+from dataclasses import dataclass
+from dataclasses import field
 from typing import Any
 from typing import Callable
 from typing import Dict
 from typing import Iterable
+from typing import List
 from typing import Optional
 from typing import Protocol
 from typing import Tuple
@@ -71,13 +76,74 @@ if TYPE_CHECKING:
     from ..sql import Executable
     from ..sql.elements import ClauseElement
 
-__all__ = ["ShardedSession", "ShardedQuery"]
+__all__ = [
+    "ShardedSession",
+    "ShardedQuery",
+    "SortKey",
+    "ShardedPage",
+]
 
 _T = TypeVar("_T", bound=Any)
 _Ts = TypeVarTuple("_Ts")
 
 
 ShardIdentifier = str
+
+
+@dataclass
+class SortKey:
+    """跨分片排序键（按列名指定）。
+
+    与 Go 版 ``sharding.SortKey{Column, Desc}`` 语义一致：``column`` 可以是
+    ORM 属性名，也可以是数据库列名（内部会做一次映射）。
+
+    >>> SortKey("amount", desc=True)
+    SortKey(column='amount', desc=True)
+    """
+
+    column: str
+    desc: bool = False
+
+
+class ShardedPage:
+    """跨分片分页结果（当页数据 + 全部匹配行数）。
+
+    ``total`` 是**全部**匹配行数，不是当页条数；越界页返回空页但 total 不变。
+    """
+
+    __slots__ = ("items", "total", "page", "page_size")
+
+    def __init__(
+        self,
+        items: Iterable[Any],
+        total: int,
+        page: int,
+        page_size: int,
+    ) -> None:
+        self.items: List[Any] = list(items)
+        self.total = total
+        self.page = page
+        self.page_size = page_size
+
+    @property
+    def rows(self) -> List[Any]:
+        """兼容命名：当页数据。"""
+        return self.items
+
+    def __len__(self) -> int:
+        return len(self.items)
+
+    def __iter__(self):
+        return iter(self.items)
+
+    def __getitem__(self, item):
+        return self.items[item]
+
+    def __repr__(self) -> str:
+        return (
+            "ShardedPage(page=%r, page_size=%r, total=%r, items=%r)"
+            % (self.page, self.page_size, self.total, self.items)
+        )
 
 
 class ShardChooser(Protocol):
@@ -372,6 +438,76 @@ class ShardedSession(Session):
     ) -> None:
         self.__shards[shard_id] = bind
 
+    # ------------------------------------------------------------------
+    # 跨分片全局排序 / 分页
+    # ------------------------------------------------------------------
+
+    def execute_sorted(
+        self,
+        statement: Any,
+        sort_key: Optional[Union[SortKey, Iterable[SortKey]]] = None,
+    ) -> List[Any]:
+        """跨分片查询并做**全局排序**，返回实体列表。
+
+        分片内的 ORDER BY 只保证分片内有序，**不构成全局有序**，
+        因此必须合并全部结果后再统一排序（与 Go / PHP / Java 语义一致）。
+
+        :param statement: 待执行的查询（通常是 ``select(Model)``）
+        :param sort_key: 排序键；不给则取语句自身的 ``order_by()``
+        """
+        keys = self._resolve_sort_keys(statement, sort_key)
+        # 去掉分页子句：跨分片分页必须先合并全部结果，再统一切片
+        stmt = _strip_pagination(statement)
+        rows = list(self.execute(stmt).scalars().all())
+        for key in reversed(keys):
+            rows.sort(
+                key=lambda row, k=key: _SortValue(_row_value(row, k.column)),
+                reverse=key.desc,
+            )
+        return rows
+
+    def execute_page(
+        self,
+        statement: Any,
+        sort_key: Optional[Union[SortKey, Iterable[SortKey]]] = None,
+        page: Optional[int] = None,
+        page_size: Optional[int] = None,
+    ) -> ShardedPage:
+        """跨分片分页：查询 → 全局排序 → 统一切片。
+
+        分片内各自 LIMIT 会切错数据（既不是全局第 N 页也不是全量），
+        所以这里先取回全部结果再切片。
+
+        分页窗口二选一：
+
+        * 显式给 ``page`` / ``page_size``（页码从 1 开始）
+        * 语句自带 ``offset()`` / ``limit()`` —— 按**全局**解释
+
+        :param page: 页码，从 1 开始
+        :param page_size: 每页条数
+        """
+        rows = self.execute_sorted(statement, sort_key)
+        total = len(rows)
+        offset, limit = _page_window(statement, page, page_size)
+        current_page = page if page is not None else 1
+        if offset >= total:
+            return ShardedPage([], total, current_page, limit or 0)
+        end = total if limit is None else offset + limit
+        return ShardedPage(
+            rows[offset:end], total, current_page, limit if limit is not None else 0
+        )
+
+    def _resolve_sort_keys(
+        self,
+        statement: Any,
+        sort_key: Optional[Union[SortKey, Iterable[SortKey]]],
+    ) -> List[SortKey]:
+        if sort_key is None:
+            return _sort_keys_from_statement(statement)
+        if isinstance(sort_key, SortKey):
+            return [sort_key]
+        return list(sort_key)
+
 
 class set_shard_id(ORMOption):
     """a loader option for statements to apply a specific shard id to the
@@ -421,6 +557,150 @@ class set_shard_id(ORMOption):
         """
         self.shard_id = shard_id
         self.propagate_to_loaders = propagate_to_loaders
+
+
+#: 实体类 → {列名或属性名: 属性名} 的映射缓存
+_ATTR_KEY_CACHE: Dict[Any, Dict[str, str]] = {}
+
+
+def _strip_pagination(statement: Any) -> Any:
+    """去掉语句上的 LIMIT / OFFSET。
+
+    跨分片分页必须先合并**全部**结果再统一切片；否则每个分片各自 LIMIT，
+    合并后既不是全局第 N 页，也不是全量。
+    """
+    limit = getattr(statement, "_limit_clause", None)
+    offset = getattr(statement, "_offset_clause", None)
+    if limit is None and offset is None:
+        return statement
+    if hasattr(statement, "limit") and hasattr(statement, "offset"):
+        return statement.limit(None).offset(None)
+    return statement
+
+
+def _literal_int(clause: Any) -> Optional[int]:
+    """取 SQL 子句里的字面量整数（支持 bindparam 形式）。"""
+    if clause is None:
+        return None
+    value = getattr(clause, "value", clause)
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    return None
+
+
+def _page_window(
+    statement: Any,
+    page: Optional[int],
+    page_size: Optional[int],
+) -> Tuple[int, Optional[int]]:
+    """算出全局分页窗口（offset, limit）。
+
+    显式传 page / page_size 优先；否则用语句自带的 offset() / limit()，
+    并按**全局**解释（不是每个分片各自切）。
+    """
+    if page is not None or page_size is not None:
+        current = page if page is not None and page > 0 else 1
+        size = page_size if page_size is not None else 10
+        if size <= 0:
+            return 0, None
+        return (current - 1) * size, size
+
+    offset = _literal_int(getattr(statement, "_offset_clause", None)) or 0
+    limit = _literal_int(getattr(statement, "_limit_clause", None))
+    return offset, limit
+
+
+def _sort_keys_from_statement(statement: Any) -> List[SortKey]:
+    """从语句自身的 ``order_by()`` 推导排序键。"""
+    clauses = getattr(statement, "_order_by_clauses", None) or ()
+    try:
+        from ..sql import operators as _operators
+
+        desc_op = _operators.desc_op
+    except Exception:  # pragma: no cover - 极端情况退回升序
+        desc_op = None
+
+    keys: List[SortKey] = []
+    for clause in clauses:
+        element = getattr(clause, "element", clause)
+        modifier = getattr(clause, "modifier", None)
+        column = getattr(element, "key", None) or getattr(element, "name", None)
+        if not column:
+            continue
+        keys.append(
+            SortKey(column=column, desc=desc_op is not None and modifier is desc_op)
+        )
+    return keys
+
+
+def _resolve_attr_key(row: Any, column: str) -> Optional[str]:
+    """把「数据库列名」或「属性名」解析成实体属性名。"""
+    state = getattr(row, "_sa_instance_state", None)
+    if state is None:
+        return None
+    mapper = state.mapper
+    cls = type(row)
+    cache = _ATTR_KEY_CACHE.get(cls)
+    if cache is None:
+        cache = {}
+        for attr_name, prop in mapper.column_attrs.items():
+            cache[attr_name] = attr_name
+            for col in prop.columns:
+                cache.setdefault(col.name, attr_name)
+        _ATTR_KEY_CACHE[cls] = cache
+    return cache.get(column)
+
+
+def _row_value(row: Any, column: str) -> Any:
+    """取结果行上某列的值。"""
+    attr = _resolve_attr_key(row, column)
+    if attr is not None:
+        return getattr(row, attr)
+    mapping = getattr(row, "_mapping", None)
+    if mapping is not None:
+        try:
+            return mapping[column]
+        except KeyError:
+            pass
+    raise exc.ArgumentError("排序列不存在：%s" % column)
+
+
+def _compare_values(a: Any, b: Any) -> int:
+    """比较两个值：数值按大小、字符串按字典序、时间按先后。"""
+    if a is None and b is None:
+        return 0
+    if a is None:
+        return -1
+    if b is None:
+        return 1
+    if isinstance(a, numbers.Number) and isinstance(b, numbers.Number):
+        return (a > b) - (a < b)
+    if isinstance(a, str) and isinstance(b, str):
+        return (a > b) - (a < b)
+    if isinstance(a, datetime.datetime) and isinstance(b, datetime.datetime):
+        return (a > b) - (a < b)
+    if isinstance(a, datetime.date) and isinstance(b, datetime.date):
+        return (a > b) - (a < b)
+    # 兜底：按字符串比较
+    sa_, sb_ = str(a), str(b)
+    return (sa_ > sb_) - (sa_ < sb_)
+
+
+class _SortValue:
+    """排序键包装：让 Python 的 sort 支持跨类型比较。"""
+
+    __slots__ = ("value",)
+
+    def __init__(self, value: Any) -> None:
+        self.value = value
+
+    def __lt__(self, other: "_SortValue") -> bool:
+        return _compare_values(self.value, other.value) < 0
+
+    def __eq__(self, other: Any) -> bool:
+        return _compare_values(self.value, other.value) == 0
 
 
 def execute_and_instances(

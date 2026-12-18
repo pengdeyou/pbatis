@@ -11,7 +11,9 @@ import pytest
 import pbatis as sa
 from pbatis import Integer
 from pbatis import String
+from pbatis import delete
 from pbatis import select
+from pbatis import update
 
 try:  # pragma: no cover - 兼容不同导入路径
     from pbatis.sql import visitors as sql_visitors
@@ -23,6 +25,7 @@ try:  # pragma: no cover
 except ImportError:  # pragma: no cover
     from pbatis import operators
 from pbatis.ext.horizontal_shard import ShardedSession
+from pbatis.ext.horizontal_shard import SortKey
 from pbatis.orm import declarative_base
 from pbatis.orm import Mapped
 from pbatis.orm import mapped_column
@@ -167,3 +170,196 @@ class BehaviorShardTest(fixtures.TestBase):
         ).scalars().all()
         assert len(rows) == 1, "B32 带分片键的查询只应命中一个分片，实际 %d 条" % len(rows)
         assert rows[0].shard_key == 2
+
+    # ---------- B35 分片条件更新与删除 ----------
+
+    def test_behavior_B35_shard_conditional_update(self, shard_session):
+        """条件带分片键的更新只作用于命中的分片，受影响行数为命中分片之和。"""
+        sess, engines, order_model = shard_session
+        for i in range(4):
+            sess.add(order_model(shard_key=i, amount=i * 10))
+        sess.commit()
+
+        result = sess.execute(
+            update(order_model)
+            .where(order_model.shard_key == 1)
+            .values(amount=999)
+        )
+        sess.commit()
+        assert result.rowcount == 1, (
+            "B35 只应命中 1 行，实际 %s" % result.rowcount
+        )
+
+        # 分片键 1 → s1；s0 里的数据不能被改到
+        with engines["s0"].connect() as conn:
+            s0_amounts = [
+                row[0]
+                for row in conn.execute(
+                    sa.text("SELECT amount FROM behavior_shard_order ORDER BY id")
+                ).all()
+            ]
+        with engines["s1"].connect() as conn:
+            s1_amounts = [
+                row[0]
+                for row in conn.execute(
+                    sa.text("SELECT amount FROM behavior_shard_order ORDER BY id")
+                ).all()
+            ]
+        assert 999 not in s0_amounts, "B35 不该改动未命中的分片，实际 %s" % s0_amounts
+        assert 999 in s1_amounts, "B35 命中的分片必须被更新，实际 %s" % s1_amounts
+
+    def test_behavior_B35_shard_broadcast_update(self, shard_session):
+        """条件不带分片键的更新广播到全部分片，受影响行数为各分片之和。"""
+        sess, engines, order_model = shard_session
+        for i in range(4):
+            sess.add(order_model(shard_key=i, amount=i * 10))
+        sess.commit()
+
+        result = sess.execute(
+            update(order_model).where(order_model.amount > 0).values(amount=7)
+        )
+        sess.commit()
+        # amount>0 命中 3 行（amount=0 那条不满足条件）
+        assert result.rowcount == 3, (
+            "B35 广播更新的受影响行数应为各分片之和 3，实际 %s" % result.rowcount
+        )
+
+        total = 0
+        for engine in engines.values():
+            with engine.connect() as conn:
+                total += conn.execute(
+                    sa.text(
+                        "SELECT COUNT(*) FROM behavior_shard_order WHERE amount = 7"
+                    )
+                ).scalar()
+        assert total == 3, "B35 广播更新应命中全部分片，实际 %s" % total
+
+    def test_behavior_B35_shard_conditional_delete(self, shard_session):
+        """条件带分片键的删除只作用于命中的分片。"""
+        sess, engines, order_model = shard_session
+        for i in range(4):
+            sess.add(order_model(shard_key=i, amount=i * 10))
+        sess.commit()
+
+        result = sess.execute(delete(order_model).where(order_model.shard_key == 2))
+        sess.commit()
+        assert result.rowcount == 1, (
+            "B35 删除只应命中 1 行，实际 %s" % result.rowcount
+        )
+
+        counts = {}
+        for name, engine in engines.items():
+            with engine.connect() as conn:
+                counts[name] = conn.execute(
+                    sa.text("SELECT COUNT(*) FROM behavior_shard_order")
+                ).scalar()
+        assert counts["s0"] == 1 and counts["s1"] == 2, (
+            "B35 删除只能落在命中的分片（shard_key=2 → s0），实际 %s" % counts
+        )
+
+    # ---------- B36 跨分片全局排序 ----------
+
+    def test_behavior_B36_shard_global_order(self, shard_session):
+        """合并全部结果后必须做全局排序（分片内排序不构成全局有序）。"""
+        sess, engines, order_model = shard_session
+        # 故意让各分片内部有序、整体无序
+        for shard_key, amount in ((0, 50), (1, 10), (2, 40), (3, 20)):
+            sess.add(order_model(shard_key=shard_key, amount=amount))
+        sess.commit()
+
+        rows = sess.execute_sorted(
+            select(order_model).order_by(order_model.amount),
+            SortKey("amount"),
+        )
+        amounts = [row.amount for row in rows]
+        assert amounts == [10, 20, 40, 50], (
+            "B36 合并后应全局升序，实际 %s" % amounts
+        )
+
+        rows = sess.execute_sorted(
+            select(order_model).order_by(order_model.amount),
+            SortKey("amount", desc=True),
+        )
+        amounts = [row.amount for row in rows]
+        assert amounts == [50, 40, 20, 10], (
+            "B36 合并后应全局降序，实际 %s" % amounts
+        )
+
+    def test_behavior_B36_shard_order_by_statement(self, shard_session):
+        """不显式给排序键时，取语句自身的 order_by()。"""
+        sess, engines, order_model = shard_session
+        for shard_key, amount in ((0, 50), (1, 10), (2, 40), (3, 20)):
+            sess.add(order_model(shard_key=shard_key, amount=amount))
+        sess.commit()
+
+        rows = sess.execute_sorted(select(order_model).order_by(order_model.amount))
+        assert [row.amount for row in rows] == [10, 20, 40, 50]
+
+    # ---------- B37 跨分片分页 ----------
+
+    def test_behavior_B37_shard_global_page(self, shard_session):
+        """分页 = 跨分片查询 → 全局排序 → 统一切片。"""
+        sess, engines, order_model = shard_session
+        for shard_key, amount in ((0, 50), (1, 10), (2, 40), (3, 20)):
+            sess.add(order_model(shard_key=shard_key, amount=amount))
+        sess.commit()
+
+        page = sess.execute_page(
+            select(order_model).order_by(order_model.amount),
+            SortKey("amount"),
+            page=1,
+            page_size=2,
+        )
+        assert page.total == 4, "B37 总条数应为全部匹配行数，实际 %s" % page.total
+        assert [row.amount for row in page.items] == [10, 20], (
+            "B37 第 1 页数据错误：%s" % [row.amount for row in page.items]
+        )
+
+        page2 = sess.execute_page(
+            select(order_model).order_by(order_model.amount),
+            SortKey("amount"),
+            page=2,
+            page_size=2,
+        )
+        assert page2.total == 4, "B37 总条数不随页码变化"
+        assert [row.amount for row in page2.items] == [40, 50], (
+            "B37 第 2 页数据错误：%s" % [row.amount for row in page2.items]
+        )
+
+        # 越界页：空页但总数不变
+        page3 = sess.execute_page(
+            select(order_model).order_by(order_model.amount),
+            SortKey("amount"),
+            page=9,
+            page_size=2,
+        )
+        assert len(page3) == 0, "B37 越界页应为空"
+        assert page3.total == 4, "B37 越界页总数不变"
+
+    def test_behavior_B37_shard_page_not_per_shard_limit(self, shard_session):
+        """分页不能是「各分片各自 LIMIT」（那样会切错数据）。"""
+        sess, engines, order_model = shard_session
+        for shard_key, amount in ((0, 50), (1, 10), (2, 40), (3, 20)):
+            sess.add(order_model(shard_key=shard_key, amount=amount))
+        sess.commit()
+
+        # 语句自带 limit/offset 时，按**全局**解释：合并排序后取第 2、3 条
+        page = sess.execute_page(
+            select(order_model).order_by(order_model.amount).limit(2).offset(1)
+        )
+        assert [row.amount for row in page.items] == [20, 40], (
+            "B37 分页不能受分片内 LIMIT 影响，实际 %s"
+            % [row.amount for row in page.items]
+        )
+        assert page.total == 4, "B37 总条数应为全部匹配行数，实际 %s" % page.total
+
+        # 显式 page / page_size 优先于语句自带的 offset/limit
+        page2 = sess.execute_page(
+            select(order_model).order_by(order_model.amount).limit(2).offset(1),
+            SortKey("amount"),
+            page=1,
+            page_size=2,
+        )
+        assert [row.amount for row in page2.items] == [10, 20], (
+            "B37 显式页码应优先，实际 %s" % [row.amount for row in page2.items]
+        )
