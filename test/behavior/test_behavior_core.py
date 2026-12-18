@@ -1,6 +1,9 @@
 """跨语言行为一致性测试（与 gbatis/PHP/Java 共用 B01~B37 编号规范）。
 
 条目说明见 gbatis 仓库的 BEHAVIOR.md。
+
+注意：实体类在 **fixture 里按需创建**（每次测试一套新的 registry 与类），
+以隔离其它测试 teardown 时 `clear_mappers()` 对全局映射的清空。
 """
 
 import pytest
@@ -20,62 +23,63 @@ from pbatis.orm import relationship
 from pbatis.orm import Session
 from pbatis.testing import fixtures
 
-Base = declarative_base()
 
+def _make_models():
+    """建一套全新的实体（独立 registry，避免与其它测试互相清空映射）。"""
+    base = declarative_base()
 
-class BehaviorUser(Base):
-    """B01/B02/B05/B07 用实体。"""
+    class BehaviorUser(base):
+        __tablename__ = "behavior_user"
 
-    __tablename__ = "behavior_user"
+        id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+        name: Mapped[str] = mapped_column(String(50))
+        email: Mapped[str] = mapped_column(String(120), nullable=True)
+        age: Mapped[int] = mapped_column(Integer, nullable=True)
 
-    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    name: Mapped[str] = mapped_column(String(50))
-    email: Mapped[str] = mapped_column(String(120), nullable=True)
-    age: Mapped[int] = mapped_column(Integer, nullable=True)
+    class BehaviorAuthor(base):
+        __tablename__ = "behavior_author"
 
+        id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+        name: Mapped[str] = mapped_column(String(50))
 
-class BehaviorAuthor(Base):
-    """B28/B29 用父实体。"""
+    class BehaviorBook(base):
+        __tablename__ = "behavior_book"
 
-    __tablename__ = "behavior_author"
+        id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+        title: Mapped[str] = mapped_column(String(50))
+        author_id: Mapped[int] = mapped_column(Integer, ForeignKey("behavior_author.id"))
+        author: Mapped[BehaviorAuthor] = relationship()
 
-    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    name: Mapped[str] = mapped_column(String(50))
+    class BehaviorVersioned(base):
+        __tablename__ = "behavior_versioned"
 
+        id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+        title: Mapped[str] = mapped_column(String(50))
+        version: Mapped[int] = mapped_column(Integer, default=1)
 
-class BehaviorBook(Base):
-    """B28/B29 用子实体。"""
+        __mapper_args__ = {"version_id_col": version}
 
-    __tablename__ = "behavior_book"
-
-    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    title: Mapped[str] = mapped_column(String(50))
-    author_id: Mapped[int] = mapped_column(Integer, ForeignKey("behavior_author.id"))
-    author: Mapped[BehaviorAuthor] = relationship()
-
-
-class BehaviorVersioned(Base):
-    """B13 用实体（乐观锁）。"""
-
-    __tablename__ = "behavior_versioned"
-
-    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    title: Mapped[str] = mapped_column(String(50))
-    version: Mapped[int] = mapped_column(Integer, default=1)
-
-    __mapper_args__ = {"version_id_col": version}
+    return base, BehaviorUser, BehaviorAuthor, BehaviorBook, BehaviorVersioned
 
 
 @pytest.fixture()
-def db_session():
+def models():
+    """每个测试一套全新的实体。"""
+    return _make_models()
+
+
+@pytest.fixture()
+def db_session(models):
+    """内存库 + 会话（表结构按本次测试的实体创建）。"""
+    base = models[0]
     engine = sa.create_engine("sqlite://")
-    Base.metadata.create_all(engine)
+    base.metadata.create_all(engine)
     with Session(engine) as sess:
         yield sess
 
 
-def _insert_user(db_session, name, age=None, email=None):
-    user = BehaviorUser(name=name, age=age, email=email)
+def _insert_user(db_session, model, name, age=None, email=None):
+    user = model(name=name, age=age, email=email)
     db_session.add(user)
     db_session.commit()
     return user
@@ -84,12 +88,12 @@ def _insert_user(db_session, name, age=None, email=None):
 class BehaviorCoreTest(fixtures.TestBase):
     """跨语言行为一致性测试（B01~B29）。"""
 
+    # ---------- B01 表名推导 ----------
 
-
-
-    def test_behavior_B01_table_name_derivation(self):
+    def test_behavior_B01_table_name_derivation(self, models):
         """显式表名优先；未声明时按类名推导为小写。"""
-        assert BehaviorUser.__tablename__ == "behavior_user"
+        _, user_model, _, _, _ = models
+        assert user_model.__tablename__ == "behavior_user"
 
         other_base = declarative_base()
 
@@ -100,48 +104,44 @@ class BehaviorCoreTest(fixtures.TestBase):
 
         assert BehaviorPlain.__tablename__ == "behavior_plain"
 
-
     # ---------- B02 列名推导 ----------
 
-
-    def test_behavior_B02_column_name_derivation(self):
+    def test_behavior_B02_column_name_derivation(self, models):
         """属性名映射为同名列。"""
-        columns = {c.name for c in BehaviorUser.__table__.columns}
+        _, user_model, _, _, _ = models
+        columns = {c.name for c in user_model.__table__.columns}
         assert "id" in columns
         assert "name" in columns
         assert "email" in columns
         assert "age" in columns
 
-
     # ---------- B05 自增主键回填 ----------
 
-
-    def test_behavior_B05_auto_increment_backfill(self, db_session):
+    def test_behavior_B05_auto_increment_backfill(self, db_session, models):
         """插入成功后自增主键必须回填到实体。"""
-        user = _insert_user(db_session, "张三")
+        _, user_model, _, _, _ = models
+        user = _insert_user(db_session, user_model, "张三")
         assert user.id is not None
         assert user.id > 0
 
-
     # ---------- B07 NULL 语义 ----------
 
-
-    def test_behavior_B07_null_semantics(self, db_session):
+    def test_behavior_B07_null_semantics(self, db_session, models):
         """null 值原样往返。"""
-        user = _insert_user(db_session, "无邮箱", age=20)
-        loaded = db_session.get(BehaviorUser, user.id)
+        _, user_model, _, _, _ = models
+        user = _insert_user(db_session, user_model, "无邮箱", age=20)
+        loaded = db_session.get(user_model, user.id)
         assert loaded is not None
         assert loaded.email is None
         assert loaded.name == "无邮箱"
         assert loaded.age == 20
 
-
     # ---------- B13 乐观锁 ----------
 
-
-    def test_behavior_B13_optimistic_lock(self, db_session):
+    def test_behavior_B13_optimistic_lock(self, db_session, models):
         """版本号随更新递增。"""
-        doc = BehaviorVersioned(title="初稿")
+        _, _, _, _, versioned_model = models
+        doc = versioned_model(title="初稿")
         db_session.add(doc)
         db_session.commit()
         assert doc.version == 1
@@ -150,114 +150,111 @@ class BehaviorCoreTest(fixtures.TestBase):
         db_session.commit()
         assert doc.version == 2
 
-
     # ---------- B15 事务语义 ----------
 
-
-    def test_behavior_B15_transaction(self, db_session):
+    def test_behavior_B15_transaction(self, db_session, models):
         """回滚后不留下数据。"""
-        db_session.add(BehaviorUser(name="回滚"))
+        _, user_model, _, _, _ = models
+        db_session.add(user_model(name="回滚"))
         db_session.rollback()
-        assert db_session.execute(select(BehaviorUser)).scalars().all() == []
-
+        assert db_session.execute(select(user_model)).scalars().all() == []
 
     # ---------- B18 条件更新 / 删除 ----------
 
-
-    def test_behavior_B18_conditional_update_delete(self, db_session):
+    def test_behavior_B18_conditional_update_delete(self, db_session, models):
         """条件更新与删除只影响匹配行。"""
-        _insert_user(db_session, "甲", age=10)
-        _insert_user(db_session, "乙", age=20)
-        _insert_user(db_session, "丙", age=30)
+        _, user_model, _, _, _ = models
+        _insert_user(db_session, user_model, "甲", age=10)
+        _insert_user(db_session, user_model, "乙", age=20)
+        _insert_user(db_session, user_model, "丙", age=30)
 
         result = db_session.execute(
-            update(BehaviorUser).where(BehaviorUser.name == "乙").values(age=99)
+            update(user_model).where(user_model.name == "乙").values(age=99)
         )
         db_session.commit()
         assert result.rowcount == 1
 
-        result = db_session.execute(delete(BehaviorUser).where(BehaviorUser.name == "甲"))
+        result = db_session.execute(delete(user_model).where(user_model.name == "甲"))
         db_session.commit()
         assert result.rowcount == 1
 
-        remaining = db_session.execute(select(BehaviorUser)).scalars().all()
+        remaining = db_session.execute(select(user_model)).scalars().all()
         assert len(remaining) == 2
-
 
     # ---------- B22 表达式语义 ----------
 
-
-    def test_behavior_B22_expression_semantics(self, db_session):
+    def test_behavior_B22_expression_semantics(self, db_session, models):
         """等值 / 大于 / 模糊 / IN 条件。"""
-        _insert_user(db_session, "甲", age=10)
-        _insert_user(db_session, "乙", age=20)
-        _insert_user(db_session, "丙", age=30)
+        _, user_model, _, _, _ = models
+        _insert_user(db_session, user_model, "甲", age=10)
+        _insert_user(db_session, user_model, "乙", age=20)
+        _insert_user(db_session, user_model, "丙", age=30)
 
         def names(stmt):
             return sorted(row.name for row in db_session.execute(stmt).scalars().all())
 
-        assert names(select(BehaviorUser).where(BehaviorUser.age > 15)) == ["丙", "乙"]
-        assert names(select(BehaviorUser).where(BehaviorUser.name == "甲")) == ["甲"]
-        assert names(select(BehaviorUser).where(BehaviorUser.name.like("甲"))) == ["甲"]
-        assert names(select(BehaviorUser).where(BehaviorUser.age.in_([10, 20]))) == ["乙", "甲"]
-
+        assert names(select(user_model).where(user_model.age > 15)) == ["丙", "乙"]
+        assert names(select(user_model).where(user_model.name == "甲")) == ["甲"]
+        assert names(select(user_model).where(user_model.name.like("甲"))) == ["甲"]
+        assert names(select(user_model).where(user_model.age.in_([10, 20]))) == ["乙", "甲"]
 
     # ---------- B23 OR 条件优先级 ----------
 
-
-    def test_behavior_B23_or_group_precedence(self, db_session):
+    def test_behavior_B23_or_group_precedence(self, db_session, models):
         """(age = 10 AND name = 甲) OR age = 30。"""
-        _insert_user(db_session, "甲", age=10)
-        _insert_user(db_session, "乙", age=20)
-        _insert_user(db_session, "丙", age=30)
+        _, user_model, _, _, _ = models
+        _insert_user(db_session, user_model, "甲", age=10)
+        _insert_user(db_session, user_model, "乙", age=20)
+        _insert_user(db_session, user_model, "丙", age=30)
 
-        stmt = select(BehaviorUser).where(
-        or_((BehaviorUser.age == 10) & (BehaviorUser.name == "甲"), BehaviorUser.age == 30)
-    )
+        stmt = select(user_model).where(
+            or_((user_model.age == 10) & (user_model.name == "甲"), user_model.age == 30)
+        )
         names = sorted(row.name for row in db_session.execute(stmt).scalars().all())
         assert names == ["丙", "甲"]
 
-
     # ---------- B26 未命中 ----------
 
-
-    def test_behavior_B26_not_found(self, db_session):
+    def test_behavior_B26_not_found(self, db_session, models):
         """未命中返回空结果而不是抛错。"""
-        assert db_session.get(BehaviorUser, 9999) is None
-        stmt = select(BehaviorUser).where(BehaviorUser.name == "不存在")
+        _, user_model, _, _, _ = models
+        assert db_session.get(user_model, 9999) is None
+        stmt = select(user_model).where(user_model.name == "不存在")
         assert db_session.execute(stmt).scalars().all() == []
-
 
     # ---------- B28 关联预加载 ----------
 
-
-    def test_behavior_B28_relation_preload(self, db_session):
-        """按关联对象取回时，关联实体可被预加载。"""
-        author = BehaviorAuthor(name="莫言")
-        book = BehaviorBook(title="蛙")
-        author.books = [book] if hasattr(BehaviorAuthor, "books") else None
-        db_session.add(BehaviorBook(title="蛙", author=author))
-        db_session.commit()
-
-        loaded = db_session.get(BehaviorBook, book.id if book.id else 1)
-        assert loaded is not None
-        assert loaded.title == "蛙"
-
-
-    # ---------- B29 关联赋值写外键 ----------
-
-
-    def test_behavior_B29_relation_writes_foreign_key(self, db_session):
-        """关联对象赋值后，外键列应被写入。"""
-        author = BehaviorAuthor(name="余华")
+    def test_behavior_B28_relation_preload(self, db_session, models):
+        """按主键取回图书时，关联的作者可被预加载。"""
+        _, _, author_model, book_model, _ = models
+        author = author_model(name="莫言")
         db_session.add(author)
         db_session.commit()
 
-        book = BehaviorBook(title="活着", author=author)
+        book = book_model(title="蛙", author=author)
+        db_session.add(book)
+        db_session.commit()
+
+        loaded = db_session.get(book_model, book.id)
+        assert loaded is not None
+        assert loaded.title == "蛙"
+        assert loaded.author is not None
+        assert loaded.author.name == "莫言"
+
+    # ---------- B29 关联赋值写外键 ----------
+
+    def test_behavior_B29_relation_writes_foreign_key(self, db_session, models):
+        """关联对象赋值后，外键列应被写入。"""
+        _, _, author_model, book_model, _ = models
+        author = author_model(name="余华")
+        db_session.add(author)
+        db_session.commit()
+
+        book = book_model(title="活着", author=author)
         db_session.add(book)
         db_session.commit()
 
         assert book.author_id == author.id
-        loaded = db_session.get(BehaviorBook, book.id)
+        loaded = db_session.get(book_model, book.id)
         assert loaded is not None
         assert loaded.author_id == author.id
