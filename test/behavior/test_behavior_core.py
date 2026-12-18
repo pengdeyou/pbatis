@@ -278,3 +278,24 @@ class BehaviorCoreTest(fixtures.TestBase):
         assert result.rowcount == 3, "B16 批量插入应返回受影响行数"
         rows = db_session.execute(select(user_model)).scalars().all()
         assert len(rows) == 3, "B16 批量插入后应有 3 条记录"
+
+    # ---------- B17 批量更新 ----------
+
+    def test_behavior_B17_bulk_update(self, db_session, models):
+        """批量更新应返回受影响行数，且数据真的被改掉。"""
+        _, user_model, _, _, _ = models
+        for name, age in (("甲", 10), ("乙", 20)):
+            db_session.add(user_model(name=name, age=age))
+        db_session.commit()
+
+        table = user_model.__table__
+        ids = sorted(row.id for row in db_session.execute(select(user_model)).scalars().all())
+
+        # Core 层批量更新：一条语句更新多行，返回 CursorResult 才带受影响行数
+        result = db_session.execute(
+            table.update().where(table.c.id.in_(ids)).values(age=99)
+        )
+        db_session.commit()
+        assert result.rowcount == 2, "B17 批量更新应返回受影响行数"
+        ages = sorted(row.age for row in db_session.execute(select(user_model)).scalars().all())
+        assert ages == [99, 99], "B17 批量更新后数据应真的被修改"
