@@ -19,12 +19,18 @@ test/sql_corpus/
 语料本体是**语言无关**的，已被四处复用 —— 同一条 SQL 在 Python / Java / PHP / Go 上
 跑出同样结果，形成跨语言强约束：
 
-| 实现 | 位置 | 覆盖 | 说明 |
-| --- | --- | --- | --- |
-| Python | `test/sql_corpus/`（本目录） | 143 条可执行 + 157 条编译 | 三层测试（执行 / 编译 / ORM 对照） |
-| Java | `jbatis/jbatis-core/src/test/java/org/jbatis/core/sqlcorpus/` | 143 条可执行 | jBatis（自研新版），SQLite 真跑 |
-| PHP | `php-pbatis/tests/SqlCorpusTest.php` | 143 条可执行（2 条跳过） | 本机 SQLite 3.43 无 `CONCAT`（3.44+ 才有） |
-| Go | `gbatis/sql_corpus_test.go` | 143 条可执行 | gbatis v2，`modernc.org/sqlite`（纯 Go 驱动） |
+| 实现 | 位置 | 执行层 | 编译层 | 说明 |
+| --- | --- | --- | --- | --- |
+| Python | `test/sql_corpus/`（本目录） | 143 | 157 | 三层测试（执行 / 编译 / ORM 对照 21 项） |
+| Java | `jbatis/jbatis-core/src/test/java/org/jbatis/core/sqlcorpus/` | 143 | 157 | jBatis（自研新版），SQLite 真跑 |
+| PHP | `php-pbatis/tests/SqlCorpusTest.php` | 143（2 跳过） | 157 | 本机 SQLite 3.43 无 `CONCAT`（3.44+ 才有） |
+| Go | `gbatis/sql_corpus_test.go` | 143 | 157 | gbatis v2，`modernc.org/sqlite`（纯 Go 驱动） |
+
+**编译层**做什么：同一批语句按目标方言渲染，验证
+① 参数占位符转成方言**原生风格**（MySQL/SQLite `?`、PostgreSQL `$1`、Oracle `:1`、
+SQL Server `@p1`）② 方言专属语法片段齐全（`expect_contains`）。
+Java 侧用 `SqlPlaceholders.rewrite`，Go 侧用 `dialect.Placeholder(n)`，
+PHP 侧用新增的 `Dialect::placeholderStyle()`。
 
 > 语料副本各仓库各存一份（内容相同）。**改语料时四处同步**。
 > Java 侧为了按位置取列，给 `Row` 加了 `values()`（同名列如 `SELECT u.id, o.id` 不被覆盖）。
