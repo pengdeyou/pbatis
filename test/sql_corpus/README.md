@@ -14,6 +14,20 @@ test/sql_corpus/
 └── README.md
 ```
 
+## 跨语言复用（同一份语料，三处执行）
+
+语料本体是**语言无关**的，已被三处复用 —— 同一条 SQL 在 Python / Java / PHP 上
+跑出同样结果，形成跨语言强约束：
+
+| 实现 | 位置 | 覆盖 | 说明 |
+| --- | --- | --- | --- |
+| Python | `test/sql_corpus/`（本目录） | 143 条可执行 + 157 条编译 | 三层测试（执行 / 编译 / ORM 对照） |
+| Java | `jbatis/jbatis-core/src/test/java/org/jbatis/core/sqlcorpus/` | 143 条可执行 | jBatis（自研新版），SQLite 真跑 |
+| PHP | `php-pbatis/tests/SqlCorpusTest.php` | 143 条可执行（2 条跳过） | 本机 SQLite 3.43 无 `CONCAT`（3.44+ 才有） |
+
+> 语料副本各仓库各存一份（内容相同）。**改语料时三处同步**。
+> Java 侧为了按位置取列，给 `Row` 加了 `values()`（同名列如 `SELECT u.id, o.id` 不被覆盖）。
+
 ## 三层测试
 
 | 层 | 做什么 | 规模 |
