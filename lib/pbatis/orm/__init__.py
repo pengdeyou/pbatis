@@ -120,6 +120,8 @@ from .mapper import validates as validates
 from .properties import ColumnProperty as ColumnProperty
 from .properties import MappedColumn as MappedColumn
 from .properties import MappedSQLExpression as MappedSQLExpression
+from .pagination import Page as Page
+from .pagination import paginate as paginate
 from .query import AliasOption as AliasOption
 from .query import Query as Query
 from .relationships import foreign as foreign

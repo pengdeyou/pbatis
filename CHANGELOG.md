@@ -2,6 +2,32 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.4.0] - 2026-12-19
+
+### Added
+- 跨语言行为规范补齐到 **B01~B37 全覆盖**（此前 23/37），新增
+  `test/behavior/test_behavior_extra.py`（16 项）：
+  B03 继承字段摊平、B04 主键（复合 / 无主键）、B06 应用层生成主键、B08 忽略字段、
+  B10~B12 逻辑删除 / 物理删除 / 恢复、B14 唯一索引零值写 NULL、B19 分页、
+  B20 缓存键（含实体类型）、B21 写入后缓存失效、B24 占位符风格、B25 类型转换、
+  B27 列名大小写。
+- `pbatis.ext.logic_delete`：逻辑删除扩展。`logic_delete(User, "deleted")` 声明后，
+  查询 / 更新自动追加过滤条件，删除转为 `UPDATE 列 = 已删除值`；
+  `hard_delete()` 物理删除、`with_deleted()` 关闭过滤、`restore()` 恢复。
+- `pbatis.ext.column_rules`：`zero_to_null(model)` 让唯一索引列的零值写 NULL
+  （数值 0 / 布尔 False / 空串），避免多条记录互相冲突。
+- `pbatis.ext.query_cache`：`QueryCache` 按表分命名空间的查询缓存，
+  键为 `表名:sha256(实体类型|sql|参数)`（同一张表的不同实体类型不串数据），
+  `bind(session)` 后写操作自动整表失效。
+- `pbatis.orm.paginate`：`paginate(session, stmt, page, page_size)` 返回
+  `Page(items, total, page, page_size)`；`total` 为总行数，页码从 1 开始，
+  非法参数回退默认值。
+
+### Notes
+- B24 的方言占位符风格按 **DBAPI 参数风格**实现（SQLite `?`、MySQL/PG `%s`、
+  Oracle / MSSQL 具名参数），与规范表里的原生风格（`@p1` 等）不完全等价，
+  但「参数顺序与占位符出现顺序严格一致」这条核心约束一致。
+
 ## [1.3.1]
 
 - `pbatis.core.supports_arrow(dsn)`：只查方言能力位、不连库，回答「这个 dsn 能不能
