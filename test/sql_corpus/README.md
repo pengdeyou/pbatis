@@ -19,12 +19,19 @@ test/sql_corpus/
 语料本体是**语言无关**的，已被四处复用 —— 同一条 SQL 在 Python / Java / PHP / Go 上
 跑出同样结果，形成跨语言强约束：
 
-| 实现 | 位置 | 执行层 | 编译层 | 说明 |
-| --- | --- | --- | --- | --- |
-| Python | `test/sql_corpus/`（本目录） | 143 | 157 | 三层测试（执行 / 编译 / ORM 对照 21 项） |
-| Java | `jbatis/jbatis-core/src/test/java/org/jbatis/core/sqlcorpus/` | 143 | 157 | jBatis（自研新版），SQLite 真跑 |
-| PHP | `php-pbatis/tests/SqlCorpusTest.php` | 143（2 跳过） | 157 | 本机 SQLite 3.43 无 `CONCAT`（3.44+ 才有） |
-| Go | `gbatis/sql_corpus_test.go` | 143 | 157 | gbatis v2，`modernc.org/sqlite`（纯 Go 驱动） |
+| 实现 | 位置 | 执行层 | 编译层 | ORM 对照层 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| Python | `test/sql_corpus/`（本目录） | 143 | 157 | 21 项 | 三层测试 |
+| Java | `jbatis/jbatis-core/.../sqlcorpus/` + `jbatis/jbatis-orm/.../sqlcorpus/` | 143 | 157 | 11 项 | jBatis（自研新版），SQLite 真跑 |
+| PHP | `php-pbatis/tests/SqlCorpusTest.php` + `SqlCorpusOrmTest.php` | 143（2 跳过） | 157 | 11 项 | 本机 SQLite 3.43 无 `CONCAT`（3.44+ 才有） |
+| Go | `gbatis/sql_corpus_test.go` + `sql_corpus_orm_test.go` | 143 | 157 | 9 项 | gbatis v2，`modernc.org/sqlite`（纯 Go 驱动） |
+
+**ORM 对照层**做什么：用各语言自己的 **ORM / 表达式 API** 表达同一批语句，
+断言结果与语料 expect 完全一致（不重复写期望值）——
+验证的不只是 SQL 本身，还有「这个 ORM 能否表达并正确执行这种写法」。
+
+> Go 的 ORM 以实体为中心：聚合列（`COUNT(*) AS cnt`）、`GROUP BY + HAVING`、
+> `IN 子查询`无法用实体映射表达，故 Go 的 ORM 对照层不覆盖这几项（其余形态全覆盖）。
 
 **编译层**做什么：同一批语句按目标方言渲染，验证
 ① 参数占位符转成方言**原生风格**（MySQL/SQLite `?`、PostgreSQL `$1`、Oracle `:1`、
