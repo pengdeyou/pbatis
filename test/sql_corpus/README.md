@@ -14,9 +14,9 @@ test/sql_corpus/
 └── README.md
 ```
 
-## 跨语言复用（同一份语料，三处执行）
+## 跨语言复用（同一份语料，四处执行）
 
-语料本体是**语言无关**的，已被三处复用 —— 同一条 SQL 在 Python / Java / PHP 上
+语料本体是**语言无关**的，已被四处复用 —— 同一条 SQL 在 Python / Java / PHP / Go 上
 跑出同样结果，形成跨语言强约束：
 
 | 实现 | 位置 | 覆盖 | 说明 |
@@ -24,9 +24,12 @@ test/sql_corpus/
 | Python | `test/sql_corpus/`（本目录） | 143 条可执行 + 157 条编译 | 三层测试（执行 / 编译 / ORM 对照） |
 | Java | `jbatis/jbatis-core/src/test/java/org/jbatis/core/sqlcorpus/` | 143 条可执行 | jBatis（自研新版），SQLite 真跑 |
 | PHP | `php-pbatis/tests/SqlCorpusTest.php` | 143 条可执行（2 条跳过） | 本机 SQLite 3.43 无 `CONCAT`（3.44+ 才有） |
+| Go | `gbatis/sql_corpus_test.go` | 143 条可执行 | gbatis v2，`modernc.org/sqlite`（纯 Go 驱动） |
 
-> 语料副本各仓库各存一份（内容相同）。**改语料时三处同步**。
+> 语料副本各仓库各存一份（内容相同）。**改语料时四处同步**。
 > Java 侧为了按位置取列，给 `Row` 加了 `values()`（同名列如 `SELECT u.id, o.id` 不被覆盖）。
+> 四侧统一做法：命名参数 `:name` 改写成 `?` 位置参数，参数值按占位符出现顺序收集
+> （对齐行为规范 B24 的核心约束）；结果按位置取列，避免同名列互相覆盖。
 
 ## 三层测试
 
