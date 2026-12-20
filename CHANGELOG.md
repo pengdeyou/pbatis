@@ -2,6 +2,19 @@
 
 所有版本变更记录于此文件。格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.4.1] - 2026-12-21
+
+### Added
+- **SQL 语料第四层（分片层）落成测试**：`test/sql_corpus/test_sql_corpus_sharding.py`（9 项），
+  覆盖语料 `sharding` 段的全部 9 条用例：写入路由 / 缺分片键报错 / 命中查询 / 广播查询 /
+  广播计数 / 按键更新 / 广播删除 / 全局排序 / 全局分页。
+  Python 侧分片是**独立数据库级**（每分片一个 engine），断言只取**与路由算法无关的不变量**
+  （取模 / 哈希都能过）→ 与 Go / Java / PHP / Rust 语义对齐。
+
+### Fixed
+- 语料守卫 `tools/check_corpus.sh` 的 Python 分片层从 **SKIP** 变为 **PASS(9)**
+  （此前 Python 侧未落测试 → 守卫如实显示跳过 → 现在补齐）。
+
 ## [1.4.0] - 2026-12-19
 
 ### Added
