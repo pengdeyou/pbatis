@@ -72,6 +72,24 @@ def _build(ops: list[dict]) -> list:
     return out
 
 
+def _leaf_count(condition) -> int:
+    """数一个条件里的叶子谓词数（组算它里面的叶子 ✓）。
+
+    pbatis 是 SQLAlchemy 的分支 ✓ 所以按它的类型判断 ✓：
+    - ``clause_expr`` 是 AND / OR 组 ✓ → 递归数里面的叶子 ✓
+    - ``NOT`` 包住的条件 ✓ → 递归 ✓
+    """
+    # AND / OR 组 ✓（pbatis 的 or_() 产出 BooleanClauseList ✓）
+    clauses = getattr(condition, "clauses", None)
+    if clauses is not None:
+        return sum(_leaf_count(c) for c in clauses)
+    # NOT 包装 ✓（pbatis 的 not_() 产出 UnaryExpression ✓）
+    inner = getattr(condition, "element", None)
+    if inner is not None and type(inner).__name__ == "UnaryExpression":
+        return _leaf_count(inner.element)
+    return 1
+
+
 def _params(conditions: list) -> list:
     """取出编译后的参数 ✓（按编译顺序 ✓）。"""
     if not conditions:
@@ -151,8 +169,10 @@ class WrapperCorpusTest(fixtures.TestBase):
                         raise AssertionError(f"未知操作：{kind}")
 
             conditions = w.conditions()
-            assert len(conditions) == case["expect"]["condition_count"], (
-                f"{case['id']} 条件条数不对"
+            # **叶子谓词数** ✓（嵌套方式无关 ✓ 各语言一定相同 ✓）
+            leaves = sum(_leaf_count(c) for c in conditions)
+            assert leaves == case["expect"]["leaf_count"], (
+                f"{case['id']} 叶子谓词数不对：{leaves}"
             )
 
             expected = case["expect"]["params"]
