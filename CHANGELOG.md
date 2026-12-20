@@ -267,3 +267,15 @@
 
 [1.0.1]: https://gitee.com/pbatis/pbatis/compare/v1.0.0...v1.0.1
 [1.0.0]: https://gitee.com/pbatis/pbatis/releases/tag/v1.0.0
+
+## 1.4.1 (unreleased)
+
+### Added
+- **MyBatis-Plus 风格的 Wrapper**（`pbatis.ext.wrapper`）：
+  - `QueryWrapper`：eq · ne · gt · ge · lt · le · like · like_left · like_right ·
+    not_like · in_ · not_in · between · not_between · is_null · is_not_null ·
+    apply · and_ · or_ · not_ · select · group_by · having ·
+    order_by_asc · order_by_desc · limit · offset · page · last
+  - `UpdateWrapper`：同一套条件方法 + set · set_if_present · set_sql · incr · decr
+  - 方法名与语义对齐 jBatis（Java）· gbatis（Go）· pbatis（PHP）· rsbatis（Rust）的同名实现 ✓
+
